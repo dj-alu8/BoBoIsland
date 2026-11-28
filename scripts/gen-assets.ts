@@ -31,6 +31,7 @@ const P = {
   cream: '#fff1dc', creamDark: '#f0dcc0',
   tabby: '#e9a65f', tabbyStripe: '#c27a3b', tabbyLight: '#f6d2a1',
   dou: '#fff6ea', douShade: '#ecdcc6', earPink: '#f7b3c0',
+  white: '#fffaf2', whiteShade: '#ece2d6', mumu: '#efb26e', mumuRing: '#d99550', amber: '#e0a13c',
   eye: '#3b2f36', nose: '#e98a9a', blush: '#f4a0ae',
   berry: '#ef6b7b', berryDark: '#c94b5e', seed: '#ffe9a8', leaf: '#6dbb6a',
   cookie: '#e8b673', cookieDark: '#c98f4f', chip: '#8a5a3c',
@@ -125,16 +126,19 @@ save('car', sheet(24, 30, [(c) => {
   c.roundRect(6, 3, 12, 4, 2, P.pinkLight);
   c.px(7, 3, '#fff2a8'); c.px(16, 3, '#fff2a8');
   c.roundRect(6, 9, 12, 11, 2, P.pinkDark);
-  // tabby (left seat)
+  // 摸摸 (left seat): striped ginger head, white blaze at the front
   c.circle(9, 14, 3.4, P.tabby);
   c.poly([[5.8, 12.5], [6.4, 9.4], [8.6, 11.2]], P.tabby);
   c.poly([[9.4, 11.2], [11.6, 9.4], [12.2, 12.5]], P.tabby);
-  c.px(8, 12, P.tabbyStripe); c.px(9, 12, P.tabbyStripe); c.px(7, 14, P.tabbyStripe); c.px(11, 14, P.tabbyStripe); c.px(9, 15, P.tabbyStripe);
-  // douhua (right seat)
-  c.circle(15, 14, 3.1, P.dou);
-  c.poly([[12.2, 12.6], [12.6, 9.2], [14.6, 11.2]], P.dou);
-  c.poly([[15.4, 11.2], [17.4, 9.2], [17.8, 12.6]], P.dou);
+  c.px(7, 11, P.earPink); c.px(11, 11, P.earPink);
+  c.px(9, 11, P.white); c.px(9, 12, P.white); c.px(8, 11, P.white);
+  c.px(7, 14, P.tabbyStripe); c.px(11, 14, P.tabbyStripe); c.px(8, 16, P.tabbyStripe); c.px(10, 16, P.tabbyStripe);
+  // 沐沐 (right seat): ginger cap, white face
+  c.circle(15, 14, 3.1, P.mumu);
+  c.poly([[12.2, 12.6], [12.6, 9.2], [14.6, 11.2]], P.mumu);
+  c.poly([[15.4, 11.2], [17.4, 9.2], [17.8, 12.6]], P.mumu);
   c.px(13, 11, P.earPink); c.px(17, 11, P.earPink);
+  c.ellipse(15, 12.4, 2.1, 1.5, P.white); c.px(15, 13, P.white);
   // basket
   c.roundRect(7, 21, 10, 6, 2, '#d9a066');
   c.rect(8, 22, 8, 1, '#f7c6d0');
@@ -309,7 +313,7 @@ function face(c: Canvas, hx: number, hy: number, r: number, mood: 'open' | 'happ
   const ex = Math.round(hx + r * 0.25), ey = Math.round(hy - r * 0.1);
   if (mood === 'happy') { c.px(ex - 1, ey + 1, P.eye); c.px(ex, ey, P.eye); c.px(ex + 1, ey + 1, P.eye); }
   else if (mood === 'grin') { c.px(ex - 1, ey, P.eye); c.px(ex, ey + 1, P.eye); c.px(ex - 1, ey + 2, P.eye); }
-  else { c.px(ex, ey, P.eye); c.px(ex, ey + 1, P.eye); }
+  else { c.px(ex, ey, P.amber); c.px(ex, ey + 1, P.eye); } // amber eyes, like the real cats
   const nx = Math.round(hx + r * 0.95), ny = Math.round(hy + r * 0.2);
   c.px(nx, ny, P.nose);
   c.px(ex + 1, ey + 2, P.blush);
@@ -318,97 +322,115 @@ function face(c: Canvas, hx: number, hy: number, r: number, mood: 'open' | 'happ
   else c.px(nx - 1, ny + 2, P.eye);
 }
 
-function mochi(pose: Pose) {
+/** 摸摸's head: ginger with forehead stripes and a white blaze down the nose. */
+function momoHead(c: Canvas, hx: number, hy: number, r: number, mood: 'open' | 'happy' | 'meow') {
+  earPair(c, hx, hy, r, P.tabby, P.earPink);
+  c.circle(hx, hy, r, P.tabby);
+  c.ellipse(hx + r * 0.55, hy - r * 0.2, r * 0.2, r * 0.62, P.white);
+  c.px(hx - 1.5, hy - r + 1, P.tabbyStripe); c.px(hx - 1.5, hy - r + 2, P.tabbyStripe);
+  c.px(hx + 0.5, hy - r + 1, P.tabbyStripe);
+  c.px(hx - r + 1.5, hy, P.tabbyStripe); c.px(hx - r + 1.5, hy + 1, P.tabbyStripe);
+  face(c, hx, hy, r, mood, P.white);
+}
+
+/** 沐沐's head: white face, a ginger "cap" over the ears and eyes, a ginger freckle by the nose. */
+function mumuHead(c: Canvas, hx: number, hy: number, r: number, mood: 'open' | 'happy' | 'grin') {
+  earPair(c, hx, hy, r, P.mumu, P.earPink, 1.2);
+  c.circle(hx, hy, r, P.white);
+  c.ellipse(hx - r * 0.22, hy - r * 0.4, r * 0.86, r * 0.62, P.mumu);
+  c.ellipse(hx + r * 0.42, hy - r * 0.45, r * 0.22, r * 0.62, P.white);
+  face(c, hx, hy, r, mood, P.white);
+  c.px(Math.round(hx + r * 0.95) - 1, Math.round(hy + r * 0.2), P.mumu);
+}
+
+/** Ringed tail along a polyline. */
+function ringTail(c: Canvas, pts: [number, number][], r: number, base: string, ring: string, every = 3) {
+  c.stroke(pts, r, base);
+  for (let k = 0; k < pts.length - 1; k++) {
+    const [x0, y0] = pts[k], [x1, y1] = pts[k + 1];
+    const n = Math.max(1, Math.floor(Math.hypot(x1 - x0, y1 - y0) / every));
+    for (let i = 1; i <= n; i++) {
+      const t = i / (n + 0.5);
+      c.px(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, ring);
+    }
+  }
+}
+
+// 摸摸: the chubby ginger tabby — stripes on back, legs and tail; white chest, belly and paws.
+function momo(pose: Pose) {
   return (c: Canvas) => {
     const sitting = pose === 'sit' || pose === 'eatA' || pose === 'eatB';
     if (!sitting) {
-      // tail
-      c.stroke([[5, 15], [2.5, 11], [3, 7]], 1.5, P.tabby);
-      c.px(2, 7, P.tabbyStripe); c.px(3, 6, P.tabbyStripe);
-      // legs
+      ringTail(c, [[5, 15], [2.5, 11], [3, 7]], 1.5, P.tabby, P.tabbyStripe, 2);
       const lift = pose === 'walkA' ? [0, 1, 1, 0] : pose === 'walkB' ? [1, 0, 0, 1] : [0, 0, 0, 0];
       const xs = pose === 'walkA' ? [6, 9, 15, 19] : pose === 'walkB' ? [5, 10, 16, 18] : [5, 9, 16, 19];
-      xs.forEach((x, i) => c.roundRect(x, 18, 3, 4.5 - lift[i], 1, P.tabby));
+      xs.forEach((x, i) => {
+        c.roundRect(x, 18, 3, 4.5 - lift[i], 1, P.white);
+        if (i >= 2) { c.rect(x, 18, 3, 2, P.tabby); c.px(x + 1, 19, P.tabbyStripe); }
+      });
       c.ellipse(13, 15.5, 9.8, 6.3, P.tabby);
-      c.ellipse(14, 18.4, 6.5, 2.6, P.tabbyLight);
-      for (const sx of [7, 10.5, 14]) c.stroke([[sx, 9.6], [sx - 0.6, 13]], 0.7, P.tabbyStripe);
+      c.ellipse(13.5, 19, 6.8, 2.5, P.white);
+      c.ellipse(20.5, 16.5, 2.6, 3.4, P.white);
+      for (const sx of [6.5, 9.5, 12.5, 15.5]) c.stroke([[sx, 9.8], [sx - 0.6, 14]], 0.65, P.tabbyStripe);
       const hy = pose === 'meow' ? 9 : 10;
-      earPair(c, 21.5, hy, 6, P.tabby, P.earPink);
-      c.circle(21.5, hy, 6.2, P.tabby);
-      c.px(20, hy - 5, P.tabbyStripe); c.px(20, hy - 4, P.tabbyStripe); c.px(22, hy - 5, P.tabbyStripe); c.px(22, hy - 4, P.tabbyStripe);
-      c.px(17, hy, P.tabbyStripe); c.px(17, hy + 1, P.tabbyStripe);
-      face(c, 21.5, hy, 6.2, pose === 'meow' ? 'meow' : 'open', P.tabbyLight);
+      momoHead(c, 21.5, hy, 6.2, pose === 'meow' ? 'meow' : 'open');
     } else {
       const bob = pose === 'eatA' ? 2 : pose === 'eatB' ? 1 : 0;
-      c.stroke([[9, 21.5], [4, 21.5], [2.5, 19]], 1.5, P.tabby);
-      c.px(2, 19, P.tabbyStripe);
+      ringTail(c, [[9, 21.5], [4, 21.5], [2.5, 19]], 1.5, P.tabby, P.tabbyStripe, 2);
       c.ellipse(13, 15.5, 8.2, 7.4, P.tabby);
-      c.ellipse(15, 18, 5, 4, P.tabbyLight);
-      for (const sx of [7.5, 10, 12.5]) c.stroke([[sx, 9.5], [sx - 1, 12.5]], 0.7, P.tabbyStripe);
-      c.roundRect(15, 19, 6, 3.5, 1.5, P.tabby);
-      c.px(17, 20, P.tabbyLight); c.px(19, 20, P.tabbyLight);
-      const hx = 17.5, hy = 8 + bob;
-      earPair(c, hx, hy, 6, P.tabby, P.earPink);
-      c.circle(hx, hy, 6.2, P.tabby);
-      c.px(16, hy - 5, P.tabbyStripe); c.px(16, hy - 4, P.tabbyStripe); c.px(18, hy - 5, P.tabbyStripe); c.px(18, hy - 4, P.tabbyStripe);
-      face(c, hx, hy, 6.2, pose === 'sit' ? 'open' : 'happy', P.tabbyLight);
-      if (pose === 'eatB') c.px(hx + 4, hy + 3, P.nose);
+      c.ellipse(16, 17, 4.4, 5.2, P.white);
+      for (const sx of [6.5, 9, 11.5]) c.stroke([[sx, 9.5], [sx - 1, 13.5]], 0.65, P.tabbyStripe);
+      c.roundRect(15, 19, 6, 3.5, 1.5, P.white);
+      c.px(17, 21, P.whiteShade); c.px(19, 21, P.whiteShade);
+      momoHead(c, 17.5, 8 + bob, 6.2, pose === 'sit' ? 'open' : 'happy');
+      if (pose === 'eatB') c.px(17.5 + 4, 8 + bob + 3, P.nose);
     }
   };
 }
 
-function douhua(pose: Pose) {
+// 沐沐: the mischievous ginger-and-white — plain ginger back (no stripes), white underneath.
+function mumu(pose: Pose) {
   return (c: Canvas) => {
     const sitting = pose === 'sit' || pose === 'eatA' || pose === 'eatB' || pose === 'grin';
     if (!sitting) {
       const jump = pose === 'jump';
       const by = jump ? 13 : 15;
-      c.stroke(jump ? [[5, by - 1], [2, by - 6], [3, by - 10], [5, by - 11]] : [[5, 14], [2, 9], [3, 4.5], [5.5, 3.5]], 1.2, P.dou);
+      ringTail(c, jump ? [[5, by - 1], [2, by - 6], [3, by - 10], [5, by - 11]] : [[5, 14], [2, 9], [3, 4.5], [5.5, 3.5]], 1.2, P.mumu, P.mumuRing, 3);
       if (jump) {
-        c.stroke([[7, by + 2], [3.5, by + 6]], 1.1, P.dou); c.stroke([[10, by + 2], [7, by + 7]], 1.1, P.dou);
-        c.stroke([[16, by + 2], [20, by + 6]], 1.1, P.dou); c.stroke([[18, by + 2], [22.5, by + 5]], 1.1, P.dou);
+        c.stroke([[7, by + 2], [3.5, by + 6]], 1.1, P.white); c.stroke([[10, by + 2], [7, by + 7]], 1.1, P.white);
+        c.stroke([[16, by + 2], [20, by + 6]], 1.1, P.white); c.stroke([[18, by + 2], [22.5, by + 5]], 1.1, P.white);
       } else {
         const xs = pose === 'walkA' ? [6, 9, 15, 18] : pose === 'walkB' ? [5, 10, 14, 19] : [6, 9, 15, 18];
         const lift = pose === 'walkA' ? [0, 1, 1, 0] : pose === 'walkB' ? [1, 0, 0, 1] : [0, 0, 0, 0];
-        xs.forEach((x, i) => c.roundRect(x, 17, 2.4, 5.5 - lift[i], 1, P.dou));
+        xs.forEach((x, i) => c.roundRect(x, 17, 2.4, 5.5 - lift[i], 1, P.white));
       }
-      c.ellipse(12.5, by + 0.5, 8.2, 4.9, P.dou);
-      c.ellipse(12.5, by + 3.2, 6, 1.6, P.douShade);
-      const hx = 20, hy = by - 5.5;
-      earPair(c, hx, hy, 5.4, P.dou, P.earPink, 1.2);
-      c.circle(hx, hy, 5.5, P.dou);
-      c.px(hx, hy - 5.5, P.dou); c.px(hx + 1, hy - 6.5, P.dou);
-      face(c, hx, hy, 5.5, jump ? 'grin' : 'open', '#ffffff');
+      c.ellipse(12.5, by + 0.5, 8.2, 4.9, P.mumu);
+      c.ellipse(12.5, by + 2.6, 7.6, 2.8, P.white);
+      c.ellipse(18.5, by + 0.8, 2.6, 4.2, P.white);
+      mumuHead(c, 20, by - 5.5, 5.5, jump ? 'grin' : 'open');
     } else {
       const bob = pose === 'eatA' ? 2 : pose === 'eatB' ? 1 : 0;
-      c.stroke([[7, 21.5], [3, 20], [2.5, 15], [4.5, 13.5]], 1.2, P.dou);
-      c.ellipse(11.5, 15.8, 6.6, 7, P.dou);
-      c.ellipse(13, 18.5, 3.8, 3, '#ffffff');
-      c.roundRect(13, 19, 5, 3.5, 1.4, P.dou);
+      ringTail(c, [[7, 21.5], [3, 20], [2.5, 15], [4.5, 13.5]], 1.2, P.mumu, P.mumuRing, 3);
+      c.ellipse(11.5, 15.8, 6.6, 7, P.mumu);
+      c.ellipse(13.5, 17, 4.6, 5.6, P.white);
+      c.roundRect(13, 19, 5, 3.5, 1.4, P.white);
+      c.px(15, 21, P.whiteShade);
       const hx = 15, hy = 8 + bob;
-      earPair(c, hx, hy, 5.4, P.dou, P.earPink, 1.2);
-      c.circle(hx, hy, 5.5, P.dou);
-      c.px(hx, hy - 5.5, P.dou); c.px(hx + 1, hy - 6.5, P.dou);
-      face(c, hx, hy, 5.5, pose === 'grin' ? 'grin' : pose === 'sit' ? 'open' : 'happy', '#ffffff');
+      mumuHead(c, hx, hy, 5.5, pose === 'grin' ? 'grin' : pose === 'sit' ? 'open' : 'happy');
       if (pose === 'grin') { c.circle(hx + 6, hy + 3.5, 2.2, P.cookie); c.px(hx + 6, hy + 3, P.chip); }
     }
   };
 }
 
-save('cat_mochi', sheet(30, 24, (['idle', 'walkA', 'walkB', 'sit', 'eatA', 'eatB', 'meow'] as Pose[]).map(mochi), P.ink), [30, 24]);
-save('cat_douhua', sheet(28, 24, (['idle', 'walkA', 'walkB', 'jump', 'sit', 'eatA', 'eatB', 'grin'] as Pose[]).map(douhua), P.ink), [28, 24]);
+save('cat_momo', sheet(30, 24, (['idle', 'walkA', 'walkB', 'sit', 'eatA', 'eatB', 'meow'] as Pose[]).map(momo), P.ink), [30, 24]);
+save('cat_mumu', sheet(28, 24, (['idle', 'walkA', 'walkB', 'jump', 'sit', 'eatA', 'eatB', 'grin'] as Pose[]).map(mumu), P.ink), [28, 24]);
 
 // ---------------------------------------------------------------- side view: scenery
 const kartSide = (withCats: boolean) => (c: Canvas) => {
   // cats first (behind the body)
   if (withCats) {
-  earPair(c, 18, 11, 5, P.tabby, P.earPink);
-  c.circle(18, 11, 5.2, P.tabby);
-  c.px(17, 7, P.tabbyStripe); c.px(19, 7, P.tabbyStripe);
-  face(c, 18, 11, 5.2, 'happy', P.tabbyLight);
-  earPair(c, 30, 11.5, 4.6, P.dou, P.earPink, 1.2);
-  c.circle(30, 11.5, 4.7, P.dou);
-  face(c, 30, 11.5, 4.7, 'open', '#ffffff');
+    momoHead(c, 18, 11, 5.2, 'happy');
+    mumuHead(c, 30, 11.5, 4.7, 'open');
   }
   c.roundRect(1, 12, 9, 7, 2, '#d9a066'); c.rect(1, 12, 9, 2, '#f7c6d0');
   c.line(39, 12, 37, 17, P.ink);
@@ -534,13 +556,20 @@ function appIcon() {
   c.roundRect(0, 0, 64, 64, 14, '#fde0e8');
   c.circle(46, 16, 7, '#ffffffaa'); c.ring(46, 16, 7, '#ffffff');
   const f1 = new Canvas(48, 48);
+  // 摸摸, front view
   earPair(f1, 17, 28, 9, P.tabby, P.earPink);
   f1.circle(17, 28, 9.5, P.tabby);
-  f1.px(15, 20, P.tabbyStripe); f1.px(15, 21, P.tabbyStripe); f1.px(19, 20, P.tabbyStripe); f1.px(19, 21, P.tabbyStripe);
-  f1.px(14, 28, P.eye); f1.px(14, 29, P.eye); f1.px(20, 28, P.eye); f1.px(20, 29, P.eye); f1.px(17, 31, P.nose);
-  earPair(f1, 32, 30, 8, P.dou, P.earPink, 1.2);
-  f1.circle(32, 30, 8.3, P.dou);
-  f1.px(29, 29, P.eye); f1.px(30, 30, P.eye); f1.px(29, 31, P.eye); f1.px(35, 30, P.eye); f1.px(35, 31, P.eye); f1.px(32, 33, P.nose);
+  f1.rect(16, 19, 3, 10, P.white);
+  f1.ellipse(17.5, 32.5, 5.5, 3.6, P.white);
+  for (const [x, y] of [[12, 21], [13, 23], [22, 21], [21, 23], [9, 28], [25, 28]]) f1.px(x, y, P.tabbyStripe);
+  f1.px(13, 27, P.amber); f1.px(13, 28, P.eye); f1.px(21, 27, P.amber); f1.px(21, 28, P.eye); f1.px(17, 30, P.nose);
+  // 沐沐, front view
+  earPair(f1, 32, 30, 8, P.mumu, P.earPink, 1.2);
+  f1.circle(32, 30, 8.3, P.white);
+  f1.ellipse(28, 26, 3.8, 4.4, P.mumu); f1.ellipse(36.5, 26, 3.8, 4.4, P.mumu);
+  f1.rect(31, 21, 3, 7, P.white);
+  f1.px(29, 29, P.eye); f1.px(30, 30, P.eye); f1.px(29, 31, P.eye); f1.px(35, 29, P.amber); f1.px(35, 30, P.eye);
+  f1.px(32, 33, P.nose); f1.px(31, 34, P.mumu);
   f1.outline(P.ink);
   c.blit(f1, 8, 6);
   return c;

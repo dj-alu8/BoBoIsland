@@ -108,8 +108,8 @@ export class PhotoScene extends Phaser.Scene {
         pic.draw(img(118 + (i % 4) * 7 + (row % 2) * 3, SURFACE - 1 - row * 5, 'strawberry'));
       }
     }
-    pic.draw(img(70, SURFACE, 'cat_mochi', 3));
-    pic.draw(img(156, SURFACE, 'cat_douhua', 4).setFlipX(true));
+    pic.draw(img(70, SURFACE, 'cat_momo', 3));
+    pic.draw(img(156, SURFACE, 'cat_mumu', 4).setFlipX(true));
     pic.draw(img(112, 18, 'heart'));
 
     const rt = this.add.renderTexture(0, 0, PHOTO_W, PHOTO_H);

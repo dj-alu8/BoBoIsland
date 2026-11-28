@@ -33,17 +33,17 @@ interface Cat {
 export class PicnicScene extends Phaser.Scene {
   private strawberries = 0;
   private controls!: Controls;
-  private dou!: Cat;
-  private mochi!: Cat;
+  private mumu!: Cat;
+  private momo!: Cat;
   private phase: Phase = 'explore';
   private spot: Spot | null = null;
   private bubble!: SpeechBubble;
   private bubble2!: SpeechBubble;
   private glows = {} as Record<Spot, Phaser.GameObjects.Ellipse>;
   private plank!: Phaser.GameObjects.Image;
-  private mochiPath: { x: number; y: number }[] = [];
-  private mochiComplained = false;
-  private douSeated = false;
+  private momoPath: { x: number; y: number }[] = [];
+  private momoComplained = false;
+  private mumuSeated = false;
   private spotLabels: Phaser.GameObjects.Text[] = [];
   private walkClock = 0;
   private hint!: Phaser.GameObjects.Text;
@@ -58,9 +58,9 @@ export class PicnicScene extends Phaser.Scene {
     this.strawberries = data.strawberries ?? 0;
     this.phase = 'explore';
     this.spot = null;
-    this.mochiPath = [];
-    this.mochiComplained = false;
-    this.douSeated = false;
+    this.momoPath = [];
+    this.momoComplained = false;
+    this.mumuSeated = false;
     this.spotLabels = [];
     this.paused = false;
   }
@@ -104,12 +104,12 @@ export class PicnicScene extends Phaser.Scene {
       sprite: this.add.sprite(x, GROUND_Y, key, 0).setOrigin(0.5, 1).setDepth(10),
       x, y: GROUND_Y, vx: 0, vy: 0, onGround: true, onRock: false,
     });
-    this.mochi = mk('cat_mochi', 96);
-    this.dou = mk('cat_douhua', 124);
-    this.dou.sprite.setDepth(11);
+    this.momo = mk('cat_momo', 96);
+    this.mumu = mk('cat_mumu', 124);
+    this.mumu.sprite.setDepth(11);
 
     const cam = this.cameras.main;
-    cam.setBounds(0, 0, WORLD_W, 270).startFollow(this.dou.sprite, true, 0.1, 0).setRoundPixels(true);
+    cam.setBounds(0, 0, WORLD_W, 270).startFollow(this.mumu.sprite, true, 0.1, 0).setRoundPixels(true);
     cam.fadeIn(400, 253, 233, 240);
 
     this.controls = new Controls(this, 'picnic');
@@ -127,8 +127,8 @@ export class PicnicScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ESC', () => this.togglePause());
     this.input.keyboard?.on('keydown-P', () => this.togglePause());
 
-    this.time.delayedCall(500, () => this.say(this.dou, CONFIG.cats.mischief, '要在哪裡鋪野餐墊呢？', 3000));
-    this.time.delayedCall(3800, () => this.say(this.mochi, CONFIG.cats.tabby, '大樹下涼涼的…石頭上看得到海喔', 3600, true));
+    this.time.delayedCall(500, () => this.say(this.mumu, CONFIG.cats.mischief, '要在哪裡鋪野餐墊呢？', 3000));
+    this.time.delayedCall(3800, () => this.say(this.momo, CONFIG.cats.tabby, '大樹下涼涼的…石頭上看得到海喔', 3600, true));
   }
 
   private say(cat: Cat, who: string, msg: string, ms = 2600, second = false) {
@@ -196,7 +196,7 @@ export class PicnicScene extends Phaser.Scene {
 
   // ------------------------------------------------------------------ movement
   private moveDouhua(dt: number) {
-    const c = this.dou;
+    const c = this.mumu;
     const dir = (this.controls.held('right') ? 1 : 0) - (this.controls.held('left') ? 1 : 0);
     c.vx = dir * WALK;
     if (dir) c.sprite.setFlipX(dir < 0);
@@ -238,13 +238,13 @@ export class PicnicScene extends Phaser.Scene {
   }
 
   private followMochi(dt: number) {
-    const m = this.mochi;
-    const d = this.dou;
+    const m = this.momo;
+    const d = this.mumu;
     let target = d.x - (d.sprite.flipX ? -26 : 26);
     if (d.onRock || d.y < GROUND_Y - 4) {
       if (target > ROCK.left - 30 && target < ROCK.right + 30) target = d.x < ROCK.x ? ROCK.left - 22 : ROCK.right + 22;
-      if (d.onRock && Math.abs(m.x - target) < 30 && !this.mochiComplained) {
-        this.mochiComplained = true;
+      if (d.onRock && Math.abs(m.x - target) < 30 && !this.momoComplained) {
+        this.momoComplained = true;
         m.sprite.setFrame(6);
         sfx.meow(0.85);
         this.say(m, CONFIG.cats.tabby, '喵～我跳不上去啦', 2600, true);
@@ -263,7 +263,7 @@ export class PicnicScene extends Phaser.Scene {
   }
 
   private nearSpot(): Spot | null {
-    const d = this.dou;
+    const d = this.mumu;
     if (!d.onGround) return null;
     if (!d.onRock && Math.abs(d.x - SPOTS.tree.x) < 34) return 'tree';
     if (d.onRock && Math.abs(d.x - SPOTS.rock.x) < 44) return 'rock';
@@ -316,37 +316,37 @@ export class PicnicScene extends Phaser.Scene {
     this.tweens.add({ targets: label, alpha: 1, y: sp.y - 48, delay: 700, duration: 300 });
 
     // both cats walk over and sit on the mat
-    const m = this.mochi;
+    const m = this.momo;
     if (spot === 'rock') {
-      this.mochiPath = [
+      this.momoPath = [
         { x: PLANK.x0 - 6, y: GROUND_Y },
         { x: PLANK.x0, y: GROUND_Y },
         { x: PLANK.x1, y: PLANK.y1 },
         { x: sp.x - 30, y: sp.y },
       ];
-      if (m.x > ROCK.x) this.mochiPath = [{ x: ROCK.right + 22, y: GROUND_Y }, { x: ROCK.left - 22, y: GROUND_Y }, ...this.mochiPath];
+      if (m.x > ROCK.x) this.momoPath = [{ x: ROCK.right + 22, y: GROUND_Y }, { x: ROCK.left - 22, y: GROUND_Y }, ...this.momoPath];
       this.plank.setVisible(true).setAlpha(0);
       this.tweens.add({ targets: this.plank, alpha: 1, duration: 300 });
-      this.time.delayedCall(300, () => this.say(this.dou, CONFIG.cats.mischief, `${CONFIG.cats.tabby}，走木板上來～`, 2400));
+      this.time.delayedCall(300, () => this.say(this.mumu, CONFIG.cats.mischief, `${CONFIG.cats.tabby}，走木板上來～`, 2400));
     } else {
-      this.mochiPath = [{ x: sp.x - 30, y: sp.y }];
+      this.momoPath = [{ x: sp.x - 30, y: sp.y }];
     }
     this.time.delayedCall(800, () => {
-      this.dou.x = sp.x + 31;
-      this.dou.y = sp.y;
-      this.tweens.add({ targets: this.dou.sprite, x: sp.x + 31, y: sp.y, duration: 400 });
-      this.dou.sprite.setFlipX(true).setFrame(4);
-      this.douSeated = true;
-      if (this.strawberries === 0) this.time.delayedCall(1200, () => this.say(this.dou, CONFIG.cats.mischief, '沒有草莓也沒關係，我們帶了餅乾！', 3000));
-      else this.time.delayedCall(1200, () => this.say(this.dou, CONFIG.cats.mischief, `有 ${this.strawberries} 顆草莓耶～`, 2600));
+      this.mumu.x = sp.x + 31;
+      this.mumu.y = sp.y;
+      this.tweens.add({ targets: this.mumu.sprite, x: sp.x + 31, y: sp.y, duration: 400 });
+      this.mumu.sprite.setFlipX(true).setFrame(4);
+      this.mumuSeated = true;
+      if (this.strawberries === 0) this.time.delayedCall(1200, () => this.say(this.mumu, CONFIG.cats.mischief, '沒有草莓也沒關係，我們帶了餅乾！', 3000));
+      else this.time.delayedCall(1200, () => this.say(this.mumu, CONFIG.cats.mischief, `有 ${this.strawberries} 顆草莓耶～`, 2600));
     });
   }
 
   private walkPath(dt: number) {
-    const m = this.mochi;
-    const next = this.mochiPath[0];
+    const m = this.momo;
+    const next = this.momoPath[0];
     if (!next) {
-      if (this.phase === 'laying' && this.douSeated) {
+      if (this.phase === 'laying' && this.mumuSeated) {
         m.sprite.setFlipX(false).setFrame(3);
         this.phase = 'ready';
         this.setAction('開吃', '按 E 開動！');
@@ -360,7 +360,7 @@ export class PicnicScene extends Phaser.Scene {
     if (dist <= step) {
       m.x = next.x;
       m.y = next.y;
-      this.mochiPath.shift();
+      this.momoPath.shift();
     } else {
       m.x += (dx / dist) * step;
       m.y += (dy / dist) * step;
@@ -378,33 +378,33 @@ export class PicnicScene extends Phaser.Scene {
       repeat: 20,
       callback: () => {
         t++;
-        this.mochi.sprite.setFrame(t % 2 ? 4 : 5);
-        if (Number(this.dou.sprite.frame.name) !== 7) this.dou.sprite.setFrame(t % 2 ? 6 : 5);
+        this.momo.sprite.setFrame(t % 2 ? 4 : 5);
+        if (Number(this.mumu.sprite.frame.name) !== 7) this.mumu.sprite.setFrame(t % 2 ? 6 : 5);
         if (t % 2) sfx.munch();
         const crumb = this.add.rectangle(sp.x + Phaser.Math.Between(-28, 28), sp.y - 14, 1, 1, 0xc98f4f).setDepth(20);
         this.tweens.add({ targets: crumb, y: sp.y - 4, alpha: 0, duration: 500, onComplete: () => crumb.destroy() });
       },
     });
-    // the mischief: 豆花 swipes the cookie 麻糬 is holding
-    const held = this.add.image(this.mochi.x + 8, this.mochi.y - 10, 'cookie').setDepth(25);
+    // the mischief: 沐沐 swipes the cookie 摸摸 is holding
+    const held = this.add.image(this.momo.x + 8, this.momo.y - 10, 'cookie').setDepth(25);
     this.time.delayedCall(2400, () => {
       this.tweens.add({
-        targets: held, x: this.dou.x - 9, y: this.dou.y - 12, duration: 260, ease: 'Quad.Out',
-        onComplete: () => { held.destroy(); this.dou.sprite.setFrame(7); },
+        targets: held, x: this.mumu.x - 9, y: this.mumu.y - 12, duration: 260, ease: 'Quad.Out',
+        onComplete: () => { held.destroy(); this.mumu.sprite.setFrame(7); },
       });
       sfx.bubble();
-      this.time.delayedCall(300, () => this.say(this.dou, CONFIG.cats.mischief, '嘿嘿～', 1800));
-      this.time.delayedCall(700, () => { sfx.meow(0.8); this.say(this.mochi, CONFIG.cats.tabby, '喂～那是我的餅乾！', 2200, true); });
+      this.time.delayedCall(300, () => this.say(this.mumu, CONFIG.cats.mischief, '嘿嘿～', 1800));
+      this.time.delayedCall(700, () => { sfx.meow(0.8); this.say(this.momo, CONFIG.cats.tabby, '喂～那是我的餅乾！', 2200, true); });
     });
     this.time.delayedCall(5600, () => {
       munch.remove();
-      this.mochi.sprite.setFrame(3);
-      this.dou.sprite.setFrame(4);
+      this.momo.sprite.setFrame(3);
+      this.mumu.sprite.setFrame(4);
       for (let i = 0; i < 5; i++) {
         const h = this.add.image(sp.x + Phaser.Math.Between(-20, 20), sp.y - 20, 'heart').setDepth(30);
         this.tweens.add({ targets: h, y: h.y - 24, alpha: 0, delay: i * 120, duration: 900, onComplete: () => h.destroy() });
       }
-      this.say(this.mochi, CONFIG.cats.tabby, '好飽～來拍張紀念照吧！', 2600, true);
+      this.say(this.momo, CONFIG.cats.tabby, '好飽～來拍張紀念照吧！', 2600, true);
       this.phase = 'done';
       this.setAction('拍照', '按 E 拍紀念照');
     });
@@ -423,7 +423,7 @@ export class PicnicScene extends Phaser.Scene {
     const v = virtualInput;
     v.left = v.right = v.jump = v.action = false;
     const wantRock = DEBUG.autopilot === 'balloon';
-    const d = this.dou;
+    const d = this.mumu;
     if (this.phase === 'explore') {
       if (!wantRock) {
         const diff = SPOTS.tree.x - d.x;

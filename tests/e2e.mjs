@@ -63,9 +63,9 @@ const countPhotoBerries = (page) => page.evaluate(async () => {
   let red = 0, cat = 0;
   for (let i = 0; i < d.length; i += 4) {
     if (d[i] === 0xef && d[i + 1] === 0x6b && d[i + 2] === 0x7b) red++;
-    if (d[i] === 0xe9 && d[i + 1] === 0xa6 && d[i + 2] === 0x5f) cat++; // 麻糬's fur
+    if (d[i] === 0xe9 && d[i + 1] === 0xa6 && d[i + 2] === 0x5f) cat++; // 摸摸's ginger fur
   }
-  return { berries: Math.round(red / 28), redPixels: red, mochiPixels: cat, size: [im.width, im.height] };
+  return { berries: Math.round(red / 28), redPixels: red, momoPixels: cat, size: [im.width, im.height] };
 });
 
 async function playRoute(page, plan, label) {
@@ -105,7 +105,7 @@ try {
   check('Route 1 picnic under the tree', r1.spot === 'tree', r1.spot);
   check('Route 1 photo has 0 strawberries (cookies only)', r1.photoStrawberries === 0, `strawberries=${r1.photoStrawberries}`);
   const px1 = await countPhotoBerries(page);
-  check('Route 1 saved photo pixels: 0 strawberries, 麻糬 visible', px1.berries === 0 && px1.mochiPixels > 50, JSON.stringify(px1));
+  check('Route 1 saved photo pixels: 0 strawberries, 摸摸 visible', px1.berries === 0 && px1.momoPixels > 50, JSON.stringify(px1));
 
   // ---- Route 2: one balloon opens all three crates
   const r2 = await playRoute(page, 'balloon', 'route2');
@@ -114,7 +114,7 @@ try {
   check('Route 2 basket holds 3 strawberries', r2.strawberries === 3, `strawberries=${r2.strawberries}`);
   check('Route 2 photo shows 3 strawberries', r2.photoStrawberries === 3, `photo=${r2.photoStrawberries}`);
   const px2 = await countPhotoBerries(page);
-  check('Route 2 saved photo pixels: 3 strawberries, 麻糬 visible', px2.berries === 3 && px2.mochiPixels > 50, JSON.stringify(px2));
+  check('Route 2 saved photo pixels: 3 strawberries, 摸摸 visible', px2.berries === 3 && px2.momoPixels > 50, JSON.stringify(px2));
   check('Route 2 jumped onto the low platform', r2.usedJump && r2.spot === 'rock', r2.spot);
 
   // ---- Album keeps both photos
