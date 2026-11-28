@@ -116,7 +116,9 @@ export class PhotoScene extends Phaser.Scene {
     rt.fill(0xfffdf8);
     rt.fill(0xe9e0d6, 1, 5, 5, PIC_W + 2, PIC_H + 2);
     rt.draw(pic, 6, 6);
-    const t1 = this.make.text({ x: PHOTO_W / 2, y: 150, text: `草莓野餐・${formatDate(createdAt)}`, style: { fontFamily: FONT, fontSize: '12px', color: '#5a4650' }, add: false }).setOrigin(0.5);
+    // Text is positioned on whole pixels: a half-pixel offset makes 1px-wide glyphs such as「1」vanish.
+    const t1 = this.make.text({ x: 0, y: 0, text: `草莓野餐・${formatDate(createdAt)}`, style: { fontFamily: FONT, fontSize: '12px', color: '#5a4650' }, add: false }).setOrigin(0);
+    t1.setPosition(Math.round((PHOTO_W - t1.width) / 2), Math.round(150 - t1.height / 2));
     rt.draw(t1);
     rt.draw(img(78, 172, 'strawberry'));
     rt.draw(this.make.text({ x: 86, y: 160, text: `× ${this.strawberries}`, style: { fontFamily: FONT, fontSize: '12px', color: '#c94b5e' }, add: false }));
