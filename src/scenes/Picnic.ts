@@ -15,7 +15,7 @@ const SPOTS: Record<Spot, { x: number; y: number; label: string }> = {
   rock: { x: 702, y: ROCK.top, label: '矮平台' },
 };
 const GRAVITY = 760;
-const JUMP_V = -310;
+const JUMP_V = -330;
 const WALK = 72;
 
 type Phase = 'explore' | 'laying' | 'ready' | 'eating' | 'done' | 'leaving';
@@ -28,6 +28,8 @@ interface Cat {
   vy: number;
   onGround: boolean;
   onRock: boolean;
+  /** Jumped from right beside the rock: will climb onto it (no precise timing needed). */
+  climb?: boolean;
 }
 
 export class PicnicScene extends Phaser.Scene {
@@ -45,6 +47,7 @@ export class PicnicScene extends Phaser.Scene {
   private momoComplained = false;
   private mumuSeated = false;
   private spotLabels: Phaser.GameObjects.Text[] = [];
+  private rockHinted = false;
   private walkClock = 0;
   private hint!: Phaser.GameObjects.Text;
   private paused = false;
@@ -62,6 +65,7 @@ export class PicnicScene extends Phaser.Scene {
     this.momoComplained = false;
     this.mumuSeated = false;
     this.spotLabels = [];
+    this.rockHinted = false;
     this.paused = false;
   }
 
@@ -97,7 +101,7 @@ export class PicnicScene extends Phaser.Scene {
       const g = this.add.ellipse(sp.x, sp.y, 70, 8, 0xfff3c4, 0.35).setDepth(-10);
       this.tweens.add({ targets: g, alpha: 0.12, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
       this.glows[s] = g;
-      this.spotLabels.push(text(this, sp.x, sp.y - (s === 'tree' ? 18 : 16), sp.label, 12, '#8a6f7d').setOrigin(0.5).setAlpha(0.8).setDepth(-9));
+      this.spotLabels.push(text(this, sp.x, sp.y - 38, sp.label, 12, '#8a6f7d').setOrigin(0.5).setAlpha(0.8).setDepth(-9));
     }
 
     const mk = (key: string, x: number): Cat => ({
@@ -173,8 +177,8 @@ export class PicnicScene extends Phaser.Scene {
     report.picnicPhase = this.phase;
 
     if (this.phase === 'explore') {
-      this.moveDouhua(dt);
-      this.followMochi(dt);
+      this.moveMumu(dt);
+      this.followMomo(dt);
       const near = this.nearSpot();
       this.glows.tree.setFillStyle(0xfff3c4, near === 'tree' ? 0.9 : 0.35);
       this.glows.rock.setFillStyle(0xfff3c4, near === 'rock' ? 0.9 : 0.35);
@@ -195,13 +199,19 @@ export class PicnicScene extends Phaser.Scene {
   }
 
   // ------------------------------------------------------------------ movement
-  private moveDouhua(dt: number) {
+  private moveMumu(dt: number) {
     const c = this.mumu;
     const dir = (this.controls.held('right') ? 1 : 0) - (this.controls.held('left') ? 1 : 0);
     c.vx = dir * WALK;
     if (dir) c.sprite.setFlipX(dir < 0);
+    const wallGap = Math.min(Math.abs(c.x - (ROCK.left - 8)), Math.abs(c.x - (ROCK.right + 8)));
+    if (c.onGround && !c.onRock && wallGap < 28 && !this.rockHinted) {
+      this.rockHinted = true;
+      this.say(c, CONFIG.cats.mischief, this.controls.touch ? '按「跳」跳上石頭！' : '按 ↑ 跳上石頭！', 2600);
+    }
     if (this.controls.pressed('jump') && c.onGround) {
       c.vy = JUMP_V;
+      c.climb = !c.onRock && wallGap < 28;
       c.onGround = false;
       report.usedJump = true;
       sfx.bubble();
@@ -217,6 +227,13 @@ export class PicnicScene extends Phaser.Scene {
     }
     c.onGround = false;
     c.onRock = false;
+    // a jump taken beside the rock climbs onto it once the feet clear the top
+    if (c.climb && ny <= ROCK.top + 6) {
+      c.climb = false;
+      nx = c.x < ROCK.x ? Math.max(nx, ROCK.left + 6) : Math.min(nx, ROCK.right - 6);
+      ny = ROCK.top;
+      c.vy = 0;
+    }
     // land on rock top
     if (c.vy >= 0 && c.y <= ROCK.top + 1 && ny >= ROCK.top && nx > ROCK.left - 4 && nx < ROCK.right + 4) {
       ny = ROCK.top;
@@ -228,6 +245,7 @@ export class PicnicScene extends Phaser.Scene {
       ny = GROUND_Y;
       c.vy = 0;
       c.onGround = true;
+      c.climb = false;
     }
     c.x = nx;
     c.y = ny;
@@ -237,7 +255,7 @@ export class PicnicScene extends Phaser.Scene {
     else c.sprite.setFrame(0);
   }
 
-  private followMochi(dt: number) {
+  private followMomo(dt: number) {
     const m = this.momo;
     const d = this.mumu;
     let target = d.x - (d.sprite.flipX ? -26 : 26);

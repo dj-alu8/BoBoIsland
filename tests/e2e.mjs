@@ -192,6 +192,44 @@ try {
   check('Portrait phone shows “請把手機橫過來”', rotateShown);
   await phone.screenshot({ path: `${OUT}/phone-portrait.png` });
 
+  // ---- Phone picnic with touch only: walk, jump onto the rock, lay mat, eat, photo
+  {
+    const ctx = phone.context();
+    const pp = await ctx.newPage();
+    pp.on('pageerror', (e) => errors.push(String(e)));
+    await pp.goto(`${BASE}?test`);
+    await waitScene(pp, 'Title');
+    await pp.evaluate(() => window.__game.scene.getScene('Title').scene.start('Picnic', { strawberries: 2 }));
+    await waitScene(pp, 'Picnic');
+    await pp.waitForTimeout(500);
+    const cdp = await ctx.newCDPSession(pp);
+    const hold = async (gx, gy, ms) => {
+      const q = await gamePoint(pp, gx, gy);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: q.x, y: q.y, id: 1 }] });
+      await pp.waitForTimeout(ms);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    const tap = async (gx, gy) => { const q = await gamePoint(pp, gx, gy); await pp.touchscreen.tap(q.x, q.y); };
+    const mumu = () => pp.evaluate(() => { const m = window.__game.scene.getScene('Picnic').mumu; return { x: m.x, onRock: m.onRock }; });
+    await hold(84, 236, 8000); // ▶ to the rock
+    await tap(446, 236); // 跳 (no direction held)
+    await pp.waitForTimeout(1000);
+    check('Phone: tapping 跳 beside the rock climbs onto it', (await mumu()).onRock);
+    await hold(84, 236, 650); // ▶ to the spot on the rock
+    await pp.waitForTimeout(200);
+    const label = await pp.evaluate(() => { const c = window.__game.scene.getScene('Picnic').controls; return c.actionBtn.container.visible ? c.actionLabel.text : null; });
+    check('Phone: action button shows 鋪墊 on the rock spot', label === '鋪墊', String(label));
+    await pp.screenshot({ path: `${OUT}/phone-picnic.png` });
+    await tap(398, 196);
+    await pp.waitForFunction(() => window.__bubble.report.picnicPhase === 'ready', null, { timeout: 30000 });
+    await tap(398, 196); // 開吃
+    await pp.waitForFunction(() => window.__bubble.report.picnicPhase === 'done', null, { timeout: 30000 });
+    await tap(398, 196); // 拍照
+    await pp.waitForFunction(() => window.__bubble.report.scene === 'Photo' && window.__bubble.report.photoSaved, null, { timeout: 30000 });
+    const r = await report(pp);
+    check('Phone: touch-only picnic ends in a saved photo on the rock', r.spot === 'rock' && r.photoStrawberries === 2, `${r.spot} ${r.photoStrawberries}`);
+  }
+
   check('No page errors', errors.length === 0, errors.slice(0, 3).join(' | '));
 } catch (e) {
   check('Run completed', false, String(e));

@@ -66,7 +66,7 @@ export class Controls {
       const parts: Phaser.GameObjects.GameObject[] = [base];
       let lbl: Phaser.GameObjects.Text | undefined;
       if (icon) parts.push(scene.add.image(0, 0, icon));
-      if (label) { lbl = text(scene, 0, 0, label, 12).setOrigin(0.5); parts.push(lbl); }
+      if (label !== null) { lbl = text(scene, 0, 0, label, 12).setOrigin(0.5); parts.push(lbl); }
       const container = scene.add.container(x, y, parts).setScrollFactor(0).setDepth(9000).setAlpha(0.85);
       container.setSize(44, 44).setInteractive(new Phaser.Geom.Circle(22, 22, 24), Phaser.Geom.Circle.Contains);
       const btn: TouchBtn = { action, base, container, label: lbl, pointers: new Set() };
