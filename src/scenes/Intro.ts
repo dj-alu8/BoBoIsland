@@ -98,7 +98,7 @@ export class IntroScene extends Phaser.Scene {
     g.fillStyle(0x5a4650, 1).fillRoundedRect(-w / 2 - 1, -11, w + 2, 22, 8);
     g.fillStyle(0x6fa8dc, 1).fillRoundedRect(-w / 2, -10, w, 20, 7);
     g.fillTriangle(w / 2 - 12, 9, w / 2 - 4, 9, w / 2 - 6, 15);
-    const s = text(this, w / 2 - 2, 14, `${sent} ✓`, 12, '#fff3e0').setOrigin(1, 0).setScale(0.75);
+    const s = text(this, w / 2, 15, `${sent} ✓`, 12, '#5a4650').setOrigin(1, 0).setStroke('#fff3e0', 3);
     const c = this.add.container(Math.min(Math.max(x, w / 2 + 6), 474 - w / 2), y, [g, t, s]).setDepth(40).setScale(0.3).setAlpha(0);
     this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 220, ease: 'Back.Out' });
     this.time.delayedCall(450, () => sfx.send());
