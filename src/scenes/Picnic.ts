@@ -28,8 +28,8 @@ interface Cat {
   vy: number;
   onGround: boolean;
   onRock: boolean;
-  /** Jumped from right beside the rock: will climb onto it (no precise timing needed). */
-  climb?: boolean;
+  /** Jumped from right beside the rock: drifts toward it in the air so it lands on top (no precise timing needed). */
+  climbDir?: number;
 }
 
 export class PicnicScene extends Phaser.Scene {
@@ -203,7 +203,6 @@ export class PicnicScene extends Phaser.Scene {
     const c = this.mumu;
     const dir = (this.controls.held('right') ? 1 : 0) - (this.controls.held('left') ? 1 : 0);
     c.vx = dir * WALK;
-    if (dir) c.sprite.setFlipX(dir < 0);
     const wallGap = Math.min(Math.abs(c.x - (ROCK.left - 8)), Math.abs(c.x - (ROCK.right + 8)));
     if (c.onGround && !c.onRock && wallGap < 28 && !this.rockHinted) {
       this.rockHinted = true;
@@ -211,48 +210,57 @@ export class PicnicScene extends Phaser.Scene {
     }
     if (this.controls.pressed('jump') && c.onGround) {
       c.vy = JUMP_V;
-      c.climb = !c.onRock && wallGap < 28;
+      // jumping beside the rock carries 沐沐 over onto it in a normal arc, no direction needed
+      c.climbDir = !c.onRock && wallGap < 28 ? (c.x < ROCK.x ? 1 : -1) : 0;
       c.onGround = false;
       report.usedJump = true;
       sfx.bubble();
+      this.squash(c, 0.85, 1.15);
     }
+    const airborne = !c.onGround;
+    if (airborne && c.climbDir) {
+      if (dir === 0 || dir === c.climbDir) c.vx = c.climbDir * WALK;
+      else c.climbDir = 0; // player steered away: respect that
+    }
+    if (c.vx) c.sprite.setFlipX(c.vx < 0);
     c.vy += GRAVITY * dt;
     let nx = Phaser.Math.Clamp(c.x + c.vx * dt, 16, WORLD_W - 16);
     let ny = c.y + c.vy * dt;
 
-    // rock sides are solid below its top
-    const feetBelowTop = ny > ROCK.top + 2;
-    if (feetBelowTop && nx > ROCK.left - 8 && nx < ROCK.right + 8) {
-      nx = c.x <= ROCK.x ? ROCK.left - 8 : ROCK.right + 8;
-    }
     c.onGround = false;
     c.onRock = false;
-    // a jump taken beside the rock climbs onto it once the feet clear the top
-    if (c.climb && ny <= ROCK.top + 6) {
-      c.climb = false;
-      nx = c.x < ROCK.x ? Math.max(nx, ROCK.left + 6) : Math.min(nx, ROCK.right - 6);
-      ny = ROCK.top;
-      c.vy = 0;
-    }
-    // land on rock top
-    if (c.vy >= 0 && c.y <= ROCK.top + 1 && ny >= ROCK.top && nx > ROCK.left - 4 && nx < ROCK.right + 4) {
+    // land on rock top first: on a slow frame the feet can cross the top by several px in one step
+    if (c.vy >= 0 && c.y <= ROCK.top + 4 && ny >= ROCK.top && nx > ROCK.left - 4 && nx < ROCK.right + 4) {
       ny = ROCK.top;
       c.vy = 0;
       c.onGround = true;
       c.onRock = true;
+    } else if (c.y > ROCK.top + 4 && ny > ROCK.top + 4 && nx > ROCK.left - 8 && nx < ROCK.right + 8) {
+      // beside the rock (feet below its top): the side is solid
+      nx = c.x <= ROCK.x ? ROCK.left - 8 : ROCK.right + 8;
     }
     if (ny >= GROUND_Y) {
       ny = GROUND_Y;
       c.vy = 0;
       c.onGround = true;
-      c.climb = false;
+    }
+    if (c.onGround) {
+      c.climbDir = 0;
+      if (airborne) this.squash(c, 1.18, 0.84);
     }
     c.x = nx;
     c.y = ny;
     c.sprite.setPosition(Math.round(c.x), Math.round(c.y));
     if (!c.onGround) c.sprite.setFrame(3);
-    else if (dir) c.sprite.setFrame(1 + (Math.floor(this.walkClock * 8) % 2));
+    else if (c.vx) c.sprite.setFrame(1 + (Math.floor(this.walkClock * 8) % 2));
     else c.sprite.setFrame(0);
+  }
+
+  /** Little stretch/squash on take-off and landing (sprite origin is at the feet). */
+  private squash(c: Cat, sx: number, sy: number) {
+    this.tweens.killTweensOf(c.sprite);
+    c.sprite.setScale(sx, sy);
+    this.tweens.add({ targets: c.sprite, scaleX: 1, scaleY: 1, duration: 140, ease: 'Quad.Out' });
   }
 
   private followMomo(dt: number) {
