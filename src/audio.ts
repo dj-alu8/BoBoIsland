@@ -79,6 +79,48 @@ class Synth {
   shutter() { this.noise(0.08, 0.6, 3000); this.tone(1200, 0.05, 'square', 0.08, undefined, 0.08); }
   click() { this.tone(880, 0.05, 'triangle', 0.15); }
   munch() { this.noise(0.06, 0.4, 900); }
+  /** Message sent: a soft rising "whoop". */
+  send() { this.tone(520, 0.12, 'sine', 0.2, 1040); this.tone(1320, 0.1, 'triangle', 0.12, undefined, 0.1); }
+  /** 沐沐's paw tapping a snack. */
+  tap() { this.tone(1100, 0.04, 'square', 0.06); this.noise(0.03, 0.2, 2500); }
+  whoosh() { this.noise(0.25, 0.25, 600); }
+
+  private ambientTimer: number | null = null;
+  private windSrc: AudioBufferSourceNode | null = null;
+  /** Evening ambience while sitting: a faint breeze plus a bird now and then. */
+  ambientStart() {
+    if (!this.ctx || !this.master || this.windSrc) return;
+    const len = this.ctx.sampleRate * 3;
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    let v = 0;
+    for (let i = 0; i < len; i++) { v = v * 0.995 + (Math.random() * 2 - 1) * 0.005; d[i] = v * 6; }
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    const f = this.ctx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.value = 500;
+    const g = this.ctx.createGain();
+    g.gain.value = 0.12;
+    src.connect(f).connect(g).connect(this.master);
+    src.start();
+    this.windSrc = src;
+    this.ambientTimer = window.setInterval(() => {
+      if (Math.random() < 0.5) {
+        const base = 2200 + Math.random() * 900;
+        this.tone(base, 0.07, 'sine', 0.05, base * 1.25);
+        this.tone(base * 1.1, 0.06, 'sine', 0.04, base * 1.4, 0.12);
+      }
+    }, 2600);
+  }
+
+  ambientStop() {
+    this.windSrc?.stop();
+    this.windSrc = null;
+    if (this.ambientTimer != null) window.clearInterval(this.ambientTimer);
+    this.ambientTimer = null;
+  }
   meow(pitch = 1) {
     if (!this.ctx || !this.master) return;
     const t = this.ctx.currentTime;

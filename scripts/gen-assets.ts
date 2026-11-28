@@ -5,6 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Canvas, rng, sheet } from './painter.ts';
+import { CONFIG } from '../src/config.ts';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'assets');
 mkdirSync(OUT, { recursive: true });
@@ -300,7 +301,7 @@ save('icon_sound', sheet(14, 12, [
 ]), [14, 12]);
 
 // ---------------------------------------------------------------- side view: cats
-type Pose = 'idle' | 'walkA' | 'walkB' | 'sit' | 'eatA' | 'eatB' | 'meow' | 'jump' | 'grin';
+type Pose = 'idle' | 'walkA' | 'walkB' | 'sit' | 'eatA' | 'eatB' | 'meow' | 'jump' | 'grin' | 'sitB' | 'climb' | 'paw';
 
 function earPair(c: Canvas, hx: number, hy: number, r: number, color: string, inner: string, big = 1) {
   c.poly([[hx - r * 0.95, hy - r * 0.55], [hx - r * 0.7, hy - r * 1.55 * big], [hx - r * 0.05, hy - r * 0.95]], color);
@@ -359,10 +360,11 @@ function ringTail(c: Canvas, pts: [number, number][], r: number, base: string, r
 // 摸摸: the chubby ginger tabby — stripes on back, legs and tail; white chest, belly and paws.
 function momo(pose: Pose) {
   return (c: Canvas) => {
-    const sitting = pose === 'sit' || pose === 'eatA' || pose === 'eatB';
+    const sitting = pose === 'sit' || pose === 'eatA' || pose === 'eatB' || pose === 'sitB';
     if (!sitting) {
       ringTail(c, [[5, 15], [2.5, 11], [3, 7]], 1.5, P.tabby, P.tabbyStripe, 2);
-      const lift = pose === 'walkA' ? [0, 1, 1, 0] : pose === 'walkB' ? [1, 0, 0, 1] : [0, 0, 0, 0];
+      // 'climb': hind legs tucked, front paws reaching down off the kart
+      const lift = pose === 'walkA' ? [0, 1, 1, 0] : pose === 'walkB' ? [1, 0, 0, 1] : pose === 'climb' ? [2, 2, 0, 0] : [0, 0, 0, 0];
       const xs = pose === 'walkA' ? [6, 9, 15, 19] : pose === 'walkB' ? [5, 10, 16, 18] : [5, 9, 16, 19];
       xs.forEach((x, i) => {
         c.roundRect(x, 18, 3, 4.5 - lift[i], 1, P.white);
@@ -372,11 +374,11 @@ function momo(pose: Pose) {
       c.ellipse(13.5, 19, 6.8, 2.5, P.white);
       c.ellipse(20.5, 16.5, 2.6, 3.4, P.white);
       for (const sx of [6.5, 9.5, 12.5, 15.5]) c.stroke([[sx, 9.8], [sx - 0.6, 14]], 0.65, P.tabbyStripe);
-      const hy = pose === 'meow' ? 9 : 10;
+      const hy = pose === 'meow' ? 9 : pose === 'climb' ? 12 : 10;
       momoHead(c, 21.5, hy, 6.2, pose === 'meow' ? 'meow' : 'open');
     } else {
       const bob = pose === 'eatA' ? 2 : pose === 'eatB' ? 1 : 0;
-      ringTail(c, [[9, 21.5], [4, 21.5], [2.5, 19]], 1.5, P.tabby, P.tabbyStripe, 2);
+      ringTail(c, pose === 'sitB' ? [[9, 21.5], [4.5, 20.5], [3.5, 17]] : [[9, 21.5], [4, 21.5], [2.5, 19]], 1.5, P.tabby, P.tabbyStripe, 2);
       c.ellipse(13, 15.5, 8.2, 7.4, P.tabby);
       c.ellipse(16, 17, 4.4, 5.2, P.white);
       for (const sx of [6.5, 9, 11.5]) c.stroke([[sx, 9.5], [sx - 1, 13.5]], 0.65, P.tabbyStripe);
@@ -391,7 +393,7 @@ function momo(pose: Pose) {
 // 沐沐: the mischievous ginger-and-white — plain ginger back (no stripes), white underneath.
 function mumu(pose: Pose) {
   return (c: Canvas) => {
-    const sitting = pose === 'sit' || pose === 'eatA' || pose === 'eatB' || pose === 'grin';
+    const sitting = pose === 'sit' || pose === 'eatA' || pose === 'eatB' || pose === 'grin' || pose === 'sitB' || pose === 'paw';
     if (!sitting) {
       const jump = pose === 'jump';
       const by = jump ? 13 : 15;
@@ -410,28 +412,31 @@ function mumu(pose: Pose) {
       mumuHead(c, 20, by - 5.5, 5.5, jump ? 'grin' : 'open');
     } else {
       const bob = pose === 'eatA' ? 2 : pose === 'eatB' ? 1 : 0;
-      ringTail(c, [[7, 21.5], [3, 20], [2.5, 15], [4.5, 13.5]], 1.2, P.mumu, P.mumuRing, 3);
+      ringTail(c, pose === 'sitB' ? [[7, 21.5], [3.5, 21.5], [2, 18], [2.5, 15.5]] : [[7, 21.5], [3, 20], [2.5, 15], [4.5, 13.5]], 1.2, P.mumu, P.mumuRing, 3);
       c.ellipse(11.5, 15.8, 6.6, 7, P.mumu);
       c.ellipse(13.5, 17, 4.6, 5.6, P.white);
       c.roundRect(13, 19, 5, 3.5, 1.4, P.white);
       c.px(15, 21, P.whiteShade);
       const hx = 15, hy = 8 + bob;
-      mumuHead(c, hx, hy, 5.5, pose === 'grin' ? 'grin' : pose === 'sit' ? 'open' : 'happy');
+      mumuHead(c, hx, hy, 5.5, pose === 'grin' || pose === 'paw' ? 'grin' : pose === 'sit' || pose === 'sitB' ? 'open' : 'happy');
+      if (pose === 'paw') { c.stroke([[17, 18.5], [23.5, 17.5]], 1.1, P.white); c.px(25, 16, P.ink); c.px(25, 18, P.ink); c.px(24.5, 17, P.white); }
       if (pose === 'grin') { c.circle(hx + 6, hy + 3.5, 2.2, P.cookie); c.px(hx + 6, hy + 3, P.chip); }
     }
   };
 }
 
-save('cat_momo', sheet(30, 24, (['idle', 'walkA', 'walkB', 'sit', 'eatA', 'eatB', 'meow'] as Pose[]).map(momo), P.ink), [30, 24]);
-save('cat_mumu', sheet(28, 24, (['idle', 'walkA', 'walkB', 'jump', 'sit', 'eatA', 'eatB', 'grin'] as Pose[]).map(mumu), P.ink), [28, 24]);
+save('cat_momo', sheet(30, 24, (['idle', 'walkA', 'walkB', 'sit', 'eatA', 'eatB', 'meow', 'sitB', 'climb'] as Pose[]).map(momo), P.ink), [30, 24]);
+save('cat_mumu', sheet(28, 24, (['idle', 'walkA', 'walkB', 'jump', 'sit', 'eatA', 'eatB', 'grin', 'sitB', 'paw'] as Pose[]).map(mumu), P.ink), [28, 24]);
 
 // ---------------------------------------------------------------- side view: scenery
-const kartSide = (withCats: boolean) => (c: Canvas) => {
+type KartLoad = 'both' | 'empty' | 'momoNap' | 'momoSit' | 'mumuPeek';
+const kartSide = (load: KartLoad) => (c: Canvas) => {
   // cats first (behind the body)
-  if (withCats) {
-    momoHead(c, 18, 11, 5.2, 'happy');
-    mumuHead(c, 30, 11.5, 4.7, 'open');
-  }
+  if (load === 'both') momoHead(c, 18, 11, 5.2, 'happy');
+  if (load === 'momoNap') momoHead(c, 18, 13.5, 5.2, 'happy');
+  if (load === 'momoSit' || load === 'mumuPeek') momoHead(c, 18, 11, 5.2, 'open');
+  if (load === 'both') mumuHead(c, 30, 11.5, 4.7, 'open');
+  if (load === 'mumuPeek') mumuHead(c, 30, 13.5, 4.7, 'grin');
   c.roundRect(1, 12, 9, 7, 2, '#d9a066'); c.rect(1, 12, 9, 2, '#f7c6d0');
   c.line(39, 12, 37, 17, P.ink);
   c.poly([[3, 23], [6, 15.5], [41, 15.5], [47, 20], [47, 24], [3, 24]], P.pink);
@@ -439,7 +444,7 @@ const kartSide = (withCats: boolean) => (c: Canvas) => {
   c.px(45, 20, '#fff2a8'); c.px(45, 21, '#fff2a8');
   for (const x of [12, 38]) { c.circle(x, 25.5, 4.8, '#5b4a55'); c.circle(x, 25.5, 1.8, '#a796a2'); }
 };
-save('kart_side', sheet(50, 32, [kartSide(true), kartSide(false)], P.ink), [50, 32]);
+save('kart_side', sheet(50, 32, (['both', 'empty', 'momoNap', 'momoSit', 'mumuPeek'] as KartLoad[]).map(kartSide), P.ink), [50, 32]);
 
 save('house_side', sheet(124, 104, [(c) => {
   c.rect(86, 14, 11, 24, P.brick); c.rect(85, 12, 13, 4, '#e8a796');
@@ -477,13 +482,13 @@ save('big_tree', sheet(100, 118, [(c) => {
   }
 }], P.ink));
 
-save('rock', sheet(116, 48, [(c) => {
-  c.roundRect(2, 6, 112, 40, 12, P.rockDark);
-  c.roundRect(3, 5, 110, 36, 12, P.rock);
-  c.roundRect(6, 3, 104, 8, 4, P.grassDark);
-  c.roundRect(6, 2, 104, 6, 3, P.grass);
-  for (let x = 10; x < 106; x += 9) { c.px(x, 1, P.grassLight); c.px(x + 4, 8, P.grassDark); }
-  c.circle(26, 24, 4, P.rockLight); c.circle(84, 30, 3, P.rockLight); c.circle(60, 20, 2, P.rockDark);
+save('rock', sheet(184, 48, [(c) => {
+  c.roundRect(2, 6, 180, 40, 14, P.rockDark);
+  c.roundRect(3, 5, 178, 36, 14, P.rock);
+  c.roundRect(6, 3, 172, 8, 4, P.grassDark);
+  c.roundRect(6, 2, 172, 6, 3, P.grass);
+  for (let x = 10; x < 174; x += 9) { c.px(x, 1, P.grassLight); c.px(x + 4, 8, P.grassDark); }
+  c.circle(30, 24, 4, P.rockLight); c.circle(120, 30, 3, P.rockLight); c.circle(80, 20, 2, P.rockDark); c.circle(150, 22, 3, P.rockLight);
 }], P.ink));
 
 save('plank', sheet(44, 8, [(c) => {
@@ -548,6 +553,275 @@ save('hills', sheet(960, 80, [(c) => {
 save('cloud', sheet(52, 20, [(c) => {
   c.circle(14, 12, 7, '#ffffff'); c.circle(26, 9, 9, '#ffffff'); c.circle(38, 12, 7, '#ffffff'); c.rect(8, 12, 36, 7, '#ffffff');
   c.rect(10, 17, 32, 2, '#eef4fb');
+}]));
+
+// ---------------------------------------------------------------- 序章：people (colours from src/config.ts)
+type Look = 'right' | 'front' | 'down' | 'smile' | 'downSmile';
+type PersonPose = 'stand' | 'walkA' | 'walkB' | 'swing' | 'phone' | 'wave' | 'sit' | 'sitPush' | 'sitLook' | 'photo';
+const BOY = CONFIG.people.boy;
+const GIRL = CONFIG.people.girl as typeof CONFIG.people.girl & { hairStyle: string };
+
+function humanFace(c: Canvas, hx: number, hy: number, look: Look) {
+  const e = P.eye;
+  if (look === 'right') {
+    c.px(hx + 1, hy, e); c.px(hx + 1, hy + 1, e); c.px(hx + 4, hy, e); c.px(hx + 4, hy + 1, e);
+    c.px(hx + 3, hy + 3, '#b0646f'); c.px(hx + 5, hy + 2, P.blush);
+  } else if (look === 'down' || look === 'downSmile') {
+    c.px(hx + 1, hy + 1, e); c.px(hx + 2, hy + 1, e); c.px(hx + 4, hy + 1, e); c.px(hx + 5, hy + 1, e);
+    c.px(hx + 3, hy + 4, '#b0646f'); if (look === 'downSmile') c.px(hx + 4, hy + 4, '#b0646f');
+    c.px(hx + 5, hy + 3, P.blush);
+  } else {
+    c.px(hx - 2, hy, e); c.px(hx - 2, hy + 1, e); c.px(hx + 2, hy, e); c.px(hx + 2, hy + 1, e);
+    if (look === 'smile') { c.px(hx - 1, hy + 3, '#b0646f'); c.px(hx + 1, hy + 3, '#b0646f'); c.px(hx, hy + 4, '#b0646f'); }
+    else c.px(hx, hy + 3, '#b0646f');
+    c.px(hx - 4, hy + 2, P.blush); c.px(hx + 4, hy + 2, P.blush);
+  }
+}
+
+/** Hair drawn behind the head (girl's hair falls behind the shoulders). */
+function hairBack(c: Canvas, who: 'boy' | 'girl', hx: number, hy: number, front: boolean) {
+  if (who === 'boy') return;
+  const col = GIRL.hair;
+  if (GIRL.hairStyle === 'long') c.ellipse(hx - (front ? 0 : 2.5), hy + 7, 7.4, 12, col);
+  else if (GIRL.hairStyle === 'ponytail') {
+    c.circle(hx - (front ? 0 : 2), hy, 6.4, col);
+    c.stroke(front ? [[hx + 5, hy - 3], [hx + 8, hy + 4], [hx + 7, hy + 11]] : [[hx - 5, hy - 3], [hx - 8, hy + 4], [hx - 7, hy + 11]], 1.8, col);
+  } else c.ellipse(hx - (front ? 0 : 2.5), hy + 2.5, 7.2, 8, col);
+}
+
+function hairFront(c: Canvas, who: 'boy' | 'girl', hx: number, hy: number, front: boolean) {
+  if (who === 'boy') {
+    const col = BOY.hair;
+    c.ellipse(hx - (front ? 0 : 1.5), hy - 4, 6.8, 3.8, col);
+    if (!front) c.rect(hx - 6.5, hy - 3, 3, 5, col);
+    else { c.px(hx - 6, hy - 1, col); c.px(hx + 5, hy - 1, col); }
+    c.px(hx - 3, hy - 7, col); c.px(hx, hy - 8, col); c.px(hx + 3, hy - 7, col);
+    return;
+  }
+  const col = GIRL.hair;
+  c.ellipse(hx + (front ? 0 : 0.5), hy - 4.3, 6.6, 3.2, col);
+  if (front) { c.rect(hx - 7, hy - 2, 2, 8, col); c.rect(hx + 5, hy - 2, 2, 8, col); }
+  else c.rect(hx + 5.5, hy - 2, 1.5, 6, col);
+}
+
+function head(c: Canvas, who: 'boy' | 'girl', hx: number, hy: number, look: Look) {
+  const front = look === 'front' || look === 'smile';
+  const skin = who === 'boy' ? BOY.skin : GIRL.skin;
+  hairBack(c, who, hx, hy, front);
+  c.rect(hx - 1, hy + 4, 2, 3, skin);
+  c.circle(hx, hy, 6, skin);
+  hairFront(c, who, hx, hy, front);
+  humanFace(c, hx, hy, look);
+}
+
+function person(who: 'boy' | 'girl', pose: PersonPose) {
+  return (c: Canvas) => {
+    const L = who === 'boy' ? BOY : GIRL;
+    const sitting = pose === 'sit' || pose === 'sitPush' || pose === 'sitLook' || pose === 'photo';
+    if (!sitting) {
+      // legs
+      const walk = pose === 'walkA' ? 1 : pose === 'walkB' ? -1 : 0;
+      if (who === 'boy') {
+        if (walk) {
+          c.stroke([[11, 30], [11 - 3 * walk, 44]], 1.8, BOY.bottom);
+          c.stroke([[13, 30], [13 + 3 * walk, 44]], 1.8, BOY.bottom);
+          c.rect(10 - 3 * walk - 1, 44, 4, 2, BOY.shoes); c.rect(12 + 3 * walk, 44, 4, 2, BOY.shoes);
+        } else {
+          c.rect(8, 29, 4, 15, BOY.bottom); c.rect(12, 29, 4, 15, BOY.bottom);
+          c.rect(7, 44, 5, 2, BOY.shoes); c.rect(12, 44, 5, 2, BOY.shoes);
+        }
+      } else {
+        const lx = walk ? [10 - 2 * walk, 13 + 2 * walk] : [9, 13];
+        for (const x of lx) { c.rect(x, 34, 2, 7, GIRL.skin); c.rect(x, 39, 2, 5, GIRL.socks); c.rect(x - 1, 44, 4, 2, GIRL.shoes); }
+        c.poly([[8, 26], [16, 26], [18.5, 35], [5.5, 35]], GIRL.bottom);
+        for (const x of [9, 12, 15]) c.px(x, 33, '#22304f');
+      }
+      // bag behind the body
+      if (who === 'boy' && pose !== 'swing') c.roundRect(2, 23, 8, 8, 2, BOY.bag);
+      if (who === 'boy' && pose === 'swing') c.roundRect(13, 9, 9, 8, 2, BOY.bag);
+      if (who === 'girl') c.roundRect(3, 14, 6, 13, 2, GIRL.bag);
+      // back arm
+      const swingArm = walk ? 2 * walk : 0;
+      c.stroke([[8, 17], [7 - swingArm, 27]], 1, L.shirt);
+      c.px(7 - swingArm, 28, L.skin);
+      // torso
+      if (who === 'boy') c.roundRect(7, 15, 10, 15, 2, BOY.shirt);
+      else { c.roundRect(8, 15, 8, 13, 2, GIRL.shirt); c.px(12, 16, GIRL.ribbon); c.px(11, 17, GIRL.ribbon); c.px(13, 17, GIRL.ribbon); }
+      // straps
+      if (who === 'boy' && pose !== 'swing') c.line(16, 15, 9, 26, BOY.bagStrap);
+      if (who === 'boy' && pose === 'swing') c.line(16, 16, 17, 12, BOY.bagStrap);
+      if (who === 'girl') { c.line(14, 15, 14, 22, GIRL.bagStrap); c.line(10, 15, 9, 21, GIRL.bagStrap); }
+      // front arm per pose
+      if (pose === 'wave') {
+        c.stroke([[16, 16], [19, 10], [20, 6]], 1, L.shirt); c.circle(20.5, 4.5, 1.6, L.skin);
+      } else if (pose === 'phone') {
+        c.stroke([[16, 16], [17, 22], [19, 22]], 1, L.shirt); c.rect(18, 19, 3, 4, '#3b3340'); c.px(19, 20, '#bfe3f2');
+      } else if (pose === 'swing') {
+        c.stroke([[16, 16], [19, 13], [18, 10]], 1, L.shirt); c.px(18, 9, L.skin);
+      } else {
+        c.stroke([[16, 17], [17 + swingArm, 27]], 1, L.shirt); c.px(17 + swingArm, 28, L.skin);
+      }
+      const hy = pose === 'phone' ? 10 : 9;
+      head(c, who, pose === 'phone' ? 12.5 : 12, hy, pose === 'phone' ? 'down' : 'right');
+    } else {
+      // sitting, three-quarter to the front
+      const look: Look = pose === 'photo' ? 'smile' : pose === 'sitLook' ? 'downSmile' : 'front';
+      c.ellipse(12, 42.5, 10, 4, L.bottom);
+      c.rect(2, 43, 4, 3, who === 'boy' ? BOY.shoes : GIRL.shoes); c.rect(18, 43, 4, 3, who === 'boy' ? BOY.shoes : GIRL.shoes);
+      if (who === 'girl') { c.px(5, 42, GIRL.socks); c.px(18, 42, GIRL.socks); }
+      if (who === 'boy') c.roundRect(7, 27, 10, 14, 2, BOY.shirt);
+      else { c.roundRect(8, 27, 8, 12, 2, GIRL.shirt); c.px(12, 28, GIRL.ribbon); c.px(11, 29, GIRL.ribbon); c.px(13, 29, GIRL.ribbon); }
+      // arms
+      if (pose === 'sitPush') { c.stroke([[8, 29], [1.5, 36]], 1, L.shirt); c.px(1, 37, L.skin); }
+      else { c.stroke([[8, 29], [6, 37]], 1, L.shirt); c.px(6, 38, L.skin); }
+      c.stroke([[16, 29], [18, 37]], 1, L.shirt); c.px(18, 38, L.skin);
+      const hx = pose === 'sitLook' ? 13 : 12, hy = pose === 'sitLook' ? 21 : 20;
+      head(c, who, hx, hy, look);
+    }
+  };
+}
+
+const PEOPLE_POSES: PersonPose[] = ['stand', 'walkA', 'walkB', 'swing', 'phone', 'wave', 'sit', 'sitPush', 'sitLook', 'photo'];
+save('boy', sheet(24, 48, PEOPLE_POSES.map((p) => person('boy', p)), P.ink), [24, 48]);
+save('girl', sheet(24, 48, PEOPLE_POSES.map((p) => person('girl', p)), P.ink), [24, 48]);
+
+save('bag_boy', sheet(16, 12, [(c) => {
+  c.roundRect(1, 3, 14, 8, 2, BOY.bag); c.rect(1, 3, 14, 3, BOY.bagStrap); c.px(8, 6, '#e2b562');
+  c.line(3, 3, 7, 0, BOY.bagStrap); c.line(13, 3, 9, 0, BOY.bagStrap);
+}], P.ink));
+save('bag_girl', sheet(12, 15, [(c) => {
+  c.roundRect(1, 2, 10, 12, 3, GIRL.bag); c.roundRect(3, 8, 6, 5, 1, GIRL.bagStrap); c.rect(5, 0, 2, 2, GIRL.bagStrap);
+}], P.ink));
+
+// ---------------------------------------------------------------- 序章：schools
+save('gate', sheet(164, 96, [(c) => {
+  // pillars with warm lamps
+  for (const x of [6, 138]) {
+    c.rect(x, 26, 20, 70, '#d9c7b0');
+    for (let y = 34; y < 96; y += 8) c.rect(x, y, 20, 1, '#c4ae94');
+    c.rect(x + 9, 26, 1, 70, '#c4ae94');
+    c.rect(x - 2, 22, 24, 6, '#b89f84');
+    c.circle(x + 10, 17, 4.5, '#fff0c4'); c.circle(x + 10, 17, 2.5, '#fffaf0');
+  }
+  // beam carrying the name plate
+  c.rect(24, 30, 116, 9, '#a88468'); c.rect(24, 30, 116, 2, '#c29d80');
+  // sliding gate, half open
+  c.rect(26, 62, 58, 2, '#6b6577'); c.rect(26, 88, 58, 2, '#6b6577');
+  for (let x = 28; x < 84; x += 6) c.rect(x, 62, 1, 28, '#6b6577');
+}], P.ink));
+
+save('school_bldg', sheet(240, 64, [(c) => {
+  c.rect(0, 10, 240, 54, '#efe1cc');
+  c.rect(0, 6, 240, 6, '#d6b89a');
+  for (let row = 0; row < 3; row++) {
+    for (let x = 8; x < 236; x += 20) {
+      const lit = (x * 7 + row * 13) % 5 < 2;
+      c.rect(x, 18 + row * 15, 12, 9, lit ? '#ffe2a6' : '#a9c4d6');
+    }
+  }
+}]));
+
+save('wall', sheet(32, 34, [(c) => {
+  c.rect(0, 10, 32, 24, '#cdb59a');
+  for (let y = 14; y < 34; y += 6) c.rect(0, y, 32, 1, '#b99f84');
+  c.rect(0, 8, 32, 3, '#a88468');
+  for (let x = 2; x < 32; x += 6) c.rect(x, 0, 1, 8, '#6b6577');
+  c.rect(0, 1, 32, 1, '#6b6577');
+}]));
+
+save('plate', sheet(80, 24, [(c) => {
+  c.roundRect(0, 0, 80, 24, 4, '#5a4650');
+  c.roundRect(2, 2, 76, 20, 3, '#fff4dc');
+  c.rect(4, 3, 72, 1, '#e2b562'); c.rect(4, 20, 72, 1, '#e2b562');
+}]));
+
+// school emblems, simplified pixel versions (South First High: inverted triangle; Tainan Commercial: round badge)
+save('emblem_tnfsh', sheet(22, 20, [(c) => {
+  c.poly([[0.5, 1.5], [21.5, 1.5], [11, 19.5]], '#2b2f7a');
+  c.poly([[5, 6], [17, 6], [16, 9], [6, 9]], '#e8392f');
+  c.px(4, 5, '#e8392f'); c.px(17, 5, '#e8392f');
+  c.rect(7, 7, 8, 1, '#ffffff');
+  c.rect(8, 10, 6, 1, '#ffffff'); c.rect(8, 13, 6, 1, '#ffffff'); c.rect(8, 10, 1, 4, '#ffffff'); c.rect(13, 10, 1, 4, '#ffffff');
+  c.rect(10, 9, 2, 7, '#f3a23a'); c.rect(10.5, 9, 1, 7, '#ffffff');
+  for (const [x, y] of [[1.5, 1.5], [20.5, 1.5], [11, 18.5]]) c.circle(x, y, 1.8, '#2f7d3a');
+}]));
+save('emblem_tncvs', sheet(22, 22, [(c) => {
+  c.circle(11, 11, 10.5, '#263a7a');
+  for (let a = 0; a < 16; a++) c.px(11 + Math.cos(a / 16 * Math.PI * 2) * 9, 11 + Math.sin(a / 16 * Math.PI * 2) * 9, '#c9d3ee');
+  c.circle(11, 11, 7.4, '#ffffff');
+  c.poly([[5, 10], [11, 12], [17, 10], [17, 15], [11, 17], [5, 15]], '#3b8fd0');
+  c.rect(8, 7, 6, 5, '#d8312c'); c.rect(9, 8, 4, 3, '#ffffff'); c.rect(10, 9, 2, 1, '#d8312c');
+  c.px(11, 5, '#4aa33b'); c.px(10, 6, '#4aa33b'); c.px(12, 6, '#4aa33b');
+  c.px(11, 14, '#f2c230');
+}]));
+
+// top-down school front for the start of the drive
+save('school_top', sheet(96, 62, [(c) => {
+  c.ellipse(48, 58, 46, 4, '#7fb07455');
+  c.rect(4, 2, 88, 34, '#e9d9c0');
+  for (let y = 6; y < 36; y += 6) c.rect(4, y, 88, 1, '#d6c3a6');
+  c.rect(4, 2, 88, 3, '#d6b89a');
+  c.rect(0, 44, 38, 8, '#cdb59a'); c.rect(58, 44, 38, 8, '#cdb59a');
+  c.rect(0, 44, 38, 2, '#a88468'); c.rect(58, 44, 38, 2, '#a88468');
+  c.rect(34, 40, 6, 14, '#d9c7b0'); c.rect(56, 40, 6, 14, '#d9c7b0');
+  c.circle(37, 40, 2, '#fff0c4'); c.circle(59, 40, 2, '#fff0c4');
+  c.rect(40, 36, 16, 18, '#d8cbb6');
+}], P.ink));
+
+save('sign_big', sheet(64, 34, [(c) => {
+  c.rect(30, 20, 4, 14, P.woodDark);
+  c.roundRect(1, 1, 62, 21, 4, P.wood);
+  c.roundRect(3, 3, 58, 17, 3, '#e8c495');
+  c.px(5, 5, P.woodDark); c.px(58, 5, P.woodDark);
+}], P.ink));
+
+save('box_lid', sheet(16, 6, [(c) => { c.rect(0, 1, 16, 4, '#e8c08c'); c.rect(0, 4, 16, 1, '#b07d4f'); c.rect(1, 2, 14, 1, '#f3d3a6'); }], P.ink));
+
+// ---------------------------------------------------------------- 序章：street props (side view)
+save('lamp', sheet(14, 66, [(c) => {
+  c.rect(6, 12, 2, 54, '#5d5566'); c.rect(4, 62, 6, 4, '#5d5566');
+  c.roundRect(1, 4, 12, 8, 3, '#4a4352'); c.rect(3, 11, 8, 2, '#ffe6a8');
+}], P.ink));
+save('bike', sheet(34, 22, [(c) => {
+  c.ring(7, 15, 6, '#4a4352', 1.5); c.ring(27, 15, 6, '#4a4352', 1.5);
+  c.line(7, 15, 14, 7, '#e0879d'); c.line(14, 7, 24, 7, '#e0879d'); c.line(24, 7, 27, 15, '#e0879d'); c.line(14, 7, 17, 15, '#e0879d'); c.line(17, 15, 7, 15, '#e0879d');
+  c.rect(12, 4, 5, 2, '#5a4650'); c.line(24, 7, 25, 3, '#5a4650'); c.rect(24, 2, 4, 1, '#5a4650');
+  c.rect(27, 4, 6, 4, '#d9a066');
+}]));
+save('shop', sheet(124, 74, [(c) => {
+  c.rect(0, 16, 124, 58, '#f3dcc2');
+  for (let x = 0; x < 124; x += 8) c.rect(x, 12, 8, 10, (x / 8) % 2 ? '#fff4e8' : '#e9767e');
+  c.rect(0, 22, 124, 1, '#c25c66');
+  c.rect(8, 30, 62, 30, '#ffe2a6'); c.rect(8, 30, 62, 2, '#e9c27a'); c.rect(38, 30, 1, 30, '#e9c27a');
+  c.rect(82, 32, 24, 42, '#c48a5a'); c.px(101, 54, '#fff2a8');
+  c.roundRect(24, 0, 76, 11, 2, '#5a4650'); c.rect(26, 2, 72, 7, '#7a6070');
+}], P.ink));
+
+// ---------------------------------------------------------------- 序章：dusk sky and hills
+save('sky_dusk', sheet(480, 270, [(c) => {
+  const bands = ['#7d79b4', '#9a85b8', '#bb8fb2', '#d898a8', '#eba39a', '#f4b38c', '#f8c48a', '#fbd59a'];
+  for (let y = 0; y < 150; y++) {
+    const b = Math.min(bands.length - 1, Math.floor((y / 150) * bands.length));
+    c.rect(0, y, 480, 1, bands[b]);
+    if (b < bands.length - 1 && y % 19 > 15) for (let x = (y % 2); x < 480; x += 2) c.px(x, y, bands[b + 1]);
+  }
+  c.circle(392, 140, 22, '#ffe7b0'); c.circle(392, 140, 17, '#fff3d0');
+  c.rect(0, 150, 480, 40, '#e9a88a');
+  for (let y = 151; y < 190; y += 4) for (let x = (y * 7) % 23; x < 480; x += 23) c.rect(x, y, 6, 1, '#f8d0a4');
+  for (let y = 152; y < 190; y += 3) c.rect(380 - (y - 150) * 0.4, y, 24 + (y - 150) * 0.8, 1, '#ffe2b0');
+  c.ellipse(80, 152, 44, 9, '#b39aa0'); c.ellipse(300, 153, 30, 6, '#bda4a4');
+  c.rect(0, 150, 480, 1, '#fff0d8');
+  const r = rng(32);
+  for (let i = 0; i < 12; i++) { const x = r() * 480, y = 20 + r() * 110, rr = 1.5 + r() * 3; c.ring(x, y, rr, '#fff3e0aa'); }
+  c.rect(0, 190, 480, 80, '#a9c48a');
+}]));
+save('hills_dusk', sheet(960, 80, [(c) => {
+  for (let x = 0; x < 960; x++) {
+    const h1 = 34 + Math.sin(x / 70) * 10 + Math.sin(x / 23) * 3;
+    for (let y = Math.floor(80 - h1); y < 80; y++) c.px(x, y, '#bfc79a');
+    const h2 = 18 + Math.sin(x / 45 + 2) * 7 + Math.sin(x / 13) * 2;
+    for (let y = Math.floor(80 - h2); y < 80; y++) c.px(x, y, '#aebd88');
+  }
 }]));
 
 // ---------------------------------------------------------------- app icon

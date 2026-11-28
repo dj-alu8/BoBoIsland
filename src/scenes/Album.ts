@@ -30,10 +30,10 @@ export class AlbumScene extends Phaser.Scene {
   create() {
     report.scene = 'Album';
     this.page = 0;
-    this.add.image(0, 0, 'sky').setOrigin(0).setTint(0xfff4f7);
+    this.add.image(0, 0, 'sky_dusk').setOrigin(0).setTint(0xfff4ee);
     this.add.rectangle(240, 135, 464, 254, 0xfff8ee, 0.85).setStrokeStyle(2, 0x5a4650);
     text(this, 240, 22, '相簿', 24).setOrigin(0.5);
-    button(this, 58, 24, '回小屋', () => goto(this, 'Title'), { width: 76 });
+    button(this, 62, 24, '回到標題', () => goto(this, 'Title'), { width: 84 });
     this.input.keyboard?.on('keydown-ESC', () => (this.overlay ? this.closeOverlay() : goto(this, 'Title')));
     this.cameras.main.fadeIn(300, 253, 233, 240);
     this.render();
@@ -48,7 +48,8 @@ export class AlbumScene extends Phaser.Scene {
     const layer = (this.layer = this.add.container(0, 0));
     const photos = this.photos();
     report.scene = 'Album';
-    (report as Record<string, unknown>).albumCount = photos.length;
+    report.albumCount = photos.length;
+    report.albumShown = 0;
 
     const pending = this.registry.get('pendingPhoto') as Photo | undefined;
     if (pending && photos.length < CONFIG.maxPhotos) {
@@ -79,6 +80,7 @@ export class AlbumScene extends Phaser.Scene {
       layer.add(this.add.rectangle(x + 2, y + 2, PHOTO_W * THUMB, PHOTO_H * THUMB, 0x5a4650, 0.2));
       layer.add(img);
     });
+    report.albumShown = slice.length;
   }
 
   private closeOverlay() {
@@ -90,7 +92,7 @@ export class AlbumScene extends Phaser.Scene {
     this.closeOverlay();
     const dim = this.add.rectangle(240, 135, 480, 270, 0x5a4650, 0.55).setInteractive();
     const img = this.add.image(150, 136, key).setScale(1.2);
-    const info = text(this, 378, 70, `${formatDate(p.createdAt)}\n${p.spot === 'rock' ? '矮平台上' : '大樹下'}`, 12, '#ffffff').setOrigin(0.5);
+    const info = text(this, 378, 70, `${p.title ?? '草莓野餐'}\n${formatDate(p.createdAt)}\n${p.spot === 'rock' ? '矮平台上' : '大樹下'}`, 12, '#ffffff').setOrigin(0.5);
     let prepared: PreparedPhoto | null = null;
     preparePhoto(p).then((r) => (prepared = r)).catch(() => {});
     const phone = window.matchMedia('(pointer: coarse)').matches;

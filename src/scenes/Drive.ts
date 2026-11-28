@@ -2,7 +2,8 @@ import Phaser from 'phaser';
 import { CONFIG } from '../config';
 import { sfx } from '../audio';
 import { Controls } from '../controls';
-import { DEBUG, applySpeed, report, resetReport, virtualInput } from '../debug';
+import { DEBUG, applySpeed, report, virtualInput } from '../debug';
+import { Trip, type BerrySource } from '../story/trip';
 import { Storage } from '../storage';
 import { SpeechBubble, button, goto, iconButton, muteButton, panel, text } from '../ui';
 import {
@@ -35,7 +36,8 @@ export class DriveScene extends Phaser.Scene {
   private balloons: Balloon[] = [];
   private balloonSeq = 0;
   private berries: Berry[] = [];
-  private strawberries = 0;
+  private trip = new Trip(CONFIG.cookies);
+  private roadSign = { x: 0, y: 0 };
   private hudCount!: Phaser.GameObjects.Text;
   private basket!: Phaser.GameObjects.Image;
   private bubble!: SpeechBubble;
@@ -55,14 +57,14 @@ export class DriveScene extends Phaser.Scene {
 
   create() {
     report.scene = 'Drive';
-    resetReport();
     applySpeed(this);
     Object.assign(this, {
       heading: 0, moveAngle: 0, speed: 0, routeIdx: 0, driftTime: 0, drifting: false, boostT: 0,
-      boxes: [], balloons: [], berries: [], strawberries: 0, paused: false, finished: false,
+      boxes: [], balloons: [], berries: [], trip: new Trip(CONFIG.cookies), paused: false, finished: false,
       milestones: new Set<string>(), ap: { state: 'route', dropped: false, wait: 0 },
     });
     this.tutorial = !Storage.tutorialDone();
+    report.trip = this.trip.toJSON();
 
     this.world = buildWorld();
     this.route = this.world.route;
@@ -76,11 +78,19 @@ export class DriveScene extends Phaser.Scene {
 
     for (const d of this.world.decor) this.add.image(d.x, d.y, d.key, d.frame).setOrigin(0.5, 1).setDepth(d.y);
 
-    // cottage at the start and the flower arch at the end
-    this.add.image(8 * TILE, 84 * TILE, 'house_top').setOrigin(0.5, 1).setDepth(84 * TILE);
+    // 南一中 at the start, the 南商 arch at the end, and the hand-painted sign at the last bend
+    const S = CONFIG.story;
+    this.add.image(8 * TILE, 84 * TILE, 'school_top').setOrigin(0.5, 1).setDepth(84 * TILE);
+    this.add.ellipse(8 * TILE, 84 * TILE - 8, 70, 22, 0xffc98a, 0.22).setDepth(84 * TILE).setBlendMode(Phaser.BlendModes.ADD);
+    this.add.image(8 * TILE - 20, 84 * TILE - 30, 'emblem_tnfsh').setDepth(84 * TILE + 1).setScale(0.8);
+    text(this, 8 * TILE + 6, 84 * TILE - 30, S.schools.boy, 12).setOrigin(0.5).setDepth(84 * TILE + 1).setStroke('#fff4dc', 3);
     const end = this.route[this.route.length - 1];
     this.add.image(end.x, end.y + 6, 'arch_top').setOrigin(0.5, 1).setDepth(10000);
-    text(this, end.x, end.y - 11, '野餐區', 12).setOrigin(0.5).setDepth(10001);
+    this.add.image(end.x - 16, end.y - 11, 'emblem_tncvs').setDepth(10001).setScale(0.55);
+    text(this, end.x + 5, end.y - 11, S.schools.girl, 12).setOrigin(0.5).setDepth(10001);
+    this.roadSign = { x: 123.5 * TILE, y: 32 * TILE };
+    this.add.image(this.roadSign.x, this.roadSign.y, 'sign_big').setOrigin(0.5, 1).setDepth(9990);
+    text(this, this.roadSign.x, this.roadSign.y - 22, S.roadSign, 12, '#5a4650').setOrigin(0.5).setDepth(9991);
     this.add.image(41.5 * TILE, 45.6 * TILE, 'sign').setOrigin(0.5, 1).setDepth(45.6 * TILE);
     text(this, 41.5 * TILE, 44.2 * TILE - 10, '空地', 12).setOrigin(0.5).setDepth(46 * TILE);
 
@@ -119,7 +129,9 @@ export class DriveScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ESC', () => this.togglePause());
     this.input.keyboard?.on('keydown-P', () => this.togglePause());
 
-    this.time.delayedCall(700, () => this.say(CONFIG.cats.tabby, '出發囉～今天去野餐！'));
+    // dusk: a warm wash over the whole drive (HUD stays above it)
+    this.add.rectangle(240, 135, 480, 270, 0xff9a50, 0.11).setScrollFactor(0).setDepth(9400);
+    this.time.delayedCall(700, () => this.say(CONFIG.cats.tabby, `出發囉～把野餐籃送去${CONFIG.story.schools.girl}！`));
     if (this.tutorial) {
       this.time.delayedCall(4200, () =>
         this.say(CONFIG.cats.mischief, this.controls.touch ? '按 ◀ ▶ 轉方向，按住「停」可以停車～' : '用 ← → 轉方向，按住 ↓ 可以停車～', 4500),
@@ -158,7 +170,7 @@ export class DriveScene extends Phaser.Scene {
       const p = panel(this, 240, 135, 180, 120);
       const t = text(this, 240, 95, '休息一下～', 12).setOrigin(0.5);
       const b1 = button(this, 240, 128, '繼續兜風', () => this.togglePause(), { width: 120 });
-      const b2 = button(this, 240, 162, '回小屋', () => goto(this, 'Title'), { width: 120 });
+      const b2 = button(this, 240, 162, '回到標題', () => goto(this, 'Title'), { width: 120 });
       this.pauseLayer = [dim, p, t, b1, b2];
       this.pauseLayer.forEach((o, i) => (o as unknown as Phaser.GameObjects.Components.ScrollFactor & Phaser.GameObjects.Components.Depth).setScrollFactor(0).setDepth(20000 + i));
     } else {
@@ -348,12 +360,24 @@ export class DriveScene extends Phaser.Scene {
     box.sprite.setFrame(1);
     this.tweens.add({ targets: box.sprite, scaleY: 1.2, yoyo: true, duration: 120 });
     sfx.pop();
+    // the lid jumps off, spins and lands beside the crate
+    const lid = this.add.image(box.sprite.x, box.sprite.y - 16, 'box_lid').setDepth(box.sprite.depth + 1);
+    this.tweens.add({ targets: lid, y: lid.y - 16, angle: -35, duration: 220, ease: 'Quad.Out' });
+    this.tweens.add({ targets: lid, y: box.sprite.y - 2, x: lid.x - 10, angle: -80, delay: 220, duration: 260, ease: 'Quad.In' });
+    this.tweens.add({ targets: lid, alpha: 0, delay: 1400, duration: 400, onComplete: () => lid.destroy() });
     for (let i = 0; i < CONFIG.strawberriesPerBox; i++) {
-      this.time.delayedCall(250 + i * 150, () => this.flyBerryToBasket(box.sprite.x, box.sprite.y - 12));
+      // the strawberry pops up out of the crate, then bounces off to the basket
+      this.time.delayedCall(120 + i * 150, () => {
+        const b = this.add.image(box.sprite.x, box.sprite.y - 12, 'strawberry').setDepth(box.sprite.depth + 2);
+        this.tweens.add({
+          targets: b, y: b.y - 20, duration: 230, ease: 'Quad.Out',
+          onComplete: () => { b.destroy(); this.flyBerryToBasket(box.sprite.x, box.sprite.y - 32, 'crate'); },
+        });
+      });
     }
   }
 
-  private flyBerryToBasket(wx: number, wy: number) {
+  private flyBerryToBasket(wx: number, wy: number, source: BerrySource) {
     const cam = this.cameras.main;
     const s = this.add.image(wx - cam.worldView.x, wy - cam.worldView.y, 'strawberry').setScrollFactor(0).setDepth(9600);
     this.tweens.add({
@@ -364,9 +388,9 @@ export class DriveScene extends Phaser.Scene {
       ease: 'Quad.In',
       onComplete: () => {
         s.destroy();
-        this.strawberries++;
-        report.strawberries = this.strawberries;
-        this.hudCount.setText(`× ${this.strawberries}`);
+        this.trip.collect(source);
+        report.trip = this.trip.toJSON();
+        this.hudCount.setText(`× ${this.trip.strawberries}`);
         this.tweens.add({ targets: this.basket, scale: 1.3, yoyo: true, duration: 100 });
         sfx.pop();
       },
@@ -381,7 +405,7 @@ export class DriveScene extends Phaser.Scene {
         b.taken = true;
         this.tweens.killTweensOf(b.sprite);
         b.sprite.destroy();
-        this.flyBerryToBasket(b.sprite.x, b.sprite.y);
+        this.flyBerryToBasket(b.sprite.x, b.sprite.y, 'roadside');
       }
     }
   }
@@ -412,6 +436,7 @@ export class DriveScene extends Phaser.Scene {
     }
     if (i > flowers - 10 && i < flowers + 30) this.once('flowers', () => this.say(CONFIG.cats.mischief, '花好香～', 2200));
     if (i > bridge - 20 && i < bridge + 20) this.once('bridge', () => this.say(CONFIG.cats.tabby, '橋下有小魚耶', 2200));
+    if (Math.hypot(this.car.x - this.roadSign.x, this.car.y - this.roadSign.y) < 80) report.roadSignSeen = true;
     if (i >= end - 5) this.finish();
   }
 
@@ -422,9 +447,9 @@ export class DriveScene extends Phaser.Scene {
     sfx.engineOff();
     sfx.fanfare();
     Storage.setTutorialDone();
-    this.say(CONFIG.cats.tabby, '到了～野餐囉！', 2000);
+    this.say(CONFIG.cats.tabby, `${CONFIG.story.schools.girl}到了～`, 2000);
     this.tweens.add({ targets: this.car, y: this.car.y - 10, duration: 600, ease: 'Sine.Out' });
-    this.time.delayedCall(1500, () => goto(this, 'Picnic', { strawberries: this.strawberries }));
+    this.time.delayedCall(1500, () => goto(this, 'Picnic', { trip: this.trip.toJSON() }));
   }
 
   // ------------------------------------------------------------------ test autopilot

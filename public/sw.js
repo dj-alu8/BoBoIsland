@@ -1,6 +1,6 @@
 // Offline cache: stale-while-revalidate for every same-origin GET.
 // Bump VERSION when shipping a new build so old caches are dropped.
-const VERSION = 'bubble-isle-v2';
+const VERSION = 'bubble-isle-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((c) => c.addAll(['./', 'index.html', 'manifest.webmanifest'])));

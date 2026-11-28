@@ -123,6 +123,11 @@ export class SpeechBubble {
     return this.container.visible;
   }
 
+  /** World-space bounds while showing (for the "nothing under a thumb" check). */
+  bounds(): Phaser.Geom.Rectangle | null {
+    return this.container.visible && this.container.alpha > 0 ? this.container.getBounds() : null;
+  }
+
   update() {
     if (!this.target || !this.container.visible) return;
     this.container.setPosition(Math.round(this.target.x), Math.round(this.target.y + this.offsetY));

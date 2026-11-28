@@ -209,5 +209,99 @@
   "key": "cloud",
   "file": "cloud.png",
   "type": "image"
+ },
+ {
+  "key": "boy",
+  "file": "boy.png",
+  "type": "sheet",
+  "fw": 24,
+  "fh": 48
+ },
+ {
+  "key": "girl",
+  "file": "girl.png",
+  "type": "sheet",
+  "fw": 24,
+  "fh": 48
+ },
+ {
+  "key": "bag_boy",
+  "file": "bag_boy.png",
+  "type": "image"
+ },
+ {
+  "key": "bag_girl",
+  "file": "bag_girl.png",
+  "type": "image"
+ },
+ {
+  "key": "gate",
+  "file": "gate.png",
+  "type": "image"
+ },
+ {
+  "key": "school_bldg",
+  "file": "school_bldg.png",
+  "type": "image"
+ },
+ {
+  "key": "wall",
+  "file": "wall.png",
+  "type": "image"
+ },
+ {
+  "key": "plate",
+  "file": "plate.png",
+  "type": "image"
+ },
+ {
+  "key": "emblem_tnfsh",
+  "file": "emblem_tnfsh.png",
+  "type": "image"
+ },
+ {
+  "key": "emblem_tncvs",
+  "file": "emblem_tncvs.png",
+  "type": "image"
+ },
+ {
+  "key": "school_top",
+  "file": "school_top.png",
+  "type": "image"
+ },
+ {
+  "key": "sign_big",
+  "file": "sign_big.png",
+  "type": "image"
+ },
+ {
+  "key": "box_lid",
+  "file": "box_lid.png",
+  "type": "image"
+ },
+ {
+  "key": "lamp",
+  "file": "lamp.png",
+  "type": "image"
+ },
+ {
+  "key": "bike",
+  "file": "bike.png",
+  "type": "image"
+ },
+ {
+  "key": "shop",
+  "file": "shop.png",
+  "type": "image"
+ },
+ {
+  "key": "sky_dusk",
+  "file": "sky_dusk.png",
+  "type": "image"
+ },
+ {
+  "key": "hills_dusk",
+  "file": "hills_dusk.png",
+  "type": "image"
  }
 ]

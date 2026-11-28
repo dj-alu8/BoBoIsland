@@ -28,6 +28,8 @@ export interface Photo {
   strawberries: number;
   cookies: number;
   spot: Spot;
+  /** caption title (photos from before 序章 have none) */
+  title?: string;
 }
 
 export const Storage = {

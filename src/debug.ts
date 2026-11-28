@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 // ?test&autopilot=plain|balloon&speed=4&touch=1
 const params = new URLSearchParams(location.search);
 
-export type AutopilotPlan = 'plain' | 'balloon' | null;
+export type AutopilotPlan = 'plain' | 'balloon' | 'rock' | null;
 
 export const DEBUG = {
   enabled: params.has('test'),
@@ -21,30 +21,56 @@ export const virtualInput = {
   balloon: false,
   jump: false,
   action: false,
+  action2: false,
 };
 
 /** Facts the game reports for verification (read by tests via window.__bubble.state). */
 export const report = {
   scene: '',
-  strawberries: 0,
+  // intro
+  intro: '' as '' | 'skipped' | 'watched',
+  introBeat: '',
+  // drive
   balloonsDropped: 0,
   boxesOpened: 0,
   maxBoxesByOneBalloon: 0,
   usedDrift: false,
+  roadSignSeen: false,
+  trip: { fromRoadside: 0, fromCrates: 0, cookies: 0 },
+  car: { x: 0, y: 0, heading: 0, speed: 0, drifting: false },
+  // picnic
+  picnicPhase: '',
+  picnicStrawberries: -1,
+  meetBeat: '',
+  meetingDone: false,
+  sitBeat: '',
+  sitCount: 0,
+  swat: '' as '' | 'strawberry' | 'cookie',
   usedJump: false,
+  onRock: false,
+  action: '' as string,
+  action2: '' as string,
   spot: '' as string,
+  // photo + album
   photoSaved: false,
   photoStrawberries: -1,
-  car: { x: 0, y: 0, heading: 0, speed: 0, drifting: false },
-  picnicPhase: '',
+  albumCount: 0,
+  albumShown: 0,
 };
 
+const fresh = JSON.parse(JSON.stringify(report));
+
+/** A new trip starts: forget everything from the previous one. */
 export function resetReport() {
-  Object.assign(report, {
-    strawberries: 0, balloonsDropped: 0, boxesOpened: 0, maxBoxesByOneBalloon: 0,
-    usedDrift: false, usedJump: false, spot: '', photoSaved: false, photoStrawberries: -1, picnicPhase: '',
-  });
+  const scene = report.scene;
+  Object.assign(report, JSON.parse(JSON.stringify(fresh)), { scene });
 }
+
+/** Screen-space layout of what matters right now, for the "nothing under a thumb" check. */
+export interface LayoutItem { name: string; x: number; y: number; w: number; h: number }
+export const hooks = {
+  layout: (): { items: LayoutItem[]; buttons: { action: string; x: number; y: number; r: number }[] } => ({ items: [], buttons: [] }),
+};
 
 export function applySpeed(scene: Phaser.Scene) {
   if (DEBUG.speed !== 1) {
@@ -54,5 +80,5 @@ export function applySpeed(scene: Phaser.Scene) {
 }
 
 if (DEBUG.enabled) {
-  (window as unknown as Record<string, unknown>).__bubble = { report, virtualInput, DEBUG };
+  (window as unknown as Record<string, unknown>).__bubble = { report, virtualInput, DEBUG, layout: () => hooks.layout() };
 }
