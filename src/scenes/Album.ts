@@ -3,6 +3,7 @@ import { CONFIG } from '../config';
 import { report } from '../debug';
 import { Storage, type Photo } from '../storage';
 import { button, goto, panel, text } from '../ui';
+import { preparePhoto, savePhoto, type PreparedPhoto } from '../savePhoto';
 import { PHOTO_H, PHOTO_W, formatDate } from './Photo';
 
 const PER_PAGE = 8;
@@ -15,27 +16,6 @@ function loadPhotoTexture(scene: Phaser.Scene, p: Photo): Promise<string> {
     scene.textures.once(`addtexture-${key}`, () => resolve(key));
     scene.textures.addBase64(key, p.dataURL);
   });
-}
-
-/** Save a photo to the device, upscaled so the pixels stay crisp. */
-function downloadPhoto(p: Photo) {
-  const im = new Image();
-  im.onload = () => {
-    const f = 4;
-    const c = document.createElement('canvas');
-    c.width = im.width * f;
-    c.height = im.height * f;
-    const ctx = c.getContext('2d')!;
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(im, 0, 0, c.width, c.height);
-    const a = document.createElement('a');
-    a.href = c.toDataURL('image/png');
-    a.download = `泡泡島兜風日-草莓野餐-${formatDate(p.createdAt).replace(/\//g, '')}.png`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  };
-  im.src = p.dataURL;
 }
 
 export class AlbumScene extends Phaser.Scene {
@@ -111,7 +91,12 @@ export class AlbumScene extends Phaser.Scene {
     const dim = this.add.rectangle(240, 135, 480, 270, 0x5a4650, 0.55).setInteractive();
     const img = this.add.image(150, 136, key).setScale(1.2);
     const info = text(this, 378, 70, `${formatDate(p.createdAt)}\n${p.spot === 'rock' ? '矮平台上' : '大樹下'}`, 12, '#ffffff').setOrigin(0.5);
-    const b1 = button(this, 378, 122, '下載到裝置', () => downloadPhoto(p), { width: 110 });
+    let prepared: PreparedPhoto | null = null;
+    preparePhoto(p).then((r) => (prepared = r)).catch(() => {});
+    const phone = window.matchMedia('(pointer: coarse)').matches;
+    const b1 = button(this, 378, 122, phone ? '存到手機' : '下載到裝置', () => {
+      if (prepared) savePhoto(prepared);
+    }, { width: 110 });
     const b2 = button(this, 378, 156, '刪除', () => this.confirmDelete(p), { width: 110 });
     const b3 = button(this, 378, 190, '返回', () => this.closeOverlay(), { width: 110 });
     this.overlay = this.add.container(0, 0, [dim, img, info, b1, b2, b3]).setDepth(100);
