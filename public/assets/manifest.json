@@ -1,0 +1,213 @@
+[
+ {
+  "key": "tiles",
+  "file": "tiles.png",
+  "type": "sheet",
+  "fw": 16,
+  "fh": 16
+ },
+ {
+  "key": "car",
+  "file": "car.png",
+  "type": "sheet",
+  "fw": 24,
+  "fh": 30
+ },
+ {
+  "key": "house_top",
+  "file": "house_top.png",
+  "type": "image"
+ },
+ {
+  "key": "tree_top",
+  "file": "tree_top.png",
+  "type": "sheet",
+  "fw": 32,
+  "fh": 38
+ },
+ {
+  "key": "bush_top",
+  "file": "bush_top.png",
+  "type": "image"
+ },
+ {
+  "key": "flowers_top",
+  "file": "flowers_top.png",
+  "type": "image"
+ },
+ {
+  "key": "box",
+  "file": "box.png",
+  "type": "sheet",
+  "fw": 16,
+  "fh": 18
+ },
+ {
+  "key": "strawberry",
+  "file": "strawberry.png",
+  "type": "image"
+ },
+ {
+  "key": "cookie",
+  "file": "cookie.png",
+  "type": "image"
+ },
+ {
+  "key": "balloon",
+  "file": "balloon.png",
+  "type": "sheet",
+  "fw": 12,
+  "fh": 14
+ },
+ {
+  "key": "splash",
+  "file": "splash.png",
+  "type": "sheet",
+  "fw": 16,
+  "fh": 16
+ },
+ {
+  "key": "bubble",
+  "file": "bubble.png",
+  "type": "image"
+ },
+ {
+  "key": "arch_top",
+  "file": "arch_top.png",
+  "type": "image"
+ },
+ {
+  "key": "sign",
+  "file": "sign.png",
+  "type": "image"
+ },
+ {
+  "key": "basket",
+  "file": "basket.png",
+  "type": "image"
+ },
+ {
+  "key": "heart",
+  "file": "heart.png",
+  "type": "image"
+ },
+ {
+  "key": "sparkle",
+  "file": "sparkle.png",
+  "type": "image"
+ },
+ {
+  "key": "btn",
+  "file": "btn.png",
+  "type": "sheet",
+  "fw": 44,
+  "fh": 44
+ },
+ {
+  "key": "btn_small",
+  "file": "btn_small.png",
+  "type": "sheet",
+  "fw": 24,
+  "fh": 24
+ },
+ {
+  "key": "icon_left",
+  "file": "icon_left.png",
+  "type": "image"
+ },
+ {
+  "key": "icon_right",
+  "file": "icon_right.png",
+  "type": "image"
+ },
+ {
+  "key": "icon_drop",
+  "file": "icon_drop.png",
+  "type": "image"
+ },
+ {
+  "key": "icon_pause",
+  "file": "icon_pause.png",
+  "type": "image"
+ },
+ {
+  "key": "icon_sound",
+  "file": "icon_sound.png",
+  "type": "sheet",
+  "fw": 14,
+  "fh": 12
+ },
+ {
+  "key": "cat_mochi",
+  "file": "cat_mochi.png",
+  "type": "sheet",
+  "fw": 30,
+  "fh": 24
+ },
+ {
+  "key": "cat_douhua",
+  "file": "cat_douhua.png",
+  "type": "sheet",
+  "fw": 28,
+  "fh": 24
+ },
+ {
+  "key": "kart_side",
+  "file": "kart_side.png",
+  "type": "sheet",
+  "fw": 50,
+  "fh": 32
+ },
+ {
+  "key": "house_side",
+  "file": "house_side.png",
+  "type": "image"
+ },
+ {
+  "key": "big_tree",
+  "file": "big_tree.png",
+  "type": "image"
+ },
+ {
+  "key": "rock",
+  "file": "rock.png",
+  "type": "image"
+ },
+ {
+  "key": "plank",
+  "file": "plank.png",
+  "type": "image"
+ },
+ {
+  "key": "mat",
+  "file": "mat.png",
+  "type": "image"
+ },
+ {
+  "key": "mat_rolled",
+  "file": "mat_rolled.png",
+  "type": "image"
+ },
+ {
+  "key": "ground",
+  "file": "ground.png",
+  "type": "sheet",
+  "fw": 16,
+  "fh": 16
+ },
+ {
+  "key": "sky",
+  "file": "sky.png",
+  "type": "image"
+ },
+ {
+  "key": "hills",
+  "file": "hills.png",
+  "type": "image"
+ },
+ {
+  "key": "cloud",
+  "file": "cloud.png",
+  "type": "image"
+ }
+]

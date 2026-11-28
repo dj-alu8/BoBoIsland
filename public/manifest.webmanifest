@@ -1,0 +1,16 @@
+{
+  "name": "泡泡島兜風日",
+  "short_name": "泡泡島",
+  "description": "和麻糬、豆花一起開卡丁車去草莓野餐",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#fde9f0",
+  "theme_color": "#fde0e8",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
