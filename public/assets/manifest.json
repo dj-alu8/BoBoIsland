@@ -7,6 +7,23 @@
   "fh": 16
  },
  {
+  "key": "tank_top",
+  "file": "tank_top.png",
+  "type": "image"
+ },
+ {
+  "key": "scooter_top",
+  "file": "scooter_top.png",
+  "type": "sheet",
+  "fw": 10,
+  "fh": 18
+ },
+ {
+  "key": "fruit_stand_top",
+  "file": "fruit_stand_top.png",
+  "type": "image"
+ },
+ {
   "key": "car",
   "file": "car.png",
   "type": "sheet",

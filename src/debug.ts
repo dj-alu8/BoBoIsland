@@ -36,6 +36,11 @@ export const report = {
   maxBoxesByOneBalloon: 0,
   usedDrift: false,
   roadSignSeen: false,
+  driveLayout: '' as string,
+  driveTime: 0,
+  driveFinished: false,
+  forestTrip: { fromRoadside: 0, fromCrates: 0, cookies: 0 },
+  forestEndShown: false,
   trip: { fromRoadside: 0, fromCrates: 0, cookies: 0 },
   car: { x: 0, y: 0, heading: 0, speed: 0, drifting: false },
   // picnic

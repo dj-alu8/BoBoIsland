@@ -13,6 +13,14 @@ export const CONFIG = {
   strawberriesPerBox: 1,
   /** 路邊散落的草莓數（0～8），要稍微繞路才拿得到 */
   roadsideStrawberries: 5,
+  /** 城市路線（放學後，南商見）路邊的草莓數（0～3） */
+  cityRoadsideStrawberries: 2,
+  /** 森林自由兜風（紀念照頁的「再去兜風」） */
+  forest: {
+    startLabel: '林間小屋',
+    endLabel: '郊遊草地',
+    startLine: '出發囉～去森林兜風！',
+  },
   /** 自備餅乾數 */
   cookies: 3,
   /** 相簿上限 */

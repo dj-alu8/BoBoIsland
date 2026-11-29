@@ -114,8 +114,55 @@ const tilePainters: ((c: Canvas) => void)[] = [
   },
   // 11 grass deep
   (c) => tileBase(c, '#a2d495', [P.grass, P.grassAlt], 6, 8),
+  // ---- city (序章 drive)
+  // 12 asphalt
+  (c) => tileBase(c, '#8d8597', ['#968ea0', '#857d8f'], 12, 10),
+  // 13 asphalt with a manhole / patch
+  (c) => { tileBase(c, '#8d8597', ['#968ea0'], 13, 6); c.circle(8, 8, 3.5, '#6f6879'); c.ring(8, 8, 3.5, '#a39cad'); },
+  // 14 red-brick sidewalk
+  (c) => {
+    c.rect(0, 0, 16, 16, '#dba48c');
+    for (let y = 0; y < 16; y += 4) { c.rect(0, y, 16, 1, '#c98e78'); for (let x = (y / 4) % 2 ? 0 : 4; x < 16; x += 8) c.rect(x, y, 1, 4, '#c98e78'); }
+  },
+  // 15 roof (warm)
+  (c) => { c.rect(0, 0, 16, 16, '#e3b9a0'); c.rect(0, 0, 16, 1, '#d2a48a'); c.rect(0, 8, 16, 1, '#d2a48a'); c.px(4, 4, '#efcdb8'); },
+  // 16 roof (cool)
+  (c) => { c.rect(0, 0, 16, 16, '#c9c1cf'); c.rect(0, 0, 1, 16, '#b7aec0'); c.rect(8, 0, 1, 16, '#b7aec0'); c.px(12, 5, '#dcd6e1'); },
+  // 17 arcade (騎樓) edge: striped awnings over shopfronts, pillars
+  (c) => {
+    c.rect(0, 0, 16, 16, '#f3dcc2');
+    for (let x = 0; x < 16; x += 4) c.rect(x, 0, 4, 6, (x / 4) % 2 ? '#fff4e8' : '#e9767e');
+    c.rect(0, 6, 16, 1, '#c25c66');
+    c.rect(2, 8, 12, 6, '#ffe2a6'); c.rect(2, 8, 12, 1, '#e9c27a');
+    c.rect(0, 7, 2, 9, '#b9a8a0'); c.rect(14, 7, 2, 9, '#b9a8a0');
+  },
+  // 18 campus wall (brick + railing)
+  (c) => {
+    c.rect(0, 0, 16, 16, '#cdb59a');
+    for (let y = 3; y < 16; y += 4) c.rect(0, y, 16, 1, '#b99f84');
+    c.rect(0, 0, 16, 2, '#a88468'); for (let x = 1; x < 16; x += 4) c.px(x, 2, '#6b6577');
+  },
+  // 19 campus ground (field with a track line)
+  (c) => { tileBase(c, '#a7cf95', ['#9bc58a', '#b4d9a2'], 19, 8); c.rect(0, 12, 16, 1, '#f3efe6'); },
 ];
 save('tiles', sheet(16, 16, tilePainters), [16, 16]);
+
+save('tank_top', sheet(12, 12, [(c) => { c.circle(6, 6, 4.5, '#9fb6c9'); c.circle(6, 6, 2.5, '#c3d4e1'); c.px(5, 4, '#ffffff'); }], P.ink));
+save('scooter_top', sheet(10, 18, [
+  (c) => { c.roundRect(2, 1, 6, 16, 3, '#e98aa0'); c.rect(1, 3, 8, 2, '#5a4650'); c.roundRect(3, 9, 4, 6, 2, '#5a4650'); },
+  (c) => { c.roundRect(2, 1, 6, 16, 3, '#8fd0f5'); c.rect(1, 3, 8, 2, '#5a4650'); c.roundRect(3, 9, 4, 6, 2, '#5a4650'); },
+], P.ink), [10, 18]);
+save('fruit_stand_top', sheet(72, 40, [(c) => {
+  // striped canopy at the back, crates of fruit in front
+  for (let x = 2; x < 70; x += 8) c.rect(x, 2, 8, 14, (x / 8) % 2 ? '#fff4e8' : '#6dbb6a');
+  c.rect(2, 16, 68, 2, '#4f9a51');
+  const fruit: [string, string][] = [['#ef6b7b', '#c94b5e'], ['#f4a64a', '#d9862a'], ['#f2d55a', '#d6b53a'], ['#9fd36a', '#79b04a'], ['#ef6b7b', '#c94b5e']];
+  fruit.forEach(([a, b], i) => {
+    const x = 4 + i * 13;
+    c.rect(x, 20, 12, 16, '#d7a46e'); c.rect(x, 20, 12, 1, '#b07d4f');
+    for (let k = 0; k < 6; k++) c.circle(x + 3 + (k % 3) * 3, 25 + Math.floor(k / 3) * 5, 1.6, k % 2 ? a : b);
+  });
+}], P.ink));
 
 // ---------------------------------------------------------------- top-down sprites
 save('car', sheet(24, 30, [(c) => {

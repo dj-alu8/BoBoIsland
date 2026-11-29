@@ -84,6 +84,8 @@ export class PhotoScene extends Phaser.Scene {
     if (CONFIG.dedication) text(this, x, 104, CONFIG.dedication, 12, '#c0607a').setOrigin(0.5).setWordWrapWidth(150, true).setStroke('#fff8ee', 3);
     button(this, x, 150, saved ? '看相簿' : '去相簿整理', () => goto(this, 'Album'), { width: 110 });
     button(this, x, 184, '回到標題', () => goto(this, 'Title'), { width: 110 });
+    // secondary: take the cats for a free spin through the long forest loop
+    button(this, x, 222, '再去兜風', () => goto(this, 'Drive', { layout: 'forest' }), { width: 90, fill: 0xe6f2dc });
     this.input.keyboard?.once('keydown-ENTER', () => goto(this, 'Title'));
   }
 

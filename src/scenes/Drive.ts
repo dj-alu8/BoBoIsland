@@ -6,9 +6,8 @@ import { DEBUG, applySpeed, report, virtualInput } from '../debug';
 import { Trip, type BerrySource } from '../story/trip';
 import { Storage } from '../storage';
 import { SpeechBubble, button, goto, iconButton, muteButton, panel, text } from '../ui';
-import {
-  BOX_TILES, Ground, MAP_H, MAP_W, PLAZA, TILE, buildWorld, nearestSample, type Sample, type WorldData,
-} from '../drive/world';
+import { Ground, TILE, buildWorld, nearestSample, type Sample, type WorldData } from '../drive/world';
+import { LAYOUTS, type Beat, type DriveLayout, type LayoutId } from '../drive/layouts';
 
 interface Box { tx: number; ty: number; sprite: Phaser.GameObjects.Sprite; open: boolean }
 interface Balloon { tx: number; ty: number; sprite: Phaser.GameObjects.Sprite; fuse: number; id: number }
@@ -17,7 +16,7 @@ interface Berry { sprite: Phaser.GameObjects.Image; taken: boolean }
 const BALLOON_FUSE = 1.5;
 const SPLASH_REACH = 3;
 const CAR_R = 8;
-const BOX_R = 7;
+const BOX_R = 6;
 
 export class DriveScene extends Phaser.Scene {
   private world!: WorldData;
@@ -37,7 +36,11 @@ export class DriveScene extends Phaser.Scene {
   private balloonSeq = 0;
   private berries: Berry[] = [];
   private trip = new Trip(CONFIG.cookies);
-  private roadSign = { x: 0, y: 0 };
+  private layout: DriveLayout = LAYOUTS.city;
+  private roadSign: { x: number; y: number } | null = null;
+  private beatWindows: { beat: Beat; from: number; to: number }[] = [];
+  /** seconds of driving (game time, unaffected by the test speed-up) */
+  private driveTime = 0;
   private hudCount!: Phaser.GameObjects.Text;
   private basket!: Phaser.GameObjects.Image;
   private bubble!: SpeechBubble;
@@ -46,31 +49,43 @@ export class DriveScene extends Phaser.Scene {
   private pauseLayer?: Phaser.GameObjects.GameObject[];
   private finished = false;
   private milestones = new Set<string>();
-  private cp: number[] = [];
   private tutorial = true;
   // autopilot (tests only)
-  private ap = { state: 'route', dropped: false, wait: 0 };
+  private ap = { state: 'route', wp: 0, dropped: false, wait: 0 };
 
   constructor() {
     super('Drive');
   }
 
+  init(data: { layout?: LayoutId }) {
+    this.layout = LAYOUTS[data?.layout ?? 'city'];
+  }
+
   create() {
     report.scene = 'Drive';
+    report.driveLayout = this.layout.id;
+    report.driveTime = 0;
+    report.driveFinished = false;
+    report.forestEndShown = false;
     applySpeed(this);
     Object.assign(this, {
-      heading: 0, moveAngle: 0, speed: 0, routeIdx: 0, driftTime: 0, drifting: false, boostT: 0,
+      heading: 0, moveAngle: 0, speed: 0, routeIdx: 0, driftTime: 0, drifting: false, boostT: 0, driveTime: 0,
       boxes: [], balloons: [], berries: [], trip: new Trip(CONFIG.cookies), paused: false, finished: false,
-      milestones: new Set<string>(), ap: { state: 'route', dropped: false, wait: 0 },
+      milestones: new Set<string>(), ap: { state: 'route', wp: 0, dropped: false, wait: 0 },
     });
     this.tutorial = !Storage.tutorialDone();
-    report.trip = this.trip.toJSON();
+    // the forest is a free drive: its strawberries are counted on their own and never reach the date
+    if (this.layout.id === 'city') report.trip = this.trip.toJSON();
+    else report.forestTrip = this.trip.toJSON();
 
-    this.world = buildWorld();
+    const L = this.layout;
+    this.world = buildWorld(L);
     this.route = this.world.route;
-    this.cp = [[60, 79], [46, 47], [31, 47], [20, 20], [40, 15], [134, 13]].map(
-      ([x, y]) => nearestSample(this.route, (x + 0.5) * TILE, (y + 0.5) * TILE).index,
-    );
+    const idx = ([x, y]: [number, number]) => nearestSample(this.route, (x + 0.5) * TILE, (y + 0.5) * TILE).index;
+    this.beatWindows = L.beats.map((b) => {
+      const i = idx(b.at);
+      return { beat: b, from: i + b.from, to: b.until ? idx(b.until) : i + (b.to ?? 0) };
+    });
 
     const map = this.make.tilemap({ data: this.world.tiles, tileWidth: TILE, tileHeight: TILE });
     const ts = map.addTilesetImage('tiles', 'tiles', TILE, TILE, 0, 0)!;
@@ -78,23 +93,37 @@ export class DriveScene extends Phaser.Scene {
 
     for (const d of this.world.decor) this.add.image(d.x, d.y, d.key, d.frame).setOrigin(0.5, 1).setDepth(d.y);
 
-    // 南一中 at the start, the 南商 arch at the end, and the hand-painted sign at the last bend
-    const S = CONFIG.story;
-    this.add.image(8 * TILE, 84 * TILE, 'school_top').setOrigin(0.5, 1).setDepth(84 * TILE);
-    this.add.ellipse(8 * TILE, 84 * TILE - 8, 70, 22, 0xffc98a, 0.22).setDepth(84 * TILE).setBlendMode(Phaser.BlendModes.ADD);
-    this.add.image(8 * TILE - 20, 84 * TILE - 30, 'emblem_tnfsh').setDepth(84 * TILE + 1).setScale(0.8);
-    text(this, 8 * TILE + 6, 84 * TILE - 30, S.schools.boy, 12).setOrigin(0.5).setDepth(84 * TILE + 1).setStroke('#fff4dc', 3);
+    // what stands at the start and at the end of this route
+    const [sx, sy] = L.start.tile;
+    this.add.image(sx * TILE, sy * TILE, L.start.sprite).setOrigin(0.5, 1).setDepth(sy * TILE);
+    this.add.ellipse(sx * TILE, sy * TILE - 8, 70, 22, 0xffc98a, 0.22).setDepth(sy * TILE).setBlendMode(Phaser.BlendModes.ADD);
+    if (L.start.emblem) this.add.image(sx * TILE - 20, sy * TILE - 30, L.start.emblem).setDepth(sy * TILE + 1).setScale(0.8);
+    text(this, sx * TILE + (L.start.emblem ? 6 : 0), sy * TILE - 30, L.start.label, 12).setOrigin(0.5).setDepth(sy * TILE + 1).setStroke('#fff4dc', 3);
     const end = this.route[this.route.length - 1];
     this.add.image(end.x, end.y + 6, 'arch_top').setOrigin(0.5, 1).setDepth(10000);
-    this.add.image(end.x - 16, end.y - 11, 'emblem_tncvs').setDepth(10001).setScale(0.55);
-    text(this, end.x + 5, end.y - 11, S.schools.girl, 12).setOrigin(0.5).setDepth(10001);
-    this.roadSign = { x: 123.5 * TILE, y: 32 * TILE };
-    this.add.image(this.roadSign.x, this.roadSign.y, 'sign_big').setOrigin(0.5, 1).setDepth(9990);
-    text(this, this.roadSign.x, this.roadSign.y - 22, S.roadSign, 12, '#5a4650').setOrigin(0.5).setDepth(9991);
-    this.add.image(41.5 * TILE, 45.6 * TILE, 'sign').setOrigin(0.5, 1).setDepth(45.6 * TILE);
-    text(this, 41.5 * TILE, 44.2 * TILE - 10, '空地', 12).setOrigin(0.5).setDepth(46 * TILE);
+    if (L.end.emblem) this.add.image(end.x - 16, end.y - 11, L.end.emblem).setDepth(10001).setScale(0.55);
+    text(this, end.x + (L.end.emblem ? 5 : 0), end.y - 11, L.end.label, 12).setOrigin(0.5).setDepth(10001);
+    if (L.roadSign) {
+      this.roadSign = { x: (L.roadSign.tile[0] + 0.5) * TILE, y: (L.roadSign.tile[1] + 1) * TILE };
+      this.add.image(this.roadSign.x, this.roadSign.y, 'sign_big').setOrigin(0.5, 1).setDepth(9990);
+      text(this, this.roadSign.x, this.roadSign.y - 22, L.roadSign.text, 12, '#5a4650').setOrigin(0.5).setDepth(9991);
+    } else this.roadSign = null;
+    for (const sg of L.shopSigns ?? []) {
+      text(this, (sg.tile[0] + 0.5) * TILE, (sg.tile[1] + 0.5) * TILE, sg.text, 12, '#fff8ee')
+        .setOrigin(0.5).setDepth(5000).setBackgroundColor('#5a4650').setPadding(3, 1, 3, 1);
+    }
+    if (L.fruitStand) {
+      const [fx, fy] = L.fruitStand;
+      this.add.image((fx + 0.5) * TILE, (fy + 1.6) * TILE, 'fruit_stand_top').setOrigin(0.5, 1).setDepth((fy + 1.6) * TILE);
+      text(this, (fx + 0.5) * TILE, (fy + 1.6) * TILE - 44, '水果攤', 12, '#fff8ee').setOrigin(0.5).setDepth(5000)
+        .setBackgroundColor('#4f9a51').setPadding(3, 1, 3, 1);
+    } else {
+      const p = L.plaza;
+      this.add.image((p.x1 + 1.5) * TILE, (p.y1 + 0.6) * TILE, 'sign').setOrigin(0.5, 1).setDepth((p.y1 + 0.6) * TILE);
+      text(this, (p.x1 + 1.5) * TILE, (p.y1 - 0.8) * TILE - 10, '空地', 12).setOrigin(0.5).setDepth((p.y1 + 1) * TILE);
+    }
 
-    for (const [tx, ty] of BOX_TILES) {
+    for (const [tx, ty] of L.boxTiles) {
       const sprite = this.add.sprite((tx + 0.5) * TILE, (ty + 1) * TILE, 'box', 0).setOrigin(0.5, 1).setDepth((ty + 1) * TILE);
       this.boxes.push({ tx, ty, sprite, open: false });
     }
@@ -119,7 +148,7 @@ export class DriveScene extends Phaser.Scene {
     }).setDepth(9);
 
     const cam = this.cameras.main;
-    cam.setBounds(0, 0, MAP_W * TILE, MAP_H * TILE).startFollow(this.car, true, 0.12, 0.12).setRoundPixels(true);
+    cam.setBounds(0, 0, L.mapW * TILE, L.mapH * TILE).startFollow(this.car, true, 0.12, 0.12).setRoundPixels(true);
     cam.fadeIn(400, 253, 233, 240);
 
     this.controls = new Controls(this, 'drive');
@@ -129,9 +158,9 @@ export class DriveScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ESC', () => this.togglePause());
     this.input.keyboard?.on('keydown-P', () => this.togglePause());
 
-    // dusk: a warm wash over the whole drive (HUD stays above it)
-    this.add.rectangle(240, 135, 480, 270, 0xff9a50, 0.11).setScrollFactor(0).setDepth(9400);
-    this.time.delayedCall(700, () => this.say(CONFIG.cats.tabby, `出發囉～把野餐籃送去${CONFIG.story.schools.girl}！`));
+    // the date drive is at dusk: a warm wash over the whole map (HUD stays above it)
+    if (L.id === 'city') this.add.rectangle(240, 135, 480, 270, 0xff9a50, 0.11).setScrollFactor(0).setDepth(9400);
+    this.time.delayedCall(700, () => this.say(CONFIG.cats.tabby, L.startLine));
     if (this.tutorial) {
       this.time.delayedCall(4200, () =>
         this.say(CONFIG.cats.mischief, this.controls.touch ? '按 ◀ ▶ 轉方向，按住「停」可以停車～' : '用 ← → 轉方向，按住 ↓ 可以停車～', 4500),
@@ -182,8 +211,9 @@ export class DriveScene extends Phaser.Scene {
 
   private groundAt(x: number, y: number) {
     const tx = Math.floor(x / TILE), ty = Math.floor(y / TILE);
-    if (tx < 0 || ty < 0 || tx >= MAP_W || ty >= MAP_H) return Ground.Blocked;
-    return this.world.ground[ty * MAP_W + tx];
+    const L = this.layout;
+    if (tx < 0 || ty < 0 || tx >= L.mapW || ty >= L.mapH) return Ground.Blocked;
+    return this.world.ground[ty * L.mapW + tx];
   }
 
   private blockedAt(x: number, y: number) {
@@ -201,6 +231,7 @@ export class DriveScene extends Phaser.Scene {
     this.updateBalloons(dt);
     this.checkBerries();
     this.checkMilestones();
+    if (!this.finished) this.driveTime += dt;
     report.car = { x: this.car.x, y: this.car.y, heading: this.heading, speed: this.speed, drifting: this.drifting };
   }
 
@@ -389,7 +420,8 @@ export class DriveScene extends Phaser.Scene {
       onComplete: () => {
         s.destroy();
         this.trip.collect(source);
-        report.trip = this.trip.toJSON();
+        if (this.layout.id === 'city') report.trip = this.trip.toJSON();
+        else report.forestTrip = this.trip.toJSON();
         this.hudCount.setText(`× ${this.trip.strawberries}`);
         this.tweens.add({ targets: this.basket, scale: 1.3, yoyo: true, duration: 100 });
         sfx.pop();
@@ -419,37 +451,52 @@ export class DriveScene extends Phaser.Scene {
 
   private checkMilestones() {
     const i = this.routeIdx;
-    const [curve, plazaA, plazaB, flowers, bridge, end] = this.cp;
     const touch = this.controls.touch;
-    if (i > curve - 45 && i < curve) {
-      this.once('curve', () => this.say(CONFIG.cats.tabby, this.tutorial
-        ? (touch ? '前面是大彎道～轉彎時按住「甩」可以甩尾喔' : '前面是大彎道～轉彎時按住 Shift 可以甩尾喔')
-        : '大彎道來囉～', 4200));
-    }
-    if (i > plazaA + 4 && i < plazaB) {
-      this.once('plaza', () => {
-        this.say(CONFIG.cats.mischief, this.tutorial
-          ? (touch ? '右手邊有塊空地！開進去按水滴放水球看看？' : '右手邊有塊空地！開進去按空白鍵放水球看看？')
-          : '是那塊空地！', 4200);
-        if (this.tutorial) this.time.delayedCall(4600, () => this.say(CONFIG.cats.tabby, '水花是十字形的…箱子剛好排成一排呢', 3800));
+    const cat = (w: 'tabby' | 'mischief') => (w === 'tabby' ? CONFIG.cats.tabby : CONFIG.cats.mischief);
+    for (const { beat: b, from, to } of this.beatWindows) {
+      if (i <= from || i >= to) continue;
+      this.once(b.key, () => {
+        this.say(cat(b.who), this.tutorial && b.tutorial ? (touch ? b.tutorial.touch : b.tutorial.kb) : b.line, b.ms ?? 3200);
+        const f = b.followUp;
+        if (f && (!f.tutorialOnly || this.tutorial)) this.time.delayedCall(f.delay, () => this.say(cat(f.who), f.line, 3800));
       });
     }
-    if (i > flowers - 10 && i < flowers + 30) this.once('flowers', () => this.say(CONFIG.cats.mischief, '花好香～', 2200));
-    if (i > bridge - 20 && i < bridge + 20) this.once('bridge', () => this.say(CONFIG.cats.tabby, '橋下有小魚耶', 2200));
-    if (Math.hypot(this.car.x - this.roadSign.x, this.car.y - this.roadSign.y) < 80) report.roadSignSeen = true;
-    if (i >= end - 5) this.finish();
+    if (this.roadSign && Math.hypot(this.car.x - this.roadSign.x, this.car.y - this.roadSign.y) < 80) report.roadSignSeen = true;
+    if (i >= this.route.length - 6) this.finish();
   }
 
   private finish() {
     if (this.finished) return;
     this.finished = true;
+    report.driveFinished = true;
+    report.driveTime = this.driveTime;
     this.driftFx.emitting = false;
     sfx.engineOff();
     sfx.fanfare();
     Storage.setTutorialDone();
-    this.say(CONFIG.cats.tabby, `${CONFIG.story.schools.girl}到了～`, 2000);
     this.tweens.add({ targets: this.car, y: this.car.y - 10, duration: 600, ease: 'Sine.Out' });
-    this.time.delayedCall(1500, () => goto(this, 'Picnic', { trip: this.trip.toJSON() }));
+    if (this.layout.id === 'city') {
+      this.say(CONFIG.cats.tabby, `${CONFIG.story.schools.girl}到了～`, 2000);
+      this.time.delayedCall(1500, () => goto(this, 'Picnic', { trip: this.trip.toJSON() }));
+    } else {
+      this.say(CONFIG.cats.mischief, '兜風完畢～', 2000);
+      this.time.delayedCall(1200, () => this.forestEnd());
+    }
+  }
+
+  /** End of a free forest drive: what was picked up this time, and where to go next. */
+  private forestEnd() {
+    const dim = this.add.rectangle(240, 135, 480, 270, 0x5a4650, 0.35);
+    const p = panel(this, 240, 135, 220, 132);
+    const t = text(this, 240, 92, `${CONFIG.forest.endLabel}到了！`, 12).setOrigin(0.5);
+    const berry = this.add.image(214, 116, 'strawberry');
+    const n = text(this, 224, 109, `× ${this.trip.strawberries}　這趟撿到的`, 12);
+    const again = button(this, 240, 146, '再跑一次', () => this.scene.restart({ layout: 'forest' }), { width: 120 });
+    const home = button(this, 240, 180, '回首頁', () => goto(this, 'Title'), { width: 120 });
+    report.forestEndShown = true;
+    [dim, p, t, berry, n, again, home].forEach((o, i) =>
+      (o as unknown as Phaser.GameObjects.Components.ScrollFactor & Phaser.GameObjects.Components.Depth).setScrollFactor(0).setDepth(20000 + i));
+    this.input.keyboard?.once('keydown-ENTER', () => this.scene.restart({ layout: 'forest' }));
   }
 
   // ------------------------------------------------------------------ test autopilot
@@ -460,54 +507,46 @@ export class DriveScene extends Phaser.Scene {
     virtualInput.right = diff > 0.06;
   }
 
+  /**
+   * 'plain' follows the road. 'balloon' follows it too until the layout's trigger point, then drives the
+   * clearing's waypoints, drops one balloon when the car's rear is over the mark, waits for the crates, and rejoins.
+   */
   private autopilot() {
     virtualInput.balloon = false;
     virtualInput.stop = false;
     const ap = this.ap;
-    const at = (tx: number, ty: number) => [(tx + 0.5) * TILE, (ty + 0.5) * TILE] as const;
+    const plan = this.layout.balloonPlan;
+    const at = ([tx, ty]: [number, number]) => [(tx + 0.5) * TILE, (ty + 0.5) * TILE] as const;
     const dist = (p: readonly [number, number]) => Math.hypot(p[0] - this.car.x, p[1] - this.car.y);
     const followRoute = () => {
       const a = this.route[Math.min(this.route.length - 1, this.routeIdx + 16)];
       this.steerToward(a.x, a.y);
     };
-    if (DEBUG.autopilot === 'plain' || ap.state === 'done') return followRoute();
+    if (DEBUG.autopilot !== 'balloon' || ap.state === 'done') return followRoute();
 
-    // balloon plan: drive into the clearing from the south along the marked column,
-    // drop one balloon on the mark next to the crate row, then return to the road.
-    const W1 = at(34, 44), W2 = at(34, 35), W3 = at(38, 36), W4 = at(38, 47);
-    switch (ap.state) {
-      case 'route':
-        followRoute();
-        if (this.routeIdx >= this.cp[1] + 30 && this.car.x < W1[0] + 40) ap.state = 'w1';
-        break;
-      case 'w1':
-        this.steerToward(...W1);
-        if (dist(W1) < 10) ap.state = 'w2';
-        break;
-      case 'w2': {
-        this.steerToward(...W2);
-        const rx = this.car.x - Math.cos(this.heading) * 14, ry = this.car.y - Math.sin(this.heading) * 14;
-        if (!ap.dropped && Math.floor(rx / TILE) === 34 && Math.floor(ry / TILE) === 38) {
-          virtualInput.balloon = true;
-          ap.dropped = true;
-        }
-        if (dist(W2) < 12) ap.state = 'w3';
-        break;
-      }
-      case 'w3':
-        this.steerToward(...W3);
-        if (dist(W3) < 12) { ap.state = 'wait'; ap.wait = 0; }
-        break;
-      case 'wait':
-        virtualInput.stop = true;
-        virtualInput.left = virtualInput.right = false;
-        ap.wait += 1;
-        if (report.boxesOpened >= 3 || ap.wait > 400) ap.state = 'w4';
-        break;
-      case 'w4':
-        this.steerToward(...W4);
-        if (dist(W4) < 14 || this.car.y > (PLAZA.y1 + 1) * TILE) ap.state = 'done';
-        break;
+    if (ap.state === 'route') {
+      followRoute();
+      if (dist(at(plan.trigger)) < 26) ap.state = 'wps';
+      return;
+    }
+    if (ap.state === 'wait') {
+      virtualInput.stop = true;
+      virtualInput.left = virtualInput.right = false;
+      ap.wait += 1;
+      if (report.boxesOpened >= 3 || ap.wait > 400) ap.state = 'wps';
+      return;
+    }
+    const target = at(plan.waypoints[ap.wp]);
+    this.steerToward(...target);
+    const rx = this.car.x - Math.cos(this.heading) * 14, ry = this.car.y - Math.sin(this.heading) * 14;
+    if (!ap.dropped && Math.floor(rx / TILE) === plan.drop[0] && Math.floor(ry / TILE) === plan.drop[1]) {
+      virtualInput.balloon = true;
+      ap.dropped = true;
+    }
+    if (dist(target) < 12) {
+      ap.wp++;
+      if (ap.wp >= plan.waypoints.length) ap.state = 'done';
+      else if (ap.wp === plan.waitAt) { ap.state = 'wait'; ap.wait = 0; }
     }
   }
 }

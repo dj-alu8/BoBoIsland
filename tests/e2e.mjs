@@ -129,6 +129,7 @@ async function playTrip(page, plan, label) {
   await waitFor(page, () => window.__bubble.report.roadSignSeen, null, 240000);
   await page.screenshot({ path: `${OUT}/${label}-roadsign.png` });
   await waitScene(page, 'Picnic', 240000);
+  const drive = await report(page);
 
   // meeting at the school gate
   await waitFor(page, () => window.__bubble.report.meetBeat === 'wave', null, 60000);
@@ -162,7 +163,35 @@ async function playTrip(page, plan, label) {
   await waitFor(page, () => window.__bubble.report.scene === 'Photo' && window.__bubble.report.photoSaved, null, 30000);
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${OUT}/${label}-photo.png` });
-  return report(page);
+  return { ...(await report(page)), cityLayout: drive.driveLayout, cityDriveTime: drive.driveTime };
+}
+
+/** From the memory-photo page: 再去兜風 → the whole forest loop → 再跑一次 → the whole loop again → 回首頁. */
+async function forestRun(page, device) {
+  const photosBefore = await page.evaluate(() => JSON.parse(localStorage.getItem('bubble-isle.photos') || '[]').length);
+  const dateTrip = (await report(page)).trip;
+  // open the forest's own crates on this first loop, so there is something to count separately
+  await page.evaluate(() => { window.__bubble.DEBUG.autopilot = 'balloon'; });
+  await press(page, 372, 222); // 再去兜風
+  await waitFor(page, () => window.__bubble.report.scene === 'Drive' && window.__bubble.report.driveLayout === 'forest', null, 15000);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `${OUT}/${device}-forest-start.png` });
+  await waitFor(page, () => window.__bubble.report.forestEndShown, null, 300000);
+  const f1 = await report(page);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${OUT}/${device}-forest-end.png` });
+  check(`${device} forest: full loop driven to the end`, f1.driveFinished && f1.driveTime > 80, `${f1.driveTime.toFixed(1)}s of driving`);
+  check(`${device} forest: its strawberries are counted on their own, the date's basket is untouched`,
+    f1.forestTrip.fromCrates === 3 && JSON.stringify(f1.trip) === JSON.stringify(dateTrip), `forest=${JSON.stringify(f1.forestTrip)} date=${JSON.stringify(f1.trip)}`);
+  await page.evaluate(() => { window.__bubble.DEBUG.autopilot = 'plain'; });
+  await press(page, 240, 146); // 再跑一次
+  await waitFor(page, () => !window.__bubble.report.forestEndShown && window.__bubble.report.driveLayout === 'forest' && !window.__bubble.report.driveFinished, null, 15000);
+  check(`${device} forest: 再跑一次 starts the loop again, basket empty`, (await report(page)).forestTrip.fromCrates === 0);
+  await waitFor(page, () => window.__bubble.report.forestEndShown, null, 300000);
+  await press(page, 240, 180); // 回首頁
+  await waitScene(page, 'Title');
+  const photosAfter = await page.evaluate(() => JSON.parse(localStorage.getItem('bubble-isle.photos') || '[]').length);
+  check(`${device} forest: 回首頁 returns to the title, saved date photos kept`, photosAfter === photosBefore, `${photosBefore} → ${photosAfter}`);
 }
 
 async function suite(device, opts) {
@@ -179,13 +208,16 @@ async function suite(device, opts) {
   check(`${device} A: met at the gate`, a.meetingDone);
   check(`${device} A: 沐沐 swats a cookie`, a.swat === 'cookie', a.swat);
   check(`${device} A: sat twice (stood up and sat again)`, a.sitCount === 2, `sitCount=${a.sitCount}`);
+  check(`${device} A: city drive straight through takes 30–40 s`, a.cityLayout === 'city' && a.cityDriveTime >= 30 && a.cityDriveTime <= 40, `${a.cityDriveTime.toFixed(1)}s`);
   const pa = await inspectLatestPhoto(page);
   check(`${device} A: photo shows both of them, both bags, both cats, the 南商 plate, 0 strawberries`,
     pa.boyShirt > 20 && pa.girlSkirt > 10 && pa.boyBag > 10 && pa.girlBag > 10 && pa.momoGinger > 40 && pa.mumuGinger > 30 && pa.schoolPlate > 40 && pa.strawberries === 0,
     JSON.stringify(pa));
+  await forestRun(page, device);
 
   const b = await playTrip(page, 'B', `${device}-B`);
   check(`${device} B: intro watched`, b.intro === 'watched', b.intro);
+  check(`${device} B: city drive with the crate stop`, b.cityLayout === 'city', `${b.cityDriveTime.toFixed(1)}s`);
   check(`${device} B: one balloon opened all three crates`, b.balloonsDropped === 1 && b.maxBoxesByOneBalloon === 3,
     `balloons=${b.balloonsDropped} max=${b.maxBoxesByOneBalloon}`);
   check(`${device} B: crate strawberries carried into the picnic`, b.trip.fromCrates === 3 && b.picnicStrawberries === 3, `${JSON.stringify(b.trip)} picnic=${b.picnicStrawberries}`);
@@ -245,7 +277,8 @@ try {
     const h0 = (await report(kb)).car.heading;
     await kb.keyboard.down('ArrowLeft'); await kb.waitForTimeout(500); await kb.keyboard.up('ArrowLeft');
     const h1 = (await report(kb)).car.heading;
-    check('Keyboard ← steers left', h1 < h0 - 0.3, `${h0.toFixed(2)} → ${h1.toFixed(2)}`);
+    const turned = Math.atan2(Math.sin(h1 - h0), Math.cos(h1 - h0)); // wrapped: the city start faces west (±π)
+    check('Keyboard ← steers left', turned < -0.3, `${h0.toFixed(2)} → ${h1.toFixed(2)} (turned ${turned.toFixed(2)})`);
     await kb.keyboard.down('Shift'); await kb.keyboard.down('ArrowRight'); await kb.waitForTimeout(250);
     const drifting = (await report(kb)).car.drifting;
     await kb.keyboard.up('ArrowRight'); await kb.keyboard.up('Shift');
