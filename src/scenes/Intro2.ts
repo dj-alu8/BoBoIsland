@@ -5,7 +5,8 @@ import Phaser from 'phaser';
 import { CONFIG, FONT } from '../config';
 import { sfx } from '../audio';
 import { applySpeed, report } from '../debug';
-import { SpeechBubble, goto, text } from '../ui';
+import { play } from '../story/play';
+import { SpeechBubble, text } from '../ui';
 
 const GROUND = 232;
 
@@ -18,9 +19,8 @@ export class Intro2Scene extends Phaser.Scene {
 
   create() {
     report.scene = 'Intro2';
-    report.chapter = 2;
-    report.intro = '';
-    report.introBeat = '';
+    report.intro.how = '';
+    report.intro.beat = '';
     applySpeed(this);
     this.done = false;
     const C = CONFIG.chapter2;
@@ -58,23 +58,23 @@ export class Intro2Scene extends Phaser.Scene {
     at(800, () => this.tweens.add({ targets: [card, cardText], alpha: 0, duration: 300 }));
     // he walks out through the gate
     at(1100, () => {
-      report.introBeat = 'out';
+      report.intro.beat = 'out';
       let step = 0;
       const ev = this.time.addEvent({ delay: 140, repeat: 5, callback: () => boy.setFrame(++step % 2 ? 2 : 1) });
       boy.setFlipX(true);
       this.tweens.add({ targets: boy, x: 268, duration: 800, onComplete: () => { ev.remove(); boy.setFlipX(false).setFrame(0); } });
     });
-    at(2000, () => { report.introBeat = 'swing'; boy.setFrame(3); sfx.whoosh(); });
+    at(2000, () => { report.intro.beat = 'swing'; boy.setFrame(3); sfx.whoosh(); });
     at(2400, () => boy.setFrame(0));
     // the same habit: a short message to her
     at(2600, () => {
-      report.introBeat = 'message';
+      report.intro.beat = 'message';
       boy.setFrame(4);
       this.phoneMessage(boy.x + 6, boy.y - 50, C.introMessage, C.introSent);
     });
     // pockets the phone, walks to the kart and climbs in; 沐沐 cheers
     at(4100, () => {
-      report.introBeat = 'board';
+      report.intro.beat = 'board';
       boy.setFrame(1).setFlipX(true);
       let step = 0;
       const ev = this.time.addEvent({ delay: 140, repeat: 14, callback: () => boy.setFrame(++step % 2 ? 2 : 1) });
@@ -111,8 +111,8 @@ export class Intro2Scene extends Phaser.Scene {
   private finish(how: 'skipped' | 'watched') {
     if (this.done) return;
     this.done = true;
-    report.intro = how;
+    report.intro.how = how;
     sfx.unlock();
-    goto(this, 'Drive', { layout: 'taipei' });
+    play.done(this);
   }
 }

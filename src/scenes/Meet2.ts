@@ -7,8 +7,10 @@ import { CONFIG } from '../config';
 import { sfx } from '../audio';
 import { Controls } from '../controls';
 import { applySpeed, hooks, report, type LayoutItem } from '../debug';
+import type { SceneInputs } from '../story/flow';
+import { play } from '../story/play';
 import type { TripData } from '../story/trip';
-import { SpeechBubble, goto, text } from '../ui';
+import { SpeechBubble, text } from '../ui';
 
 const GROUND = 232;
 const KART_X = 92;
@@ -17,7 +19,7 @@ const F = { stand: 0, walkA: 1, walkB: 2, phone: 4, wave: 5, point: 11, front: 1
 
 export class Meet2Scene extends Phaser.Scene {
   private controls!: Controls;
-  private trip: Partial<TripData> = {};
+  private trip!: TripData;
   private ready = false;
   private done = false;
   private bubbles: SpeechBubble[] = [];
@@ -26,14 +28,13 @@ export class Meet2Scene extends Phaser.Scene {
     super('Meet2');
   }
 
-  init(data: { trip?: Partial<TripData> }) {
-    this.trip = data.trip ?? {};
+  init(data: SceneInputs['Meet2']) {
+    this.trip = data.trip;
   }
 
   create() {
     report.scene = 'Meet2';
-    report.chapter = 2;
-    report.meet2Beat = '';
+    report.meet2.beat = '';
     report.action = '';
     applySpeed(this);
     this.ready = false;
@@ -96,29 +97,29 @@ export class Meet2Scene extends Phaser.Scene {
 
     // he climbs out of the kart; 沐沐 hops down too
     at(400, () => {
-      report.meet2Beat = 'out';
+      report.meet2.beat = 'out';
       boy.setAlpha(1).setY(GROUND - 8);
       this.tweens.add({ targets: boy, x: KART_X + 30, y: GROUND, duration: 300, ease: 'Quad.Out' });
       sfx.pop();
     });
     // he looks up — she is at the spot, on her phone; she notices him first, pockets the phone and waves
-    at(1300, () => { report.meet2Beat = 'spot'; boy.setFlipX(false); });
-    at(2000, () => { report.meet2Beat = 'noticed'; girl.setFrame(F.stand); sfx.click(); });
-    at(2400, () => { report.meet2Beat = 'wave'; girl.setFrame(F.wave); });
+    at(1300, () => { report.meet2.beat = 'spot'; boy.setFlipX(false); });
+    at(2000, () => { report.meet2.beat = 'noticed'; girl.setFrame(F.stand); sfx.click(); });
+    at(2400, () => { report.meet2.beat = 'wave'; girl.setFrame(F.wave); });
     at(3300, () => { girl.setFrame(F.stand); walk(boy, SPOT_X - 30, 1900, () => {
-      report.meet2Beat = 'ask';
+      report.meet2.beat = 'ask';
       boyBubble.say(boy, CONFIG.story.boyName, C.meet.boyLine, 2400, -52);
     }); });
     // she points at the kart
     at(7800, () => {
-      report.meet2Beat = 'point';
+      report.meet2.beat = 'point';
       girl.setFrame(F.point).setFlipX(true);
       girlBubble.say(girl, CONFIG.story.girlName, C.meet.girlLine, 3200, -52);
     });
     // both turn round … and 摸摸 slowly peeks out of the back seat
-    at(11300, () => { report.meet2Beat = 'turn'; boy.setFlipX(true); girl.setFrame(F.stand).setFlipX(true); });
+    at(11300, () => { report.meet2.beat = 'turn'; boy.setFlipX(true); girl.setFrame(F.stand).setFlipX(true); });
     at(12100, () => {
-      report.meet2Beat = 'peek';
+      report.meet2.beat = 'peek';
       zz.setVisible(false);
       this.tweens.add({ targets: kart, y: GROUND + 1, duration: 500, yoyo: true, onComplete: () => kart.setFrame(3) });
       sfx.pop();
@@ -126,7 +127,7 @@ export class Meet2Scene extends Phaser.Scene {
     at(13300, () => { mumu.setFrame(7); catBubble.say(mumu, CONFIG.cats.mischief, '睡飽了喔～', 1600, -26); });
     // the player's turn: take the photo
     at(14500, () => {
-      report.meet2Beat = 'ready';
+      report.meet2.beat = 'ready';
       report.action = '拍照';
       boy.setFlipX(false).setFrame(F.front);
       girl.setFlipX(true).setFrame(F.front);
@@ -147,9 +148,9 @@ export class Meet2Scene extends Phaser.Scene {
   private takePhoto() {
     if (!this.ready || this.done) return;
     this.done = true;
-    report.meet2Beat = 'photo';
+    report.meet2.beat = 'photo';
     sfx.click();
     this.cameras.main.flash(220, 255, 255, 255);
-    this.time.delayedCall(300, () => goto(this, 'Photo', { chapter: 2, trip: this.trip }));
+    this.time.delayedCall(300, () => play.done(this, { trip: this.trip }));
   }
 }

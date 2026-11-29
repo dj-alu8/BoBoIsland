@@ -4,19 +4,10 @@ import { report } from '../debug';
 import { Storage, type Photo } from '../storage';
 import { button, goto, panel, text } from '../ui';
 import { preparePhoto, savePhoto, type PreparedPhoto } from '../savePhoto';
-import { PHOTO_H, PHOTO_W, formatDate } from './Photo';
+import { PHOTO_H, PHOTO_W, formatDate, loadTexture } from '../photo/polaroid';
 
 const PER_PAGE = 8;
 const THUMB = 0.42;
-
-function loadPhotoTexture(scene: Phaser.Scene, p: Photo): Promise<string> {
-  const key = `photo-${p.id}`;
-  if (scene.textures.exists(key)) return Promise.resolve(key);
-  return new Promise((resolve) => {
-    scene.textures.once(`addtexture-${key}`, () => resolve(key));
-    scene.textures.addBase64(key, p.dataURL);
-  });
-}
 
 export class AlbumScene extends Phaser.Scene {
   private page = 0;
@@ -48,8 +39,8 @@ export class AlbumScene extends Phaser.Scene {
     const layer = (this.layer = this.add.container(0, 0));
     const photos = this.photos();
     report.scene = 'Album';
-    report.albumCount = photos.length;
-    report.albumShown = 0;
+    report.album.count = photos.length;
+    report.album.shown = 0;
 
     const pending = this.registry.get('pendingPhoto') as Photo | undefined;
     if (pending && photos.length < CONFIG.maxPhotos) {
@@ -70,7 +61,7 @@ export class AlbumScene extends Phaser.Scene {
     if (this.page > 0) layer.add(button(this, 140, 252, '◀ 上一頁', () => { this.page--; this.render(); }, { width: 80 }));
     if (this.page < pages - 1) layer.add(button(this, 340, 252, '下一頁 ▶', () => { this.page++; this.render(); }, { width: 80 }));
 
-    const keys = await Promise.all(slice.map((p) => loadPhotoTexture(this, p)));
+    const keys = await Promise.all(slice.map((p) => loadTexture(this, p)));
     if (this.layer !== layer) return;
     slice.forEach((p, i) => {
       const x = 72 + (i % 4) * 112;
@@ -80,7 +71,7 @@ export class AlbumScene extends Phaser.Scene {
       layer.add(this.add.rectangle(x + 2, y + 2, PHOTO_W * THUMB, PHOTO_H * THUMB, 0x5a4650, 0.2));
       layer.add(img);
     });
-    report.albumShown = slice.length;
+    report.album.shown = slice.length;
   }
 
   private closeOverlay() {

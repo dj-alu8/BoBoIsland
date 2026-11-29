@@ -192,7 +192,7 @@ export function buildWorld(layout: DriveLayout = FOREST): WorldData {
   } else {
     const onCampus = (tx: number, ty: number) => (layout.campus ?? []).some((r) => inRect(r, tx, ty));
     // where a landmark's own sprite stands: no generic shophouse there
-    const inFoot = (tx: number, ty: number) => (layout.landmarks ?? []).find((l) => l.foot && inRect(l.foot, tx, ty))?.key;
+    const inFoot = (tx: number, ty: number) => (layout.landmarks ?? []).find((l) => l.foot && inRect(l.foot, tx, ty));
     for (let ty = 0; ty < MAP_H; ty++) {
       const row: number[] = [];
       for (let tx = 0; tx < MAP_W; tx++) {
@@ -203,9 +203,8 @@ export function buildWorld(layout: DriveLayout = FOREST): WorldData {
         else if (g === Ground.Grass) t = T.SIDEWALK;
         else if (onIsland(layout, tx, ty)) t = onIsland(layout, tx, ty, -0.9) ? T.PARK : T.PARK_EDGE;
         else if (inFoot(tx, ty)) {
-          const k = inFoot(tx, ty);
-          // the 南一中 brick forecourt; the paved fronts of the two Taipei campuses; plain lots under the rest
-          t = k === 'tnfsh_gate' ? T.BRICK : k === 'utaipei_gate' || k === 'ntut_gate' ? T.PLAZA : T.LOT;
+          const g = inFoot(tx, ty)!.ground;
+          t = g === 'brick' ? T.BRICK : g === 'paved' ? T.PLAZA : T.LOT;
         }
         else if (onCampus(tx, ty)) t = isEdge(tx, ty) ? T.CAMPUS_WALL : T.CAMPUS;
         else t = isEdge(tx, ty) ? T.ARCADE : ((tx >> 2) + (ty >> 2)) % 2 ? T.ROOF2 : T.ROOF;

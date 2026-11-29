@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { CONFIG } from '../../src/config';
-import { CITY, FOREST } from '../../src/drive/layouts';
+import { CITY, FOREST, TAIPEI } from '../../src/drive/layouts';
 import { Ground, TILE, buildWorld, nearestSample } from '../../src/drive/world';
 
 /** Fingerprint of everything that makes up a drive map: tiles, drivable ground, decorations, strawberries, route. */
@@ -31,6 +31,13 @@ describe('the forest drive is kept exactly as it was', () => {
   it('is marked with outing places, not the school names', () => {
     const names = [FOREST.start.label, FOREST.end.label];
     for (const school of Object.values(CONFIG.story.schools)) expect(names).not.toContain(school);
+  });
+});
+
+describe('the city maps are drawn from the layout data, unchanged', () => {
+  it('builds the same 南一中 → 南商 and 北市大 → 北科 maps', () => {
+    expect(fingerprint(buildWorld(CITY))).toBe('8dd5a3e03c2e6e08');
+    expect(fingerprint(buildWorld(TAIPEI))).toBe('c8ed0b3f961dda09');
   });
 });
 

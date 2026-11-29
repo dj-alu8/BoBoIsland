@@ -45,6 +45,9 @@ async function boot() {
 
 void boot();
 
+declare const __BUILD_ID__: string;
+
+// the worker's URL carries the build: a new build installs a new worker, which clears the old caches
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register(`sw.js?v=${__BUILD_ID__}`).catch(() => {}));
 }

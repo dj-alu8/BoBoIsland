@@ -1,7 +1,9 @@
 // Offline cache. Online, every request goes to the network first, so an update is never mixed with old files;
-// the copy kept here is only used when there is no connection. Asset URLs carry a version (?v= / ?b=), and
+// the copy kept here is only used when there is no connection. Asset URLs carry a version (?v=), and
 // lookups match the exact URL first.
-const VERSION = 'bubble-isle-v4';
+// The page registers sw.js?v=<build id>: every build is a new worker with its own cache, and activating it
+// drops the caches of older builds.
+const VERSION = `bubble-isle-${new URL(self.location.href).searchParams.get('v') ?? 'dev'}`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((c) => c.addAll(['./', 'index.html', 'manifest.webmanifest'])));

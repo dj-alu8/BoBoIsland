@@ -1,0 +1,177 @@
+// The polaroid: one white frame for every photo in the game, whatever is in the picture.
+// compose() draws a photo's content (a picnic, the 北科 gate, a roadside snapshot) into the frame with its caption;
+// loadTexture() brings a saved photo back as a texture. Scenes only place the result on screen.
+import Phaser from 'phaser';
+import { CONFIG, FONT } from '../config';
+import { MAT_HALF, seating, snackSpread, type Snack } from '../story/picnic';
+import type { Photo, Spot } from '../storage';
+
+/** the whole polaroid */
+export const PHOTO_W = 212;
+export const PHOTO_H = 178;
+/** the picture inside the white border */
+const PIC_W = 200;
+const PIC_H = 136;
+/** where feet stand in the picture */
+const SURFACE = 118;
+const CX = PIC_W / 2;
+
+/** What the picture shows. */
+export type PhotoContent =
+  /** 第一章 — the picnic: under the tree by the 南商 gate, or on the low rock by the sea */
+  | { kind: 'picnic'; spot: Spot; strawberries: number; cookies: number; swatted: Snack | null }
+  /** 第二章 — the two of them at the 北科 main gate */
+  | { kind: 'gate' }
+  /** a roadside snapshot: any texture, scaled to fill the picture */
+  | { kind: 'snapshot'; key: string };
+
+export function formatDate(ts: number) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/**
+ * The polaroid as a RenderTexture at (0, 0), origin centre: the picture, then `title・date` on the white border (and,
+ * for the chapter photos, a second line). The caller places it, snapshots it, and destroys it when done.
+ */
+export function compose(scene: Phaser.Scene, content: PhotoContent, title: string, createdAt: number) {
+  const pic = scene.add.renderTexture(0, 0, PIC_W, PIC_H).setOrigin(0).setVisible(false);
+  const temp = PAINT[content.kind](scene, pic, content as never);
+
+  const rt = scene.add.renderTexture(0, 0, PHOTO_W, PHOTO_H);
+  rt.fill(0xfffdf8);
+  rt.fill(0xe9e0d6, 1, 5, 5, PIC_W + 2, PIC_H + 2);
+  rt.draw(pic, 6, 6);
+  // Text sits on whole pixels: a half-pixel offset makes 1px-wide glyphs such as「1」vanish.
+  const label = (x: number, y: number, s: string, color = '#5a4650') => {
+    const t = textAt(scene, x, y, s, color);
+    rt.draw(t);
+    temp.push(t);
+  };
+  const caption = `${title}・${formatDate(createdAt)}`;
+  if (content.kind === 'snapshot') label(PHOTO_W / 2, 158, caption);
+  else label(PHOTO_W / 2, 150, caption);
+  if (content.kind === 'picnic') {
+    // what this trip brought along
+    const small = (x: number, y: number, s: string, color: string) => {
+      const t = scene.make.text({ x, y, text: s, style: { fontFamily: FONT, fontSize: '12px', color }, add: false });
+      rt.draw(t);
+      temp.push(t);
+    };
+    rt.draw(image(scene, 78, 172, 'strawberry'));
+    small(86, 160, `× ${content.strawberries}`, '#c94b5e');
+    rt.draw(image(scene, 122, 171, 'cookie'));
+    small(130, 160, `× ${content.cookies}`, '#a8754f');
+  }
+  if (content.kind === 'gate') label(PHOTO_W / 2, 166, `${CONFIG.cats.tabby} ♥ ${CONFIG.cats.mischief}`, '#c0607a');
+
+  pic.destroy();
+  temp.forEach((o) => o.destroy());
+  return rt;
+}
+
+const pending = new Map<string, Promise<string>>();
+
+/** A saved photo as a texture (decoded once, then shared by every scene); resolves to its texture key. */
+export function loadTexture(scene: Phaser.Scene, photo: Photo): Promise<string> {
+  const key = `photo-${photo.id}`;
+  if (scene.textures.exists(key)) return Promise.resolve(key);
+  let p = pending.get(key);
+  if (!p) {
+    p = new Promise<string>((resolve) => {
+      scene.textures.once(`addtexture-${key}`, () => {
+        pending.delete(key);
+        resolve(key);
+      });
+      scene.textures.addBase64(key, photo.dataURL);
+    });
+    pending.set(key, p);
+  }
+  return p;
+}
+
+// ------------------------------------------------------------------ painters, one per kind of photo
+
+type Painter<C> = (scene: Phaser.Scene, pic: Phaser.GameObjects.RenderTexture, content: C) => { destroy(): void }[];
+
+const image = (scene: Phaser.Scene, x: number, y: number, key: string, frame = 0, ox = 0.5, oy = 1) =>
+  scene.make.image({ x, y, key, frame, add: false }).setOrigin(ox, oy);
+
+function textAt(scene: Phaser.Scene, x: number, y: number, s: string, color = '#5a4650') {
+  const t = scene.make.text({ x: 0, y: 0, text: s, style: { fontFamily: FONT, fontSize: '12px', color }, add: false });
+  return t.setPosition(Math.round(x - t.width / 2), Math.round(y - t.height / 2));
+}
+
+/**
+ * The two of them (faces to the camera), both bags, 摸摸 squeezed in between, 沐沐 with its paw out, and the snacks
+ * this trip actually brought. Under the tree the 南商 gate and name plate stand behind them; on the low rock it's the
+ * sunset sea.
+ */
+const picnic: Painter<Extract<PhotoContent, { kind: 'picnic' }>> = (scene, pic, c) => {
+  const img = (x: number, y: number, key: string, frame = 0, ox = 0.5, oy = 1) => image(scene, x, y, key, frame, ox, oy);
+  if (c.spot === 'tree') {
+    pic.draw(img(-150, -70, 'sky_dusk', 0, 0, 0));
+    pic.draw(img(CX, SURFACE - 16, 'school_bldg'));
+    pic.draw(img(CX, SURFACE + 2, 'gate'));
+    // the 南商 name plate on the gate beam, right behind them
+    pic.draw(img(CX, 46, 'plate', 0, 0.5, 0.5));
+    pic.draw(img(CX - 26, 46, 'emblem_tncvs', 0, 0.5, 0.5).setScale(0.8));
+    pic.draw(textAt(scene, CX + 8, 46, CONFIG.story.schools.girl));
+    for (let x = 0; x < PIC_W; x += 16) pic.draw(img(x, SURFACE - 4, 'ground', 0, 0, 0));
+    pic.draw(img(4, SURFACE + 2, 'big_tree'));
+  } else {
+    pic.draw(img(-230, -64, 'sky_dusk', 0, 0, 0));
+    pic.draw(img(CX, SURFACE + 46, 'rock'));
+  }
+  // warm evening light pooled on the mat
+  const glow = scene.make.graphics({}, false);
+  glow.fillStyle(0xffb070, 0.18).fillEllipse(CX, SURFACE - 6, MAT_HALF * 2 + 40, 40);
+  pic.draw(glow);
+  pic.draw(img(CX, SURFACE + 2, 'mat').setScale((MAT_HALF * 2) / 66, 1));
+
+  const s = seating(CX);
+  pic.draw(img(s.boyBag, SURFACE + 1, 'bag_boy'));
+  pic.draw(img(s.girlBag, SURFACE + 1, 'bag_girl'));
+  pic.draw(img(s.boy - 3, SURFACE, 'boy', 9));
+  pic.draw(img(s.girl + 3, SURFACE, 'girl', 9));
+  pic.draw(img(s.momo, SURFACE, 'cat_momo', 3));
+  pic.draw(img(s.mumu, SURFACE, 'cat_mumu', 9).setFlipX(true));
+
+  const items = snackSpread(c.strawberries, c.cookies);
+  const swatIndex = c.swatted ? items.map((i) => i.key).lastIndexOf(c.swatted) : -1;
+  items.forEach((it, i) => pic.draw(img(CX + it.dx + (i === swatIndex ? 7 : 0), SURFACE + 3 + it.dy, it.key)));
+  pic.draw(img(CX, 14, 'heart'));
+  return [glow];
+};
+
+/**
+ * The 北科 main gate: the name tower and the tower block behind, the two of them standing side by side facing the
+ * camera, the kart parked beside them with 摸摸 just peeking out, 沐沐 sitting in front.
+ */
+const gate: Painter<Extract<PhotoContent, { kind: 'gate' }>> = (scene, pic) => {
+  const img = (x: number, y: number, key: string, frame = 0, ox = 0.5, oy = 1) => image(scene, x, y, key, frame, ox, oy);
+  pic.draw(img(-120, -40, 'sky', 0, 0, 0));
+  pic.draw(img(-150, SURFACE + 2, 'skyline', 0, 0, 1));
+  pic.draw(img(170, SURFACE - 2, 'ntut_bldg').setScale(0.75));
+  pic.draw(img(62, SURFACE + 2, 'ntut_gate').setScale(0.75));
+  for (let x = 0; x < PIC_W; x += 16) { pic.draw(img(x, SURFACE - 4, 'ground', 0, 0, 0)); pic.draw(img(x, SURFACE + 12, 'ground', 1, 0, 0)); }
+  pic.draw(img(28, SURFACE + 2, 'kart_side', 3));
+  const glow = scene.make.graphics({}, false);
+  glow.fillStyle(0xfff2c4, 0.22).fillEllipse(CX + 10, SURFACE - 8, 120, 36);
+  pic.draw(glow);
+  pic.draw(img(CX - 2, SURFACE, 'boy', 12));
+  pic.draw(img(CX + 22, SURFACE, 'girl', 12).setFlipX(true));
+  pic.draw(img(CX + 48, SURFACE, 'cat_mumu', 4).setFlipX(true));
+  pic.draw(img(CX + 10, 14, 'heart'));
+  return [glow];
+};
+
+/** Whatever was on screen, scaled to fill the picture. */
+const snapshot: Painter<Extract<PhotoContent, { kind: 'snapshot' }>> = (scene, pic, { key }) => {
+  const src = scene.textures.get(key).getSourceImage() as HTMLImageElement;
+  const s = Math.max(PIC_W / src.width, PIC_H / src.height);
+  pic.draw(scene.make.image({ x: PIC_W / 2, y: PIC_H / 2, key, add: false }).setScale(s));
+  return [];
+};
+
+const PAINT: { [K in PhotoContent['kind']]: Painter<Extract<PhotoContent, { kind: K }>> } = { picnic, gate, snapshot };

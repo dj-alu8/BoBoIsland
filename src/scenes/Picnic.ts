@@ -9,6 +9,7 @@ import { DEBUG, applySpeed, hooks, report, virtualInput, type LayoutItem } from 
 import type { Spot } from '../storage';
 import { MAT_HALF, seating, snackSpread, swatTarget, type Snack } from '../story/picnic';
 import { GROUND_Y, STAGE, framing } from '../story/stage';
+import { play } from '../story/play';
 import { Trip, type TripData } from '../story/trip';
 import { SpeechBubble, ambientBubbles, button, goto, iconButton, muteButton, panel, text } from '../ui';
 
@@ -90,9 +91,9 @@ export class PicnicScene extends Phaser.Scene {
 
   create() {
     report.scene = 'Picnic';
-    report.picnicPhase = 'explore';
+    report.picnic.phase = 'explore';
     report.trip = this.trip.toJSON();
-    report.picnicStrawberries = this.trip.strawberries;
+    report.picnic.strawberries = this.trip.strawberries;
     applySpeed(this);
     this.buildStage();
 
@@ -267,8 +268,8 @@ export class PicnicScene extends Phaser.Scene {
     this.walkClock += dt;
     if (DEBUG.autopilot) this.autopilot();
     this.controls.update();
-    report.picnicPhase = this.phase;
-    report.onRock = this.mumu.onRock;
+    report.picnic.phase = this.phase;
+    report.picnic.onRock = this.mumu.onRock;
 
     if (this.phase === 'explore') {
       this.moveMumu(dt);
@@ -308,7 +309,7 @@ export class PicnicScene extends Phaser.Scene {
       c.vy = JUMP_V;
       c.climbDir = !c.onRock && wallGap < 28 ? (c.x < ROCK.x ? 1 : -1) : 0;
       c.onGround = false;
-      report.usedJump = true;
+      report.picnic.usedJump = true;
       sfx.bubble();
       this.squash(c.sprite, 0.85, 1.15);
     }
@@ -395,20 +396,20 @@ export class PicnicScene extends Phaser.Scene {
     if (!this.girlOut) this.girlWalksOut();
     const M = CONFIG.story.meet;
     const { mumu, boy, girl } = this;
-    report.meetBeat = 'start';
+    report.picnic.meetBeat = 'start';
 
     // 沐沐 trots ahead to watch; the camera settles on the two of them
     this.walkTo(mumu.sprite, [{ x: STAGE.mumuWatch, y: GROUND_Y }], WALK, () => { mumu.sprite.setFlipX(false).setFrame(MUMU.sit); });
     this.pan(STAGE.girlStop - 20, STAGE.boyWait + 20, 800);
 
     // he raises a hand … she sees him and waves back
-    this.at(1100, () => { report.meetBeat = 'boyWave'; boy.setFlipX(true).setFrame(F.wave); sfx.click(); });
+    this.at(1100, () => { report.picnic.meetBeat = 'boyWave'; boy.setFlipX(true).setFrame(F.wave); sfx.click(); });
     this.at(1800, () => {
       girl.setFlipX(false);
       const bang = text(this, girl.x + 2, girl.y - 56, '！', 12, '#c94b5e').setOrigin(0.5).setDepth(5000);
       this.tweens.add({ targets: bang, y: bang.y - 4, duration: 150, yoyo: true, onComplete: () => this.time.delayedCall(350, () => bang.destroy()) });
     });
-    this.at(2200, () => { report.meetBeat = 'wave'; girl.setFrame(F.wave); });
+    this.at(2200, () => { report.picnic.meetBeat = 'wave'; girl.setFrame(F.wave); });
     // they lower their hands and start to walk off together …
     this.at(3300, () => {
       boy.setFrame(F.stand);
@@ -418,13 +419,13 @@ export class PicnicScene extends Phaser.Scene {
     });
     // … and both look back: 摸摸 is only now climbing off the kart
     this.at(5200, () => {
-      report.meetBeat = 'lookBack';
+      report.picnic.meetBeat = 'lookBack';
       boy.setFlipX(true).setFrame(F.stand);
       girl.setFlipX(true).setFrame(F.stand);
       this.pan(STAGE.kartX - 100, STAGE.kartX + 100, 900);
     });
     this.at(6300, () => {
-      report.meetBeat = 'momoClimb';
+      report.picnic.meetBeat = 'momoClimb';
       this.zzz.setVisible(false);
       this.kart.setFrame(1);
       const m = this.momo;
@@ -433,7 +434,7 @@ export class PicnicScene extends Phaser.Scene {
       this.tweens.add({ targets: m, y: GROUND_Y, duration: 1500, ease: 'Quad.In' });
     });
     this.at(7900, () => {
-      report.meetBeat = 'momoDown';
+      report.picnic.meetBeat = 'momoDown';
       this.momo.setFrame(MOMO.idle);
       this.squash(this.momo, 1.15, 0.86);
       sfx.meow(0.8);
@@ -445,13 +446,13 @@ export class PicnicScene extends Phaser.Scene {
     });
     this.at(9600, () => this.say(mumu.sprite, CONFIG.cats.mischief, M.catLine, 1800));
     this.at(10400, () => {
-      report.meetBeat = 'line';
+      report.picnic.meetBeat = 'line';
       this.personSay(boy, CONFIG.story.boyName, M.boyLine, 2400);
     });
     this.at(12000, () => {
       this.meetingDone = true;
-      report.meetingDone = true;
-      report.meetBeat = 'done';
+      report.picnic.meetingDone = true;
+      report.picnic.meetBeat = 'done';
       this.phase = 'explore';
       mumu.x = mumu.sprite.x;
       mumu.y = GROUND_Y;
@@ -523,7 +524,7 @@ export class PicnicScene extends Phaser.Scene {
   private sit(spot: Spot) {
     if (this.mat && this.mat.spot !== spot) this.moveMat(spot);
     const mat = this.mat!;
-    report.spot = spot;
+    report.picnic.spot = spot;
     this.phase = 'sitting';
     this.setAction(null, null, '');
     this.controls.setVisible('jump', false);
@@ -542,19 +543,19 @@ export class PicnicScene extends Phaser.Scene {
   private fullSit(mat: Mat, s: ReturnType<typeof seating>) {
     const { boy, girl, momo } = this;
     const y = mat.y;
-    report.sitBeat = 'start';
+    report.picnic.sitBeat = 'start';
     this.walkTo(boy, this.routeTo(boy, s.boy, mat.spot), PEOPLE_WALK, () => {
       boy.setFlipX(false).setFrame(F.sit);
       // his bag is right where she'll sit; he slides it to his far side
       mat.boyBag = this.add.image(s.boy + 14, y + 1, 'bag_boy').setOrigin(0.5, 1).setDepth(9);
       this.at(350, () => {
-        report.sitBeat = 'bag';
+        report.picnic.sitBeat = 'bag';
         boy.setFrame(F.sitPush);
         this.tweens.add({ targets: mat.boyBag, x: s.boyBag, duration: 600, ease: 'Sine.InOut', onComplete: () => boy.setFrame(F.sit) });
         sfx.whoosh();
       });
       this.at(1300, () => {
-        report.sitBeat = 'girl';
+        report.picnic.sitBeat = 'girl';
         this.walkTo(girl, this.routeTo(girl, s.girl, mat.spot), PEOPLE_WALK, () => {
           girl.setFlipX(false).setFrame(F.sit);
           mat.girlBag = this.add.image(s.girlBag, y + 1, 'bag_girl').setOrigin(0.5, 1).setDepth(9).setScale(0.3);
@@ -564,7 +565,7 @@ export class PicnicScene extends Phaser.Scene {
             this.momoActive = false;
             momo.setVisible(true);
             this.walkTo(momo, this.routeTo(momo, s.momo, mat.spot), 52, () => {
-              report.sitBeat = 'squeeze';
+              report.picnic.sitBeat = 'squeeze';
               momo.setFlipX(false).setFrame(MOMO.sit);
               this.tweens.add({ targets: boy, x: s.boy - 3, duration: 300 });
               this.tweens.add({ targets: girl, x: s.girl + 3, duration: 300 });
@@ -580,7 +581,7 @@ export class PicnicScene extends Phaser.Scene {
 
   private theLine(mat: Mat) {
     const { boy, girl } = this;
-    report.sitBeat = 'line';
+    report.picnic.sitBeat = 'line';
     boy.setFrame(F.sitLook);
     girl.setFrame(F.sitLook);
     this.personSay(boy, CONFIG.story.boyName, CONFIG.story.sit.boyLine, 3600);
@@ -595,8 +596,8 @@ export class PicnicScene extends Phaser.Scene {
       }
       sfx.tap();
       this.swatted = target;
-      report.swat = target;
-      report.sitBeat = 'swat';
+      report.picnic.swat = target;
+      report.picnic.sitBeat = 'swat';
       this.at(700, () => this.mumu.sprite.setFrame(MUMU.grin));
     });
     this.at(3900, () => {
@@ -633,8 +634,8 @@ export class PicnicScene extends Phaser.Scene {
     ];
     sfx.ambientStart();
     this.phase = 'sat';
-    report.sitCount++;
-    report.sitBeat = 'sat';
+    report.picnic.sitCount++;
+    report.picnic.sitBeat = 'sat';
     this.setAction('拍照', '起身', '按 E 拍照　Q 起身');
   }
 
@@ -666,7 +667,7 @@ export class PicnicScene extends Phaser.Scene {
     this.idleTimers.forEach((t) => t.remove());
     sfx.shutter();
     this.cameras.main.flash(250, 255, 255, 255);
-    this.time.delayedCall(400, () => goto(this, 'Photo', { trip: this.trip.toJSON(), spot: this.mat!.spot, swatted: this.swatted }));
+    this.time.delayedCall(400, () => play.done(this, { trip: this.trip.toJSON(), spot: this.mat!.spot, swatted: this.swatted }));
   }
 
   // ------------------------------------------------------------------ pause

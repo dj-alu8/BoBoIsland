@@ -5,9 +5,12 @@
 import Phaser from 'phaser';
 import { CONFIG, FONT } from '../config';
 import { sfx } from '../audio';
-import { applySpeed, report, resetReport } from '../debug';
-import { Storage, latestChapter1Photo } from '../storage';
-import { goto, text } from '../ui';
+import { applySpeed, report } from '../debug';
+import { Storage } from '../storage';
+import { chapterPhoto } from '../story/flow';
+import { play } from '../story/play';
+import { text } from '../ui';
+import { loadTexture } from '../photo/polaroid';
 
 const WIN_Y = 46; // top of the window holes in hsr_wall
 const FLOOR = 262;
@@ -20,10 +23,8 @@ export class TrainScene extends Phaser.Scene {
   }
 
   create() {
-    resetReport();
     report.scene = 'Train';
-    report.chapter = 2;
-    report.trainBeat = 'photo';
+    report.train.beat = 'photo';
     applySpeed(this);
     this.done = false;
     const C = CONFIG.chapter2;
@@ -54,7 +55,7 @@ export class TrainScene extends Phaser.Scene {
     const room = this.add.container(0, 0, [sky, view, wall, lower, floor, led, ledText, seat, boy, bag, momo, zz, mumu, ghost]);
 
     // the 南商 photo, full size at first — the latest one from the album (or a plain card if there is none)
-    const p1 = latestChapter1Photo(Storage.photos());
+    const p1 = chapterPhoto(Storage.photos(), 1);
     const holder = this.add.container(240, 128).setDepth(30);
     const white = this.add.rectangle(240, 135, 480, 270, 0xfff8ee).setDepth(29);
     const showPhoto = (key: string | null) => {
@@ -62,11 +63,8 @@ export class TrainScene extends Phaser.Scene {
       if (key) holder.add(this.add.image(0, 0, key));
       else holder.add([this.add.rectangle(0, 0, 212, 178, 0xfffdf8), text(this, 0, 52, CONFIG.story.photoTitle, 12).setOrigin(0.5)]);
     };
-    if (p1) {
-      const key = `train-${p1.id}`;
-      if (this.textures.exists(key)) showPhoto(key);
-      else { this.textures.once(`addtexture-${key}`, () => showPhoto(key)); this.textures.addBase64(key, p1.dataURL); }
-    } else showPhoto(null);
+    if (p1) loadTexture(this, p1).then(showPhoto);
+    else showPhoto(null);
 
     const skip = this.add.text(440, 18, '略過 ▶▶', {
       fontFamily: FONT, fontSize: '12px', color: '#5a4650', backgroundColor: '#fff8eecc', padding: { x: 6, y: 3 },
@@ -79,22 +77,22 @@ export class TrainScene extends Phaser.Scene {
     cam.fadeIn(300, 255, 248, 238);
     // the photo shrinks into his hands while the camera pulls back and the carriage appears
     at(900, () => {
-      report.trainBeat = 'pullback';
+      report.train.beat = 'pullback';
       this.tweens.add({ targets: holder, x: boy.x, y: boy.y - 12, scale: 0.05, duration: 2200, ease: 'Sine.InOut', onComplete: () => holder.setVisible(false) });
       this.tweens.add({ targets: white, alpha: 0, duration: 1500, delay: 400 });
       const z = 1.6;
       room.setScale(z).setPosition(240 - boy.x * z, 135 - (boy.y - 30) * z);
       this.tweens.add({ targets: room, scale: 1, x: 0, y: 0, duration: 2600, ease: 'Sine.InOut' });
     });
-    at(3600, () => { report.trainBeat = 'seat'; });
+    at(3600, () => { report.train.beat = 'seat'; });
     // 沐沐 leans closer to the glass; the reflection leans too
     at(4600, () => {
-      report.trainBeat = 'window';
+      report.train.beat = 'window';
       this.tweens.add({ targets: [mumu, ghost], x: '-=4', duration: 500, yoyo: true, hold: 600 });
     });
     // the arrival chime and the board
     at(6400, () => {
-      report.trainBeat = 'arrival';
+      report.train.beat = 'arrival';
       sfx.chime();
       this.time.delayedCall(260, () => sfx.chime());
       ledText.setText(C.train.board);
@@ -103,7 +101,7 @@ export class TrainScene extends Phaser.Scene {
     at(8200, () => cam.fadeOut(700, 59, 47, 54));
     // the card
     at(9000, () => {
-      report.trainBeat = 'card';
+      report.train.beat = 'card';
       room.setVisible(false);
       cam.resetFX();
       this.add.rectangle(240, 135, 480, 270, 0x3b2f36).setScrollFactor(0).setDepth(70);
@@ -116,8 +114,8 @@ export class TrainScene extends Phaser.Scene {
   private finish(how: 'skipped' | 'watched') {
     if (this.done) return;
     this.done = true;
-    report.trainBeat = how === 'skipped' ? 'skipped' : 'done';
+    report.train.beat = how === 'skipped' ? 'skipped' : 'done';
     sfx.unlock();
-    goto(this, 'Intro2');
+    play.done(this);
   }
 }
