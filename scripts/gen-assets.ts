@@ -1,6 +1,7 @@
 // Generates every pixel-art asset of 泡泡島兜風日 into public/assets/.
 // Small items are character grids, larger pieces are painted procedurally.
 // Run: node scripts/gen-assets.ts
+import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,13 +11,16 @@ import { CONFIG } from '../src/config.ts';
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'assets');
 mkdirSync(OUT, { recursive: true });
 
-type Entry = { key: string; file: string; type: 'image' | 'sheet'; fw?: number; fh?: number };
+/** v = short hash of the PNG: the loader puts it in the URL, so no cache can hand out an old picture */
+type Entry = { key: string; file: string; type: 'image' | 'sheet'; fw?: number; fh?: number; v: string };
 const manifest: Entry[] = [];
 
 function save(key: string, c: Canvas, frame?: [number, number]) {
   const file = `${key}.png`;
-  writeFileSync(join(OUT, file), c.toPNG());
-  manifest.push(frame ? { key, file, type: 'sheet', fw: frame[0], fh: frame[1] } : { key, file, type: 'image' });
+  const png = c.toPNG();
+  writeFileSync(join(OUT, file), png);
+  const v = createHash('sha1').update(png).digest('hex').slice(0, 8);
+  manifest.push(frame ? { key, file, type: 'sheet', fw: frame[0], fh: frame[1], v } : { key, file, type: 'image', v });
 }
 
 // ---------------------------------------------------------------- palette

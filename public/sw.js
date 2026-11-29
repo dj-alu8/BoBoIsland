@@ -1,6 +1,7 @@
-// Offline cache: stale-while-revalidate for every same-origin GET.
-// Bump VERSION when shipping a new build so old caches are dropped.
-const VERSION = 'bubble-isle-v3';
+// Offline cache. Online, every request goes to the network first, so an update is never mixed with old files;
+// the copy kept here is only used when there is no connection. Asset URLs carry a version (?v= / ?b=), and
+// lookups match the exact URL first.
+const VERSION = 'bubble-isle-v4';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((c) => c.addAll(['./', 'index.html', 'manifest.webmanifest'])));
@@ -18,14 +19,14 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   event.respondWith(
     caches.open(VERSION).then(async (cache) => {
-      const cached = await cache.match(req, { ignoreSearch: true });
-      const network = fetch(req)
-        .then((res) => {
-          if (res.ok) cache.put(req, res.clone());
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network;
+      try {
+        const res = await fetch(req, { cache: 'no-cache' });
+        if (res.ok) cache.put(req, res.clone());
+        return res;
+      } catch {
+        // offline: the exact version if we have it, otherwise any copy of that file
+        return (await cache.match(req)) || (await cache.match(req, { ignoreSearch: true })) || Response.error();
+      }
     }),
   );
 });
