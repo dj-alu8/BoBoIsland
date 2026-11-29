@@ -1,0 +1,5841 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-29T04:28:05Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2559842630,
+  "lat": 22.9914338,
+  "lon": 120.2027622,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "林百貨(忠義路)",
+    "name:en": "Hayashi Department Store (Jhongyi Rd.)",
+    "name:zh": "林百貨(忠義路)",
+    "network": "臺南市公車",
+    "note": "興南客運",
+    "operator": "臺南市公車",
+    "public_transport": "platform",
+    "ref": "4101",
+    "shelter": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2559842631,
+  "lat": 22.9915418,
+  "lon": 120.2025898,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "林百貨(忠義路)",
+    "name:en": "Hayashi Department Store (Jhongyi Rd.)",
+    "name:zh": "林百貨(忠義路)",
+    "network": "臺南市公車",
+    "note": "興南客運",
+    "operator": "臺南市公車",
+    "public_transport": "platform",
+    "ref": "4138",
+    "shelter": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2559842641,
+  "lat": 22.9920033,
+  "lon": 120.2017765,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "林百貨(中正路)",
+    "name:en": "Hayashi Department Store (Jhongjheng Rd.)",
+    "name:zh": "林百貨(中正路)",
+    "network": "臺南市公車",
+    "operator": "臺南市公車",
+    "public_transport": "platform",
+    "ref": "0768"
+  }
+},
+{
+  "type": "node",
+  "id": 2559842642,
+  "lat": 22.9920610,
+  "lon": 120.2022377,
+  "tags": {
+    "bench": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "林百貨(中正路)",
+    "name:en": "Hayashi Department Store (Jhongjheng Rd.)",
+    "name:zh": "林百貨(中正路)",
+    "network": "臺南市公車",
+    "operator": "臺南市公車",
+    "public_transport": "platform",
+    "ref": "0701",
+    "shelter": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3120399223,
+  "lat": 22.9923975,
+  "lon": 120.2027908,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "林百貨、鄭成功祖廟",
+    "name:en": "Hayashi Department Store / Koxigan Ancestral Shrine",
+    "name:zh": "林百貨、鄭成功祖廟",
+    "network": "臺南市公車",
+    "note": "臺灣好行",
+    "operator": "臺南市公車",
+    "public_transport": "platform",
+    "ref": "8841",
+    "shelter": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3120399224,
+  "lat": 22.9926391,
+  "lon": 120.2029536,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "林百貨、鄭成功祖廟",
+    "name:en": "Hayashi Department Store / Koxigan Ancestral Shrine",
+    "name:zh": "林百貨、鄭成功祖廟",
+    "network": "臺南市公車",
+    "operator": "臺南市公車",
+    "public_transport": "platform",
+    "ref": "8810",
+    "shelter": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3697222551,
+  "lat": 22.9906408,
+  "lon": 120.2026136,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "林百貨(忠義路)",
+    "name:en": "Hayashi Department Store (Jhongyi Rd.)",
+    "name:zh": "林百貨(忠義路)",
+    "network": "高雄市公車",
+    "network:en": "Kaohsiung City Bus",
+    "network:nan": "Ko-hiông-chhī Kong-chhia",
+    "network:nan-Hant": "高雄市公車",
+    "network:nan-Latn-pehoeji": "Ko-hiông-chhī Kong-chhia",
+    "network:nan-Latn-tailo": "Ko-hiông-tshī Kong-tshia",
+    "network:wikidata": "Q15903688",
+    "network:wikipedia": "zh:高雄市公車",
+    "network:zh": "高雄市公車",
+    "operator": "高雄客運",
+    "public_transport": "platform",
+    "ref": "10924"
+  }
+},
+{
+  "type": "node",
+  "id": 3697222552,
+  "lat": 22.9915705,
+  "lon": 120.2025957,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "林百貨(忠義路)",
+    "name:en": "Hayashi Department Store (Jhongyi Rd.)",
+    "name:zh": "林百貨(忠義路)",
+    "network": "高雄市公車",
+    "network:en": "Kaohsiung City Bus",
+    "network:nan": "Ko-hiông-chhī Kong-chhia",
+    "network:nan-Hant": "高雄市公車",
+    "network:nan-Latn-pehoeji": "Ko-hiông-chhī Kong-chhia",
+    "network:nan-Latn-tailo": "Ko-hiông-tshī Kong-tshia",
+    "network:wikidata": "Q15903688",
+    "network:wikipedia": "zh:高雄市公車",
+    "network:zh": "高雄市公車",
+    "operator": "高雄客運",
+    "public_transport": "platform",
+    "ref": "10924",
+    "shelter": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4931081493,
+  "lat": 22.9911100,
+  "lon": 120.2039200,
+  "tags": {
+    "alt_name": "YouBike2.0_臺灣文學館",
+    "alt_name:en": "YouBike2.0_National Museum of Taiwan Literature",
+    "alt_name:zh": "YouBike2.0_臺灣文學館",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄊㄞˊㄨㄢㄨㄣˊㄒㄩㄝˊㄍㄨㄢˇ",
+    "alt_name:zh-Hans": "YouBike2.0_台湾文学馆",
+    "alt_name:zh-Hant": "YouBike2.0_臺灣文學館",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_táiwānwénxuéguǎn",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike 2.0",
+    "brand:wikidata": "Q20687952",
+    "brand:zh": "微笑單車2.0",
+    "capacity": "30",
+    "description": "友愛街(臺灣文學館後門)",
+    "description:en": "You'ai Stree(National Museum of Taiwan Literature)",
+    "description:zh": "友愛街(臺灣文學館後門)",
+    "description:zh-Hans": "友爱街(台湾文学馆后门)",
+    "description:zh-Hant": "友愛街(臺灣文學館後門)",
+    "fee": "yes",
+    "is_in": "臺南市中西區",
+    "name": "臺灣文學館",
+    "name:en": "National Museum of Taiwan Literature",
+    "name:zh": "臺灣文學館",
+    "name:zh-Bopo": "ㄊㄞˊㄨㄢㄨㄣˊㄒㄩㄝˊㄍㄨㄢˇ",
+    "name:zh-Hans": "台湾文学馆",
+    "name:zh-Hant": "臺灣文學館",
+    "name:zh-Latn-pinyin": "táiwānwénxuéguǎn",
+    "nat_ref": "TNN501305009",
+    "network": "YouBike 2.0",
+    "network:en": "Tainan Public Bike",
+    "network:wikidata": "Q20687952",
+    "network:zh": "臺南市公共自行車租賃系統",
+    "opening_hours": "24/7",
+    "operator": "Giant",
+    "operator:en": "YOUBIKE CO., LTD.",
+    "operator:type": "private",
+    "operator:wikidata": "Q703557",
+    "operator:zh": "微笑單車股份有限公司",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "501305009",
+    "rental": "city_bike",
+    "source": "survey;TDX",
+    "source:date": "2023-12-12T15:36:17+08:00",
+    "website": "https://www.youbike.com.tw/region/tainan"
+  }
+},
+{
+  "type": "way",
+  "id": 24430153,
+  "bounds": {
+    "minlat": 22.9907960,
+    "minlon": 120.2048445,
+    "maxlat": 22.9921999,
+    "maxlon": 120.2049925
+  },
+  "geometry": [
+    { "lat": 22.9921999, "lon": 120.2049836 },
+    { "lat": 22.9921172, "lon": 120.2049743 },
+    { "lat": 22.9921127, "lon": 120.2049739 },
+    { "lat": 22.9920402, "lon": 120.2049870 },
+    { "lat": 22.9920099, "lon": 120.2049925 },
+    { "lat": 22.9917421, "lon": 120.2049670 },
+    { "lat": 22.9909172, "lon": 120.2048637 },
+    { "lat": 22.9907960, "lon": 120.2048445 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "南門路",
+    "name:en": "Nanmen Road",
+    "name:zh": "南門路",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "23",
+    "sidewalk:left": "yes",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 24452781,
+  "bounds": {
+    "minlat": 22.9812653,
+    "minlon": 120.2097178,
+    "maxlat": 22.9813015,
+    "maxlon": 120.2116439
+  },
+  "geometry": [
+    { "lat": 22.9812653, "lon": 120.2116439 },
+    { "lat": 22.9812864, "lon": 120.2105198 },
+    { "lat": 22.9812874, "lon": 120.2104673 },
+    { "lat": 22.9812892, "lon": 120.2103699 },
+    { "lat": 22.9812926, "lon": 120.2101866 },
+    { "lat": 22.9812986, "lon": 120.2098693 },
+    { "lat": 22.9812998, "lon": 120.2098202 },
+    { "lat": 22.9813015, "lon": 120.2097178 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 24452782,
+  "bounds": {
+    "minlat": 22.9813475,
+    "minlon": 120.2017281,
+    "maxlat": 22.9881104,
+    "maxlon": 120.2018552
+  },
+  "geometry": [
+    { "lat": 22.9881104, "lon": 120.2018552 },
+    { "lat": 22.9875212, "lon": 120.2018392 },
+    { "lat": 22.9874260, "lon": 120.2018392 },
+    { "lat": 22.9872036, "lon": 120.2018338 },
+    { "lat": 22.9870579, "lon": 120.2018302 },
+    { "lat": 22.9862715, "lon": 120.2018248 },
+    { "lat": 22.9854249, "lon": 120.2018025 },
+    { "lat": 22.9850689, "lon": 120.2017981 },
+    { "lat": 22.9826051, "lon": 120.2017491 },
+    { "lat": 22.9820394, "lon": 120.2017396 },
+    { "lat": 22.9814798, "lon": 120.2017303 },
+    { "lat": 22.9814282, "lon": 120.2017294 },
+    { "lat": 22.9813475, "lon": 120.2017281 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "忠義路一段",
+    "name:en": "Zhongyi Road Section 1",
+    "name:zh": "忠義路一段",
+    "ref": "213",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 24452783,
+  "bounds": {
+    "minlat": 22.9883000,
+    "minlon": 120.2002701,
+    "maxlat": 22.9899296,
+    "maxlon": 120.2003834
+  },
+  "geometry": [
+    { "lat": 22.9899296, "lon": 120.2003834 },
+    { "lat": 22.9898010, "lon": 120.2003611 },
+    { "lat": 22.9895546, "lon": 120.2003357 },
+    { "lat": 22.9891607, "lon": 120.2003053 },
+    { "lat": 22.9891191, "lon": 120.2003028 },
+    { "lat": 22.9888418, "lon": 120.2002997 },
+    { "lat": 22.9887659, "lon": 120.2002985 },
+    { "lat": 22.9886092, "lon": 120.2002923 },
+    { "lat": 22.9883945, "lon": 120.2002769 },
+    { "lat": 22.9883000, "lon": 120.2002701 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "永福路一段",
+    "name:en": "Yongfu Road Section 1",
+    "name:zh": "永福路一段",
+    "oneway": "no",
+    "ref": "211",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 24452804,
+  "bounds": {
+    "minlat": 22.9908448,
+    "minlon": 120.2025705,
+    "maxlat": 22.9918670,
+    "maxlon": 120.2027846
+  },
+  "geometry": [
+    { "lat": 22.9908448, "lon": 120.2025705 },
+    { "lat": 22.9909228, "lon": 120.2025878 },
+    { "lat": 22.9917964, "lon": 120.2027810 },
+    { "lat": 22.9918670, "lon": 120.2027846 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "忠義路二段",
+    "name:en": "Zhongyi Road Section 2",
+    "name:zh": "忠義路二段",
+    "ref": "213",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 31794904,
+  "bounds": {
+    "minlat": 22.9891187,
+    "minlon": 120.2088169,
+    "maxlat": 22.9907738,
+    "maxlon": 120.2111883
+  },
+  "geometry": [
+    { "lat": 22.9891187, "lon": 120.2111883 },
+    { "lat": 22.9891826, "lon": 120.2111004 },
+    { "lat": 22.9892189, "lon": 120.2110463 },
+    { "lat": 22.9892466, "lon": 120.2110034 },
+    { "lat": 22.9895483, "lon": 120.2105357 },
+    { "lat": 22.9898306, "lon": 120.2101468 },
+    { "lat": 22.9901826, "lon": 120.2096433 },
+    { "lat": 22.9903868, "lon": 120.2093590 },
+    { "lat": 22.9905368, "lon": 120.2091617 },
+    { "lat": 22.9907738, "lon": 120.2088169 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "民權路一段",
+    "name:en": "Minquan Road Section 1",
+    "name:zh": "民權路一段",
+    "ref": "220",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 31794905,
+  "bounds": {
+    "minlat": 22.9929704,
+    "minlon": 120.2051953,
+    "maxlat": 22.9942808,
+    "maxlon": 120.2054613
+  },
+  "geometry": [
+    { "lat": 22.9929704, "lon": 120.2051953 },
+    { "lat": 22.9930274, "lon": 120.2052134 },
+    { "lat": 22.9931143, "lon": 120.2052333 },
+    { "lat": 22.9932491, "lon": 120.2052596 },
+    { "lat": 22.9934453, "lon": 120.2052980 },
+    { "lat": 22.9937372, "lon": 120.2053550 },
+    { "lat": 22.9938001, "lon": 120.2053673 },
+    { "lat": 22.9941758, "lon": 120.2054408 },
+    { "lat": 22.9942808, "lon": 120.2054613 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "公園路",
+    "name:en": "Gongyuan Road",
+    "name:zh": "公園路",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "23",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 31869148,
+  "bounds": {
+    "minlat": 22.9960653,
+    "minlon": 120.1995816,
+    "maxlat": 22.9960671,
+    "maxlon": 120.1996531
+  },
+  "geometry": [
+    { "lat": 22.9960653, "lon": 120.1996531 },
+    { "lat": 22.9960671, "lon": 120.1995816 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "民權路三段",
+    "name:en": "Minquan Road Section 3",
+    "name:zh": "民權路三段",
+    "ref": "220",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 41389171,
+  "bounds": {
+    "minlat": 22.9871909,
+    "minlon": 120.2169956,
+    "maxlat": 22.9872965,
+    "maxlon": 120.2174522
+  },
+  "geometry": [
+    { "lat": 22.9872338, "lon": 120.2174522 },
+    { "lat": 22.9872860, "lon": 120.2172593 },
+    { "lat": 22.9872965, "lon": 120.2171755 },
+    { "lat": 22.9872660, "lon": 120.2170810 },
+    { "lat": 22.9871909, "lon": 120.2169956 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lanes": "3",
+    "lit": "yes",
+    "name": "東門路一段",
+    "name:en": "Dongmen Road Section 1",
+    "name:zh": "東門路一段",
+    "oneway": "yes",
+    "ref": "182;24",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 41389176,
+  "bounds": {
+    "minlat": 22.9885555,
+    "minlon": 120.2115543,
+    "maxlat": 22.9887375,
+    "maxlon": 120.2121397
+  },
+  "geometry": [
+    { "lat": 22.9885555, "lon": 120.2115543 },
+    { "lat": 22.9885890, "lon": 120.2116503 },
+    { "lat": 22.9886212, "lon": 120.2117126 },
+    { "lat": 22.9887028, "lon": 120.2118495 },
+    { "lat": 22.9887271, "lon": 120.2118887 },
+    { "lat": 22.9887375, "lon": 120.2119475 },
+    { "lat": 22.9887346, "lon": 120.2120142 },
+    { "lat": 22.9887100, "lon": 120.2121397 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "motor_vehicle": "yes",
+    "motorcycle": "yes",
+    "name": "東門陸橋",
+    "oneway": "yes",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:zh": "182",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 41389178,
+  "bounds": {
+    "minlat": 22.9887100,
+    "minlon": 120.2116487,
+    "maxlat": 22.9892677,
+    "maxlon": 120.2121397
+  },
+  "geometry": [
+    { "lat": 22.9887100, "lon": 120.2121397 },
+    { "lat": 22.9887465, "lon": 120.2120539 },
+    { "lat": 22.9887767, "lon": 120.2119930 },
+    { "lat": 22.9888129, "lon": 120.2119510 },
+    { "lat": 22.9888533, "lon": 120.2119192 },
+    { "lat": 22.9888858, "lon": 120.2119022 },
+    { "lat": 22.9889332, "lon": 120.2118873 },
+    { "lat": 22.9889757, "lon": 120.2118764 },
+    { "lat": 22.9890552, "lon": 120.2118524 },
+    { "lat": 22.9891082, "lon": 120.2118262 },
+    { "lat": 22.9891582, "lon": 120.2117928 },
+    { "lat": 22.9892116, "lon": 120.2117360 },
+    { "lat": 22.9892544, "lon": 120.2116716 },
+    { "lat": 22.9892677, "lon": 120.2116487 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "motor_vehicle": "yes",
+    "motorcycle": "yes",
+    "name": "東門陸橋",
+    "oneway": "yes",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:zh": "182",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 41389179,
+  "bounds": {
+    "minlat": 22.9874617,
+    "minlon": 120.2150940,
+    "maxlat": 22.9878015,
+    "maxlon": 120.2161746
+  },
+  "geometry": [
+    { "lat": 22.9878015, "lon": 120.2150940 },
+    { "lat": 22.9877192, "lon": 120.2153453 },
+    { "lat": 22.9876239, "lon": 120.2156677 },
+    { "lat": 22.9875977, "lon": 120.2157509 },
+    { "lat": 22.9874873, "lon": 120.2160999 },
+    { "lat": 22.9874617, "lon": 120.2161746 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "東門路一段",
+    "name:en": "Dongmen Road Section 1",
+    "name:zh": "東門路一段",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:nan": "182",
+    "ref:nan-Hant": "182",
+    "ref:nan-Latn-pehoeji": "182",
+    "ref:nan-Latn-tailo": "182",
+    "ref:zh": "182",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 72871326,
+  "bounds": {
+    "minlat": 22.9927714,
+    "minlon": 120.2054390,
+    "maxlat": 22.9935554,
+    "maxlon": 120.2068055
+  },
+  "geometry": [
+    { "lat": 22.9927714, "lon": 120.2054390 },
+    { "lat": 22.9927874, "lon": 120.2055175 },
+    { "lat": 22.9928286, "lon": 120.2056265 },
+    { "lat": 22.9929633, "lon": 120.2058300 },
+    { "lat": 22.9934931, "lon": 120.2067081 },
+    { "lat": 22.9935554, "lon": 120.2068055 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "primary",
+    "lit": "yes",
+    "name": "中山路",
+    "name:en": "Zhongshan Road",
+    "name:nan": "Tiong-san-lō͘",
+    "name:nan-Hant": "中山路",
+    "name:nan-Latn-pehoeji": "Tiong-san-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-lōo",
+    "name:zh": "中山路",
+    "oneway": "yes",
+    "parking:left": "no",
+    "parking:right": "street_side",
+    "parking:right:orientation": "parallel",
+    "ref": "20",
+    "ref:en": "Provincial Highway 20",
+    "ref:zh": "台20線",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 107538158,
+  "bounds": {
+    "minlat": 22.9927147,
+    "minlon": 120.2046030,
+    "maxlat": 22.9927608,
+    "maxlon": 120.2046444
+  },
+  "geometry": [
+    { "lat": 22.9927147, "lon": 120.2046444 },
+    { "lat": 22.9927608, "lon": 120.2046030 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "民生路一段",
+    "name:en": "Minsheng Road Section 1",
+    "name:zh": "民生路一段",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 107538166,
+  "bounds": {
+    "minlat": 22.9945118,
+    "minlon": 120.1991961,
+    "maxlat": 22.9945329,
+    "maxlon": 120.1992644
+  },
+  "geometry": [
+    { "lat": 22.9945118, "lon": 120.1992644 },
+    { "lat": 22.9945329, "lon": 120.1991961 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "民生路二段",
+    "oneway": "yes",
+    "ref": "222",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 107538178,
+  "bounds": {
+    "minlat": 22.9889220,
+    "minlon": 120.2111166,
+    "maxlat": 22.9892531,
+    "maxlon": 120.2115065
+  },
+  "geometry": [
+    { "lat": 22.9892471, "lon": 120.2115065 },
+    { "lat": 22.9892531, "lon": 120.2114271 },
+    { "lat": 22.9892228, "lon": 120.2113318 },
+    { "lat": 22.9891847, "lon": 120.2112639 },
+    { "lat": 22.9891187, "lon": 120.2111883 },
+    { "lat": 22.9890313, "lon": 120.2111357 },
+    { "lat": 22.9889220, "lon": 120.2111166 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lit": "yes",
+    "name": "東門圓環",
+    "oneway": "yes",
+    "ref": "182;24;25",
+    "ref:en": "182",
+    "ref:nan": "182",
+    "ref:nan-Hant": "182",
+    "ref:nan-Latn-pehoeji": "182",
+    "ref:nan-Latn-tailo": "182",
+    "ref:zh": "182",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 107538204,
+  "bounds": {
+    "minlat": 22.9919422,
+    "minlon": 120.2027926,
+    "maxlat": 22.9924247,
+    "maxlon": 120.2046631
+  },
+  "geometry": [
+    { "lat": 22.9924247, "lon": 120.2046631 },
+    { "lat": 22.9924230, "lon": 120.2045889 },
+    { "lat": 22.9924244, "lon": 120.2045651 },
+    { "lat": 22.9924094, "lon": 120.2045121 },
+    { "lat": 22.9922723, "lon": 120.2040272 },
+    { "lat": 22.9921240, "lon": 120.2035147 },
+    { "lat": 22.9919626, "lon": 120.2029147 },
+    { "lat": 22.9919545, "lon": 120.2028722 },
+    { "lat": 22.9919422, "lon": 120.2027926 }
+  ],
+  "tags": {
+    "alt_name": "中正路",
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "湯德章大道",
+    "name:en": "Thng Tik-tsiong Boulevard",
+    "name:nan": "Thng Tek-chiong Tōa-tō",
+    "name:nan-Hant": "湯德章大道",
+    "name:nan-Latn-pehoeji": "Tiong-chèng-lō͘",
+    "name:zh": "湯德章大道",
+    "old_name": "中正路",
+    "oneway": "yes",
+    "ref": "226",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 107538207,
+  "bounds": {
+    "minlat": 22.9937918,
+    "minlon": 120.1992437,
+    "maxlat": 22.9944326,
+    "maxlon": 120.2012647
+  },
+  "geometry": [
+    { "lat": 22.9944326, "lon": 120.1992437 },
+    { "lat": 22.9943950, "lon": 120.1993624 },
+    { "lat": 22.9943033, "lon": 120.1996514 },
+    { "lat": 22.9941967, "lon": 120.1999875 },
+    { "lat": 22.9941760, "lon": 120.2000527 },
+    { "lat": 22.9941566, "lon": 120.2001140 },
+    { "lat": 22.9939461, "lon": 120.2007778 },
+    { "lat": 22.9938120, "lon": 120.2012008 },
+    { "lat": 22.9937918, "lon": 120.2012647 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "民生路一段",
+    "name:en": "Minsheng Road Section 1",
+    "name:zh": "民生路一段",
+    "oneway": "yes",
+    "ref": "222",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 108071663,
+  "bounds": {
+    "minlat": 22.9814736,
+    "minlon": 120.2131907,
+    "maxlat": 22.9821577,
+    "maxlon": 120.2155781
+  },
+  "geometry": [
+    { "lat": 22.9821577, "lon": 120.2155781 },
+    { "lat": 22.9814736, "lon": 120.2131907 }
+  ],
+  "tags": {
+    "cycleway:both": "separate",
+    "highway": "tertiary",
+    "layer": "-1",
+    "motorcar": "yes",
+    "motorcycle": "no",
+    "name": "林森地下道",
+    "name:en": "Linsen Tunnel",
+    "name:zh": "林森地下道",
+    "oneway": "yes",
+    "ref": "27",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 108071689,
+  "bounds": {
+    "minlat": 22.9820600,
+    "minlon": 120.2156160,
+    "maxlat": 22.9821187,
+    "maxlon": 120.2159641
+  },
+  "geometry": [
+    { "lat": 22.9820600, "lon": 120.2156160 },
+    { "lat": 22.9821187, "lon": 120.2159641 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "motorcar": "yes",
+    "motorcycle": "no",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 108071711,
+  "bounds": {
+    "minlat": 22.9811929,
+    "minlon": 120.2120706,
+    "maxlat": 22.9814736,
+    "maxlon": 120.2131907
+  },
+  "geometry": [
+    { "lat": 22.9814736, "lon": 120.2131907 },
+    { "lat": 22.9811929, "lon": 120.2122092 },
+    { "lat": 22.9812099, "lon": 120.2120706 }
+  ],
+  "tags": {
+    "cycleway:both": "separate",
+    "highway": "tertiary",
+    "motorcar": "yes",
+    "motorcycle": "no",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 108071724,
+  "bounds": {
+    "minlat": 22.9813126,
+    "minlon": 120.2132568,
+    "maxlat": 22.9820600,
+    "maxlon": 120.2156160
+  },
+  "geometry": [
+    { "lat": 22.9813126, "lon": 120.2132568 },
+    { "lat": 22.9820600, "lon": 120.2156160 }
+  ],
+  "tags": {
+    "cycleway:both": "separate",
+    "highway": "tertiary",
+    "layer": "-1",
+    "motorcar": "yes",
+    "motorcycle": "no",
+    "name": "林森地下道",
+    "name:en": "Linsen Tunnel",
+    "name:zh": "林森地下道",
+    "oneway": "yes",
+    "ref": "27",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 108071725,
+  "bounds": {
+    "minlat": 22.9809708,
+    "minlon": 120.2121818,
+    "maxlat": 22.9813126,
+    "maxlon": 120.2132568
+  },
+  "geometry": [
+    { "lat": 22.9809708, "lon": 120.2121818 },
+    { "lat": 22.9810072, "lon": 120.2123004 },
+    { "lat": 22.9813126, "lon": 120.2132568 }
+  ],
+  "tags": {
+    "cycleway:both": "separate",
+    "highway": "tertiary",
+    "motorcar": "yes",
+    "motorcycle": "no",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 108071730,
+  "bounds": {
+    "minlat": 22.9759367,
+    "minlon": 120.2173544,
+    "maxlat": 22.9825282,
+    "maxlon": 120.2247994
+  },
+  "geometry": [
+    { "lat": 22.9825282, "lon": 120.2173544 },
+    { "lat": 22.9823785, "lon": 120.2173726 },
+    { "lat": 22.9820214, "lon": 120.2175120 },
+    { "lat": 22.9815893, "lon": 120.2176760 },
+    { "lat": 22.9811634, "lon": 120.2178595 },
+    { "lat": 22.9809191, "lon": 120.2179559 },
+    { "lat": 22.9808700, "lon": 120.2179817 },
+    { "lat": 22.9808282, "lon": 120.2179923 },
+    { "lat": 22.9807489, "lon": 120.2180187 },
+    { "lat": 22.9806960, "lon": 120.2180366 },
+    { "lat": 22.9806351, "lon": 120.2180776 },
+    { "lat": 22.9805153, "lon": 120.2182436 },
+    { "lat": 22.9801370, "lon": 120.2187852 },
+    { "lat": 22.9797474, "lon": 120.2193293 },
+    { "lat": 22.9797253, "lon": 120.2193697 },
+    { "lat": 22.9796483, "lon": 120.2194821 },
+    { "lat": 22.9794463, "lon": 120.2197674 },
+    { "lat": 22.9791933, "lon": 120.2201256 },
+    { "lat": 22.9791603, "lon": 120.2201734 },
+    { "lat": 22.9785527, "lon": 120.2210387 },
+    { "lat": 22.9784846, "lon": 120.2211356 },
+    { "lat": 22.9783941, "lon": 120.2212675 },
+    { "lat": 22.9782141, "lon": 120.2215242 },
+    { "lat": 22.9781041, "lon": 120.2216868 },
+    { "lat": 22.9780203, "lon": 120.2218045 },
+    { "lat": 22.9778462, "lon": 120.2220506 },
+    { "lat": 22.9770810, "lon": 120.2231402 },
+    { "lat": 22.9767984, "lon": 120.2235481 },
+    { "lat": 22.9762761, "lon": 120.2243045 },
+    { "lat": 22.9760287, "lon": 120.2246703 },
+    { "lat": 22.9759930, "lon": 120.2247203 },
+    { "lat": 22.9759367, "lon": 120.2247994 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "崇德路",
+    "name:en": "Chongde Road",
+    "name:zh": "崇德路",
+    "ref": "244",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 111343183,
+  "bounds": {
+    "minlat": 22.9926943,
+    "minlon": 120.2135175,
+    "maxlat": 22.9935849,
+    "maxlon": 120.2145445
+  },
+  "geometry": [
+    { "lat": 22.9935849, "lon": 120.2135175 },
+    { "lat": 22.9933847, "lon": 120.2136552 },
+    { "lat": 22.9931659, "lon": 120.2138385 },
+    { "lat": 22.9929757, "lon": 120.2140467 },
+    { "lat": 22.9928113, "lon": 120.2142893 },
+    { "lat": 22.9926943, "lon": 120.2145445 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "layer": "-1",
+    "lit": "yes",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "oneway": "yes",
+    "ref": "22",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 111343189,
+  "bounds": {
+    "minlat": 22.9923250,
+    "minlon": 120.2166063,
+    "maxlat": 22.9924515,
+    "maxlon": 120.2178898
+  },
+  "geometry": [
+    { "lat": 22.9923250, "lon": 120.2178898 },
+    { "lat": 22.9923388, "lon": 120.2177732 },
+    { "lat": 22.9924418, "lon": 120.2167067 },
+    { "lat": 22.9924515, "lon": 120.2166063 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "ref": "22",
+    "sidewalk:left": "yes",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 111343191,
+  "bounds": {
+    "minlat": 22.9935849,
+    "minlon": 120.2131418,
+    "maxlat": 22.9943852,
+    "maxlon": 120.2135175
+  },
+  "geometry": [
+    { "lat": 22.9943852, "lon": 120.2131418 },
+    { "lat": 22.9942814, "lon": 120.2131612 },
+    { "lat": 22.9940268, "lon": 120.2132880 },
+    { "lat": 22.9937427, "lon": 120.2134285 },
+    { "lat": 22.9935849, "lon": 120.2135175 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "oneway": "yes",
+    "ref": "22",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 111343195,
+  "bounds": {
+    "minlat": 22.9933388,
+    "minlon": 120.2031128,
+    "maxlat": 22.9962689,
+    "maxlon": 120.2041048
+  },
+  "geometry": [
+    { "lat": 22.9962689, "lon": 120.2041048 },
+    { "lat": 22.9959521, "lon": 120.2039860 },
+    { "lat": 22.9957267, "lon": 120.2038864 },
+    { "lat": 22.9955226, "lon": 120.2038117 },
+    { "lat": 22.9949092, "lon": 120.2035960 },
+    { "lat": 22.9948311, "lon": 120.2035685 },
+    { "lat": 22.9947370, "lon": 120.2035299 },
+    { "lat": 22.9941631, "lon": 120.2033513 },
+    { "lat": 22.9941147, "lon": 120.2033379 },
+    { "lat": 22.9940555, "lon": 120.2033136 },
+    { "lat": 22.9933388, "lon": 120.2031128 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "忠義路二段",
+    "name:en": "Zhongyi Road Section 2",
+    "name:zh": "忠義路二段",
+    "ref": "213",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 152086640,
+  "bounds": {
+    "minlat": 22.9944485,
+    "minlon": 120.2085702,
+    "maxlat": 22.9947359,
+    "maxlon": 120.2118393
+  },
+  "geometry": [
+    { "lat": 22.9944978, "lon": 120.2118393 },
+    { "lat": 22.9944952, "lon": 120.2117183 },
+    { "lat": 22.9944945, "lon": 120.2116889 },
+    { "lat": 22.9944779, "lon": 120.2110471 },
+    { "lat": 22.9944747, "lon": 120.2108709 },
+    { "lat": 22.9944535, "lon": 120.2100581 },
+    { "lat": 22.9944531, "lon": 120.2100502 },
+    { "lat": 22.9944518, "lon": 120.2099182 },
+    { "lat": 22.9944497, "lon": 120.2097103 },
+    { "lat": 22.9944485, "lon": 120.2096134 },
+    { "lat": 22.9946834, "lon": 120.2087475 },
+    { "lat": 22.9947359, "lon": 120.2085702 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "民族路二段",
+    "name:en": "Minzu Road Section 2",
+    "name:zh": "民族路二段",
+    "parking:right": "street_side",
+    "parking:right:orientation": "parallel",
+    "ref": "22",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 152086644,
+  "bounds": {
+    "minlat": 22.9944444,
+    "minlon": 120.2123702,
+    "maxlat": 22.9944630,
+    "maxlon": 120.2125392
+  },
+  "geometry": [
+    { "lat": 22.9944444, "lon": 120.2125392 },
+    { "lat": 22.9944630, "lon": 120.2123702 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "4",
+    "layer": "-1",
+    "lit": "yes",
+    "maxheight": "2.1",
+    "name": "四維地下道",
+    "oneway": "no",
+    "ref": "22",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 152086662,
+  "bounds": {
+    "minlat": 22.9924515,
+    "minlon": 120.2147848,
+    "maxlat": 22.9926390,
+    "maxlon": 120.2166063
+  },
+  "geometry": [
+    { "lat": 22.9924515, "lon": 120.2166063 },
+    { "lat": 22.9925717, "lon": 120.2154195 },
+    { "lat": 22.9926390, "lon": 120.2147848 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "ref": "22",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 158895303,
+  "bounds": {
+    "minlat": 22.9944978,
+    "minlon": 120.2118393,
+    "maxlat": 22.9966882,
+    "maxlon": 120.2120870
+  },
+  "geometry": [
+    { "lat": 22.9966882, "lon": 120.2120870 },
+    { "lat": 22.9961295, "lon": 120.2119687 },
+    { "lat": 22.9958251, "lon": 120.2119136 },
+    { "lat": 22.9954836, "lon": 120.2118798 },
+    { "lat": 22.9953133, "lon": 120.2118689 },
+    { "lat": 22.9949353, "lon": 120.2118620 },
+    { "lat": 22.9948107, "lon": 120.2118556 },
+    { "lat": 22.9946365, "lon": 120.2118463 },
+    { "lat": 22.9944978, "lon": 120.2118393 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "北門路一段",
+    "name:en": "Beimen Road Section 1",
+    "name:zh": "北門路一段",
+    "ref": "25",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 159216699,
+  "bounds": {
+    "minlat": 22.9922417,
+    "minlon": 120.2046780,
+    "maxlat": 22.9929418,
+    "maxlon": 120.2054387
+  },
+  "geometry": [
+    { "lat": 22.9923111, "lon": 120.2052857 },
+    { "lat": 22.9922967, "lon": 120.2052631 },
+    { "lat": 22.9922839, "lon": 120.2052395 },
+    { "lat": 22.9922727, "lon": 120.2052149 },
+    { "lat": 22.9922631, "lon": 120.2051895 },
+    { "lat": 22.9922553, "lon": 120.2051635 },
+    { "lat": 22.9922492, "lon": 120.2051369 },
+    { "lat": 22.9922449, "lon": 120.2051098 },
+    { "lat": 22.9922423, "lon": 120.2050826 },
+    { "lat": 22.9922417, "lon": 120.2050551 },
+    { "lat": 22.9922428, "lon": 120.2050277 },
+    { "lat": 22.9922457, "lon": 120.2050005 },
+    { "lat": 22.9922504, "lon": 120.2049736 },
+    { "lat": 22.9922569, "lon": 120.2049471 },
+    { "lat": 22.9922652, "lon": 120.2049211 },
+    { "lat": 22.9922751, "lon": 120.2048959 },
+    { "lat": 22.9922867, "lon": 120.2048716 },
+    { "lat": 22.9922999, "lon": 120.2048482 },
+    { "lat": 22.9923146, "lon": 120.2048259 },
+    { "lat": 22.9923307, "lon": 120.2048048 },
+    { "lat": 22.9923482, "lon": 120.2047850 },
+    { "lat": 22.9923670, "lon": 120.2047667 },
+    { "lat": 22.9923869, "lon": 120.2047498 },
+    { "lat": 22.9924079, "lon": 120.2047346 },
+    { "lat": 22.9924299, "lon": 120.2047210 },
+    { "lat": 22.9924527, "lon": 120.2047092 },
+    { "lat": 22.9924762, "lon": 120.2046993 },
+    { "lat": 22.9925003, "lon": 120.2046911 },
+    { "lat": 22.9925249, "lon": 120.2046849 },
+    { "lat": 22.9925498, "lon": 120.2046807 },
+    { "lat": 22.9925750, "lon": 120.2046784 },
+    { "lat": 22.9926002, "lon": 120.2046780 },
+    { "lat": 22.9926254, "lon": 120.2046797 },
+    { "lat": 22.9926548, "lon": 120.2046841 },
+    { "lat": 22.9926837, "lon": 120.2046912 },
+    { "lat": 22.9927119, "lon": 120.2047010 },
+    { "lat": 22.9927393, "lon": 120.2047133 },
+    { "lat": 22.9927656, "lon": 120.2047281 },
+    { "lat": 22.9927907, "lon": 120.2047452 },
+    { "lat": 22.9928144, "lon": 120.2047646 },
+    { "lat": 22.9928364, "lon": 120.2047861 },
+    { "lat": 22.9928567, "lon": 120.2048095 },
+    { "lat": 22.9928752, "lon": 120.2048348 },
+    { "lat": 22.9928915, "lon": 120.2048616 },
+    { "lat": 22.9929058, "lon": 120.2048898 },
+    { "lat": 22.9929178, "lon": 120.2049193 },
+    { "lat": 22.9929274, "lon": 120.2049497 },
+    { "lat": 22.9929347, "lon": 120.2049809 },
+    { "lat": 22.9929395, "lon": 120.2050127 },
+    { "lat": 22.9929418, "lon": 120.2050448 },
+    { "lat": 22.9929416, "lon": 120.2050770 },
+    { "lat": 22.9929389, "lon": 120.2051091 },
+    { "lat": 22.9929337, "lon": 120.2051408 },
+    { "lat": 22.9929260, "lon": 120.2051719 },
+    { "lat": 22.9929160, "lon": 120.2052022 },
+    { "lat": 22.9929037, "lon": 120.2052314 },
+    { "lat": 22.9928891, "lon": 120.2052594 },
+    { "lat": 22.9928723, "lon": 120.2052860 },
+    { "lat": 22.9928536, "lon": 120.2053110 },
+    { "lat": 22.9928330, "lon": 120.2053341 },
+    { "lat": 22.9928107, "lon": 120.2053553 },
+    { "lat": 22.9927868, "lon": 120.2053743 },
+    { "lat": 22.9927615, "lon": 120.2053911 },
+    { "lat": 22.9927350, "lon": 120.2054055 },
+    { "lat": 22.9927074, "lon": 120.2054174 },
+    { "lat": 22.9926791, "lon": 120.2054267 },
+    { "lat": 22.9926501, "lon": 120.2054334 },
+    { "lat": 22.9926207, "lon": 120.2054374 },
+    { "lat": 22.9925911, "lon": 120.2054387 },
+    { "lat": 22.9925615, "lon": 120.2054373 },
+    { "lat": 22.9925321, "lon": 120.2054331 },
+    { "lat": 22.9925031, "lon": 120.2054263 },
+    { "lat": 22.9924748, "lon": 120.2054169 },
+    { "lat": 22.9924473, "lon": 120.2054048 },
+    { "lat": 22.9924247, "lon": 120.2053926 },
+    { "lat": 22.9924030, "lon": 120.2053787 },
+    { "lat": 22.9923822, "lon": 120.2053630 },
+    { "lat": 22.9923625, "lon": 120.2053458 },
+    { "lat": 22.9923441, "lon": 120.2053272 },
+    { "lat": 22.9923269, "lon": 120.2053071 },
+    { "lat": 22.9923111, "lon": 120.2052857 }
+  ],
+  "tags": {
+    "alt_name": "石像",
+    "leisure": "park",
+    "name": "湯德章紀念公園",
+    "name:en": "Tang De-Jhang Memorial Park",
+    "name:etymology": "湯德章",
+    "name:etymology:wikidata": "Q7221533",
+    "name:etymology:wikipedia": "zh:湯德章",
+    "name:nan": "Thng Tek-chiong Kì-liām Kong-hn̂g",
+    "name:nan-Hant": "湯德章紀念公園",
+    "name:nan-Latn-pehoeji": "Thng Tek-chiong Kì-liām Kong-hn̂g",
+    "name:nan-Latn-tailo": "Thng Tik-tsiong Kì-liām Kong-hn̂g",
+    "name:zh": "湯德章紀念公園",
+    "old_name": "大正公園;民生綠園",
+    "wikidata": "Q15901413",
+    "wikimedia_commons": "Category:Tang Te-chang Memorial Park",
+    "wikipedia": "zh:湯德章紀念公園"
+  }
+},
+{
+  "type": "way",
+  "id": 160253722,
+  "bounds": {
+    "minlat": 22.9889200,
+    "minlon": 120.2076652,
+    "maxlat": 22.9889810,
+    "maxlon": 120.2111166
+  },
+  "geometry": [
+    { "lat": 22.9889220, "lon": 120.2111166 },
+    { "lat": 22.9889224, "lon": 120.2109894 },
+    { "lat": 22.9889200, "lon": 120.2109024 },
+    { "lat": 22.9889240, "lon": 120.2104801 },
+    { "lat": 22.9889299, "lon": 120.2101183 },
+    { "lat": 22.9889339, "lon": 120.2098131 },
+    { "lat": 22.9889384, "lon": 120.2097032 },
+    { "lat": 22.9889410, "lon": 120.2096481 },
+    { "lat": 22.9889404, "lon": 120.2094015 },
+    { "lat": 22.9889513, "lon": 120.2088347 },
+    { "lat": 22.9889523, "lon": 120.2087813 },
+    { "lat": 22.9889732, "lon": 120.2080620 },
+    { "lat": 22.9889777, "lon": 120.2079242 },
+    { "lat": 22.9889810, "lon": 120.2076652 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "府前路一段",
+    "name:en": "Fucian Road Section 1",
+    "name:zh": "府前路一段",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:nan": "182",
+    "ref:nan-Hant": "182",
+    "ref:nan-Latn-pehoeji": "182",
+    "ref:nan-Latn-tailo": "182",
+    "ref:zh": "182",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 160253726,
+  "bounds": {
+    "minlat": 22.9885541,
+    "minlon": 120.2114502,
+    "maxlat": 22.9886140,
+    "maxlon": 120.2115543
+  },
+  "geometry": [
+    { "lat": 22.9886140, "lon": 120.2114502 },
+    { "lat": 22.9885541, "lon": 120.2114857 },
+    { "lat": 22.9885555, "lon": 120.2115543 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "name": "東門圓環",
+    "oneway": "yes",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:zh": "182",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 160253727,
+  "bounds": {
+    "minlat": 22.9892471,
+    "minlon": 120.2115065,
+    "maxlat": 22.9893557,
+    "maxlon": 120.2115089
+  },
+  "geometry": [
+    { "lat": 22.9893557, "lon": 120.2115089 },
+    { "lat": 22.9892471, "lon": 120.2115065 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "北門路一段",
+    "ref": "25",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 160253728,
+  "bounds": {
+    "minlat": 22.9892471,
+    "minlon": 120.2115065,
+    "maxlat": 22.9892831,
+    "maxlon": 120.2116487
+  },
+  "geometry": [
+    { "lat": 22.9892677, "lon": 120.2116487 },
+    { "lat": 22.9892831, "lon": 120.2115687 },
+    { "lat": 22.9892471, "lon": 120.2115065 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "layer": "1",
+    "name": "東門圓環",
+    "oneway": "yes",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:zh": "182",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 160253730,
+  "bounds": {
+    "minlat": 22.9886137,
+    "minlon": 120.2114502,
+    "maxlat": 22.9892471,
+    "maxlon": 120.2117640
+  },
+  "geometry": [
+    { "lat": 22.9886140, "lon": 120.2114502 },
+    { "lat": 22.9886137, "lon": 120.2114908 },
+    { "lat": 22.9886293, "lon": 120.2115340 },
+    { "lat": 22.9886657, "lon": 120.2116021 },
+    { "lat": 22.9887079, "lon": 120.2116592 },
+    { "lat": 22.9887594, "lon": 120.2117017 },
+    { "lat": 22.9888072, "lon": 120.2117335 },
+    { "lat": 22.9888714, "lon": 120.2117544 },
+    { "lat": 22.9889308, "lon": 120.2117640 },
+    { "lat": 22.9889733, "lon": 120.2117639 },
+    { "lat": 22.9890317, "lon": 120.2117508 },
+    { "lat": 22.9890741, "lon": 120.2117268 },
+    { "lat": 22.9891090, "lon": 120.2117041 },
+    { "lat": 22.9891753, "lon": 120.2116393 },
+    { "lat": 22.9892146, "lon": 120.2115720 },
+    { "lat": 22.9892471, "lon": 120.2115065 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lit": "yes",
+    "name": "東門圓環",
+    "oneway": "yes",
+    "ref": "182;24;25",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 160700583,
+  "bounds": {
+    "minlat": 22.9815574,
+    "minlon": 120.2141851,
+    "maxlat": 22.9817918,
+    "maxlon": 120.2149561
+  },
+  "geometry": [
+    { "lat": 22.9815574, "lon": 120.2141851 },
+    { "lat": 22.9817918, "lon": 120.2149561 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "layer": "-1",
+    "motorcar": "no",
+    "motorcycle": "yes",
+    "name": "林森地下道",
+    "name:en": "Linsen Tunnel",
+    "name:zh": "林森地下道",
+    "oneway": "yes",
+    "ref": "27",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 160700587,
+  "bounds": {
+    "minlat": 22.9818588,
+    "minlon": 120.2142728,
+    "maxlat": 22.9820292,
+    "maxlon": 120.2148467
+  },
+  "geometry": [
+    { "lat": 22.9820292, "lon": 120.2148467 },
+    { "lat": 22.9818588, "lon": 120.2142728 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "layer": "-1",
+    "motorcar": "no",
+    "motorcycle": "yes",
+    "name": "林森地下道",
+    "name:en": "Linsen Tunnel",
+    "name:zh": "林森地下道",
+    "oneway": "yes",
+    "ref": "27",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 160700596,
+  "bounds": {
+    "minlat": 22.9809704,
+    "minlon": 120.2121818,
+    "maxlat": 22.9815574,
+    "maxlon": 120.2141851
+  },
+  "geometry": [
+    { "lat": 22.9809708, "lon": 120.2121818 },
+    { "lat": 22.9809704, "lon": 120.2123185 },
+    { "lat": 22.9815574, "lon": 120.2141851 }
+  ],
+  "tags": {
+    "cycleway:both": "separate",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "motorcar": "no",
+    "motorcycle": "yes",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 160700598,
+  "bounds": {
+    "minlat": 22.9817918,
+    "minlon": 120.2149561,
+    "maxlat": 22.9820344,
+    "maxlon": 120.2157638
+  },
+  "geometry": [
+    { "lat": 22.9817918, "lon": 120.2149561 },
+    { "lat": 22.9820344, "lon": 120.2157638 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "motorcar": "no",
+    "motorcycle": "yes",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 160700618,
+  "bounds": {
+    "minlat": 22.9820292,
+    "minlon": 120.2148467,
+    "maxlat": 22.9822416,
+    "maxlon": 120.2156646
+  },
+  "geometry": [
+    { "lat": 22.9822416, "lon": 120.2156646 },
+    { "lat": 22.9822200, "lon": 120.2155292 },
+    { "lat": 22.9820292, "lon": 120.2148467 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "motorcar": "no",
+    "motorcycle": "yes",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 160700624,
+  "bounds": {
+    "minlat": 22.9812099,
+    "minlon": 120.2120706,
+    "maxlat": 22.9818588,
+    "maxlon": 120.2142728
+  },
+  "geometry": [
+    { "lat": 22.9818588, "lon": 120.2142728 },
+    { "lat": 22.9812428, "lon": 120.2121848 },
+    { "lat": 22.9812099, "lon": 120.2120706 }
+  ],
+  "tags": {
+    "cycleway:both": "separate",
+    "highway": "tertiary",
+    "motorcar": "no",
+    "motorcycle": "yes",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 160700627,
+  "bounds": {
+    "minlat": 22.9822400,
+    "minlon": 120.2156646,
+    "maxlat": 22.9822416,
+    "maxlon": 120.2159057
+  },
+  "geometry": [
+    { "lat": 22.9822400, "lon": 120.2159057 },
+    { "lat": 22.9822416, "lon": 120.2156646 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 161024939,
+  "bounds": {
+    "minlat": 22.9935554,
+    "minlon": 120.2067537,
+    "maxlat": 22.9936179,
+    "maxlon": 120.2068055
+  },
+  "geometry": [
+    { "lat": 22.9935554, "lon": 120.2068055 },
+    { "lat": 22.9936179, "lon": 120.2067537 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "民權路二段",
+    "name:en": "Minquan Road Section 2",
+    "name:zh": "民權路二段",
+    "ref": "220",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 161025892,
+  "bounds": {
+    "minlat": 22.9913633,
+    "minlon": 120.2040381,
+    "maxlat": 22.9921298,
+    "maxlon": 120.2047378
+  },
+  "geometry": [
+    { "lat": 22.9913961, "lon": 120.2043194 },
+    { "lat": 22.9916017, "lon": 120.2043423 },
+    { "lat": 22.9916189, "lon": 120.2042947 },
+    { "lat": 22.9916569, "lon": 120.2042398 },
+    { "lat": 22.9916913, "lon": 120.2042217 },
+    { "lat": 22.9917157, "lon": 120.2041590 },
+    { "lat": 22.9916996, "lon": 120.2041516 },
+    { "lat": 22.9917437, "lon": 120.2040381 },
+    { "lat": 22.9918889, "lon": 120.2040455 },
+    { "lat": 22.9919086, "lon": 120.2040466 },
+    { "lat": 22.9919365, "lon": 120.2040483 },
+    { "lat": 22.9919995, "lon": 120.2040516 },
+    { "lat": 22.9920858, "lon": 120.2043718 },
+    { "lat": 22.9921143, "lon": 120.2043790 },
+    { "lat": 22.9921298, "lon": 120.2044084 },
+    { "lat": 22.9921209, "lon": 120.2044376 },
+    { "lat": 22.9920922, "lon": 120.2044514 },
+    { "lat": 22.9920069, "lon": 120.2045495 },
+    { "lat": 22.9920362, "lon": 120.2045796 },
+    { "lat": 22.9919875, "lon": 120.2046355 },
+    { "lat": 22.9919588, "lon": 120.2046060 },
+    { "lat": 22.9919015, "lon": 120.2046719 },
+    { "lat": 22.9919165, "lon": 120.2047026 },
+    { "lat": 22.9919055, "lon": 120.2047281 },
+    { "lat": 22.9918760, "lon": 120.2047378 },
+    { "lat": 22.9918575, "lon": 120.2047132 },
+    { "lat": 22.9915958, "lon": 120.2046840 },
+    { "lat": 22.9915934, "lon": 120.2047084 },
+    { "lat": 22.9914810, "lon": 120.2046959 },
+    { "lat": 22.9914825, "lon": 120.2046803 },
+    { "lat": 22.9913633, "lon": 120.2046670 },
+    { "lat": 22.9913961, "lon": 120.2043194 }
+  ],
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區永華里15鄰中正路1號",
+    "addr:hamlet": "永華里",
+    "addr:housenumber": "1",
+    "addr:neighbourhood": "15",
+    "addr:postcode": "700",
+    "addr:street": "中正路",
+    "alt_name": "湯德章大道1號",
+    "building": "public",
+    "name": "國立臺灣文學館",
+    "name:en": "National Museum of Taiwan Literature",
+    "name:ja": "国立台湾文学館",
+    "name:nan": "Tâi-oân Bûn-ha̍k-koán",
+    "name:nan-Hant": "台灣文學館",
+    "name:nan-Latn-pehoeji": "Tâi-oân Bûn-ha̍k-koán",
+    "name:nan-Latn-tailo": "Tâi-uân Bûn-ha̍k-kuán",
+    "name:zh": "國立臺灣文學館",
+    "old_name": "國家臺灣文學館;臺南州廳",
+    "phone": "+886 6 221 7201",
+    "toilets:wheelchair": "yes",
+    "tourism": "museum",
+    "website": "https://www.nmtl.gov.tw",
+    "wheelchair": "yes",
+    "wikidata": "Q2422289",
+    "wikipedia": "zh:國立臺灣文學館"
+  }
+},
+{
+  "type": "way",
+  "id": 203987696,
+  "bounds": {
+    "minlat": 22.9916046,
+    "minlon": 120.2023976,
+    "maxlat": 22.9918584,
+    "maxlon": 120.2026563
+  },
+  "geometry": [
+    { "lat": 22.9916429, "lon": 120.2023976 },
+    { "lat": 22.9918584, "lon": 120.2024451 },
+    { "lat": 22.9918235, "lon": 120.2026310 },
+    { "lat": 22.9917773, "lon": 120.2026563 },
+    { "lat": 22.9916046, "lon": 120.2026168 },
+    { "lat": 22.9916429, "lon": 120.2023976 }
+  ],
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區忠義路二段63號",
+    "addr:housenumber": "63",
+    "addr:street": "忠義路二段",
+    "building": "retail",
+    "building:levels": "5",
+    "height": "15",
+    "name": "林百貨",
+    "name:en": "Hayashi Department Store",
+    "name:ja": "林百貨店",
+    "name:ja-Hira": "はやしひゃっかてん",
+    "name:zh": "林百貨",
+    "opening_hours": "Mo-Su 11:00-21:00",
+    "shop": "department_store",
+    "toilets": "yes",
+    "website": "http://www.hayashi.com.tw",
+    "wheelchair": "yes",
+    "wikidata": "Q3846861",
+    "wikipedia": "zh:林百貨"
+  }
+},
+{
+  "type": "way",
+  "id": 227913938,
+  "bounds": {
+    "minlat": 22.9812099,
+    "minlon": 120.2111838,
+    "maxlat": 22.9847238,
+    "maxlon": 120.2120706
+  },
+  "geometry": [
+    { "lat": 22.9812099, "lon": 120.2120706 },
+    { "lat": 22.9813709, "lon": 120.2119972 },
+    { "lat": 22.9814190, "lon": 120.2119756 },
+    { "lat": 22.9816863, "lon": 120.2118519 },
+    { "lat": 22.9819976, "lon": 120.2116825 },
+    { "lat": 22.9823514, "lon": 120.2115013 },
+    { "lat": 22.9823969, "lon": 120.2114772 },
+    { "lat": 22.9825325, "lon": 120.2114042 },
+    { "lat": 22.9825912, "lon": 120.2113727 },
+    { "lat": 22.9826229, "lon": 120.2113581 },
+    { "lat": 22.9827548, "lon": 120.2113007 },
+    { "lat": 22.9829533, "lon": 120.2112364 },
+    { "lat": 22.9830495, "lon": 120.2112063 },
+    { "lat": 22.9832734, "lon": 120.2111838 },
+    { "lat": 22.9836867, "lon": 120.2111921 },
+    { "lat": 22.9837945, "lon": 120.2111982 },
+    { "lat": 22.9839089, "lon": 120.2112046 },
+    { "lat": 22.9840007, "lon": 120.2112084 },
+    { "lat": 22.9843533, "lon": 120.2112147 },
+    { "lat": 22.9847238, "lon": 120.2112184 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "name": "大同路一段",
+    "name:en": "Datong Road Section 1",
+    "name:zh": "大同路一段",
+    "ref": "25",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 228022814,
+  "bounds": {
+    "minlat": 22.9821187,
+    "minlon": 120.2159057,
+    "maxlat": 22.9822400,
+    "maxlon": 120.2159641
+  },
+  "geometry": [
+    { "lat": 22.9822400, "lon": 120.2159057 },
+    { "lat": 22.9821187, "lon": 120.2159641 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "name": "崇明路",
+    "name:en": "Chongming Road",
+    "name:zh": "崇明路",
+    "ref": "246",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 229039627,
+  "bounds": {
+    "minlat": 22.9813061,
+    "minlon": 120.2037096,
+    "maxlat": 22.9813906,
+    "maxlon": 120.2037210
+  },
+  "geometry": [
+    { "lat": 22.9813061, "lon": 120.2037096 },
+    { "lat": 22.9813906, "lon": 120.2037210 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:lane": "exclusive",
+    "highway": "tertiary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "南門路",
+    "name:en": "Nanmen Road",
+    "name:zh": "南門路",
+    "ref": "23",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 229039639,
+  "bounds": {
+    "minlat": 22.9813630,
+    "minlon": 120.1977035,
+    "maxlat": 22.9814017,
+    "maxlon": 120.2006715
+  },
+  "geometry": [
+    { "lat": 22.9814017, "lon": 120.1977035 },
+    { "lat": 22.9814003, "lon": 120.1978218 },
+    { "lat": 22.9813982, "lon": 120.1981136 },
+    { "lat": 22.9813860, "lon": 120.1993487 },
+    { "lat": 22.9813737, "lon": 120.2000590 },
+    { "lat": 22.9813729, "lon": 120.2001033 },
+    { "lat": 22.9813728, "lon": 120.2001491 },
+    { "lat": 22.9813724, "lon": 120.2001692 },
+    { "lat": 22.9813679, "lon": 120.2004278 },
+    { "lat": 22.9813652, "lon": 120.2005856 },
+    { "lat": 22.9813630, "lon": 120.2006715 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 229039640,
+  "bounds": {
+    "minlat": 22.9813906,
+    "minlon": 120.2006726,
+    "maxlat": 22.9814436,
+    "maxlon": 120.2037210
+  },
+  "geometry": [
+    { "lat": 22.9813906, "lon": 120.2037210 },
+    { "lat": 22.9813927, "lon": 120.2035642 },
+    { "lat": 22.9813990, "lon": 120.2032457 },
+    { "lat": 22.9814096, "lon": 120.2027717 },
+    { "lat": 22.9814210, "lon": 120.2023216 },
+    { "lat": 22.9814277, "lon": 120.2017651 },
+    { "lat": 22.9814282, "lon": 120.2017294 },
+    { "lat": 22.9814298, "lon": 120.2015908 },
+    { "lat": 22.9814380, "lon": 120.2009252 },
+    { "lat": 22.9814436, "lon": 120.2006726 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 250710092,
+  "bounds": {
+    "minlat": 22.9923020,
+    "minlon": 120.1986996,
+    "maxlat": 22.9927582,
+    "maxlon": 120.2008809
+  },
+  "geometry": [
+    { "lat": 22.9923020, "lon": 120.2008809 },
+    { "lat": 22.9923213, "lon": 120.2007931 },
+    { "lat": 22.9924618, "lon": 120.2001534 },
+    { "lat": 22.9926194, "lon": 120.1993946 },
+    { "lat": 22.9926649, "lon": 120.1991772 },
+    { "lat": 22.9927382, "lon": 120.1988040 },
+    { "lat": 22.9927582, "lon": 120.1986996 }
+  ],
+  "tags": {
+    "alt_name:en": "Thng Tik-tsiong Boulevard",
+    "alt_name:zh-Hant-TW": "湯德章大道",
+    "cycleway:right": "lane",
+    "cycleway:right:lane": "exclusive",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "中正路",
+    "name:en": "Jhongjheng Road",
+    "name:nan": "Tiong-chèng-lō͘",
+    "name:nan-Hant": "中正路",
+    "name:nan-Latn-pehoeji": "Thng Tek-chiong Tāi-tō",
+    "name:nan-Latn-tailo": "Tiong-tsìng-lōo",
+    "name:zh": "中正路",
+    "oneway": "yes",
+    "ref": "226",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 250710098,
+  "bounds": {
+    "minlat": 22.9933388,
+    "minlon": 120.1992644,
+    "maxlat": 22.9945118,
+    "maxlon": 120.2031128
+  },
+  "geometry": [
+    { "lat": 22.9933388, "lon": 120.2031128 },
+    { "lat": 22.9933565, "lon": 120.2030232 },
+    { "lat": 22.9934842, "lon": 120.2024294 },
+    { "lat": 22.9938142, "lon": 120.2013966 },
+    { "lat": 22.9938519, "lon": 120.2012785 },
+    { "lat": 22.9938703, "lon": 120.2012221 },
+    { "lat": 22.9939935, "lon": 120.2008446 },
+    { "lat": 22.9941445, "lon": 120.2003945 },
+    { "lat": 22.9942341, "lon": 120.2000732 },
+    { "lat": 22.9942564, "lon": 120.2000082 },
+    { "lat": 22.9944712, "lon": 120.1993827 },
+    { "lat": 22.9945118, "lon": 120.1992644 }
+  ],
+  "tags": {
+    "check_date:surface": "2023-10-01",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "民生路一段",
+    "name:en": "Minsheng Road Section 1",
+    "name:zh": "民生路一段",
+    "oneway": "yes",
+    "ref": "222",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 250710099,
+  "bounds": {
+    "minlat": 22.9927582,
+    "minlon": 120.1986996,
+    "maxlat": 22.9944326,
+    "maxlon": 120.1992437
+  },
+  "geometry": [
+    { "lat": 22.9927582, "lon": 120.1986996 },
+    { "lat": 22.9928348, "lon": 120.1987260 },
+    { "lat": 22.9932432, "lon": 120.1988680 },
+    { "lat": 22.9937199, "lon": 120.1990130 },
+    { "lat": 22.9943575, "lon": 120.1992194 },
+    { "lat": 22.9944326, "lon": 120.1992437 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "西門路二段",
+    "name:en": "Ximen Road Section 2",
+    "name:zh": "西門路二段",
+    "oneway": "yes",
+    "ref": "21",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 253751064,
+  "bounds": {
+    "minlat": 22.9920206,
+    "minlon": 120.2178898,
+    "maxlat": 22.9923250,
+    "maxlon": 120.2215726
+  },
+  "geometry": [
+    { "lat": 22.9920206, "lon": 120.2215726 },
+    { "lat": 22.9920396, "lon": 120.2214666 },
+    { "lat": 22.9920639, "lon": 120.2211485 },
+    { "lat": 22.9921091, "lon": 120.2205790 },
+    { "lat": 22.9921269, "lon": 120.2203518 },
+    { "lat": 22.9921312, "lon": 120.2202877 },
+    { "lat": 22.9921494, "lon": 120.2200155 },
+    { "lat": 22.9921944, "lon": 120.2194549 },
+    { "lat": 22.9921999, "lon": 120.2193702 },
+    { "lat": 22.9922171, "lon": 120.2191746 },
+    { "lat": 22.9923115, "lon": 120.2180076 },
+    { "lat": 22.9923250, "lon": 120.2178898 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "東寧路",
+    "name:en": "Dongning Road",
+    "name:zh": "東寧路",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "22",
+    "sidewalk:left": "yes",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 259871042,
+  "bounds": {
+    "minlat": 22.9935554,
+    "minlon": 120.2068055,
+    "maxlat": 22.9947359,
+    "maxlon": 120.2085702
+  },
+  "geometry": [
+    { "lat": 22.9935554, "lon": 120.2068055 },
+    { "lat": 22.9936504, "lon": 120.2069560 },
+    { "lat": 22.9938353, "lon": 120.2072369 },
+    { "lat": 22.9939224, "lon": 120.2073737 },
+    { "lat": 22.9947359, "lon": 120.2085702 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "中山路",
+    "name:en": "Zhongshan Road",
+    "name:nan": "Tiong-san-lō͘",
+    "name:nan-Hant": "中山路",
+    "name:nan-Latn-pehoeji": "Tiong-san-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-lōo",
+    "name:zh": "中山路",
+    "oneway": "yes",
+    "parking:left": "no",
+    "parking:right": "street_side",
+    "parking:right:orientation": "parallel",
+    "ref": "20",
+    "ref:en": "Provincial Highway 20",
+    "ref:zh": "台20線",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 259871043,
+  "bounds": {
+    "minlat": 22.9927714,
+    "minlon": 120.2054390,
+    "maxlat": 22.9936179,
+    "maxlon": 120.2067537
+  },
+  "geometry": [
+    { "lat": 22.9936179, "lon": 120.2067537 },
+    { "lat": 22.9935636, "lon": 120.2066557 },
+    { "lat": 22.9931228, "lon": 120.2058600 },
+    { "lat": 22.9929177, "lon": 120.2055542 },
+    { "lat": 22.9928507, "lon": 120.2054751 },
+    { "lat": 22.9927714, "lon": 120.2054390 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "中山路",
+    "name:en": "Zhongshan Road",
+    "name:nan": "Tiong-san-lō͘",
+    "name:nan-Hant": "中山路",
+    "name:nan-Latn-pehoeji": "Tiong-san-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-lōo",
+    "name:zh": "中山路",
+    "oneway": "yes",
+    "ref": "20",
+    "ref:en": "Provincial Highway 20",
+    "ref:zh": "台20線",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 259871063,
+  "bounds": {
+    "minlat": 22.9936179,
+    "minlon": 120.2054613,
+    "maxlat": 22.9942808,
+    "maxlon": 120.2067537
+  },
+  "geometry": [
+    { "lat": 22.9936179, "lon": 120.2067537 },
+    { "lat": 22.9936748, "lon": 120.2066873 },
+    { "lat": 22.9937847, "lon": 120.2065594 },
+    { "lat": 22.9938808, "lon": 120.2064023 },
+    { "lat": 22.9940429, "lon": 120.2060781 },
+    { "lat": 22.9940684, "lon": 120.2060272 },
+    { "lat": 22.9942504, "lon": 120.2055424 },
+    { "lat": 22.9942808, "lon": 120.2054613 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "民權路二段",
+    "name:en": "Minquan Road Section 2",
+    "name:zh": "民權路二段",
+    "ref": "220",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 259871068,
+  "bounds": {
+    "minlat": 22.9945329,
+    "minlon": 120.1991961,
+    "maxlat": 22.9960671,
+    "maxlon": 120.1995816
+  },
+  "geometry": [
+    { "lat": 22.9960671, "lon": 120.1995816 },
+    { "lat": 22.9959787, "lon": 120.1995610 },
+    { "lat": 22.9959224, "lon": 120.1995471 },
+    { "lat": 22.9951403, "lon": 120.1993538 },
+    { "lat": 22.9946252, "lon": 120.1992201 },
+    { "lat": 22.9945329, "lon": 120.1991961 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "西門路二段",
+    "name:en": "Ximen Road Section 2",
+    "name:zh": "西門路二段",
+    "oneway": "yes",
+    "ref": "21",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 259871069,
+  "bounds": {
+    "minlat": 22.9960653,
+    "minlon": 120.1996531,
+    "maxlat": 22.9970636,
+    "maxlon": 120.2000074
+  },
+  "geometry": [
+    { "lat": 22.9960653, "lon": 120.1996531 },
+    { "lat": 22.9961815, "lon": 120.1996843 },
+    { "lat": 22.9968056, "lon": 120.1999154 },
+    { "lat": 22.9970256, "lon": 120.1999939 },
+    { "lat": 22.9970636, "lon": 120.2000074 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "西門路二段",
+    "name:en": "Ximen Road Section 2",
+    "name:zh": "西門路二段",
+    "oneway": "yes",
+    "ref": "21",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 261996311,
+  "bounds": {
+    "minlat": 22.9825282,
+    "minlon": 120.2173544,
+    "maxlat": 22.9855048,
+    "maxlon": 120.2224394
+  },
+  "geometry": [
+    { "lat": 22.9825282, "lon": 120.2173544 },
+    { "lat": 22.9825620, "lon": 120.2174604 },
+    { "lat": 22.9827623, "lon": 120.2181124 },
+    { "lat": 22.9827919, "lon": 120.2181889 },
+    { "lat": 22.9831569, "lon": 120.2192362 },
+    { "lat": 22.9833625, "lon": 120.2198514 },
+    { "lat": 22.9833958, "lon": 120.2199507 },
+    { "lat": 22.9835002, "lon": 120.2202931 },
+    { "lat": 22.9836637, "lon": 120.2205383 },
+    { "lat": 22.9838279, "lon": 120.2207278 },
+    { "lat": 22.9842499, "lon": 120.2210873 },
+    { "lat": 22.9843278, "lon": 120.2211592 },
+    { "lat": 22.9848684, "lon": 120.2216270 },
+    { "lat": 22.9851081, "lon": 120.2218392 },
+    { "lat": 22.9852014, "lon": 120.2219483 },
+    { "lat": 22.9853189, "lon": 120.2221137 },
+    { "lat": 22.9854079, "lon": 120.2222472 },
+    { "lat": 22.9855048, "lon": 120.2224394 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 279369086,
+  "bounds": {
+    "minlat": 22.9945329,
+    "minlon": 120.1967002,
+    "maxlat": 22.9953266,
+    "maxlon": 120.1991961
+  },
+  "geometry": [
+    { "lat": 22.9945329, "lon": 120.1991961 },
+    { "lat": 22.9945510, "lon": 120.1991385 },
+    { "lat": 22.9947730, "lon": 120.1984332 },
+    { "lat": 22.9949157, "lon": 120.1979797 },
+    { "lat": 22.9949328, "lon": 120.1979248 },
+    { "lat": 22.9949494, "lon": 120.1978709 },
+    { "lat": 22.9950465, "lon": 120.1975504 },
+    { "lat": 22.9953095, "lon": 120.1967515 },
+    { "lat": 22.9953266, "lon": 120.1967002 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "民生路二段",
+    "name:en": "Minsheng Road Section 2",
+    "name:zh": "民生路二段",
+    "oneway": "yes",
+    "ref": "222",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 282278504,
+  "bounds": {
+    "minlat": 22.9812282,
+    "minlon": 120.2037096,
+    "maxlat": 22.9813061,
+    "maxlon": 120.2097164
+  },
+  "geometry": [
+    { "lat": 22.9813061, "lon": 120.2037096 },
+    { "lat": 22.9813051, "lon": 120.2038876 },
+    { "lat": 22.9812949, "lon": 120.2052708 },
+    { "lat": 22.9812941, "lon": 120.2053242 },
+    { "lat": 22.9812934, "lon": 120.2053734 },
+    { "lat": 22.9812913, "lon": 120.2055109 },
+    { "lat": 22.9812903, "lon": 120.2055776 },
+    { "lat": 22.9812699, "lon": 120.2070468 },
+    { "lat": 22.9812636, "lon": 120.2071432 },
+    { "lat": 22.9812531, "lon": 120.2072718 },
+    { "lat": 22.9812543, "lon": 120.2079766 },
+    { "lat": 22.9812443, "lon": 120.2086575 },
+    { "lat": 22.9812437, "lon": 120.2087012 },
+    { "lat": 22.9812400, "lon": 120.2089347 },
+    { "lat": 22.9812384, "lon": 120.2090384 },
+    { "lat": 22.9812327, "lon": 120.2093832 },
+    { "lat": 22.9812332, "lon": 120.2094129 },
+    { "lat": 22.9812319, "lon": 120.2095099 },
+    { "lat": 22.9812282, "lon": 120.2097164 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 282278509,
+  "bounds": {
+    "minlat": 22.9944326,
+    "minlon": 120.1991770,
+    "maxlat": 22.9944661,
+    "maxlon": 120.1992437
+  },
+  "geometry": [
+    { "lat": 22.9944661, "lon": 120.1991770 },
+    { "lat": 22.9944326, "lon": 120.1992437 }
+  ],
+  "tags": {
+    "check_date:surface": "2022-11-23",
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "民生路二段",
+    "oneway": "yes",
+    "ref": "222",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 282278510,
+  "bounds": {
+    "minlat": 22.9944326,
+    "minlon": 120.1992437,
+    "maxlat": 22.9945118,
+    "maxlon": 120.1992644
+  },
+  "geometry": [
+    { "lat": 22.9944326, "lon": 120.1992437 },
+    { "lat": 22.9945118, "lon": 120.1992644 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "西門路二段",
+    "name:en": "Simen Road Section 2",
+    "name:zh": "西門路二段",
+    "oneway": "yes",
+    "ref": "21",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 286094870,
+  "bounds": {
+    "minlat": 22.9813906,
+    "minlon": 120.2037210,
+    "maxlat": 22.9870299,
+    "maxlon": 120.2044051
+  },
+  "geometry": [
+    { "lat": 22.9870299, "lon": 120.2044051 },
+    { "lat": 22.9868456, "lon": 120.2043875 },
+    { "lat": 22.9867278, "lon": 120.2043740 },
+    { "lat": 22.9865189, "lon": 120.2043548 },
+    { "lat": 22.9863940, "lon": 120.2043418 },
+    { "lat": 22.9862053, "lon": 120.2043233 },
+    { "lat": 22.9859669, "lon": 120.2042946 },
+    { "lat": 22.9859226, "lon": 120.2042914 },
+    { "lat": 22.9858652, "lon": 120.2042852 },
+    { "lat": 22.9857918, "lon": 120.2042781 },
+    { "lat": 22.9855166, "lon": 120.2042422 },
+    { "lat": 22.9851800, "lon": 120.2042059 },
+    { "lat": 22.9850334, "lon": 120.2041876 },
+    { "lat": 22.9847226, "lon": 120.2041575 },
+    { "lat": 22.9839847, "lon": 120.2040523 },
+    { "lat": 22.9836353, "lon": 120.2040043 },
+    { "lat": 22.9832262, "lon": 120.2039456 },
+    { "lat": 22.9826484, "lon": 120.2038575 },
+    { "lat": 22.9825900, "lon": 120.2038486 },
+    { "lat": 22.9825275, "lon": 120.2038415 },
+    { "lat": 22.9821881, "lon": 120.2038031 },
+    { "lat": 22.9820276, "lon": 120.2037835 },
+    { "lat": 22.9818215, "lon": 120.2037563 },
+    { "lat": 22.9814792, "lon": 120.2037305 },
+    { "lat": 22.9813906, "lon": 120.2037210 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "南門路",
+    "name:en": "Nanmen Road",
+    "name:zh": "南門路",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "23",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 286094874,
+  "bounds": {
+    "minlat": 22.9889810,
+    "minlon": 120.2046341,
+    "maxlat": 22.9890397,
+    "maxlon": 120.2076652
+  },
+  "geometry": [
+    { "lat": 22.9889810, "lon": 120.2076652 },
+    { "lat": 22.9889813, "lon": 120.2074831 },
+    { "lat": 22.9889868, "lon": 120.2072384 },
+    { "lat": 22.9890040, "lon": 120.2063814 },
+    { "lat": 22.9890140, "lon": 120.2058819 },
+    { "lat": 22.9890142, "lon": 120.2057459 },
+    { "lat": 22.9890222, "lon": 120.2054111 },
+    { "lat": 22.9890329, "lon": 120.2047696 },
+    { "lat": 22.9890397, "lon": 120.2046341 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lit": "yes",
+    "name": "府前路一段",
+    "name:en": "Fuqian Road Section 1",
+    "name:zh": "府前路一段",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:nan": "182",
+    "ref:nan-Hant": "182",
+    "ref:nan-Latn-pehoeji": "182",
+    "ref:nan-Latn-tailo": "182",
+    "ref:zh": "182",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 286094877,
+  "bounds": {
+    "minlat": 22.9890397,
+    "minlon": 120.2022436,
+    "maxlat": 22.9895298,
+    "maxlon": 120.2046341
+  },
+  "geometry": [
+    { "lat": 22.9890397, "lon": 120.2046341 },
+    { "lat": 22.9890482, "lon": 120.2045268 },
+    { "lat": 22.9893136, "lon": 120.2032687 },
+    { "lat": 22.9893421, "lon": 120.2031334 },
+    { "lat": 22.9895298, "lon": 120.2022436 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "府前路一段",
+    "name:en": "Fucian Road Section 1",
+    "name:zh": "府前路一段",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:nan": "182",
+    "ref:nan-Hant": "182",
+    "ref:nan-Latn-pehoeji": "182",
+    "ref:nan-Latn-tailo": "182",
+    "ref:zh": "182",
+    "sidewalk:left": "yes",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 286094878,
+  "bounds": {
+    "minlat": 22.9881104,
+    "minlon": 120.2018552,
+    "maxlat": 22.9895298,
+    "maxlon": 120.2022436
+  },
+  "geometry": [
+    { "lat": 22.9895298, "lon": 120.2022436 },
+    { "lat": 22.9894590, "lon": 120.2021934 },
+    { "lat": 22.9894203, "lon": 120.2021750 },
+    { "lat": 22.9887321, "lon": 120.2019975 },
+    { "lat": 22.9881104, "lon": 120.2018552 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "忠義路一段",
+    "name:en": "Zhongyi Road Section 1",
+    "name:zh": "忠義路一段",
+    "ref": "213",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 286094881,
+  "bounds": {
+    "minlat": 22.9895298,
+    "minlon": 120.2022436,
+    "maxlat": 22.9908448,
+    "maxlon": 120.2025705
+  },
+  "geometry": [
+    { "lat": 22.9895298, "lon": 120.2022436 },
+    { "lat": 22.9896292, "lon": 120.2023035 },
+    { "lat": 22.9907859, "lon": 120.2025562 },
+    { "lat": 22.9908448, "lon": 120.2025705 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "忠義路二段",
+    "name:en": "Zhongyi Road Section 2",
+    "name:zh": "忠義路二段",
+    "ref": "213",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 286841509,
+  "bounds": {
+    "minlat": 22.9956706,
+    "minlon": 120.2058032,
+    "maxlat": 22.9980131,
+    "maxlon": 120.2070320
+  },
+  "geometry": [
+    { "lat": 22.9980131, "lon": 120.2070320 },
+    { "lat": 22.9979041, "lon": 120.2069728 },
+    { "lat": 22.9976660, "lon": 120.2068439 },
+    { "lat": 22.9975931, "lon": 120.2068051 },
+    { "lat": 22.9974609, "lon": 120.2067347 },
+    { "lat": 22.9971989, "lon": 120.2065953 },
+    { "lat": 22.9969392, "lon": 120.2064570 },
+    { "lat": 22.9968098, "lon": 120.2063926 },
+    { "lat": 22.9966638, "lon": 120.2063237 },
+    { "lat": 22.9965943, "lon": 120.2062864 },
+    { "lat": 22.9962928, "lon": 120.2061389 },
+    { "lat": 22.9961831, "lon": 120.2060796 },
+    { "lat": 22.9957744, "lon": 120.2058569 },
+    { "lat": 22.9956706, "lon": 120.2058032 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "公園路",
+    "name:en": "Gongyuan Road",
+    "name:zh": "公園路",
+    "parking:left": "street_side",
+    "parking:left:orientation": "parallel",
+    "ref": "23",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 286847264,
+  "bounds": {
+    "minlat": 22.9918670,
+    "minlon": 120.2027846,
+    "maxlat": 22.9919422,
+    "maxlon": 120.2027926
+  },
+  "geometry": [
+    { "lat": 22.9919422, "lon": 120.2027926 },
+    { "lat": 22.9918670, "lon": 120.2027846 }
+  ],
+  "tags": {
+    "check_date:surface": "2022-11-05",
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "name": "忠義路二段",
+    "name:en": "Zhongyi Road Section 2",
+    "name:zh": "忠義路二段",
+    "ref": "213",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 286847273,
+  "bounds": {
+    "minlat": 22.9918670,
+    "minlon": 120.2027846,
+    "maxlat": 22.9922045,
+    "maxlon": 120.2040299
+  },
+  "geometry": [
+    { "lat": 22.9918670, "lon": 120.2027846 },
+    { "lat": 22.9918849, "lon": 120.2028851 },
+    { "lat": 22.9918929, "lon": 120.2029250 },
+    { "lat": 22.9919714, "lon": 120.2032014 },
+    { "lat": 22.9920928, "lon": 120.2036317 },
+    { "lat": 22.9922045, "lon": 120.2040299 }
+  ],
+  "tags": {
+    "alt_name": "中正路",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "湯德章大道",
+    "name:en": "Thng Tik-tsiong Boulevard",
+    "name:nan": "Thng Tek-chiong Tōa-tō",
+    "name:nan-Hant": "湯德章大道",
+    "name:nan-Latn-pehoeji": "Tiong-chèng-lō͘",
+    "name:zh": "湯德章大道",
+    "old_name": "中正路",
+    "oneway": "yes",
+    "parking:left": "no",
+    "parking:right": "street_side",
+    "parking:right:orientation": "parallel",
+    "ref": "226",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 286847289,
+  "bounds": {
+    "minlat": 22.9895298,
+    "minlon": 120.1993025,
+    "maxlat": 22.9901228,
+    "maxlon": 120.2022436
+  },
+  "geometry": [
+    { "lat": 22.9895298, "lon": 120.2022436 },
+    { "lat": 22.9895510, "lon": 120.2021330 },
+    { "lat": 22.9898199, "lon": 120.2008960 },
+    { "lat": 22.9899019, "lon": 120.2005186 },
+    { "lat": 22.9899296, "lon": 120.2003834 },
+    { "lat": 22.9899480, "lon": 120.2002908 },
+    { "lat": 22.9900121, "lon": 120.1999220 },
+    { "lat": 22.9900654, "lon": 120.1996161 },
+    { "lat": 22.9901032, "lon": 120.1994096 },
+    { "lat": 22.9901198, "lon": 120.1993195 },
+    { "lat": 22.9901228, "lon": 120.1993025 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "府前路一段",
+    "name:en": "Fuqian Road Section 1",
+    "name:zh": "府前路一段",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:nan": "182",
+    "ref:nan-Hant": "182",
+    "ref:nan-Latn-pehoeji": "182",
+    "ref:nan-Latn-tailo": "182",
+    "ref:zh": "182",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 286852568,
+  "bounds": {
+    "minlat": 22.9886140,
+    "minlon": 120.2111166,
+    "maxlat": 22.9889220,
+    "maxlon": 120.2114502
+  },
+  "geometry": [
+    { "lat": 22.9889220, "lon": 120.2111166 },
+    { "lat": 22.9888365, "lon": 120.2111341 },
+    { "lat": 22.9887441, "lon": 120.2111771 },
+    { "lat": 22.9886901, "lon": 120.2112346 },
+    { "lat": 22.9886581, "lon": 120.2112824 },
+    { "lat": 22.9886397, "lon": 120.2113348 },
+    { "lat": 22.9886140, "lon": 120.2114502 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lit": "yes",
+    "name": "東門圓環",
+    "oneway": "yes",
+    "ref": "182;24;25",
+    "ref:en": "182",
+    "ref:zh": "182",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 286852570,
+  "bounds": {
+    "minlat": 22.9868179,
+    "minlon": 120.2169824,
+    "maxlat": 22.9871909,
+    "maxlon": 120.2174598
+  },
+  "geometry": [
+    { "lat": 22.9871909, "lon": 120.2169956 },
+    { "lat": 22.9871029, "lon": 120.2169824 },
+    { "lat": 22.9870064, "lon": 120.2170123 },
+    { "lat": 22.9869531, "lon": 120.2170726 },
+    { "lat": 22.9868179, "lon": 120.2174598 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lanes": "3",
+    "lit": "yes",
+    "name": "東門路一段",
+    "name:en": "Dongmen Road Section 1",
+    "name:zh": "東門路一段",
+    "oneway": "yes",
+    "ref": "182;24",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 297757243,
+  "bounds": {
+    "minlat": 22.9936179,
+    "minlon": 120.2067537,
+    "maxlat": 22.9947650,
+    "maxlon": 120.2084787
+  },
+  "geometry": [
+    { "lat": 22.9947650, "lon": 120.2084787 },
+    { "lat": 22.9939784, "lon": 120.2072792 },
+    { "lat": 22.9937133, "lon": 120.2068928 },
+    { "lat": 22.9936179, "lon": 120.2067537 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "中山路",
+    "name:en": "Zhongshan Road",
+    "name:nan": "Tiong-san-lō͘",
+    "name:nan-Hant": "中山路",
+    "name:nan-Latn-pehoeji": "Tiong-san-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-lōo",
+    "name:zh": "中山路",
+    "oneway": "yes",
+    "parking:left": "no",
+    "parking:right": "street_side",
+    "parking:right:orientation": "parallel",
+    "ref": "20",
+    "ref:en": "Provincial Highway 20",
+    "ref:zh": "台20線",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 297757244,
+  "bounds": {
+    "minlat": 22.9947359,
+    "minlon": 120.2085702,
+    "maxlat": 22.9968364,
+    "maxlon": 120.2117210
+  },
+  "geometry": [
+    { "lat": 22.9947359, "lon": 120.2085702 },
+    { "lat": 22.9948219, "lon": 120.2086977 },
+    { "lat": 22.9953186, "lon": 120.2094578 },
+    { "lat": 22.9955002, "lon": 120.2097362 },
+    { "lat": 22.9955535, "lon": 120.2098173 },
+    { "lat": 22.9956500, "lon": 120.2099646 },
+    { "lat": 22.9957351, "lon": 120.2100952 },
+    { "lat": 22.9959097, "lon": 120.2103624 },
+    { "lat": 22.9960083, "lon": 120.2105133 },
+    { "lat": 22.9960869, "lon": 120.2106337 },
+    { "lat": 22.9961619, "lon": 120.2107485 },
+    { "lat": 22.9967434, "lon": 120.2116386 },
+    { "lat": 22.9968364, "lon": 120.2117210 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "中山路",
+    "name:en": "Zhongshan Road",
+    "name:nan": "Tiong-san-lō͘",
+    "name:nan-Hant": "中山路",
+    "name:nan-Latn-pehoeji": "Tiong-san-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-lōo",
+    "name:zh": "中山路",
+    "oneway": "yes",
+    "parking:left": "no",
+    "ref": "20",
+    "ref:en": "Provincial Highway 20",
+    "ref:zh": "台20線",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 297757246,
+  "bounds": {
+    "minlat": 22.9947359,
+    "minlon": 120.2084787,
+    "maxlat": 22.9947650,
+    "maxlon": 120.2085702
+  },
+  "geometry": [
+    { "lat": 22.9947650, "lon": 120.2084787 },
+    { "lat": 22.9947359, "lon": 120.2085702 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "民族路二段",
+    "name:en": "Minzu Road Section 2",
+    "name:zh": "民族路二段",
+    "ref": "22",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 297757247,
+  "bounds": {
+    "minlat": 22.9947650,
+    "minlon": 120.2058032,
+    "maxlat": 22.9956706,
+    "maxlon": 120.2084787
+  },
+  "geometry": [
+    { "lat": 22.9947650, "lon": 120.2084787 },
+    { "lat": 22.9948355, "lon": 120.2082701 },
+    { "lat": 22.9950895, "lon": 120.2075033 },
+    { "lat": 22.9952649, "lon": 120.2069897 },
+    { "lat": 22.9953333, "lon": 120.2067918 },
+    { "lat": 22.9954731, "lon": 120.2063847 },
+    { "lat": 22.9956287, "lon": 120.2059318 },
+    { "lat": 22.9956706, "lon": 120.2058032 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "民族路二段",
+    "name:en": "Minzu Road Section 2",
+    "name:zh": "民族路二段",
+    "ref": "22",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 297896460,
+  "bounds": {
+    "minlat": 22.9809708,
+    "minlon": 120.2120706,
+    "maxlat": 22.9812099,
+    "maxlon": 120.2121818
+  },
+  "geometry": [
+    { "lat": 22.9809708, "lon": 120.2121818 },
+    { "lat": 22.9812099, "lon": 120.2120706 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "大同路二段",
+    "name:en": "Datong Road Section 2",
+    "name:zh": "大同路二段",
+    "ref": "25",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 297896463,
+  "bounds": {
+    "minlat": 22.9956706,
+    "minlon": 120.2041048,
+    "maxlat": 22.9962689,
+    "maxlon": 120.2058032
+  },
+  "geometry": [
+    { "lat": 22.9956706, "lon": 120.2058032 },
+    { "lat": 22.9957163, "lon": 120.2056795 },
+    { "lat": 22.9958240, "lon": 120.2053725 },
+    { "lat": 22.9958380, "lon": 120.2053349 },
+    { "lat": 22.9959330, "lon": 120.2050650 },
+    { "lat": 22.9959603, "lon": 120.2049874 },
+    { "lat": 22.9959953, "lon": 120.2048869 },
+    { "lat": 22.9960911, "lon": 120.2046121 },
+    { "lat": 22.9962320, "lon": 120.2042100 },
+    { "lat": 22.9962689, "lon": 120.2041048 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "民族路二段",
+    "name:en": "Minzu Road Section 2",
+    "name:zh": "民族路二段",
+    "ref": "22",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 298271081,
+  "bounds": {
+    "minlat": 22.9756666,
+    "minlon": 120.2036576,
+    "maxlat": 22.9813061,
+    "maxlon": 120.2037452
+  },
+  "geometry": [
+    { "lat": 22.9756666, "lon": 120.2037195 },
+    { "lat": 22.9757708, "lon": 120.2036948 },
+    { "lat": 22.9758216, "lon": 120.2036820 },
+    { "lat": 22.9759469, "lon": 120.2036592 },
+    { "lat": 22.9763458, "lon": 120.2036576 },
+    { "lat": 22.9772919, "lon": 120.2036792 },
+    { "lat": 22.9776346, "lon": 120.2036871 },
+    { "lat": 22.9779426, "lon": 120.2036998 },
+    { "lat": 22.9780302, "lon": 120.2037011 },
+    { "lat": 22.9782252, "lon": 120.2037008 },
+    { "lat": 22.9783713, "lon": 120.2037032 },
+    { "lat": 22.9784449, "lon": 120.2037071 },
+    { "lat": 22.9793630, "lon": 120.2037177 },
+    { "lat": 22.9794632, "lon": 120.2037189 },
+    { "lat": 22.9796031, "lon": 120.2037202 },
+    { "lat": 22.9797374, "lon": 120.2037231 },
+    { "lat": 22.9798758, "lon": 120.2037281 },
+    { "lat": 22.9812106, "lon": 120.2037452 },
+    { "lat": 22.9813061, "lon": 120.2037096 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "南門路",
+    "name:en": "Nanmen Road",
+    "name:zh": "南門路",
+    "oneway": "yes",
+    "ref": "23",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 298592948,
+  "bounds": {
+    "minlat": 22.9939866,
+    "minlon": 120.2180245,
+    "maxlat": 22.9962529,
+    "maxlon": 120.2181830
+  },
+  "geometry": [
+    { "lat": 22.9939866, "lon": 120.2180245 },
+    { "lat": 22.9943860, "lon": 120.2180569 },
+    { "lat": 22.9950170, "lon": 120.2181081 },
+    { "lat": 22.9950361, "lon": 120.2181094 },
+    { "lat": 22.9953143, "lon": 120.2181322 },
+    { "lat": 22.9953723, "lon": 120.2181369 },
+    { "lat": 22.9956331, "lon": 120.2181581 },
+    { "lat": 22.9957534, "lon": 120.2181557 },
+    { "lat": 22.9958848, "lon": 120.2181643 },
+    { "lat": 22.9960134, "lon": 120.2181693 },
+    { "lat": 22.9961344, "lon": 120.2181776 },
+    { "lat": 22.9962529, "lon": 120.2181830 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "勝利路",
+    "name:en": "Shengli Road",
+    "name:zh": "勝利路",
+    "oneway": "no",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "253",
+    "sidewalk:left": "yes",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 298812493,
+  "bounds": {
+    "minlat": 22.9927723,
+    "minlon": 120.1986317,
+    "maxlat": 22.9944661,
+    "maxlon": 120.1991770
+  },
+  "geometry": [
+    { "lat": 22.9944661, "lon": 120.1991770 },
+    { "lat": 22.9943763, "lon": 120.1991485 },
+    { "lat": 22.9939699, "lon": 120.1990288 },
+    { "lat": 22.9937368, "lon": 120.1989518 },
+    { "lat": 22.9934173, "lon": 120.1988463 },
+    { "lat": 22.9932281, "lon": 120.1987838 },
+    { "lat": 22.9931434, "lon": 120.1987558 },
+    { "lat": 22.9928514, "lon": 120.1986587 },
+    { "lat": 22.9927723, "lon": 120.1986317 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "西門路二段",
+    "name:en": "Ximen Road Section 2",
+    "name:zh": "西門路二段",
+    "oneway": "yes",
+    "ref": "21",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 302239912,
+  "bounds": {
+    "minlat": 22.9825282,
+    "minlon": 120.2173235,
+    "maxlat": 22.9833914,
+    "maxlon": 120.2175000
+  },
+  "geometry": [
+    { "lat": 22.9833914, "lon": 120.2175000 },
+    { "lat": 22.9831835, "lon": 120.2174036 },
+    { "lat": 22.9830807, "lon": 120.2173546 },
+    { "lat": 22.9829390, "lon": 120.2173278 },
+    { "lat": 22.9828344, "lon": 120.2173235 },
+    { "lat": 22.9827564, "lon": 120.2173281 },
+    { "lat": 22.9827247, "lon": 120.2173315 },
+    { "lat": 22.9826574, "lon": 120.2173388 },
+    { "lat": 22.9825282, "lon": 120.2173544 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "長榮路一段",
+    "name:en": "Changrong Road Section 1",
+    "name:zh": "長榮路一段",
+    "oneway": "yes",
+    "ref": "255",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 304476025,
+  "bounds": {
+    "minlat": 22.9847238,
+    "minlon": 120.2112184,
+    "maxlat": 22.9886140,
+    "maxlon": 120.2114502
+  },
+  "geometry": [
+    { "lat": 22.9847238, "lon": 120.2112184 },
+    { "lat": 22.9850444, "lon": 120.2112249 },
+    { "lat": 22.9852200, "lon": 120.2112330 },
+    { "lat": 22.9855544, "lon": 120.2112427 },
+    { "lat": 22.9856332, "lon": 120.2112475 },
+    { "lat": 22.9861426, "lon": 120.2112872 },
+    { "lat": 22.9863119, "lon": 120.2112966 },
+    { "lat": 22.9864251, "lon": 120.2113029 },
+    { "lat": 22.9865564, "lon": 120.2113129 },
+    { "lat": 22.9870198, "lon": 120.2113621 },
+    { "lat": 22.9870680, "lon": 120.2113647 },
+    { "lat": 22.9871435, "lon": 120.2113689 },
+    { "lat": 22.9872125, "lon": 120.2113744 },
+    { "lat": 22.9872642, "lon": 120.2113784 },
+    { "lat": 22.9873273, "lon": 120.2113826 },
+    { "lat": 22.9874037, "lon": 120.2113894 },
+    { "lat": 22.9874274, "lon": 120.2113911 },
+    { "lat": 22.9874979, "lon": 120.2113960 },
+    { "lat": 22.9877506, "lon": 120.2114143 },
+    { "lat": 22.9879830, "lon": 120.2114231 },
+    { "lat": 22.9881149, "lon": 120.2114314 },
+    { "lat": 22.9883657, "lon": 120.2114355 },
+    { "lat": 22.9884701, "lon": 120.2114354 },
+    { "lat": 22.9886140, "lon": 120.2114502 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "大同路一段",
+    "name:en": "Datong Road Section 1",
+    "name:zh": "大同路一段",
+    "ref": "25",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 304973679,
+  "bounds": {
+    "minlat": 22.9762747,
+    "minlon": 120.2121818,
+    "maxlat": 22.9809708,
+    "maxlon": 120.2139523
+  },
+  "geometry": [
+    { "lat": 22.9762747, "lon": 120.2139523 },
+    { "lat": 22.9765359, "lon": 120.2138948 },
+    { "lat": 22.9765864, "lon": 120.2138831 },
+    { "lat": 22.9772225, "lon": 120.2137526 },
+    { "lat": 22.9776399, "lon": 120.2136689 },
+    { "lat": 22.9777055, "lon": 120.2136574 },
+    { "lat": 22.9777659, "lon": 120.2136463 },
+    { "lat": 22.9780335, "lon": 120.2135833 },
+    { "lat": 22.9781011, "lon": 120.2135642 },
+    { "lat": 22.9781519, "lon": 120.2135522 },
+    { "lat": 22.9784333, "lon": 120.2134615 },
+    { "lat": 22.9785546, "lon": 120.2134207 },
+    { "lat": 22.9791700, "lon": 120.2130824 },
+    { "lat": 22.9794954, "lon": 120.2129253 },
+    { "lat": 22.9795725, "lon": 120.2128881 },
+    { "lat": 22.9796172, "lon": 120.2128662 },
+    { "lat": 22.9799858, "lon": 120.2126889 },
+    { "lat": 22.9804212, "lon": 120.2124689 },
+    { "lat": 22.9807424, "lon": 120.2123092 },
+    { "lat": 22.9807633, "lon": 120.2122965 },
+    { "lat": 22.9808027, "lon": 120.2122748 },
+    { "lat": 22.9809708, "lon": 120.2121818 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "name": "大同路二段",
+    "name:en": "Datong Road Section 2",
+    "name:zh": "大同路二段",
+    "ref": "25",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 306977152,
+  "bounds": {
+    "minlat": 22.9943852,
+    "minlon": 120.2125392,
+    "maxlat": 22.9944444,
+    "maxlon": 120.2131418
+  },
+  "geometry": [
+    { "lat": 22.9943852, "lon": 120.2131418 },
+    { "lat": 22.9944084, "lon": 120.2128767 },
+    { "lat": 22.9944444, "lon": 120.2125392 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "民族路一段",
+    "name:en": "Minzu Road Section 1",
+    "name:zh": "民族路一段",
+    "ref": "22",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 306997492,
+  "bounds": {
+    "minlat": 22.9944661,
+    "minlon": 120.1966752,
+    "maxlat": 22.9952585,
+    "maxlon": 120.1991770
+  },
+  "geometry": [
+    { "lat": 22.9952585, "lon": 120.1966752 },
+    { "lat": 22.9952394, "lon": 120.1967271 },
+    { "lat": 22.9949930, "lon": 120.1974699 },
+    { "lat": 22.9949760, "lon": 120.1975218 },
+    { "lat": 22.9949393, "lon": 120.1976340 },
+    { "lat": 22.9948722, "lon": 120.1978455 },
+    { "lat": 22.9948568, "lon": 120.1978935 },
+    { "lat": 22.9948379, "lon": 120.1979555 },
+    { "lat": 22.9947006, "lon": 120.1984066 },
+    { "lat": 22.9946962, "lon": 120.1984210 },
+    { "lat": 22.9944851, "lon": 120.1991144 },
+    { "lat": 22.9944661, "lon": 120.1991770 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "民生路二段",
+    "name:en": "Minsheng Road Section 2",
+    "name:zh": "民生路二段",
+    "oneway": "yes",
+    "ref": "222",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 306997494,
+  "bounds": {
+    "minlat": 22.9962689,
+    "minlon": 120.2031729,
+    "maxlat": 22.9966012,
+    "maxlon": 120.2041048
+  },
+  "geometry": [
+    { "lat": 22.9962689, "lon": 120.2041048 },
+    { "lat": 22.9962982, "lon": 120.2040226 },
+    { "lat": 22.9964301, "lon": 120.2036527 },
+    { "lat": 22.9964487, "lon": 120.2036005 },
+    { "lat": 22.9965717, "lon": 120.2032556 },
+    { "lat": 22.9966012, "lon": 120.2031729 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "4",
+    "name": "民族路二段",
+    "name:en": "Minzu Road Section 2",
+    "name:zh": "民族路二段",
+    "ref": "22",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 306997497,
+  "bounds": {
+    "minlat": 22.9890397,
+    "minlon": 120.2046341,
+    "maxlat": 22.9907960,
+    "maxlon": 120.2048445
+  },
+  "geometry": [
+    { "lat": 22.9907960, "lon": 120.2048445 },
+    { "lat": 22.9907079, "lon": 120.2048316 },
+    { "lat": 22.9903993, "lon": 120.2047972 },
+    { "lat": 22.9900670, "lon": 120.2047587 },
+    { "lat": 22.9900259, "lon": 120.2047536 },
+    { "lat": 22.9899863, "lon": 120.2047486 },
+    { "lat": 22.9891366, "lon": 120.2046456 },
+    { "lat": 22.9890397, "lon": 120.2046341 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "南門路",
+    "name:en": "Nanmen Road",
+    "name:zh": "南門路",
+    "parking:left": "street_side",
+    "parking:left:orientation": "parallel",
+    "parking:right": "no",
+    "ref": "23",
+    "sidewalk:left": "yes",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 306997511,
+  "bounds": {
+    "minlat": 22.9821187,
+    "minlon": 120.2159641,
+    "maxlat": 22.9825282,
+    "maxlon": 120.2173544
+  },
+  "geometry": [
+    { "lat": 22.9821187, "lon": 120.2159641 },
+    { "lat": 22.9821476, "lon": 120.2161043 },
+    { "lat": 22.9824871, "lon": 120.2172341 },
+    { "lat": 22.9825282, "lon": 120.2173544 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 306997516,
+  "bounds": {
+    "minlat": 22.9789913,
+    "minlon": 120.2159641,
+    "maxlat": 22.9821187,
+    "maxlon": 120.2188516
+  },
+  "geometry": [
+    { "lat": 22.9821187, "lon": 120.2159641 },
+    { "lat": 22.9819264, "lon": 120.2160737 },
+    { "lat": 22.9816338, "lon": 120.2162746 },
+    { "lat": 22.9812349, "lon": 120.2165490 },
+    { "lat": 22.9808968, "lon": 120.2167869 },
+    { "lat": 22.9808263, "lon": 120.2168325 },
+    { "lat": 22.9804236, "lon": 120.2171059 },
+    { "lat": 22.9800591, "lon": 120.2173515 },
+    { "lat": 22.9800026, "lon": 120.2173863 },
+    { "lat": 22.9795994, "lon": 120.2176620 },
+    { "lat": 22.9792891, "lon": 120.2178529 },
+    { "lat": 22.9792155, "lon": 120.2178982 },
+    { "lat": 22.9791968, "lon": 120.2179464 },
+    { "lat": 22.9791902, "lon": 120.2179640 },
+    { "lat": 22.9791753, "lon": 120.2180037 },
+    { "lat": 22.9791648, "lon": 120.2180598 },
+    { "lat": 22.9791689, "lon": 120.2181452 },
+    { "lat": 22.9791908, "lon": 120.2182650 },
+    { "lat": 22.9792096, "lon": 120.2184681 },
+    { "lat": 22.9791999, "lon": 120.2185176 },
+    { "lat": 22.9791690, "lon": 120.2186181 },
+    { "lat": 22.9791016, "lon": 120.2187394 },
+    { "lat": 22.9789913, "lon": 120.2188516 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "崇明路",
+    "name:en": "Chongming Road",
+    "name:zh": "崇明路",
+    "ref": "246",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 306997517,
+  "bounds": {
+    "minlat": 22.9842405,
+    "minlon": 120.2180307,
+    "maxlat": 22.9866061,
+    "maxlon": 120.2189096
+  },
+  "geometry": [
+    { "lat": 22.9842405, "lon": 120.2180307 },
+    { "lat": 22.9843403, "lon": 120.2180697 },
+    { "lat": 22.9847756, "lon": 120.2182243 },
+    { "lat": 22.9848509, "lon": 120.2182504 },
+    { "lat": 22.9856430, "lon": 120.2185507 },
+    { "lat": 22.9857972, "lon": 120.2186017 },
+    { "lat": 22.9858469, "lon": 120.2186175 },
+    { "lat": 22.9859717, "lon": 120.2186597 },
+    { "lat": 22.9866061, "lon": 120.2189096 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "長榮路一段",
+    "name:en": "Changrong Road Section 1",
+    "name:zh": "長榮路一段",
+    "oneway": "yes",
+    "ref": "255",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 306997518,
+  "bounds": {
+    "minlat": 22.9833914,
+    "minlon": 120.2175000,
+    "maxlat": 22.9842586,
+    "maxlon": 120.2179728
+  },
+  "geometry": [
+    { "lat": 22.9842586, "lon": 120.2179728 },
+    { "lat": 22.9841663, "lon": 120.2179306 },
+    { "lat": 22.9836848, "lon": 120.2176795 },
+    { "lat": 22.9833914, "lon": 120.2175000 }
+  ],
+  "tags": {
+    "cycleway:both": "separate",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "長榮路一段",
+    "name:en": "Changrong Road Section 1",
+    "name:zh": "長榮路一段",
+    "oneway": "yes",
+    "ref": "255",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 306997519,
+  "bounds": {
+    "minlat": 22.9825282,
+    "minlon": 120.2173544,
+    "maxlat": 22.9842405,
+    "maxlon": 120.2180307
+  },
+  "geometry": [
+    { "lat": 22.9825282, "lon": 120.2173544 },
+    { "lat": 22.9826710, "lon": 120.2173756 },
+    { "lat": 22.9827419, "lon": 120.2173831 },
+    { "lat": 22.9827756, "lon": 120.2173859 },
+    { "lat": 22.9829113, "lon": 120.2173932 },
+    { "lat": 22.9830431, "lon": 120.2174038 },
+    { "lat": 22.9831476, "lon": 120.2174253 },
+    { "lat": 22.9832053, "lon": 120.2174533 },
+    { "lat": 22.9836814, "lon": 120.2177449 },
+    { "lat": 22.9841474, "lon": 120.2179863 },
+    { "lat": 22.9842405, "lon": 120.2180307 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "長榮路一段",
+    "name:en": "Changrong Road Section 1",
+    "name:zh": "長榮路一段",
+    "oneway": "yes",
+    "ref": "255",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 307096543,
+  "bounds": {
+    "minlat": 22.9962529,
+    "minlon": 120.2181830,
+    "maxlat": 23.0008851,
+    "maxlon": 120.2185717
+  },
+  "geometry": [
+    { "lat": 22.9962529, "lon": 120.2181830 },
+    { "lat": 22.9963700, "lon": 120.2181898 },
+    { "lat": 22.9970752, "lon": 120.2182726 },
+    { "lat": 22.9984168, "lon": 120.2183676 },
+    { "lat": 22.9993945, "lon": 120.2184531 },
+    { "lat": 23.0000299, "lon": 120.2184980 },
+    { "lat": 23.0007810, "lon": 120.2185643 },
+    { "lat": 23.0008851, "lon": 120.2185717 }
+  ],
+  "tags": {
+    "cycleway:both": "lane",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "勝利路",
+    "name:en": "Shengli Road",
+    "name:zh": "勝利路",
+    "oneway": "no",
+    "parking:left": "street_side",
+    "parking:left:orientation": "parallel",
+    "parking:right": "no",
+    "ref": "253",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 307096544,
+  "bounds": {
+    "minlat": 22.9893557,
+    "minlon": 120.2115089,
+    "maxlat": 22.9944978,
+    "maxlon": 120.2118393
+  },
+  "geometry": [
+    { "lat": 22.9944978, "lon": 120.2118393 },
+    { "lat": 22.9943201, "lon": 120.2118291 },
+    { "lat": 22.9941302, "lon": 120.2118162 },
+    { "lat": 22.9939755, "lon": 120.2118070 },
+    { "lat": 22.9932603, "lon": 120.2117648 },
+    { "lat": 22.9929265, "lon": 120.2117356 },
+    { "lat": 22.9928217, "lon": 120.2117291 },
+    { "lat": 22.9927666, "lon": 120.2117241 },
+    { "lat": 22.9925964, "lon": 120.2117118 },
+    { "lat": 22.9925740, "lon": 120.2117098 },
+    { "lat": 22.9919562, "lon": 120.2116776 },
+    { "lat": 22.9916492, "lon": 120.2116600 },
+    { "lat": 22.9915513, "lon": 120.2116522 },
+    { "lat": 22.9914270, "lon": 120.2116425 },
+    { "lat": 22.9906420, "lon": 120.2115933 },
+    { "lat": 22.9902492, "lon": 120.2115673 },
+    { "lat": 22.9902205, "lon": 120.2115653 },
+    { "lat": 22.9901676, "lon": 120.2115617 },
+    { "lat": 22.9901096, "lon": 120.2115563 },
+    { "lat": 22.9900868, "lon": 120.2115542 },
+    { "lat": 22.9896042, "lon": 120.2115249 },
+    { "lat": 22.9894150, "lon": 120.2115117 },
+    { "lat": 22.9893557, "lon": 120.2115089 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "4",
+    "name": "北門路一段",
+    "name:en": "Beimen Road Section 1",
+    "name:zh": "北門路一段",
+    "ref": "25",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 307097146,
+  "bounds": {
+    "minlat": 22.9942808,
+    "minlon": 120.2054613,
+    "maxlat": 22.9956706,
+    "maxlon": 120.2058032
+  },
+  "geometry": [
+    { "lat": 22.9942808, "lon": 120.2054613 },
+    { "lat": 22.9943614, "lon": 120.2054761 },
+    { "lat": 22.9946077, "lon": 120.2055281 },
+    { "lat": 22.9950486, "lon": 120.2056281 },
+    { "lat": 22.9951579, "lon": 120.2056533 },
+    { "lat": 22.9955330, "lon": 120.2057398 },
+    { "lat": 22.9956706, "lon": 120.2058032 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "公園路",
+    "name:en": "Gongyuan Road",
+    "name:zh": "公園路",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "23",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 307097147,
+  "bounds": {
+    "minlat": 22.9942808,
+    "minlon": 120.2018120,
+    "maxlat": 22.9954082,
+    "maxlon": 120.2054613
+  },
+  "geometry": [
+    { "lat": 22.9942808, "lon": 120.2054613 },
+    { "lat": 22.9943124, "lon": 120.2053485 },
+    { "lat": 22.9944391, "lon": 120.2048964 },
+    { "lat": 22.9944499, "lon": 120.2048603 },
+    { "lat": 22.9945208, "lon": 120.2046223 },
+    { "lat": 22.9948056, "lon": 120.2036549 },
+    { "lat": 22.9948311, "lon": 120.2035685 },
+    { "lat": 22.9948609, "lon": 120.2034778 },
+    { "lat": 22.9953800, "lon": 120.2018988 },
+    { "lat": 22.9954082, "lon": 120.2018120 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "民權路二段",
+    "name:en": "Minquan Road Section 2",
+    "name:zh": "民權路二段",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "220",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 313194758,
+  "bounds": {
+    "minlat": 22.9888943,
+    "minlon": 120.2126407,
+    "maxlat": 22.9939163,
+    "maxlon": 120.2132212
+  },
+  "geometry": [
+    { "lat": 22.9888943, "lon": 120.2126407 },
+    { "lat": 22.9890631, "lon": 120.2126607 },
+    { "lat": 22.9891907, "lon": 120.2126741 },
+    { "lat": 22.9892493, "lon": 120.2126819 },
+    { "lat": 22.9897163, "lon": 120.2127414 },
+    { "lat": 22.9900261, "lon": 120.2127625 },
+    { "lat": 22.9903759, "lon": 120.2127991 },
+    { "lat": 22.9906420, "lon": 120.2128174 },
+    { "lat": 22.9907877, "lon": 120.2128275 },
+    { "lat": 22.9911367, "lon": 120.2128658 },
+    { "lat": 22.9913788, "lon": 120.2129020 },
+    { "lat": 22.9914615, "lon": 120.2129125 },
+    { "lat": 22.9915334, "lon": 120.2129191 },
+    { "lat": 22.9917032, "lon": 120.2129431 },
+    { "lat": 22.9926398, "lon": 120.2130174 },
+    { "lat": 22.9930208, "lon": 120.2130723 },
+    { "lat": 22.9930709, "lon": 120.2130796 },
+    { "lat": 22.9931250, "lon": 120.2130803 },
+    { "lat": 22.9933672, "lon": 120.2130833 },
+    { "lat": 22.9934360, "lon": 120.2130835 },
+    { "lat": 22.9938060, "lon": 120.2131011 },
+    { "lat": 22.9938605, "lon": 120.2131605 },
+    { "lat": 22.9939163, "lon": 120.2132212 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "前鋒路",
+    "name:en": "Qianfeng Road",
+    "name:zh": "前鋒路",
+    "oneway": "no",
+    "ref": "251",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 315886540,
+  "bounds": {
+    "minlat": 22.9960671,
+    "minlon": 120.1995816,
+    "maxlat": 22.9970777,
+    "maxlon": 120.1999326
+  },
+  "geometry": [
+    { "lat": 22.9970777, "lon": 120.1999326 },
+    { "lat": 22.9970482, "lon": 120.1999227 },
+    { "lat": 22.9968283, "lon": 120.1998489 },
+    { "lat": 22.9962012, "lon": 120.1996207 },
+    { "lat": 22.9960671, "lon": 120.1995816 }
+  ],
+  "tags": {
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "西門路二段",
+    "name:en": "Ximen Road Section 2",
+    "name:zh": "西門路二段",
+    "oneway": "yes",
+    "ref": "21",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 316267745,
+  "bounds": {
+    "minlat": 22.9866061,
+    "minlon": 120.2180593,
+    "maxlat": 22.9868647,
+    "maxlon": 120.2189096
+  },
+  "geometry": [
+    { "lat": 22.9868647, "lon": 120.2180593 },
+    { "lat": 22.9868336, "lon": 120.2181666 },
+    { "lat": 22.9867873, "lon": 120.2183070 },
+    { "lat": 22.9866288, "lon": 120.2188361 },
+    { "lat": 22.9866061, "lon": 120.2189096 }
+  ],
+  "tags": {
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "secondary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "東門路一段",
+    "name:en": "Dongmen Road Section 1",
+    "name:zh": "東門路一段",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:nan": "182",
+    "ref:nan-Hant": "182",
+    "ref:nan-Latn-pehoeji": "182",
+    "ref:nan-Latn-tailo": "182",
+    "ref:zh": "182",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 316267746,
+  "bounds": {
+    "minlat": 22.9842586,
+    "minlon": 120.2179728,
+    "maxlat": 22.9866288,
+    "maxlon": 120.2188361
+  },
+  "geometry": [
+    { "lat": 22.9866288, "lon": 120.2188361 },
+    { "lat": 22.9859912, "lon": 120.2185997 },
+    { "lat": 22.9858668, "lon": 120.2185535 },
+    { "lat": 22.9858186, "lon": 120.2185364 },
+    { "lat": 22.9851502, "lon": 120.2182953 },
+    { "lat": 22.9848722, "lon": 120.2181911 },
+    { "lat": 22.9847953, "lon": 120.2181623 },
+    { "lat": 22.9844380, "lon": 120.2180322 },
+    { "lat": 22.9843578, "lon": 120.2180085 },
+    { "lat": 22.9842586, "lon": 120.2179728 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "長榮路一段",
+    "name:en": "Changrong Road Section 1",
+    "name:zh": "長榮路一段",
+    "oneway": "yes",
+    "ref": "255",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 347015859,
+  "bounds": {
+    "minlat": 22.9821577,
+    "minlon": 120.2155781,
+    "maxlat": 22.9822400,
+    "maxlon": 120.2159057
+  },
+  "geometry": [
+    { "lat": 22.9822400, "lon": 120.2159057 },
+    { "lat": 22.9821577, "lon": 120.2155781 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "motorcar": "yes",
+    "motorcycle": "no",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 347015860,
+  "bounds": {
+    "minlat": 22.9820344,
+    "minlon": 120.2157638,
+    "maxlat": 22.9821187,
+    "maxlon": 120.2159641
+  },
+  "geometry": [
+    { "lat": 22.9820344, "lon": 120.2157638 },
+    { "lat": 22.9821187, "lon": 120.2159641 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 365719024,
+  "bounds": {
+    "minlat": 22.9927225,
+    "minlon": 120.2030993,
+    "maxlat": 22.9932780,
+    "maxlon": 120.2045871
+  },
+  "geometry": [
+    { "lat": 22.9932780, "lon": 120.2030993 },
+    { "lat": 22.9932501, "lon": 120.2031875 },
+    { "lat": 22.9929988, "lon": 120.2041235 },
+    { "lat": 22.9927663, "lon": 120.2044951 },
+    { "lat": 22.9927596, "lon": 120.2045090 },
+    { "lat": 22.9927225, "lon": 120.2045871 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "民生路一段",
+    "name:en": "Minsheng Road Section 1",
+    "name:zh": "民生路一段",
+    "oneway": "yes",
+    "ref": "222",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 413128683,
+  "bounds": {
+    "minlat": 22.9878015,
+    "minlon": 120.2146840,
+    "maxlat": 22.9879268,
+    "maxlon": 120.2150940
+  },
+  "geometry": [
+    { "lat": 22.9878015, "lon": 120.2150940 },
+    { "lat": 22.9878723, "lon": 120.2148693 },
+    { "lat": 22.9878889, "lon": 120.2148169 },
+    { "lat": 22.9879268, "lon": 120.2146840 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "secondary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "東門路一段",
+    "name:en": "Dongmen Road Section 1",
+    "name:zh": "東門路一段",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:zh": "182",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 413128684,
+  "bounds": {
+    "minlat": 22.9879268,
+    "minlon": 120.2121397,
+    "maxlat": 22.9887100,
+    "maxlon": 120.2146840
+  },
+  "geometry": [
+    { "lat": 22.9879268, "lon": 120.2146840 },
+    { "lat": 22.9887100, "lon": 120.2121397 }
+  ],
+  "tags": {
+    "access": "yes",
+    "bridge": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "motor_vehicle": "yes",
+    "motorcycle": "yes",
+    "name": "東門陸橋",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:zh": "182",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496249898,
+  "bounds": {
+    "minlat": 22.9947650,
+    "minlon": 120.2084787,
+    "maxlat": 22.9968640,
+    "maxlon": 120.2116180
+  },
+  "geometry": [
+    { "lat": 22.9968640, "lon": 120.2116180 },
+    { "lat": 22.9967699, "lon": 120.2115423 },
+    { "lat": 22.9961803, "lon": 120.2106400 },
+    { "lat": 22.9957957, "lon": 120.2100514 },
+    { "lat": 22.9957483, "lon": 120.2099734 },
+    { "lat": 22.9957218, "lon": 120.2099293 },
+    { "lat": 22.9956721, "lon": 120.2098433 },
+    { "lat": 22.9956135, "lon": 120.2097484 },
+    { "lat": 22.9953777, "lon": 120.2094121 },
+    { "lat": 22.9950557, "lon": 120.2089193 },
+    { "lat": 22.9950162, "lon": 120.2088589 },
+    { "lat": 22.9948625, "lon": 120.2086237 },
+    { "lat": 22.9947650, "lon": 120.2084787 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "primary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "中山路",
+    "name:en": "Zhongshan Road",
+    "name:nan": "Tiong-san-lō͘",
+    "name:nan-Hant": "中山路",
+    "name:nan-Latn-pehoeji": "Tiong-san-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-lōo",
+    "name:zh": "中山路",
+    "oneway": "yes",
+    "ref": "20",
+    "ref:en": "Provincial Highway 20",
+    "ref:zh": "台20線",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496253673,
+  "bounds": {
+    "minlat": 22.9811960,
+    "minlon": 120.2097164,
+    "maxlat": 22.9812282,
+    "maxlon": 120.2116434
+  },
+  "geometry": [
+    { "lat": 22.9812282, "lon": 120.2097164 },
+    { "lat": 22.9812267, "lon": 120.2098215 },
+    { "lat": 22.9812205, "lon": 120.2101531 },
+    { "lat": 22.9812198, "lon": 120.2101866 },
+    { "lat": 22.9812167, "lon": 120.2103601 },
+    { "lat": 22.9812152, "lon": 120.2104444 },
+    { "lat": 22.9812067, "lon": 120.2109161 },
+    { "lat": 22.9811960, "lon": 120.2116434 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496253675,
+  "bounds": {
+    "minlat": 22.9813015,
+    "minlon": 120.2037210,
+    "maxlat": 22.9813906,
+    "maxlon": 120.2097178
+  },
+  "geometry": [
+    { "lat": 22.9813015, "lon": 120.2097178 },
+    { "lat": 22.9813051, "lon": 120.2095137 },
+    { "lat": 22.9813052, "lon": 120.2094122 },
+    { "lat": 22.9813097, "lon": 120.2092315 },
+    { "lat": 22.9813129, "lon": 120.2090406 },
+    { "lat": 22.9813149, "lon": 120.2089260 },
+    { "lat": 22.9813156, "lon": 120.2087003 },
+    { "lat": 22.9813165, "lon": 120.2086592 },
+    { "lat": 22.9813281, "lon": 120.2081522 },
+    { "lat": 22.9813240, "lon": 120.2078361 },
+    { "lat": 22.9813347, "lon": 120.2075047 },
+    { "lat": 22.9813360, "lon": 120.2072711 },
+    { "lat": 22.9813440, "lon": 120.2071402 },
+    { "lat": 22.9813468, "lon": 120.2070478 },
+    { "lat": 22.9813613, "lon": 120.2062046 },
+    { "lat": 22.9813720, "lon": 120.2055796 },
+    { "lat": 22.9813732, "lon": 120.2055116 },
+    { "lat": 22.9813772, "lon": 120.2052764 },
+    { "lat": 22.9813883, "lon": 120.2046227 },
+    { "lat": 22.9813898, "lon": 120.2038900 },
+    { "lat": 22.9813906, "lon": 120.2037210 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496253679,
+  "bounds": {
+    "minlat": 22.9862925,
+    "minlon": 120.2001819,
+    "maxlat": 22.9883000,
+    "maxlon": 120.2002701
+  },
+  "geometry": [
+    { "lat": 22.9883000, "lon": 120.2002701 },
+    { "lat": 22.9876568, "lon": 120.2002428 },
+    { "lat": 22.9872040, "lon": 120.2002236 },
+    { "lat": 22.9870951, "lon": 120.2002190 },
+    { "lat": 22.9870337, "lon": 120.2002169 },
+    { "lat": 22.9869969, "lon": 120.2002148 },
+    { "lat": 22.9862925, "lon": 120.2001819 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "永福路一段",
+    "name:en": "Yongfu Road Section 1",
+    "name:zh": "永福路一段",
+    "oneway": "no",
+    "ref": "211",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496253682,
+  "bounds": {
+    "minlat": 22.9899296,
+    "minlon": 120.2003834,
+    "maxlat": 22.9912439,
+    "maxlon": 120.2006398
+  },
+  "geometry": [
+    { "lat": 22.9912439, "lon": 120.2006398 },
+    { "lat": 22.9911775, "lon": 120.2006259 },
+    { "lat": 22.9909727, "lon": 120.2005831 },
+    { "lat": 22.9905558, "lon": 120.2004985 },
+    { "lat": 22.9904597, "lon": 120.2004804 },
+    { "lat": 22.9900639, "lon": 120.2004057 },
+    { "lat": 22.9899296, "lon": 120.2003834 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "name": "永福路二段",
+    "name:en": "Yongfu Road Section 2",
+    "name:zh": "永福路二段",
+    "oneway": "no",
+    "ref": "211",
+    "sidewalk:left": "yes",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496253684,
+  "bounds": {
+    "minlat": 22.9912439,
+    "minlon": 120.2006398,
+    "maxlat": 22.9937918,
+    "maxlon": 120.2012647
+  },
+  "geometry": [
+    { "lat": 22.9937918, "lon": 120.2012647 },
+    { "lat": 22.9936862, "lon": 120.2012331 },
+    { "lat": 22.9933932, "lon": 120.2011453 },
+    { "lat": 22.9932199, "lon": 120.2011007 },
+    { "lat": 22.9929206, "lon": 120.2010236 },
+    { "lat": 22.9927066, "lon": 120.2009703 },
+    { "lat": 22.9926310, "lon": 120.2009507 },
+    { "lat": 22.9926134, "lon": 120.2009466 },
+    { "lat": 22.9923917, "lon": 120.2008997 },
+    { "lat": 22.9923020, "lon": 120.2008809 },
+    { "lat": 22.9922420, "lon": 120.2008666 },
+    { "lat": 22.9921485, "lon": 120.2008475 },
+    { "lat": 22.9919650, "lon": 120.2008094 },
+    { "lat": 22.9918109, "lon": 120.2007708 },
+    { "lat": 22.9913116, "lon": 120.2006554 },
+    { "lat": 22.9912439, "lon": 120.2006398 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "永福路二段",
+    "name:en": "Yongfu Road Section 2",
+    "name:zh": "永福路二段",
+    "oneway": "no",
+    "ref": "211",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496253685,
+  "bounds": {
+    "minlat": 22.9932780,
+    "minlon": 120.2012647,
+    "maxlat": 22.9937918,
+    "maxlon": 120.2030993
+  },
+  "geometry": [
+    { "lat": 22.9937918, "lon": 120.2012647 },
+    { "lat": 22.9937624, "lon": 120.2013805 },
+    { "lat": 22.9934259, "lon": 120.2024043 },
+    { "lat": 22.9932960, "lon": 120.2030085 },
+    { "lat": 22.9932780, "lon": 120.2030993 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "民生路一段",
+    "name:en": "Minsheng Road Section 1",
+    "name:zh": "民生路一段",
+    "oneway": "yes",
+    "ref": "222",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496253687,
+  "bounds": {
+    "minlat": 22.9958225,
+    "minlon": 120.1996531,
+    "maxlat": 22.9960653,
+    "maxlon": 120.2006099
+  },
+  "geometry": [
+    { "lat": 22.9958225, "lon": 120.2006099 },
+    { "lat": 22.9958445, "lon": 120.2005232 },
+    { "lat": 22.9960653, "lon": 120.1996531 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "民權路二段",
+    "name:en": "Minquan Road Section 2",
+    "name:zh": "民權路二段",
+    "ref": "220",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496261701,
+  "bounds": {
+    "minlat": 22.9871909,
+    "minlon": 120.2161746,
+    "maxlat": 22.9874617,
+    "maxlon": 120.2169956
+  },
+  "geometry": [
+    { "lat": 22.9874617, "lon": 120.2161746 },
+    { "lat": 22.9874414, "lon": 120.2162386 },
+    { "lat": 22.9874019, "lon": 120.2163629 },
+    { "lat": 22.9873275, "lon": 120.2165879 },
+    { "lat": 22.9872471, "lon": 120.2168622 },
+    { "lat": 22.9871909, "lon": 120.2169956 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "東門路一段",
+    "name:en": "Dongmen Road Section 1",
+    "name:zh": "東門路一段",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:zh": "182",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496261704,
+  "bounds": {
+    "minlat": 22.9872338,
+    "minlon": 120.2174522,
+    "maxlat": 22.9923250,
+    "maxlon": 120.2178898
+  },
+  "geometry": [
+    { "lat": 22.9872338, "lon": 120.2174522 },
+    { "lat": 22.9873436, "lon": 120.2174636 },
+    { "lat": 22.9877998, "lon": 120.2174967 },
+    { "lat": 22.9883600, "lon": 120.2175411 },
+    { "lat": 22.9883657, "lon": 120.2175416 },
+    { "lat": 22.9884904, "lon": 120.2175515 },
+    { "lat": 22.9885672, "lon": 120.2175576 },
+    { "lat": 22.9886760, "lon": 120.2175662 },
+    { "lat": 22.9894745, "lon": 120.2176295 },
+    { "lat": 22.9899473, "lon": 120.2176670 },
+    { "lat": 22.9902653, "lon": 120.2176979 },
+    { "lat": 22.9906035, "lon": 120.2177190 },
+    { "lat": 22.9910532, "lon": 120.2177546 },
+    { "lat": 22.9911407, "lon": 120.2177611 },
+    { "lat": 22.9912291, "lon": 120.2177685 },
+    { "lat": 22.9914159, "lon": 120.2177833 },
+    { "lat": 22.9917808, "lon": 120.2178184 },
+    { "lat": 22.9922093, "lon": 120.2178746 },
+    { "lat": 22.9923250, "lon": 120.2178898 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "勝利路",
+    "name:en": "Shengli Road",
+    "name:zh": "勝利路",
+    "oneway": "no",
+    "ref": "253",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496332196,
+  "bounds": {
+    "minlat": 22.9907738,
+    "minlon": 120.2077158,
+    "maxlat": 22.9921144,
+    "maxlon": 120.2088169
+  },
+  "geometry": [
+    { "lat": 22.9907738, "lon": 120.2088169 },
+    { "lat": 22.9911904, "lon": 120.2083779 },
+    { "lat": 22.9912336, "lon": 120.2083324 },
+    { "lat": 22.9912769, "lon": 120.2083016 },
+    { "lat": 22.9919252, "lon": 120.2078409 },
+    { "lat": 22.9919588, "lon": 120.2078187 },
+    { "lat": 22.9921144, "lon": 120.2077158 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "民權路一段",
+    "name:en": "Minquan Road Section 1",
+    "name:zh": "民權路一段",
+    "ref": "220",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496332199,
+  "bounds": {
+    "minlat": 22.9921144,
+    "minlon": 120.2068055,
+    "maxlat": 22.9935554,
+    "maxlon": 120.2077158
+  },
+  "geometry": [
+    { "lat": 22.9921144, "lon": 120.2077158 },
+    { "lat": 22.9922894, "lon": 120.2076123 },
+    { "lat": 22.9923103, "lon": 120.2075999 },
+    { "lat": 22.9924232, "lon": 120.2075336 },
+    { "lat": 22.9934341, "lon": 120.2068796 },
+    { "lat": 22.9935554, "lon": 120.2068055 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "民權路一段",
+    "name:en": "Minquan Road Section 1",
+    "name:zh": "民權路一段",
+    "ref": "220",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496493902,
+  "bounds": {
+    "minlat": 22.9945118,
+    "minlon": 120.1992644,
+    "maxlat": 22.9960653,
+    "maxlon": 120.1996531
+  },
+  "geometry": [
+    { "lat": 22.9945118, "lon": 120.1992644 },
+    { "lat": 22.9946104, "lon": 120.1992889 },
+    { "lat": 22.9959092, "lon": 120.1996118 },
+    { "lat": 22.9959624, "lon": 120.1996250 },
+    { "lat": 22.9960653, "lon": 120.1996531 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "西門路二段",
+    "name:en": "Ximen Road Section 2",
+    "name:zh": "西門路二段",
+    "oneway": "yes",
+    "ref": "21",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496493905,
+  "bounds": {
+    "minlat": 22.9962689,
+    "minlon": 120.2041048,
+    "maxlat": 22.9984633,
+    "maxlon": 120.2049637
+  },
+  "geometry": [
+    { "lat": 22.9984633, "lon": 120.2049637 },
+    { "lat": 22.9983965, "lon": 120.2049419 },
+    { "lat": 22.9982986, "lon": 120.2049031 },
+    { "lat": 22.9980639, "lon": 120.2048050 },
+    { "lat": 22.9979809, "lon": 120.2047703 },
+    { "lat": 22.9978318, "lon": 120.2047155 },
+    { "lat": 22.9972082, "lon": 120.2044819 },
+    { "lat": 22.9970642, "lon": 120.2044234 },
+    { "lat": 22.9963676, "lon": 120.2041442 },
+    { "lat": 22.9962689, "lon": 120.2041048 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "忠義路二段",
+    "name:en": "Zhongyi Road Section 2",
+    "name:zh": "忠義路二段",
+    "ref": "213",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496493910,
+  "bounds": {
+    "minlat": 22.9944661,
+    "minlon": 120.1991770,
+    "maxlat": 22.9945329,
+    "maxlon": 120.1991961
+  },
+  "geometry": [
+    { "lat": 22.9945329, "lon": 120.1991961 },
+    { "lat": 22.9944661, "lon": 120.1991770 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "西門路二段",
+    "name:en": "Simen Road Section 2",
+    "name:zh": "西門路二段",
+    "oneway": "yes",
+    "ref": "21",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496493919,
+  "bounds": {
+    "minlat": 22.9922420,
+    "minlon": 120.1986766,
+    "maxlat": 22.9926904,
+    "maxlon": 120.2008666
+  },
+  "geometry": [
+    { "lat": 22.9926904, "lon": 120.1986766 },
+    { "lat": 22.9926677, "lon": 120.1987827 },
+    { "lat": 22.9924688, "lon": 120.1997703 },
+    { "lat": 22.9923755, "lon": 120.2002426 },
+    { "lat": 22.9922608, "lon": 120.2007786 },
+    { "lat": 22.9922420, "lon": 120.2008666 }
+  ],
+  "tags": {
+    "alt_name:en": "Thng Tik-tsiong Boulevard",
+    "alt_name:zh-Hant-TW": "湯德章大道",
+    "cycleway:right": "lane",
+    "cycleway:right:lane": "exclusive",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "中正路",
+    "name:en": "Jhongjheng Road",
+    "name:nan": "Tiong-chèng-lō͘",
+    "name:nan-Hant": "中正路",
+    "name:nan-Latn-pehoeji": "Thng Tek-chiong Tāi-tō",
+    "name:nan-Latn-tailo": "Tiong-tsìng-lōo",
+    "name:zh": "中正路",
+    "oneway": "yes",
+    "ref": "226",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 497944541,
+  "bounds": {
+    "minlat": 22.9944630,
+    "minlon": 120.2118393,
+    "maxlat": 22.9944978,
+    "maxlon": 120.2123702
+  },
+  "geometry": [
+    { "lat": 22.9944630, "lon": 120.2123702 },
+    { "lat": 22.9944773, "lon": 120.2121952 },
+    { "lat": 22.9944913, "lon": 120.2119386 },
+    { "lat": 22.9944978, "lon": 120.2118393 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "6",
+    "lit": "yes",
+    "name": "民族路一段",
+    "name:en": "Minzu Road Section 1",
+    "name:zh": "民族路一段",
+    "oneway": "no",
+    "ref": "22",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 497944542,
+  "bounds": {
+    "minlat": 22.9926390,
+    "minlon": 120.2145445,
+    "maxlat": 22.9926943,
+    "maxlon": 120.2147848
+  },
+  "geometry": [
+    { "lat": 22.9926390, "lon": 120.2147848 },
+    { "lat": 22.9926943, "lon": 120.2145445 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "ref": "22",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 504514718,
+  "bounds": {
+    "minlat": 22.9756421,
+    "minlon": 120.2035928,
+    "maxlat": 22.9813061,
+    "maxlon": 120.2037096
+  },
+  "geometry": [
+    { "lat": 22.9813061, "lon": 120.2037096 },
+    { "lat": 22.9812129, "lon": 120.2036611 },
+    { "lat": 22.9798763, "lon": 120.2036536 },
+    { "lat": 22.9797323, "lon": 120.2036495 },
+    { "lat": 22.9795921, "lon": 120.2036513 },
+    { "lat": 22.9794640, "lon": 120.2036474 },
+    { "lat": 22.9793445, "lon": 120.2036473 },
+    { "lat": 22.9784464, "lon": 120.2036285 },
+    { "lat": 22.9782265, "lon": 120.2036252 },
+    { "lat": 22.9779465, "lon": 120.2036206 },
+    { "lat": 22.9776526, "lon": 120.2036267 },
+    { "lat": 22.9776346, "lon": 120.2036270 },
+    { "lat": 22.9774369, "lon": 120.2036207 },
+    { "lat": 22.9772923, "lon": 120.2036184 },
+    { "lat": 22.9770795, "lon": 120.2036151 },
+    { "lat": 22.9769077, "lon": 120.2036136 },
+    { "lat": 22.9766268, "lon": 120.2036083 },
+    { "lat": 22.9764864, "lon": 120.2036057 },
+    { "lat": 22.9763460, "lon": 120.2036031 },
+    { "lat": 22.9760050, "lon": 120.2035928 },
+    { "lat": 22.9758060, "lon": 120.2036160 },
+    { "lat": 22.9757610, "lon": 120.2036234 },
+    { "lat": 22.9756421, "lon": 120.2036376 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "南門路",
+    "name:en": "Nanmen Road",
+    "name:zh": "南門路",
+    "oneway": "yes",
+    "ref": "23",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 520547182,
+  "bounds": {
+    "minlat": 22.9814436,
+    "minlon": 120.1977022,
+    "maxlat": 22.9814772,
+    "maxlon": 120.2006726
+  },
+  "geometry": [
+    { "lat": 22.9814436, "lon": 120.2006726 },
+    { "lat": 22.9814443, "lon": 120.2006274 },
+    { "lat": 22.9814515, "lon": 120.2001734 },
+    { "lat": 22.9814526, "lon": 120.2001036 },
+    { "lat": 22.9814533, "lon": 120.2000620 },
+    { "lat": 22.9814744, "lon": 120.1987333 },
+    { "lat": 22.9814759, "lon": 120.1982981 },
+    { "lat": 22.9814772, "lon": 120.1980294 },
+    { "lat": 22.9814754, "lon": 120.1978222 },
+    { "lat": 22.9814765, "lon": 120.1977022 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 520547183,
+  "bounds": {
+    "minlat": 22.9813061,
+    "minlon": 120.2006715,
+    "maxlat": 22.9813630,
+    "maxlon": 120.2037096
+  },
+  "geometry": [
+    { "lat": 22.9813630, "lon": 120.2006715 },
+    { "lat": 22.9813593, "lon": 120.2009270 },
+    { "lat": 22.9813585, "lon": 120.2009775 },
+    { "lat": 22.9813496, "lon": 120.2015852 },
+    { "lat": 22.9813475, "lon": 120.2017281 },
+    { "lat": 22.9813469, "lon": 120.2017676 },
+    { "lat": 22.9813394, "lon": 120.2023511 },
+    { "lat": 22.9813322, "lon": 120.2027672 },
+    { "lat": 22.9813112, "lon": 120.2035654 },
+    { "lat": 22.9813061, "lon": 120.2037096 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 521058769,
+  "bounds": {
+    "minlat": 22.9919422,
+    "minlon": 120.2027926,
+    "maxlat": 22.9932780,
+    "maxlon": 120.2030993
+  },
+  "geometry": [
+    { "lat": 22.9932780, "lon": 120.2030993 },
+    { "lat": 22.9926827, "lon": 120.2029597 },
+    { "lat": 22.9920250, "lon": 120.2028035 },
+    { "lat": 22.9919422, "lon": 120.2027926 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "忠義路二段",
+    "name:en": "Zhongyi Road Section 2",
+    "name:zh": "忠義路二段",
+    "ref": "213",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 521131211,
+  "bounds": {
+    "minlat": 22.9850817,
+    "minlon": 120.2001090,
+    "maxlat": 22.9862925,
+    "maxlon": 120.2001819
+  },
+  "geometry": [
+    { "lat": 22.9862925, "lon": 120.2001819 },
+    { "lat": 22.9850817, "lon": 120.2001090 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "永福路一段",
+    "name:en": "Yongfu Road Section 1",
+    "name:zh": "永福路一段",
+    "oneway": "no",
+    "ref": "211",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 521131212,
+  "bounds": {
+    "minlat": 22.9813729,
+    "minlon": 120.2001032,
+    "maxlat": 22.9850817,
+    "maxlon": 120.2001090
+  },
+  "geometry": [
+    { "lat": 22.9850817, "lon": 120.2001090 },
+    { "lat": 22.9838664, "lon": 120.2001070 },
+    { "lat": 22.9826167, "lon": 120.2001052 },
+    { "lat": 22.9814543, "lon": 120.2001032 },
+    { "lat": 22.9814526, "lon": 120.2001036 },
+    { "lat": 22.9813729, "lon": 120.2001033 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "永福路一段",
+    "name:en": "Yongfu Road Section 1",
+    "name:zh": "永福路一段",
+    "oneway": "no",
+    "ref": "211",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 536826453,
+  "bounds": {
+    "minlat": 22.9954082,
+    "minlon": 120.2006099,
+    "maxlat": 22.9958225,
+    "maxlon": 120.2018120
+  },
+  "geometry": [
+    { "lat": 22.9954082, "lon": 120.2018120 },
+    { "lat": 22.9954360, "lon": 120.2017337 },
+    { "lat": 22.9957974, "lon": 120.2006827 },
+    { "lat": 22.9958225, "lon": 120.2006099 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "民權路二段",
+    "name:en": "Minquan Road Section 2",
+    "name:zh": "民權路二段",
+    "ref": "220",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 537706053,
+  "bounds": {
+    "minlat": 22.9962529,
+    "minlon": 120.2149844,
+    "maxlat": 22.9967332,
+    "maxlon": 120.2181830
+  },
+  "geometry": [
+    { "lat": 22.9967332, "lon": 120.2149844 },
+    { "lat": 22.9967211, "lon": 120.2150698 },
+    { "lat": 22.9967118, "lon": 120.2151434 },
+    { "lat": 22.9965845, "lon": 120.2159118 },
+    { "lat": 22.9964705, "lon": 120.2166157 },
+    { "lat": 22.9964539, "lon": 120.2167320 },
+    { "lat": 22.9964312, "lon": 120.2168667 },
+    { "lat": 22.9963992, "lon": 120.2171049 },
+    { "lat": 22.9962664, "lon": 120.2180747 },
+    { "lat": 22.9962529, "lon": 120.2181830 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "大學路西段",
+    "name:en": "Dasyue Road W. Sec.",
+    "name:zh": "大學路西段",
+    "parking:right": "street_side",
+    "parking:right:orientation": "parallel",
+    "ref": "204",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 541457829,
+  "bounds": {
+    "minlat": 22.9932780,
+    "minlon": 120.2030993,
+    "maxlat": 22.9933388,
+    "maxlon": 120.2031128
+  },
+  "geometry": [
+    { "lat": 22.9933388, "lon": 120.2031128 },
+    { "lat": 22.9932780, "lon": 120.2030993 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "name": "忠義路二段",
+    "name:en": "Zhongyi Road Section 2",
+    "name:zh": "忠義路二段",
+    "ref": "213",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 554648350,
+  "bounds": {
+    "minlat": 22.9937918,
+    "minlon": 120.2012647,
+    "maxlat": 22.9954082,
+    "maxlon": 120.2018120
+  },
+  "geometry": [
+    { "lat": 22.9954082, "lon": 120.2018120 },
+    { "lat": 22.9953360, "lon": 120.2017857 },
+    { "lat": 22.9949692, "lon": 120.2016522 },
+    { "lat": 22.9946093, "lon": 120.2015338 },
+    { "lat": 22.9945655, "lon": 120.2015190 },
+    { "lat": 22.9942707, "lon": 120.2014206 },
+    { "lat": 22.9941676, "lon": 120.2013861 },
+    { "lat": 22.9939639, "lon": 120.2013167 },
+    { "lat": 22.9938519, "lon": 120.2012785 },
+    { "lat": 22.9937918, "lon": 120.2012647 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "永福路二段",
+    "name:en": "Yongfu Road Section 2",
+    "name:zh": "永福路二段",
+    "oneway": "no",
+    "ref": "211",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 667223556,
+  "bounds": {
+    "minlat": 22.9822400,
+    "minlon": 120.2159057,
+    "maxlat": 22.9835042,
+    "maxlon": 120.2199100
+  },
+  "geometry": [
+    { "lat": 22.9835042, "lon": 120.2199100 },
+    { "lat": 22.9834695, "lon": 120.2198095 },
+    { "lat": 22.9828864, "lon": 120.2181200 },
+    { "lat": 22.9826962, "lon": 120.2174512 },
+    { "lat": 22.9826710, "lon": 120.2173756 },
+    { "lat": 22.9826574, "lon": 120.2173388 },
+    { "lat": 22.9826098, "lon": 120.2171878 },
+    { "lat": 22.9823227, "lon": 120.2162248 },
+    { "lat": 22.9822750, "lon": 120.2160422 },
+    { "lat": 22.9822400, "lon": 120.2159057 }
+  ],
+  "tags": {
+    "cycleway:both": "separate",
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "林森路一段",
+    "name:en": "Linsen Road Section 1",
+    "name:zh": "林森路一段",
+    "oneway": "yes",
+    "ref": "27",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 667223560,
+  "bounds": {
+    "minlat": 22.9868647,
+    "minlon": 120.2174522,
+    "maxlat": 22.9872338,
+    "maxlon": 120.2180593
+  },
+  "geometry": [
+    { "lat": 22.9868647, "lon": 120.2180593 },
+    { "lat": 22.9869587, "lon": 120.2180540 },
+    { "lat": 22.9869763, "lon": 120.2180481 },
+    { "lat": 22.9870260, "lon": 120.2180073 },
+    { "lat": 22.9870815, "lon": 120.2179226 },
+    { "lat": 22.9872338, "lon": 120.2174522 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lanes": "3",
+    "lit": "yes",
+    "name": "東門路一段",
+    "name:en": "Dongmen Road Section 1",
+    "name:zh": "東門路一段",
+    "oneway": "yes",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:zh": "182",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 683948900,
+  "bounds": {
+    "minlat": 22.9936080,
+    "minlon": 120.2131418,
+    "maxlat": 22.9943852,
+    "maxlon": 120.2135410
+  },
+  "geometry": [
+    { "lat": 22.9936080, "lon": 120.2135410 },
+    { "lat": 22.9936738, "lon": 120.2134990 },
+    { "lat": 22.9937854, "lon": 120.2134436 },
+    { "lat": 22.9940654, "lon": 120.2133083 },
+    { "lat": 22.9942946, "lon": 120.2131919 },
+    { "lat": 22.9943852, "lon": 120.2131418 }
+  ],
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "oneway": "yes",
+    "ref": "22",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 683948901,
+  "bounds": {
+    "minlat": 22.9926943,
+    "minlon": 120.2135410,
+    "maxlat": 22.9936080,
+    "maxlon": 120.2145445
+  },
+  "geometry": [
+    { "lat": 22.9926943, "lon": 120.2145445 },
+    { "lat": 22.9928404, "lon": 120.2142969 },
+    { "lat": 22.9930041, "lon": 120.2140594 },
+    { "lat": 22.9931916, "lon": 120.2138570 },
+    { "lat": 22.9934110, "lon": 120.2136766 },
+    { "lat": 22.9936080, "lon": 120.2135410 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "layer": "-1",
+    "lit": "yes",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "oneway": "yes",
+    "ref": "22",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 851573477,
+  "bounds": {
+    "minlat": 22.9943852,
+    "minlon": 120.2131418,
+    "maxlat": 22.9960691,
+    "maxlon": 120.2135144
+  },
+  "geometry": [
+    { "lat": 22.9943852, "lon": 120.2131418 },
+    { "lat": 22.9945276, "lon": 120.2132331 },
+    { "lat": 22.9945888, "lon": 120.2132491 },
+    { "lat": 22.9951802, "lon": 120.2133595 },
+    { "lat": 22.9954181, "lon": 120.2134050 },
+    { "lat": 22.9957106, "lon": 120.2134554 },
+    { "lat": 22.9960691, "lon": 120.2135144 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "前鋒路",
+    "name:en": "Qianfeng Road",
+    "name:zh": "前鋒路",
+    "oneway": "no",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "251",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 851573482,
+  "bounds": {
+    "minlat": 22.9939163,
+    "minlon": 120.2130631,
+    "maxlat": 22.9942032,
+    "maxlon": 120.2132212
+  },
+  "geometry": [
+    { "lat": 22.9939163, "lon": 120.2132212 },
+    { "lat": 22.9940179, "lon": 120.2131729 },
+    { "lat": 22.9941181, "lon": 120.2131141 },
+    { "lat": 22.9942032, "lon": 120.2130631 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "前鋒路",
+    "name:en": "Qianfeng Road",
+    "name:zh": "前鋒路",
+    "ref": "251",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 895947781,
+  "bounds": {
+    "minlat": 22.9942032,
+    "minlon": 120.2130631,
+    "maxlat": 22.9943852,
+    "maxlon": 120.2131418
+  },
+  "geometry": [
+    { "lat": 22.9942032, "lon": 120.2130631 },
+    { "lat": 22.9943852, "lon": 120.2131418 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "前鋒路",
+    "name:en": "Qianfeng Road",
+    "name:zh": "前鋒路",
+    "ref": "251",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1110199018,
+  "bounds": {
+    "minlat": 22.9812099,
+    "minlon": 120.2116439,
+    "maxlat": 22.9812653,
+    "maxlon": 120.2120706
+  },
+  "geometry": [
+    { "lat": 22.9812099, "lon": 120.2120706 },
+    { "lat": 22.9812281, "lon": 120.2118925 },
+    { "lat": 22.9812456, "lon": 120.2118294 },
+    { "lat": 22.9812558, "lon": 120.2117366 },
+    { "lat": 22.9812653, "lon": 120.2116439 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1110199019,
+  "bounds": {
+    "minlat": 22.9809708,
+    "minlon": 120.2116434,
+    "maxlat": 22.9811960,
+    "maxlon": 120.2121818
+  },
+  "geometry": [
+    { "lat": 22.9811960, "lon": 120.2116434 },
+    { "lat": 22.9811785, "lon": 120.2117299 },
+    { "lat": 22.9811434, "lon": 120.2118215 },
+    { "lat": 22.9811121, "lon": 120.2118992 },
+    { "lat": 22.9809708, "lon": 120.2121818 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1204345392,
+  "bounds": {
+    "minlat": 22.9960691,
+    "minlon": 120.2135144,
+    "maxlat": 22.9968892,
+    "maxlon": 120.2136571
+  },
+  "geometry": [
+    { "lat": 22.9960691, "lon": 120.2135144 },
+    { "lat": 22.9967358, "lon": 120.2136330 },
+    { "lat": 22.9968892, "lon": 120.2136571 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "前鋒路",
+    "name:en": "Qianfeng Road",
+    "name:zh": "前鋒路",
+    "oneway": "no",
+    "ref": "251",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1233845221,
+  "bounds": {
+    "minlat": 22.9921094,
+    "minlon": 120.2045618,
+    "maxlat": 22.9930409,
+    "maxlon": 120.2055720
+  },
+  "geometry": [
+    { "lat": 22.9927225, "lon": 120.2045871 },
+    { "lat": 22.9926408, "lon": 120.2045680 },
+    { "lat": 22.9926004, "lon": 120.2045618 },
+    { "lat": 22.9925403, "lon": 120.2045625 },
+    { "lat": 22.9924809, "lon": 120.2045716 },
+    { "lat": 22.9924230, "lon": 120.2045889 },
+    { "lat": 22.9923845, "lon": 120.2046054 },
+    { "lat": 22.9923189, "lon": 120.2046445 },
+    { "lat": 22.9922599, "lon": 120.2046945 },
+    { "lat": 22.9922091, "lon": 120.2047542 },
+    { "lat": 22.9921677, "lon": 120.2048218 },
+    { "lat": 22.9921368, "lon": 120.2048958 },
+    { "lat": 22.9921172, "lon": 120.2049743 },
+    { "lat": 22.9921094, "lon": 120.2050715 },
+    { "lat": 22.9921188, "lon": 120.2051687 },
+    { "lat": 22.9921453, "lon": 120.2052620 },
+    { "lat": 22.9921877, "lon": 120.2053481 },
+    { "lat": 22.9922446, "lon": 120.2054237 },
+    { "lat": 22.9922738, "lon": 120.2054529 },
+    { "lat": 22.9923052, "lon": 120.2054794 },
+    { "lat": 22.9923385, "lon": 120.2055029 },
+    { "lat": 22.9923735, "lon": 120.2055232 },
+    { "lat": 22.9924217, "lon": 120.2055449 },
+    { "lat": 22.9924822, "lon": 120.2055629 },
+    { "lat": 22.9925444, "lon": 120.2055720 },
+    { "lat": 22.9926072, "lon": 120.2055719 },
+    { "lat": 22.9926693, "lon": 120.2055627 },
+    { "lat": 22.9927298, "lon": 120.2055444 },
+    { "lat": 22.9927874, "lon": 120.2055175 },
+    { "lat": 22.9928198, "lon": 120.2054977 },
+    { "lat": 22.9928507, "lon": 120.2054751 },
+    { "lat": 22.9929144, "lon": 120.2054138 },
+    { "lat": 22.9929668, "lon": 120.2053410 },
+    { "lat": 22.9930062, "lon": 120.2052590 },
+    { "lat": 22.9930274, "lon": 120.2052134 },
+    { "lat": 22.9930409, "lon": 120.2050560 },
+    { "lat": 22.9930265, "lon": 120.2049420 },
+    { "lat": 22.9929889, "lon": 120.2048345 },
+    { "lat": 22.9929298, "lon": 120.2047391 },
+    { "lat": 22.9928525, "lon": 120.2046605 },
+    { "lat": 22.9927608, "lon": 120.2046030 },
+    { "lat": 22.9927225, "lon": 120.2045871 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "junction": "roundabout",
+    "lanes": "2",
+    "lit": "yes",
+    "motor_vehicle": "no",
+    "motorcycle": "designated",
+    "name": "民生綠園",
+    "name:en": "Minsheng Roundabout",
+    "name:zh": "民生綠園",
+    "oneway": "yes",
+    "parking:left": "separate",
+    "parking:right": "no",
+    "ref": "23",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1233845235,
+  "bounds": {
+    "minlat": 22.9927608,
+    "minlon": 120.2031128,
+    "maxlat": 22.9933388,
+    "maxlon": 120.2046030
+  },
+  "geometry": [
+    { "lat": 22.9927608, "lon": 120.2046030 },
+    { "lat": 22.9927997, "lon": 120.2045424 },
+    { "lat": 22.9930545, "lon": 120.2041458 },
+    { "lat": 22.9933101, "lon": 120.2032028 },
+    { "lat": 22.9933388, "lon": 120.2031128 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "民生路一段",
+    "name:en": "Minsheng Road Section 1",
+    "name:zh": "民生路一段",
+    "oneway": "yes",
+    "ref": "222",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1233845236,
+  "bounds": {
+    "minlat": 22.9921956,
+    "minlon": 120.2046231,
+    "maxlat": 22.9929864,
+    "maxlon": 120.2054842
+  },
+  "geometry": [
+    { "lat": 22.9924508, "lon": 120.2054577 },
+    { "lat": 22.9925579, "lon": 120.2054842 },
+    { "lat": 22.9926676, "lon": 120.2054778 },
+    { "lat": 22.9927714, "lon": 120.2054390 },
+    { "lat": 22.9928533, "lon": 120.2053789 },
+    { "lat": 22.9929189, "lon": 120.2052986 },
+    { "lat": 22.9929704, "lon": 120.2051953 },
+    { "lat": 22.9929857, "lon": 120.2051072 },
+    { "lat": 22.9929864, "lon": 120.2050084 },
+    { "lat": 22.9929664, "lon": 120.2049119 },
+    { "lat": 22.9929266, "lon": 120.2048230 },
+    { "lat": 22.9928693, "lon": 120.2047462 },
+    { "lat": 22.9927974, "lon": 120.2046856 },
+    { "lat": 22.9927147, "lon": 120.2046444 },
+    { "lat": 22.9926328, "lon": 120.2046258 },
+    { "lat": 22.9925935, "lon": 120.2046231 },
+    { "lat": 22.9925356, "lon": 120.2046274 },
+    { "lat": 22.9924789, "lon": 120.2046408 },
+    { "lat": 22.9924247, "lon": 120.2046631 },
+    { "lat": 22.9923582, "lon": 120.2047055 },
+    { "lat": 22.9923006, "lon": 120.2047610 },
+    { "lat": 22.9922539, "lon": 120.2048276 },
+    { "lat": 22.9922199, "lon": 120.2049028 },
+    { "lat": 22.9921999, "lon": 120.2049836 },
+    { "lat": 22.9921956, "lon": 120.2050860 },
+    { "lat": 22.9922136, "lon": 120.2051866 },
+    { "lat": 22.9922530, "lon": 120.2052797 },
+    { "lat": 22.9923114, "lon": 120.2053601 },
+    { "lat": 22.9923638, "lon": 120.2054077 },
+    { "lat": 22.9924229, "lon": 120.2054449 },
+    { "lat": 22.9924508, "lon": 120.2054577 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "primary",
+    "junction": "roundabout",
+    "lanes": "3",
+    "lit": "yes",
+    "motor_vehicle": "designated",
+    "name": "民生綠園",
+    "name:en": "Minsheng Roundabout",
+    "name:zh": "民生綠園",
+    "oneway": "yes",
+    "parking:left": "no",
+    "parking:right": "separate",
+    "ref": "23",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1233845239,
+  "bounds": {
+    "minlat": 22.9927147,
+    "minlon": 120.2045871,
+    "maxlat": 22.9927225,
+    "maxlon": 120.2046444
+  },
+  "geometry": [
+    { "lat": 22.9927225, "lon": 120.2045871 },
+    { "lat": 22.9927147, "lon": 120.2046444 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "民生路一段",
+    "name:en": "Minsheng Road Section 1",
+    "name:zh": "民生路一段",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1266712639,
+  "bounds": {
+    "minlat": 22.9922045,
+    "minlon": 120.2040299,
+    "maxlat": 22.9924247,
+    "maxlon": 120.2046631
+  },
+  "geometry": [
+    { "lat": 22.9922045, "lon": 120.2040299 },
+    { "lat": 22.9923547, "lon": 120.2045334 },
+    { "lat": 22.9923712, "lon": 120.2045890 },
+    { "lat": 22.9923845, "lon": 120.2046054 },
+    { "lat": 22.9924247, "lon": 120.2046631 }
+  ],
+  "tags": {
+    "alt_name": "湯德章大道",
+    "alt_name:en": "Thng Tik-tsiong Boulevard",
+    "alt_name:etymology:wikidata": "Q7221533",
+    "alt_name:nan": "Thng Tek-chiong Tāi-tō",
+    "alt_name:nan-Hant": "湯德章大道",
+    "alt_name:nan-Latn-pehoeji": "Thng Tek-chiong Tāi-tō",
+    "alt_name:nan-Latn-tailo": "Thng Tik-tsiong Tāi-tō",
+    "alt_name:zh": "湯德章大道",
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "湯德章大道",
+    "name:en": "Thng Tik-tsiong Boulevard",
+    "name:nan": "Thng Tek-chiong Tōa-tō",
+    "name:nan-Hant": "湯德章大道",
+    "name:nan-Latn-pehoeji": "Tiong-chèng-lō͘",
+    "name:nan-Latn-tailo": "Thng Tik-tsiong Tuā-tō",
+    "name:zh": "湯德章大道",
+    "old_name": "中正路",
+    "oneway": "yes",
+    "parking:both": "no",
+    "ref": "226",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1348421595,
+  "bounds": {
+    "minlat": 22.9919378,
+    "minlon": 120.2008809,
+    "maxlat": 22.9923020,
+    "maxlon": 120.2027926
+  },
+  "geometry": [
+    { "lat": 22.9919422, "lon": 120.2027926 },
+    { "lat": 22.9919378, "lon": 120.2027019 },
+    { "lat": 22.9919383, "lon": 120.2026761 },
+    { "lat": 22.9920023, "lon": 120.2023371 },
+    { "lat": 22.9922866, "lon": 120.2009559 },
+    { "lat": 22.9923020, "lon": 120.2008809 }
+  ],
+  "tags": {
+    "alt_name:en": "Thng Tik-tsiong Boulevard",
+    "alt_name:zh-Hant-TW": "湯德章大道",
+    "cycleway:right": "lane",
+    "cycleway:right:lane": "exclusive",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "中正路",
+    "name:en": "Jhongjheng Road",
+    "name:nan": "Tiong-chèng-lō͘",
+    "name:nan-Hant": "中正路",
+    "name:nan-Latn-pehoeji": "Thng Tek-chiong Tāi-tō",
+    "name:nan-Latn-tailo": "Tiong-tsìng-lōo",
+    "name:zh": "中正路",
+    "oneway": "yes",
+    "ref": "226",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1348421597,
+  "bounds": {
+    "minlat": 22.9918670,
+    "minlon": 120.2008666,
+    "maxlat": 22.9922420,
+    "maxlon": 120.2027846
+  },
+  "geometry": [
+    { "lat": 22.9922420, "lon": 120.2008666 },
+    { "lat": 22.9922268, "lon": 120.2009401 },
+    { "lat": 22.9920393, "lon": 120.2018493 },
+    { "lat": 22.9919706, "lon": 120.2021795 },
+    { "lat": 22.9918700, "lon": 120.2026631 },
+    { "lat": 22.9918689, "lon": 120.2026870 },
+    { "lat": 22.9918670, "lon": 120.2027846 }
+  ],
+  "tags": {
+    "alt_name:en": "Thng Tik-tsiong Boulevard",
+    "alt_name:zh-Hant-TW": "湯德章大道",
+    "cycleway:right": "lane",
+    "cycleway:right:lane": "exclusive",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "中正路",
+    "name:en": "Jhongjheng Road",
+    "name:nan": "Tiong-chèng-lō͘",
+    "name:nan-Hant": "中正路",
+    "name:nan-Latn-pehoeji": "Thng Tek-chiong Tāi-tō",
+    "name:nan-Latn-tailo": "Tiong-tsìng-lōo",
+    "name:zh": "中正路",
+    "oneway": "yes",
+    "ref": "226",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1454062775,
+  "bounds": {
+    "minlat": 22.9923250,
+    "minlon": 120.2178898,
+    "maxlat": 22.9939866,
+    "maxlon": 120.2180245
+  },
+  "geometry": [
+    { "lat": 22.9923250, "lon": 120.2178898 },
+    { "lat": 22.9924311, "lon": 120.2178984 },
+    { "lat": 22.9933792, "lon": 120.2179753 },
+    { "lat": 22.9934290, "lon": 120.2179793 },
+    { "lat": 22.9934856, "lon": 120.2179839 },
+    { "lat": 22.9939866, "lon": 120.2180245 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "勝利路",
+    "name:en": "Shengli Road",
+    "name:zh": "勝利路",
+    "oneway": "no",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "253",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1456634260,
+  "bounds": {
+    "minlat": 22.9881946,
+    "minlon": 120.2045494,
+    "maxlat": 22.9890397,
+    "maxlon": 120.2046341
+  },
+  "geometry": [
+    { "lat": 22.9890397, "lon": 120.2046341 },
+    { "lat": 22.9889175, "lon": 120.2046197 },
+    { "lat": 22.9885218, "lon": 120.2045842 },
+    { "lat": 22.9882782, "lon": 120.2045583 },
+    { "lat": 22.9881946, "lon": 120.2045494 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "南門路",
+    "name:en": "Nanmen Road",
+    "name:zh": "南門路",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "23",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1456634293,
+  "bounds": {
+    "minlat": 22.9870299,
+    "minlon": 120.2044051,
+    "maxlat": 22.9881946,
+    "maxlon": 120.2045494
+  },
+  "geometry": [
+    { "lat": 22.9881946, "lon": 120.2045494 },
+    { "lat": 22.9879208, "lon": 120.2045114 },
+    { "lat": 22.9878880, "lon": 120.2045081 },
+    { "lat": 22.9878279, "lon": 120.2045022 },
+    { "lat": 22.9877748, "lon": 120.2044954 },
+    { "lat": 22.9875771, "lon": 120.2044701 },
+    { "lat": 22.9871268, "lon": 120.2044125 },
+    { "lat": 22.9870299, "lon": 120.2044051 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "南門路",
+    "name:en": "Nanmen Road",
+    "name:zh": "南門路",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "23",
+    "sidewalk:left": "yes",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1491003164,
+  "bounds": {
+    "minlat": 22.9867082,
+    "minlon": 120.2174598,
+    "maxlat": 22.9868647,
+    "maxlon": 120.2180593
+  },
+  "geometry": [
+    { "lat": 22.9868179, "lon": 120.2174598 },
+    { "lat": 22.9867645, "lon": 120.2176234 },
+    { "lat": 22.9867226, "lon": 120.2177547 },
+    { "lat": 22.9867093, "lon": 120.2178174 },
+    { "lat": 22.9867082, "lon": 120.2178858 },
+    { "lat": 22.9867280, "lon": 120.2179336 },
+    { "lat": 22.9867591, "lon": 120.2179743 },
+    { "lat": 22.9868647, "lon": 120.2180593 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "junction": "roundabout",
+    "lanes": "3",
+    "lit": "yes",
+    "name": "東門路一段",
+    "name:en": "Dongmen Road Section 1",
+    "name:zh": "東門路一段",
+    "oneway": "yes",
+    "ref": "182;24",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1493272294,
+  "bounds": {
+    "minlat": 22.9960671,
+    "minlon": 120.1973263,
+    "maxlat": 22.9968214,
+    "maxlon": 120.1995816
+  },
+  "geometry": [
+    { "lat": 22.9960671, "lon": 120.1995816 },
+    { "lat": 22.9960753, "lon": 120.1995008 },
+    { "lat": 22.9964047, "lon": 120.1985297 },
+    { "lat": 22.9965532, "lon": 120.1981008 },
+    { "lat": 22.9968054, "lon": 120.1973726 },
+    { "lat": 22.9968214, "lon": 120.1973263 }
+  ],
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "民權路三段",
+    "name:en": "Minquan Road Section 3",
+    "name:zh": "民權路三段",
+    "ref": "220",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1496961240,
+  "bounds": {
+    "minlat": 22.9961851,
+    "minlon": 120.2181830,
+    "maxlat": 22.9962529,
+    "maxlon": 120.2190889
+  },
+  "geometry": [
+    { "lat": 22.9962529, "lon": 120.2181830 },
+    { "lat": 22.9962384, "lon": 120.2182962 },
+    { "lat": 22.9962188, "lon": 120.2185933 },
+    { "lat": 22.9961914, "lon": 120.2189785 },
+    { "lat": 22.9961851, "lon": 120.2190889 }
+  ],
+  "tags": {
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "大學路",
+    "name:en": "Dasyue Road",
+    "name:zh": "大學路",
+    "ref": "204",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1553352230,
+  "bounds": {
+    "minlat": 22.9901228,
+    "minlon": 120.1981727,
+    "maxlat": 22.9903140,
+    "maxlon": 120.1993025
+  },
+  "geometry": [
+    { "lat": 22.9901228, "lon": 120.1993025 },
+    { "lat": 22.9901339, "lon": 120.1992405 },
+    { "lat": 22.9901752, "lon": 120.1990095 },
+    { "lat": 22.9901817, "lon": 120.1989683 },
+    { "lat": 22.9902289, "lon": 120.1986646 },
+    { "lat": 22.9902955, "lon": 120.1982679 },
+    { "lat": 22.9903140, "lon": 120.1981727 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "府前路一段",
+    "name:en": "Fuqian Road Section 1",
+    "name:zh": "府前路一段",
+    "ref": "182;24",
+    "ref:en": "182",
+    "ref:nan": "182",
+    "ref:nan-Hant": "182",
+    "ref:nan-Latn-pehoeji": "182",
+    "ref:nan-Latn-tailo": "182",
+    "ref:zh": "182",
+    "sidewalk:left": "no",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}

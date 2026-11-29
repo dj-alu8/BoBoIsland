@@ -8,7 +8,7 @@ export const TILE = 16;
 export const T = {
   GRASS: 0, TUFT: 1, FLOWERS: 2, ROAD: 3, PEBBLE: 4, PLAZA: 5, MARK: 6, WATER: 7, WATER2: 8, BRIDGE: 9, HEDGE: 10, DEEP: 11,
   // city
-  ASPHALT: 12, ASPHALT2: 13, SIDEWALK: 14, ROOF: 15, ROOF2: 16, ARCADE: 17, CAMPUS_WALL: 18, CAMPUS: 19, LOT: 20,
+  ASPHALT: 12, ASPHALT2: 13, SIDEWALK: 14, ROOF: 15, ROOF2: 16, ARCADE: 17, CAMPUS_WALL: 18, CAMPUS: 19, LOT: 20, PARK: 21, BRICK: 22, PARK_EDGE: 23,
 } as const;
 
 /** Drivability per tile */
@@ -66,6 +66,23 @@ export function inPlaza(layout: DriveLayout, tx: number, ty: number) {
   return inRect(layout.plaza, tx, ty);
 }
 
+/** distance in tiles from tile (tx, ty)'s centre to a segment given in tile coordinates */
+function segDist(tx: number, ty: number, x0: number, y0: number, x1: number, y1: number) {
+  const dx = x1 - x0, dy = y1 - y0;
+  const t = Math.max(0, Math.min(1, ((tx - x0) * dx + (ty - y0) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(tx - (x0 + t * dx), ty - (y0 + t * dy));
+}
+
+function inFootprint(layout: DriveLayout, tx: number, ty: number) {
+  return (layout.landmarks ?? []).some((l) => l.foot && inRect(l.foot, tx, ty));
+}
+
+/** inside the roundabout's island (grow > 0 widens it by that many tiles) */
+export function onIsland(layout: DriveLayout, tx: number, ty: number, grow = 0) {
+  const r = layout.roundabout;
+  return !!r && Math.hypot(tx - r.x, ty - r.y) < r.island + grow;
+}
+
 function isWater(layout: DriveLayout, tx: number, ty: number) {
   const w = layout.water;
   if (!w) return false;
@@ -110,6 +127,17 @@ export function buildWorld(layout: DriveLayout = FOREST): WorldData {
       else if (dist[i] <= bestHw) g = Ground.Road;
       else if (dist[i] <= bestHw + SHOULDER) g = Ground.Grass;
       if (isWater(layout, tx, ty) && g !== Ground.Road) g = Ground.Blocked;
+      if (layout.roundabout) {
+        // the whole ring is road, also the half the route does not drive; the island in the middle is a park
+        const ra = layout.roundabout;
+        if (Math.abs(Math.hypot(tx - ra.x, ty - ra.y) - ra.r) <= ra.ring && g !== Ground.Plaza) g = Ground.Road;
+        if (onIsland(layout, tx, ty)) g = Ground.Blocked;
+      }
+      for (const [x0, y0, x1, y1, w] of layout.sideStreets ?? []) {
+        const d = segDist(tx, ty, x0, y0, x1, y1);
+        if (d <= w && g !== Ground.Plaza) g = Ground.Road;
+        else if (d <= w + SHOULDER / TILE && g === Ground.Blocked && !inFootprint(layout, tx, ty)) g = Ground.Grass;
+      }
       if (tx < 1 || ty < 1 || tx >= MAP_W - 1 || ty >= MAP_H - 1) g = Ground.Blocked;
       ground[i] = g;
     }
@@ -163,6 +191,8 @@ export function buildWorld(layout: DriveLayout = FOREST): WorldData {
     }
   } else {
     const onCampus = (tx: number, ty: number) => (layout.campus ?? []).some((r) => inRect(r, tx, ty));
+    // where a landmark's own sprite stands: no generic shophouse there
+    const inFoot = (tx: number, ty: number) => (layout.landmarks ?? []).find((l) => l.foot && inRect(l.foot, tx, ty))?.key;
     for (let ty = 0; ty < MAP_H; ty++) {
       const row: number[] = [];
       for (let tx = 0; tx < MAP_W; tx++) {
@@ -171,6 +201,8 @@ export function buildWorld(layout: DriveLayout = FOREST): WorldData {
         if (g === Ground.Plaza) t = isMark(tx, ty) ? T.MARK : T.PLAZA;
         else if (g === Ground.Road) t = rand() < 0.08 ? T.ASPHALT2 : T.ASPHALT;
         else if (g === Ground.Grass) t = T.SIDEWALK;
+        else if (onIsland(layout, tx, ty)) t = onIsland(layout, tx, ty, -0.9) ? T.PARK : T.PARK_EDGE;
+        else if (inFoot(tx, ty)) t = inFoot(tx, ty) === 'tnfsh_gate' ? T.BRICK : T.LOT;
         else if (onCampus(tx, ty)) t = isEdge(tx, ty) ? T.CAMPUS_WALL : T.CAMPUS;
         else t = isEdge(tx, ty) ? T.ARCADE : ((tx >> 2) + (ty >> 2)) % 2 ? T.ROOF2 : T.ROOF;
         row.push(t);

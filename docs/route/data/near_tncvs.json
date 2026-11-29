@@ -1,0 +1,2846 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-29T04:23:57Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1714244726,
+  "lat": 22.9858201,
+  "lon": 120.2016268,
+  "tags": {
+    "amenity": "ice_cream",
+    "name": "小南蕨"
+  }
+},
+{
+  "type": "node",
+  "id": 1728838539,
+  "lat": 22.9828468,
+  "lon": 120.2115564,
+  "tags": {
+    "addr:city": "臺南市",
+    "amenity": "charging_station",
+    "branch": "台亞大同路加油站",
+    "brand": "Gogoro 電池交換站",
+    "brand:wikidata": "Q19880591",
+    "brand:wikipedia": "zh:Gogoro",
+    "description": "https://www.gogoro.com/tw/findus/?station=a4bd2385-e228-4e5d-a93b-8cbbf66f6c84",
+    "fee": "yes",
+    "name": "Gogoro 換電站",
+    "network": "gogoro Network",
+    "opening_hours": "24/7",
+    "operator": "Gogoro 電池交換站",
+    "operator:wikidata": "Q19880591",
+    "phone": "+886 6 213 9975",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1728838547,
+  "lat": 22.9828878,
+  "lon": 120.2115218,
+  "tags": {
+    "amenity": "car_wash",
+    "name": "台亞大同路站洗車服務"
+  }
+},
+{
+  "type": "node",
+  "id": 1730036787,
+  "lat": 22.9851857,
+  "lon": 120.2004717,
+  "tags": {
+    "amenity": "police",
+    "name": "南門派出所"
+  }
+},
+{
+  "type": "node",
+  "id": 2179784177,
+  "lat": 22.9813507,
+  "lon": 120.2105323,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "麥當勞",
+    "brand:en": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "brand:wikipedia": "zh:麥當勞",
+    "brand:zh": "麥當勞",
+    "brand:zh-Hant": "麥當勞",
+    "cuisine": "burger",
+    "int_name": "McDonald's",
+    "name": "麥當勞",
+    "name:en": "McDonald's",
+    "name:zh": "麥當勞",
+    "name:zh-Hant": "麥當勞",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2266974911,
+  "lat": 22.9814811,
+  "lon": 120.2056357,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區法華里健康路一段222號",
+    "addr:housenumber": "222",
+    "addr:postcode": "700",
+    "addr:street": "健康路一段",
+    "addr:village": "法華里",
+    "amenity": "fast_food",
+    "branch": "台南棒球場前店",
+    "brand": "すき家",
+    "brand:en": "Sukiya",
+    "brand:ja": "すき家",
+    "brand:wikidata": "Q6137375",
+    "brand:zh": "食其家",
+    "cuisine": "beef_bowl",
+    "indoor_seating": "yes",
+    "name": "すき家",
+    "name:en": "Sukiya",
+    "name:ja": "すき家",
+    "name:zh": "食其家",
+    "old_name": "愛烤愛對囉",
+    "opening_hours": "Mo-Su 10:00-23:00",
+    "outdoor_seating": "no",
+    "start_date": "2026-04-01",
+    "takeaway": "yes",
+    "website": "https://www.sukiya-jp.com.tw/"
+  }
+},
+{
+  "type": "node",
+  "id": 2589311030,
+  "lat": 22.9826742,
+  "lon": 120.2052335,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區五妃街206號",
+    "addr:housenumber": "206",
+    "addr:postcode": "700",
+    "addr:street": "五妃街",
+    "amenity": "ice_cream",
+    "indoor_seating": "yes",
+    "name": "懷舊小棧杏仁豆腐冰",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2589311032,
+  "lat": 22.9851257,
+  "lon": 120.2006590,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "南寧自助餐"
+  }
+},
+{
+  "type": "node",
+  "id": 2589311033,
+  "lat": 22.9858916,
+  "lon": 120.2037971,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "小荳荳"
+  }
+},
+{
+  "type": "node",
+  "id": 2589311036,
+  "lat": 22.9816401,
+  "lon": 120.2035904,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "steak_house",
+    "name": "阿地牛排"
+  }
+},
+{
+  "type": "node",
+  "id": 2616338089,
+  "lat": 22.9843882,
+  "lon": 120.2054637,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "布雷克 義大利麵專賣"
+  }
+},
+{
+  "type": "node",
+  "id": 2616338090,
+  "lat": 22.9842597,
+  "lon": 120.2054610,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:floor": "1",
+    "addr:full": "臺南市中西區慶中街41號一樓",
+    "addr:housenumber": "41",
+    "addr:street": "慶中街",
+    "amenity": "restaurant",
+    "contact:facebook": "yfym2616557",
+    "cuisine": "local",
+    "name": "楊哥楊嫂肉粽",
+    "opening_hours": "Mo-Su 07:00-19:00",
+    "phone": "+886 6 2141742",
+    "website": "https://www.2141742.com.tw"
+  }
+},
+{
+  "type": "node",
+  "id": 2616338091,
+  "lat": 22.9845659,
+  "lon": 120.2054288,
+  "tags": {
+    "amenity": "cafe",
+    "description": "mini earth man，波哥三店",
+    "name": "MEN"
+  }
+},
+{
+  "type": "node",
+  "id": 2616338092,
+  "lat": 22.9845067,
+  "lon": 120.2056568,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "EVA伊娃日式泡芙專賣店"
+  }
+},
+{
+  "type": "node",
+  "id": 2616338093,
+  "lat": 22.9845882,
+  "lon": 120.2052974,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "艾咖啡"
+  }
+},
+{
+  "type": "node",
+  "id": 2624693888,
+  "lat": 22.9843369,
+  "lon": 120.2109939,
+  "tags": {
+    "addr:city": "台南市",
+    "addr:district": "中西區",
+    "addr:street": "大同路一段",
+    "amenity": "restaurant",
+    "cuisine": "regional",
+    "name": "Hut Barbeque"
+  }
+},
+{
+  "type": "node",
+  "id": 2833009714,
+  "lat": 22.9846279,
+  "lon": 120.2043834,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區南寧街41號",
+    "addr:housenumber": "41",
+    "addr:postcode": "700",
+    "addr:street": "南寧街",
+    "amenity": "ice_cream",
+    "name": "體育公園杏仁豆腐冰",
+    "opening_hours": "Mo-Su 09:00-22:00"
+  }
+},
+{
+  "type": "node",
+  "id": 2833053102,
+  "lat": 22.9816990,
+  "lon": 120.2066239,
+  "tags": {
+    "addr:city": "台南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700台南市中西區中西區健康路一段170巷1弄2號",
+    "addr:housenumber": "2",
+    "addr:postcode": "700",
+    "addr:street": "中西區健康路一段170巷1弄",
+    "amenity": "cafe",
+    "cuisine": "輕食 咖啡 飲料",
+    "internet_access": "yes",
+    "name": "潘奇堡",
+    "note": "營業時間：８：３０～１６：３０ 週日公休",
+    "opening_hours": "Mo-Sa 08:30-16:30; Su off",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2901330368,
+  "lat": 22.9852683,
+  "lon": 120.2040016,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name": "泰星球"
+  }
+},
+{
+  "type": "node",
+  "id": 2932244293,
+  "lat": 22.9825163,
+  "lon": 120.2042032,
+  "tags": {
+    "addr:city": "台南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "台南市中西區五妃街207號",
+    "addr:housenumber": "207",
+    "addr:street": "五妃街",
+    "amenity": "restaurant",
+    "cuisine": "燒肉",
+    "name": "舞飛日式燒肉"
+  }
+},
+{
+  "type": "node",
+  "id": 3174793891,
+  "lat": 22.9829763,
+  "lon": 120.2101419,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "De Canelé 露露麗麗法式甜點茶沙龍"
+  }
+},
+{
+  "type": "node",
+  "id": 3289868887,
+  "lat": 22.9851181,
+  "lon": 120.2110588,
+  "tags": {
+    "addr:city": "台南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700台南市中西區開山路317號",
+    "addr:housenumber": "317",
+    "addr:postcode": "700",
+    "addr:street": "開山路",
+    "amenity": "restaurant",
+    "name": "森茂碗粿",
+    "phone": "+886 6 214 3389"
+  }
+},
+{
+  "type": "node",
+  "id": 3498358261,
+  "lat": 22.9811944,
+  "lon": 120.2008369,
+  "tags": {
+    "addr:city": "台南市",
+    "addr:country": "TW",
+    "addr:district": "南區",
+    "addr:full": "台南市南區健康路一段343號",
+    "addr:housenumber": "343",
+    "addr:postcode": "704",
+    "addr:street": "健康路一段",
+    "amenity": "doctors",
+    "check_date": "2023-07-19",
+    "healthcare": "doctor",
+    "name": "徐上德復健科診所",
+    "phone": "+886 6 291 3187"
+  }
+},
+{
+  "type": "node",
+  "id": 3498362042,
+  "lat": 22.9835301,
+  "lon": 120.2105853,
+  "tags": {
+    "addr:city": "台南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "台南市中西區府連路108號",
+    "addr:housenumber": "108",
+    "addr:postcode": "704",
+    "addr:street": "府連路",
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "松柏復健科診所",
+    "phone": "+886 6 213 4408"
+  }
+},
+{
+  "type": "node",
+  "id": 3711677540,
+  "lat": 22.9859427,
+  "lon": 120.2043680,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區南門路179之6號",
+    "addr:housenumber": "179之6",
+    "addr:postcode": "700",
+    "addr:street": "南門路",
+    "amenity": "cafe",
+    "branch": "臺南南門店",
+    "brand": "迷客夏",
+    "brand:en": "Milkshop",
+    "brand:wikidata": "Q67934215",
+    "brand:zh": "迷客夏",
+    "cuisine": "bubble_tea",
+    "indoor_seating": "no",
+    "name": "迷客夏",
+    "name:en": "Milkshop",
+    "name:zh": "迷客夏",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "outdoor_seating": "no",
+    "takeaway": "only"
+  }
+},
+{
+  "type": "node",
+  "id": 3771318272,
+  "lat": 22.9833578,
+  "lon": 120.2040122,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "南門藥局"
+  }
+},
+{
+  "type": "node",
+  "id": 3771318274,
+  "lat": 22.9832873,
+  "lon": 120.2040012,
+  "tags": {
+    "amenity": "cafe",
+    "name": "尚品咖啡",
+    "name:en": "Sanpin Coffee"
+  }
+},
+{
+  "type": "node",
+  "id": 3771318275,
+  "lat": 22.9858181,
+  "lon": 120.2040802,
+  "tags": {
+    "amenity": "fast_food",
+    "brand": "早安美芝城",
+    "brand:en": "Good Morning MACC",
+    "brand:wikidata": "Q30941219",
+    "brand:zh": "早安美芝城",
+    "cuisine": "breakfast",
+    "name": "早安美芝城",
+    "name:en": "Good Morning MACC",
+    "name:zh": "早安美芝城",
+    "operator": "美芝城實業股份有限公司",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4002632375,
+  "lat": 22.9795669,
+  "lon": 120.2099470,
+  "tags": {
+    "amenity": "cafe",
+    "name": "ORO咖啡屋"
+  }
+},
+{
+  "type": "node",
+  "id": 4002632376,
+  "lat": 22.9793091,
+  "lon": 120.2072214,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "thai",
+    "name": "新泰城"
+  }
+},
+{
+  "type": "node",
+  "id": 4002632377,
+  "lat": 22.9789817,
+  "lon": 120.2072991,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "歡喜樓川菜餐廳"
+  }
+},
+{
+  "type": "node",
+  "id": 4002632974,
+  "lat": 22.9770604,
+  "lon": 120.2073364,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "regional",
+    "name": "體育場牛肉湯"
+  }
+},
+{
+  "type": "node",
+  "id": 4206869790,
+  "lat": 22.9853441,
+  "lon": 120.2057012,
+  "tags": {
+    "addr:street": "慶中街",
+    "amenity": "restaurant",
+    "cuisine": "pasta;local",
+    "name": "橘園"
+  }
+},
+{
+  "type": "node",
+  "id": 4249918393,
+  "lat": 22.9849964,
+  "lon": 120.2058303,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:street": "慶中街",
+    "amenity": "restaurant",
+    "cuisine": "noodles;sandwich;tea;local;coffee_shop",
+    "name": "gomix"
+  }
+},
+{
+  "type": "node",
+  "id": 4303976756,
+  "lat": 22.9858677,
+  "lon": 120.2047044,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "japanese",
+    "name": "多田火鍋"
+  }
+},
+{
+  "type": "node",
+  "id": 4388876494,
+  "lat": 22.9842198,
+  "lon": 120.2110793,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區大同路一段146號",
+    "addr:housenumber": "146",
+    "addr:street": "大同路一段",
+    "amenity": "restaurant",
+    "cuisine": "chinese",
+    "name": "信義小吃部 炒鱔魚專家",
+    "name:zh": "信義小吃部 炒鱔魚專家",
+    "opening_hours": "Mo-Su 11:00-13:30, 16:00-22:30"
+  }
+},
+{
+  "type": "node",
+  "id": 4414313081,
+  "lat": 22.9825009,
+  "lon": 120.2044974,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:street": "五妃街",
+    "amenity": "restaurant",
+    "disused:amenity": "fast_food",
+    "disused:branch": "五妃店",
+    "disused:cuisine": "burger",
+    "disused:name": "AJ Burger",
+    "disused:takeaway": "yes",
+    "drive_through": "no",
+    "name": "有你真好 湘菜沙龍",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4424744292,
+  "lat": 22.9816220,
+  "lon": 120.2117150,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "pizza",
+    "internet_access": "wlan",
+    "name": "NO Q Pizza",
+    "name:en": "NO Q Pizza",
+    "name:zh": "NO Q Pizza"
+  }
+},
+{
+  "type": "node",
+  "id": 4548148316,
+  "lat": 22.9813550,
+  "lon": 120.2101359,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "japanese",
+    "name": "福豆屋壽喜燒"
+  }
+},
+{
+  "type": "node",
+  "id": 4651916532,
+  "lat": 22.9811700,
+  "lon": 120.2105400,
+  "tags": {
+    "alt_name": "YouBike2.0_忠烈祠",
+    "alt_name:en": "YouBike2.0_Tainan Martyrs' Shrine",
+    "alt_name:zh": "YouBike2.0_忠烈祠",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄓㄨㄥㄌㄧㄝˋㄘˊ",
+    "alt_name:zh-Hans": "YouBike2.0_忠烈祠",
+    "alt_name:zh-Hant": "YouBike2.0_忠烈祠",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_zhōngliècí",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike 2.0",
+    "brand:wikidata": "Q20687952",
+    "brand:zh": "微笑單車2.0",
+    "capacity": "21",
+    "description": "健康路一段48號(對側人行道)",
+    "description:en": "No. 48, Sec. 1, Jiankang Rd.(Opposite)",
+    "description:zh": "健康路一段48號(對側人行道)",
+    "description:zh-Hans": "健康路一段48号(对侧人行道)",
+    "description:zh-Hant": "健康路一段48號(對側人行道)",
+    "fee": "yes",
+    "is_in": "臺南市南區",
+    "name": "忠烈祠",
+    "name:en": "Tainan Martyrs' Shrine",
+    "name:zh": "忠烈祠",
+    "name:zh-Bopo": "ㄓㄨㄥㄌㄧㄝˋㄘˊ",
+    "name:zh-Hans": "忠烈祠",
+    "name:zh-Hant": "忠烈祠",
+    "name:zh-Latn-pinyin": "zhōngliècí",
+    "nat_ref": "TNN501323003",
+    "network": "YouBike 2.0",
+    "network:en": "Tainan Public Bike",
+    "network:wikidata": "Q20687952",
+    "network:zh": "臺南市公共自行車租賃系統",
+    "opening_hours": "24/7",
+    "operator": "Giant",
+    "operator:en": "YOUBIKE CO., LTD.",
+    "operator:type": "private",
+    "operator:wikidata": "Q703557",
+    "operator:zh": "微笑單車股份有限公司",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "501323003",
+    "rental": "city_bike",
+    "source": "survey;TDX",
+    "source:date": "2023-12-12T15:36:17+08:00",
+    "website": "https://www.youbike.com.tw/region/tainan"
+  }
+},
+{
+  "type": "node",
+  "id": 4651916533,
+  "lat": 22.9806600,
+  "lon": 120.2035300,
+  "tags": {
+    "alt_name": "YouBike2.0_臺南高商",
+    "alt_name:en": "YouBike2.0_National Tainan Commercial Vocational Senior High School",
+    "alt_name:zh": "YouBike2.0_臺南高商",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄊㄞˊㄋㄢˊㄍㄠㄕㄤ",
+    "alt_name:zh-Hans": "YouBike2.0_台南高商",
+    "alt_name:zh-Hant": "YouBike2.0_臺南高商",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_táinángāoshāng",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike 2.0",
+    "brand:wikidata": "Q20687952",
+    "brand:zh": "微笑單車2.0",
+    "capacity": "88",
+    "description": "南門路/健康路一段口(西南側)",
+    "description:en": "Nanmen Rd. & Sec. 1, Jiankang Rd.(Southwest)",
+    "description:zh": "南門路/健康路一段口(西南側)",
+    "description:zh-Hans": "南门路/健康路一段口(西南侧)",
+    "description:zh-Hant": "南門路/健康路一段口(西南側)",
+    "fee": "yes",
+    "is_in": "臺南市南區",
+    "name": "臺南高商",
+    "name:en": "National Tainan Commercial Vocational Senior High School",
+    "name:zh": "臺南高商",
+    "name:zh-Bopo": "ㄊㄞˊㄋㄢˊㄍㄠㄕㄤ",
+    "name:zh-Hans": "台南高商",
+    "name:zh-Hant": "臺南高商",
+    "name:zh-Latn-pinyin": "táinángāoshāng",
+    "nat_ref": "TNN501323002",
+    "network": "YouBike 2.0",
+    "network:en": "Tainan Public Bike",
+    "network:wikidata": "Q20687952",
+    "network:zh": "臺南市公共自行車租賃系統",
+    "opening_hours": "24/7",
+    "operator": "Giant",
+    "operator:en": "YOUBIKE CO., LTD.",
+    "operator:type": "private",
+    "operator:wikidata": "Q703557",
+    "operator:zh": "微笑單車股份有限公司",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "501323002",
+    "rental": "city_bike",
+    "source": "survey;TDX",
+    "source:date": "2023-12-12T15:36:17+08:00",
+    "website": "https://www.youbike.com.tw/region/tainan"
+  }
+},
+{
+  "type": "node",
+  "id": 4737601025,
+  "lat": 22.9842767,
+  "lon": 120.2056463,
+  "tags": {
+    "amenity": "restaurant",
+    "brand": "Loving Hut",
+    "brand:wikidata": "Q3491655",
+    "cuisine": "international",
+    "diet:vegan": "only",
+    "diet:vegetarian": "only",
+    "name": "Loving Hut",
+    "name:en": "Loving Hut",
+    "name:zh": "愛家素食網"
+  }
+},
+{
+  "type": "node",
+  "id": 4782467122,
+  "lat": 22.9815346,
+  "lon": 120.2021105,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區健康路一段336號",
+    "addr:housenumber": "336",
+    "addr:postcode": "700",
+    "addr:street": "健康路一段",
+    "amenity": "restaurant",
+    "name": "8肚邀餐飲",
+    "opening_hours": "Mo-Sa 10:00-14:00; 16:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 4853688539,
+  "lat": 22.9814787,
+  "lon": 120.2044655,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700022臺南市中西區健康路一段260號",
+    "addr:housenumber": "260",
+    "addr:postcode": "700022",
+    "addr:street": "健康路一段",
+    "alt_name": "中華郵政;郵局",
+    "amenity": "post_office",
+    "branch": "臺南2支",
+    "fax": "+886 6 214 1394",
+    "name": "臺南水交社郵局",
+    "name:en": "Tainan Shueijiaoshe Post Office",
+    "name:zh": "臺南水交社郵局",
+    "opening_hours": "Mo-Fr 08:30-17:00",
+    "operator": "中華郵政",
+    "operator:en": "Chunghwa Post",
+    "operator:nan": "Tiong-hôa Iû-chèng",
+    "operator:nan-Hant": "中華郵政",
+    "operator:nan-Latn-pehoeji": "Tiong-hôa Iû-chèng",
+    "operator:nan-Latn-tailo": "Tiong-huâ Iû-tsìng",
+    "operator:wikidata": "Q709259",
+    "operator:zh": "中華郵政",
+    "phone": "+886 6 214 2892",
+    "source": "中華郵政股份有限公司",
+    "source:date": "2026-04-10",
+    "source:url": "https://data.gov.tw/dataset/5950",
+    "website": "https://www.post.gov.tw/"
+  }
+},
+{
+  "type": "node",
+  "id": 4865900821,
+  "lat": 22.9819199,
+  "lon": 120.2018286,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區南門路68巷27號",
+    "addr:housenumber": "27",
+    "addr:street": "南門路68巷",
+    "amenity": "restaurant",
+    "name": "嚐腸粉",
+    "name:en": "Cantonese rice rolls",
+    "name:zh": "嚐腸粉"
+  }
+},
+{
+  "type": "node",
+  "id": 4905915625,
+  "lat": 22.9814062,
+  "lon": 120.2080393,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "healthcare:speciality": "traditional_chinese_medicine",
+    "name": "中醫"
+  }
+},
+{
+  "type": "node",
+  "id": 4905932362,
+  "lat": 22.9823313,
+  "lon": 120.2037227,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區南門路60號",
+    "addr:housenumber": "60",
+    "addr:postcode": "700",
+    "addr:street": "南門路",
+    "amenity": "restaurant",
+    "cuisine": "pizza;friture;chicken",
+    "name": "8818"
+  }
+},
+{
+  "type": "node",
+  "id": 5352196301,
+  "lat": 22.9810827,
+  "lon": 120.2071818,
+  "tags": {
+    "addr:city": "台南市",
+    "addr:country": "TW",
+    "addr:district": "南區",
+    "addr:full": "701台南市南區體育路1號",
+    "addr:housenumber": "1",
+    "addr:postcode": "701",
+    "addr:street": "體育路",
+    "amenity": "ice_cream",
+    "name": "那個年代杏仁豆腐冰",
+    "phone": "+886 6 214 6866",
+    "website": "https://www.facebook.com/thecarttime"
+  }
+},
+{
+  "type": "node",
+  "id": 5703735876,
+  "lat": 22.9813689,
+  "lon": 120.2108151,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "星巴克",
+    "brand:en": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "en:Starbucks",
+    "brand:zh": "星巴克",
+    "cuisine": "coffee_shop",
+    "name": "星巴克",
+    "name:en": "Starbucks",
+    "name:zh": "星巴克",
+    "official_name": "Starbucks Coffee",
+    "operator": "悠旅生活事業股份有限公司",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6144119934,
+  "lat": 22.9841135,
+  "lon": 120.2108193,
+  "tags": {
+    "amenity": "cafe",
+    "name": "Coffee genes"
+  }
+},
+{
+  "type": "node",
+  "id": 6907747043,
+  "lat": 22.9858041,
+  "lon": 120.2043299,
+  "tags": {
+    "amenity": "ice_cream",
+    "name": "迦南冰菓店"
+  }
+},
+{
+  "type": "node",
+  "id": 8048980586,
+  "lat": 22.9807031,
+  "lon": 120.2007688,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "南區",
+    "addr:full": "臺南市南區水交社路352號",
+    "addr:housenumber": "352",
+    "addr:street": "水交社路",
+    "amenity": "restaurant",
+    "name": "鴻公公"
+  }
+},
+{
+  "type": "node",
+  "id": 8385313688,
+  "lat": 22.9810920,
+  "lon": 120.2091050,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "南區",
+    "addr:full": "702台南市健康路一段127號",
+    "addr:housenumber": "127",
+    "addr:street": "健康路一段",
+    "amenity": "fast_food",
+    "branch": "台南健康店",
+    "brand": "八方雲集",
+    "brand:en": "Bafang Dumpling",
+    "brand:wikidata": "Q28417381",
+    "brand:wikipedia": "zh:八方雲集",
+    "brand:zh": "八方雲集",
+    "cuisine": "dumplings",
+    "name": "八方雲集",
+    "name:en": "Bafang Dumpling",
+    "name:zh": "八方雲集",
+    "phone": "+886 6 213 8857",
+    "takeaway": "yes",
+    "website": "https://www.8way.com.tw/"
+  }
+},
+{
+  "type": "node",
+  "id": 9075304510,
+  "lat": 22.9833857,
+  "lon": 120.2070413,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "學生餐廳 (1F)"
+  }
+},
+{
+  "type": "node",
+  "id": 9083875609,
+  "lat": 22.9842985,
+  "lon": 120.2076843,
+  "tags": {
+    "amenity": "library",
+    "name": "圖書館"
+  }
+},
+{
+  "type": "node",
+  "id": 9083917849,
+  "lat": 22.9830409,
+  "lon": 120.2068008,
+  "tags": {
+    "amenity": "shelter",
+    "name": "化雨亭"
+  }
+},
+{
+  "type": "node",
+  "id": 9565726315,
+  "lat": 22.9826681,
+  "lon": 120.2054104,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "六吋盤早午餐"
+  }
+},
+{
+  "type": "node",
+  "id": 9625808329,
+  "lat": 22.9814789,
+  "lon": 120.2044960,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "i郵箱",
+    "brand:en": "iBox",
+    "brand:nan": "i-iû-siuⁿ",
+    "brand:nan-Hant": "i郵箱",
+    "brand:nan-Latn-pehoeji": "i-iû-siuⁿ",
+    "brand:nan-Latn-tailo": "i-iû-siunn",
+    "brand:wikidata": "Q4375439",
+    "brand:zh": "i郵箱",
+    "brand:zh-Hans": "i邮箱",
+    "brand:zh-Hant": "i郵箱",
+    "capacity": "40",
+    "description": "70000臺南市中西區健康路1段260號，入口右側",
+    "description:payment": "郵政金融卡/悠遊卡/一卡通/愛金卡",
+    "indoor": "no",
+    "name": "臺南水交社郵局i郵箱",
+    "note": "四代櫃(智慧郵筒)",
+    "opening_hours": "24/7",
+    "operator": "中華郵政",
+    "operator:en": "Chunghwa Post",
+    "operator:nan": "Tiong-hôa Iû-chèng",
+    "operator:nan-Hant": "中華郵政",
+    "operator:nan-Latn-pehoeji": "Tiong-hôa Iû-chèng",
+    "operator:nan-Latn-tailo": "Tiong-huâ Iû-tsìng",
+    "operator:wikidata": "Q709259",
+    "operator:wikipedia": "zh:中華郵政",
+    "operator:zh": "中華郵政",
+    "operator:zh-Hans": "中华邮政",
+    "operator:zh-Hant": "中華郵政",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_icash": "yes",
+    "payment:ep_ipass": "yes",
+    "refrigerated": "no",
+    "source": "中華郵政",
+    "source:date": "2021-10-05 16:58",
+    "source:url": "https://data.gov.tw/dataset/52779"
+  }
+},
+{
+  "type": "node",
+  "id": 9625809800,
+  "lat": 22.9793240,
+  "lon": 120.2096190,
+  "tags": {
+    "amenity": "parcel_locker",
+    "brand": "i郵箱",
+    "brand:en": "iBox",
+    "brand:nan": "i-iû-siuⁿ",
+    "brand:nan-Hant": "i郵箱",
+    "brand:nan-Latn-pehoeji": "i-iû-siuⁿ",
+    "brand:nan-Latn-tailo": "i-iû-siunn",
+    "brand:wikidata": "Q4375439",
+    "brand:zh": "i郵箱",
+    "brand:zh-Hans": "i邮箱",
+    "brand:zh-Hant": "i郵箱",
+    "capacity": "30",
+    "description": "70200臺南市南區健康路1段113巷51弄1號，入口右側牆面",
+    "description:payment": "郵政金融卡/悠遊卡/一卡通/愛金卡",
+    "name": "臺南竹溪里活動中心i郵箱",
+    "note": "四代櫃(智慧郵筒)",
+    "opening_hours": "24/7",
+    "operator": "中華郵政",
+    "operator:en": "Chunghwa Post",
+    "operator:nan": "Tiong-hôa Iû-chèng",
+    "operator:nan-Hant": "中華郵政",
+    "operator:nan-Latn-pehoeji": "Tiong-hôa Iû-chèng",
+    "operator:nan-Latn-tailo": "Tiong-huâ Iû-tsìng",
+    "operator:wikidata": "Q709259",
+    "operator:wikipedia": "zh:中華郵政",
+    "operator:zh": "中華郵政",
+    "operator:zh-Hans": "中华邮政",
+    "operator:zh-Hant": "中華郵政",
+    "parcel_mail_in": "yes",
+    "parcel_pickup": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_icash": "yes",
+    "payment:ep_ipass": "yes",
+    "refrigerated": "no",
+    "source": "中華郵政",
+    "source:date": "2021-10-05 16:58",
+    "source:url": "https://data.gov.tw/dataset/52779"
+  }
+},
+{
+  "type": "node",
+  "id": 9750680872,
+  "lat": 22.9824626,
+  "lon": 120.2078283,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區五妃街123號",
+    "addr:housenumber": "123",
+    "addr:postcode": "700",
+    "addr:street": "五妃街",
+    "amenity": "fast_food",
+    "cuisine": "sandwich;蛋餅;burger;帕里尼;拖鞋麵包;飲品",
+    "name": "尋早早餐",
+    "phone": "+886 6 214 5986",
+    "website": "https://zh-tw.facebook.com/CtrlFgoodmorning/"
+  }
+},
+{
+  "type": "node",
+  "id": 9750695567,
+  "lat": 22.9824678,
+  "lon": 120.2077697,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區五妃街129號",
+    "addr:housenumber": "129",
+    "addr:postcode": "700",
+    "addr:street": "五妃街",
+    "amenity": "fast_food",
+    "cuisine": "蛋餅;飲品;厚片吐司;吐司;點心",
+    "name": "好時辰手作蛋餅",
+    "phone": "+886 970 345 641",
+    "website": "https://zh-tw.facebook.com/people/%E5%A5%BD%E6%99%82%E8%BE%B0%E6%89%8B%E5%B7%A5%E8%9B%8B%E9%A4%85/100064211553831/"
+  }
+},
+{
+  "type": "node",
+  "id": 9753180685,
+  "lat": 22.9818346,
+  "lon": 120.2097892,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:district": "中西區",
+    "addr:postcode": "700",
+    "addr:street": "府連路",
+    "amenity": "restaurant",
+    "cuisine": "chinese;asian",
+    "diet:healthy": "yes",
+    "name": "大同包子",
+    "opening_hours": "We-Su 06:00-19:00",
+    "phone": "+886 6 214 1008"
+  }
+},
+{
+  "type": "node",
+  "id": 10741887205,
+  "lat": 22.9827274,
+  "lon": 120.2000210,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "6618早餐店"
+  }
+},
+{
+  "type": "node",
+  "id": 11046612359,
+  "lat": 22.9819800,
+  "lon": 120.2070800,
+  "tags": {
+    "alt_name": "YouBike2.0_臺南大學(後校門)",
+    "alt_name:en": "YouBike2.0_National University of Tainan(Back Gate)",
+    "alt_name:zh": "YouBike2.0_臺南大學(後校門)",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄊㄞˊㄋㄢˊㄉㄚˋㄒㄩㄝˊ(ㄏㄡˋㄒㄧㄠˋㄇㄣˊ)",
+    "alt_name:zh-Hans": "YouBike2.0_台南大学(后校门)",
+    "alt_name:zh-Hant": "YouBike2.0_臺南大學(後校門)",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_táinándàxué(hòuxiàomén)",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike 2.0",
+    "brand:wikidata": "Q20687952",
+    "brand:zh": "微笑單車2.0",
+    "capacity": "33",
+    "description": "健康路一段170巷12號(對側人行道)",
+    "description:en": "No. 12, Ln. 170, Sec. 1, Jiankang Rd.(Opposite)",
+    "description:zh": "健康路一段170巷12號(對側人行道)",
+    "description:zh-Hans": "健康路一段170巷12号(对侧人行道)",
+    "description:zh-Hant": "健康路一段170巷12號(對側人行道)",
+    "fee": "yes",
+    "is_in": "臺南市中西區",
+    "name": "臺南大學(後校門)",
+    "name:en": "National University of Tainan(Back Gate)",
+    "name:zh": "臺南大學(後校門)",
+    "name:zh-Bopo": "ㄊㄞˊㄋㄢˊㄉㄚˋㄒㄩㄝˊ(ㄏㄡˋㄒㄧㄠˋㄇㄣˊ)",
+    "name:zh-Hans": "台南大学(后校门)",
+    "name:zh-Hant": "臺南大學(後校門)",
+    "name:zh-Latn-pinyin": "táinándàxué(hòuxiàomén)",
+    "nat_ref": "TNN501305010",
+    "network": "YouBike 2.0",
+    "network:en": "Tainan Public Bike",
+    "network:wikidata": "Q20687952",
+    "network:zh": "臺南市公共自行車租賃系統",
+    "opening_hours": "24/7",
+    "operator": "Giant",
+    "operator:en": "YOUBIKE CO., LTD.",
+    "operator:type": "private",
+    "operator:wikidata": "Q703557",
+    "operator:zh": "微笑單車股份有限公司",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "501305010",
+    "rental": "city_bike",
+    "source": "survey;TDX",
+    "source:date": "2023-12-12T15:36:17+08:00",
+    "website": "https://www.youbike.com.tw/region/tainan"
+  }
+},
+{
+  "type": "node",
+  "id": 11046612360,
+  "lat": 22.9781800,
+  "lon": 120.2015700,
+  "tags": {
+    "alt_name": "YouBike2.0_水交社文化園區",
+    "alt_name:en": "YouBike2.0_Shuijiaoshe Cultural Park",
+    "alt_name:zh": "YouBike2.0_水交社文化園區",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄕㄨㄟˇㄐㄧㄠㄕㄜˋㄨㄣˊㄏㄨㄚˋㄩㄢˊㄑㄩ",
+    "alt_name:zh-Hans": "YouBike2.0_水交社文化园区",
+    "alt_name:zh-Hant": "YouBike2.0_水交社文化園區",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_shuǐjiāoshèwénhuàyuánqū",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike 2.0",
+    "brand:wikidata": "Q20687952",
+    "brand:zh": "微笑單車2.0",
+    "capacity": "16",
+    "description": "水交社一街/興中街63巷口(西南側)",
+    "description:en": "Shuijiaoshe 1st St. & Ln. 63, Xingzhong St. Intersection(Southwest)",
+    "description:zh": "水交社一街/興中街63巷口(西南側)",
+    "description:zh-Hans": "水交社一街/兴中街63巷口(西南侧)",
+    "description:zh-Hant": "水交社一街/興中街63巷口(西南側)",
+    "fee": "yes",
+    "is_in": "臺南市南區",
+    "name": "水交社文化園區",
+    "name:en": "Shuijiaoshe Cultural Park",
+    "name:zh": "水交社文化園區",
+    "name:zh-Bopo": "ㄕㄨㄟˇㄐㄧㄠㄕㄜˋㄨㄣˊㄏㄨㄚˋㄩㄢˊㄑㄩ",
+    "name:zh-Hans": "水交社文化园区",
+    "name:zh-Hant": "水交社文化園區",
+    "name:zh-Latn-pinyin": "shuǐjiāoshèwénhuàyuánqū",
+    "nat_ref": "TNN501323015",
+    "network": "YouBike 2.0",
+    "network:en": "Tainan Public Bike",
+    "network:wikidata": "Q20687952",
+    "network:zh": "臺南市公共自行車租賃系統",
+    "opening_hours": "24/7",
+    "operator": "Giant",
+    "operator:en": "YOUBIKE CO., LTD.",
+    "operator:type": "private",
+    "operator:wikidata": "Q703557",
+    "operator:zh": "微笑單車股份有限公司",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "501323015",
+    "rental": "city_bike",
+    "source": "survey;TDX",
+    "source:date": "2023-12-12T15:36:17+08:00",
+    "website": "https://www.youbike.com.tw/region/tainan"
+  }
+},
+{
+  "type": "node",
+  "id": 11046612361,
+  "lat": 22.9768200,
+  "lon": 120.2004600,
+  "tags": {
+    "alt_name": "YouBike2.0_興昌水交社",
+    "alt_name:en": "YouBike2.0_Xingchang Shuijiaoshe Rd. Intersection",
+    "alt_name:zh": "YouBike2.0_興昌水交社",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄒㄧㄥˋㄔㄤㄕㄨㄟˇㄐㄧㄠㄕㄜˋ",
+    "alt_name:zh-Hans": "YouBike2.0_兴昌水交社",
+    "alt_name:zh-Hant": "YouBike2.0_興昌水交社",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_xìngchāngshuǐjiāoshè",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike 2.0",
+    "brand:wikidata": "Q20687952",
+    "brand:zh": "微笑單車2.0",
+    "capacity": "20",
+    "description": "興昌路/水交社路口(北側)",
+    "description:en": "Xingchang Rd. & Shuijiaoshe Rd. Intersection(North)",
+    "description:zh": "興昌路/水交社路口(北側)",
+    "description:zh-Hans": "兴昌路/水交社路口(北侧)",
+    "description:zh-Hant": "興昌路/水交社路口(北側)",
+    "fee": "yes",
+    "is_in": "臺南市南區",
+    "name": "興昌水交社",
+    "name:en": "Xingchang Shuijiaoshe Rd. Intersection",
+    "name:zh": "興昌水交社",
+    "name:zh-Bopo": "ㄒㄧㄥˋㄔㄤㄕㄨㄟˇㄐㄧㄠㄕㄜˋ",
+    "name:zh-Hans": "兴昌水交社",
+    "name:zh-Hant": "興昌水交社",
+    "name:zh-Latn-pinyin": "xìngchāngshuǐjiāoshè",
+    "nat_ref": "TNN501323014",
+    "network": "YouBike 2.0",
+    "network:en": "Tainan Public Bike",
+    "network:wikidata": "Q20687952",
+    "network:zh": "臺南市公共自行車租賃系統",
+    "opening_hours": "24/7",
+    "operator": "Giant",
+    "operator:en": "YOUBIKE CO., LTD.",
+    "operator:type": "private",
+    "operator:wikidata": "Q703557",
+    "operator:zh": "微笑單車股份有限公司",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "501323014",
+    "rental": "city_bike",
+    "source": "survey;TDX",
+    "source:date": "2023-12-12T15:36:17+08:00",
+    "website": "https://www.youbike.com.tw/region/tainan"
+  }
+},
+{
+  "type": "node",
+  "id": 11387081299,
+  "lat": 22.9850000,
+  "lon": 120.2108900,
+  "tags": {
+    "alt_name": "YouBike2.0_開山大同",
+    "alt_name:en": "YouBike2.0_Kaishan Datong",
+    "alt_name:zh": "YouBike2.0_開山大同",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄎㄞㄕㄢㄉㄚˋㄊㄨㄥˊ",
+    "alt_name:zh-Hans": "YouBike2.0_开山大同",
+    "alt_name:zh-Hant": "YouBike2.0_開山大同",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_kāishāndàtóng",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike 2.0",
+    "brand:wikidata": "Q20687952",
+    "brand:zh": "微笑單車2.0",
+    "capacity": "24",
+    "description": "開山路317號西側",
+    "description:en": "No. 317, Kaishan Rd.(West)",
+    "description:zh": "開山路317號西側",
+    "description:zh-Hans": "开山路317号西侧",
+    "description:zh-Hant": "開山路317號西側",
+    "fee": "yes",
+    "is_in": "臺南市中西區",
+    "name": "開山大同",
+    "name:en": "Kaishan Datong",
+    "name:zh": "開山大同",
+    "name:zh-Bopo": "ㄎㄞㄕㄢㄉㄚˋㄊㄨㄥˊ",
+    "name:zh-Hans": "开山大同",
+    "name:zh-Hant": "開山大同",
+    "name:zh-Latn-pinyin": "kāishāndàtóng",
+    "nat_ref": "TNN501305033",
+    "network": "YouBike 2.0",
+    "network:en": "Tainan Public Bike",
+    "network:wikidata": "Q20687952",
+    "network:zh": "臺南市公共自行車租賃系統",
+    "opening_hours": "24/7",
+    "operator": "Giant",
+    "operator:en": "YOUBIKE CO., LTD.",
+    "operator:type": "private",
+    "operator:wikidata": "Q703557",
+    "operator:zh": "微笑單車股份有限公司",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "501305033",
+    "rental": "city_bike",
+    "source": "survey;TDX",
+    "source:date": "2023-12-12T15:36:17+08:00",
+    "website": "https://www.youbike.com.tw/region/tainan"
+  }
+},
+{
+  "type": "node",
+  "id": 12096268979,
+  "lat": 22.9809532,
+  "lon": 120.2071650,
+  "tags": {
+    "amenity": "ice_cream",
+    "name": "盛夏一碗",
+    "opening_hours": "Mo-Su 12:00-19:30",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 12096268980,
+  "lat": 22.9809367,
+  "lon": 120.2071641,
+  "tags": {
+    "amenity": "bar",
+    "name": "Hi there"
+  }
+},
+{
+  "type": "node",
+  "id": 12210107802,
+  "lat": 22.9824477,
+  "lon": 120.2079465,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區法華里12鄰五妃街123號",
+    "addr:hamlet": "法華里",
+    "addr:housenumber": "123",
+    "addr:neighbourhood": "12",
+    "addr:postcode": "700",
+    "addr:street": "五妃街",
+    "amenity": "cafe",
+    "contact:facebook": "CtrlFgoodmorning",
+    "cuisine": "breakfast;burger;local;sandwich;tea",
+    "diet:vegetarian": "yes",
+    "internet_access": "wlan",
+    "name": "尋早早餐",
+    "name:zh": "尋早早餐",
+    "opening_hours": "Mo-We, Fr 07:00-14:00; Sa-Su 08:00-14:00",
+    "phone": "+886 6 2145986"
+  }
+},
+{
+  "type": "node",
+  "id": 12633322549,
+  "lat": 22.9824681,
+  "lon": 120.2088941,
+  "tags": {
+    "amenity": "charging_station",
+    "brand": "Gogoro 電池交換站",
+    "brand:wikidata": "Q19880591",
+    "name": "Gogoro 電池交換站",
+    "operator": "Gogoro 電池交換站",
+    "operator:wikidata": "Q19880591"
+  }
+},
+{
+  "type": "node",
+  "id": 12728550979,
+  "lat": 22.9815355,
+  "lon": 120.2021598,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區健康路一段334號",
+    "addr:housenumber": "334",
+    "addr:postcode": "700",
+    "addr:street": "健康路一段",
+    "amenity": "restaurant",
+    "branch": "健康店",
+    "name": "甲侯八拉麵",
+    "opening_hours": "Mo-Sa 10:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12769816602,
+  "lat": 22.9794113,
+  "lon": 120.2080960,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "南區",
+    "addr:full": "臺南市南區體育路43巷27號",
+    "addr:housenumber": "27",
+    "addr:street": "體育路43巷",
+    "amenity": "cafe",
+    "cuisine": "burger;coffee_shop;tea",
+    "name": "圓頭咖啡",
+    "name:en": "Yuantou cafe",
+    "name:zh": "圓頭咖啡",
+    "opening_hours": "Th-Mo 10:00-18:00",
+    "phone": "+886 6 2145977"
+  }
+},
+{
+  "type": "node",
+  "id": 12839661259,
+  "lat": 22.9826002,
+  "lon": 120.2112218,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區大同路一段214號",
+    "addr:housenumber": "214",
+    "addr:street": "大同路一段",
+    "amenity": "cafe",
+    "brand": "路易莎咖啡",
+    "brand:en": "Louisa Coffee",
+    "brand:wikidata": "Q96390921",
+    "brand:zh": "路易莎咖啡",
+    "cuisine": "coffee_shop",
+    "name": "路易莎咖啡",
+    "name:en": "Louisa Coffee",
+    "name:zh": "路易莎咖啡",
+    "outdoor_seating": "no",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12992155042,
+  "lat": 22.9825700,
+  "lon": 120.2016300,
+  "tags": {
+    "alt_name": "YouBike2.0_家齊高中(五妃街)",
+    "alt_name:en": "YouBike2.0_Chia-Chi Senior High School(Wufei St.)",
+    "alt_name:zh": "YouBike2.0_家齊高中(五妃街)",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄐㄧㄚㄑㄧˊㄍㄠㄓㄨㄥ(ㄨˇㄈㄟㄐㄧㄝ)",
+    "alt_name:zh-Hans": "YouBike2.0_家齐高中(五妃街)",
+    "alt_name:zh-Hant": "YouBike2.0_家齊高中(五妃街)",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_jiāqígāozhōng(wǔfēijiē)",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike",
+    "brand:wikidata": "Q20687952",
+    "brand:wikipedia": "en:YouBike",
+    "brand:zh": "微笑單車",
+    "capacity": "49",
+    "description": "五妃街/忠義路一段口",
+    "description:en": "Wufei St. &Sec. 1, Zhongyi Rd. Intersection",
+    "description:zh": "五妃街/忠義路一段口",
+    "description:zh-Hans": "五妃街/忠义路一段口",
+    "description:zh-Hant": "五妃街/忠義路一段口",
+    "fee": "yes",
+    "name": "家齊高中(五妃街)",
+    "name:en": "Chia-Chi Senior High School(Wufei St.)",
+    "name:zh": "家齊高中(五妃街)",
+    "name:zh-Bopo": "ㄐㄧㄚㄑㄧˊㄍㄠㄓㄨㄥ(ㄨˇㄈㄟㄐㄧㄝ)",
+    "name:zh-Hans": "家齐高中(五妃街)",
+    "name:zh-Hant": "家齊高中(五妃街)",
+    "name:zh-Latn-pinyin": "jiāqígāozhōng(wǔfēijiē)",
+    "nat_ref": "TNN501305035",
+    "network": "YouBike 2.0",
+    "network:wikidata": "Q20687952",
+    "opening_hours": "24/7",
+    "operator": "Giant",
+    "operator:type": "private",
+    "operator:wikidata": "Q703557",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "501305035",
+    "rental": "city_bike",
+    "source": "https://www.youbike.com.tw",
+    "source:date": "2025-07-10T14:30:46+08:00",
+    "website": "https://www.youbike.com.tw/region/tainan"
+  }
+},
+{
+  "type": "node",
+  "id": 13133460135,
+  "lat": 22.9814435,
+  "lon": 120.2095024,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:floor": "2",
+    "addr:full": "700臺南市中西區健康路一段90號二樓",
+    "addr:housenumber": "90",
+    "addr:postcode": "700",
+    "addr:street": "健康路一段",
+    "air_conditioning": "yes",
+    "amenity": "restaurant",
+    "branch": "台南健康店",
+    "contact:facebook": "https://www.facebook.com/people/億品鍋台南健康店/100083149729785/",
+    "cuisine": "hotpot",
+    "name": "億品鍋",
+    "opening_hours": "11:00-22:00",
+    "phone": "+886 6 2145963",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13200046123,
+  "lat": 22.9821847,
+  "lon": 120.2000168,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:floor": "1樓",
+    "addr:full": "臺南市中西區永福路一段25號一樓",
+    "addr:housenumber": "25",
+    "addr:street": "永福路一段",
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "cuisine": "breakfast;brunch",
+    "indoor_seating": "yes",
+    "name": "迎家豐",
+    "opening_hours": "Mo-Su 08:30-17:00",
+    "phone": "+886 2133168;+886 956 789 208"
+  }
+},
+{
+  "type": "node",
+  "id": 13369185831,
+  "lat": 22.9783500,
+  "lon": 120.2072900,
+  "tags": {
+    "alt_name": "YouBike2.0_台南市極限運動場",
+    "alt_name:en": "YouBike2.0_National Xgame Field-Tainan",
+    "alt_name:zh": "YouBike2.0_台南市極限運動場",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄊㄞˊㄋㄢˊㄕˋㄐㄧˊㄒㄧㄢˋㄩㄣˋㄉㄨㄥˋㄔㄤˇ",
+    "alt_name:zh-Hans": "YouBike2.0_台南市极限运动场",
+    "alt_name:zh-Hant": "YouBike2.0_台南市極限運動場",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_táinánshìjíxiànyùndòngchǎng",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike",
+    "brand:wikidata": "Q20687952",
+    "brand:zh": "微笑單車",
+    "capacity": "20",
+    "description": "體育路10號",
+    "description:en": "No. 10, Tiyu Rd.",
+    "description:zh": "體育路10號",
+    "description:zh-Hans": "体育路10号",
+    "description:zh-Hant": "體育路10號",
+    "fee": "yes",
+    "name": "台南市極限運動場",
+    "name:en": "National Xgame Field-Tainan",
+    "name:zh": "台南市極限運動場",
+    "name:zh-Bopo": "ㄊㄞˊㄋㄢˊㄕˋㄐㄧˊㄒㄧㄢˋㄩㄣˋㄉㄨㄥˋㄔㄤˇ",
+    "name:zh-Hans": "台南市极限运动场",
+    "name:zh-Hant": "台南市極限運動場",
+    "name:zh-Latn-pinyin": "táinánshìjíxiànyùndòngchǎng",
+    "nat_ref": "TNN501323036",
+    "network": "YouBike 2.0",
+    "network:wikidata": "Q20687952",
+    "opening_hours": "24/7",
+    "operator": "Giant",
+    "operator:type": "private",
+    "operator:wikidata": "Q703557",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "501323036",
+    "rental": "city_bike",
+    "website": "https://www.youbike.com.tw/region/tainan/"
+  }
+},
+{
+  "type": "node",
+  "id": 13373300780,
+  "lat": 22.9819490,
+  "lon": 120.2036561,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "healthcare:speciality": "internal",
+    "name": "南門蔡內科診所"
+  }
+},
+{
+  "type": "node",
+  "id": 13373303150,
+  "lat": 22.9818599,
+  "lon": 120.2038660,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "50嵐",
+    "brand:en": "50 Lan",
+    "brand:wikidata": "Q106926258",
+    "brand:zh": "50嵐",
+    "cuisine": "bubble_tea",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "no",
+    "name": "50嵐",
+    "name:en": "50 Lan",
+    "name:zh": "50嵐",
+    "outdoor_seating": "no",
+    "takeaway": "only"
+  }
+},
+{
+  "type": "node",
+  "id": 13373329827,
+  "lat": 22.9819207,
+  "lon": 120.2036547,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "healthcare:speciality": "paediatrics",
+    "name": "李孟峰小兒科診所"
+  }
+},
+{
+  "type": "node",
+  "id": 13433833801,
+  "lat": 22.9824354,
+  "lon": 120.2055862,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區慶中街24號",
+    "addr:housenumber": "24",
+    "addr:street": "慶中街",
+    "amenity": "restaurant",
+    "name": "豬血湯"
+  }
+},
+{
+  "type": "node",
+  "id": 13523283407,
+  "lat": 22.9843817,
+  "lon": 120.2055067,
+  "tags": {
+    "air_conditioning": "no",
+    "amenity": "restaurant",
+    "branch": "台南南寧店",
+    "brand": "加閣家",
+    "cuisine": "breakfast",
+    "name": "加閣家台南南寧店",
+    "opening_hours": "Mo-Th,Sa-Su 06:00-13:30",
+    "takeaway": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 13904046902,
+  "lat": 22.9842579,
+  "lon": 120.2110910,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區大同路一段142號",
+    "addr:housenumber": "142",
+    "addr:postcode": "700",
+    "addr:street": "大同路一段",
+    "amenity": "restaurant",
+    "contact:facebook": "uprichdishes",
+    "cuisine": "local",
+    "name": "上富小吃店",
+    "opening_hours": "Mo-Su 11:00-18:30"
+  }
+},
+{
+  "type": "node",
+  "id": 13917572833,
+  "lat": 22.9798816,
+  "lon": 120.2020963,
+  "tags": {
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike",
+    "brand:wikidata": "Q20687952",
+    "brand:zh": "微笑單車",
+    "capacity": "60",
+    "description": "健康路一段327號(南側)",
+    "description:en": "No. 327, Sec. 1, Jiankang Rd. (South side)",
+    "description:zh": "健康路一段327號(南側)",
+    "fee": "yes",
+    "name": "南商運動生活館",
+    "name:en": "Tainan Nanshang Sports & Fitness Center",
+    "name:zh": "南商運動生活館",
+    "nat_ref": "TNN501323053",
+    "network": "YouBike 2.0",
+    "network:wikidata": "Q20687952",
+    "opening_hours": "24/7",
+    "operator": "Giant",
+    "operator:type": "private",
+    "operator:wikidata": "Q703557",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "501323053",
+    "rental": "city_bike",
+    "website": "https://www.youbike.com.tw/region/tainan/"
+  }
+},
+{
+  "type": "node",
+  "id": 14165285802,
+  "lat": 22.9847422,
+  "lon": 120.2114030,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "東區",
+    "addr:full": "臺南市東區府連路148號",
+    "addr:housenumber": "148",
+    "addr:street": "府連路",
+    "amenity": "restaurant",
+    "contact:facebook": "TurkeyLiao",
+    "cuisine": "local",
+    "name": "嘉義廖火雞肉飯",
+    "opening_hours": "Mo-Su 10:00-19:30",
+    "phone": "+886 6 2148889",
+    "self_service": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 14165285901,
+  "lat": 22.9850516,
+  "lon": 120.2031247,
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區南寧街56號",
+    "addr:housenumber": "56",
+    "addr:street": "南寧街",
+    "amenity": "restaurant",
+    "cuisine": "regional",
+    "name": "遠馨阿婆肉粽",
+    "opening_hours": "Mo-Sa 07:00-18:00",
+    "phone": "+886 6 2137821",
+    "self_service": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 14392810401,
+  "lat": 22.9853417,
+  "lon": 120.2042431,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "台南鴨肉扁"
+  }
+},
+{
+  "type": "way",
+  "id": 108037249,
+  "bounds": {
+    "minlat": 22.9777875,
+    "minlon": 120.1977704,
+    "maxlat": 22.9795189,
+    "maxlon": 120.2003051
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "南區",
+    "addr:full": "臺南市南區西門路一段306號",
+    "addr:hamlet": "大成里",
+    "addr:housenumber": "306",
+    "addr:street": "西門路一段",
+    "amenity": "school",
+    "description:emergency": "田寮里、府南里、明德里、新興里、新昌里",
+    "education": "school",
+    "emergency:amenity": "social_facility",
+    "emergency:shelter_type": "水災,震災,海嘯",
+    "emergency:social_facility:capacity": "2075",
+    "emergency:social_facility:code": "SD702-0003",
+    "emergency:social_facility:id": "4768",
+    "full_name": "臺南市南區大成國中",
+    "grades": "7-9",
+    "isIndoor": "yes",
+    "isOutdoor": "no",
+    "name": "大成國中",
+    "wikidata": "Q19853364",
+    "wikipedia": "zh:臺南市立大成國民中學"
+  }
+},
+{
+  "type": "way",
+  "id": 159270409,
+  "bounds": {
+    "minlat": 22.9840641,
+    "minlon": 120.2082523,
+    "maxlat": 22.9862296,
+    "maxlon": 120.2110036
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區郡王里11鄰樹林街二段31號",
+    "addr:hamlet": "郡王里",
+    "addr:housenumber": "31",
+    "addr:neighbourhood": "11",
+    "addr:postcode": "700",
+    "addr:street": "樹林街二段",
+    "amenity": "school",
+    "education": "school",
+    "grades": "1-6",
+    "name": "南大附小",
+    "official_name": "國立臺南大學附設實驗國民小學",
+    "wikidata": "Q10927175",
+    "wikipedia": "zh:國立臺南大學附設實驗國民小學"
+  }
+},
+{
+  "type": "way",
+  "id": 159270410,
+  "bounds": {
+    "minlat": 22.9852700,
+    "minlon": 120.2050739,
+    "maxlat": 22.9876006,
+    "maxlon": 120.2082301
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700011臺南市中西區大埔街97號",
+    "addr:housenumber": "97",
+    "addr:place": "郡王里",
+    "addr:postcode": "700011",
+    "addr:street": "大埔街",
+    "alt_name": "國立臺南女子高級中學",
+    "amenity": "school",
+    "education": "school",
+    "name": "臺南女中",
+    "name:en": "National Tainan Girls' Senior High School",
+    "name:ja": "国立台南女子高級中学",
+    "name:zh": "臺南女中",
+    "website": "https://www.tngs.tn.edu.tw/tngs/",
+    "wheelchair": "yes",
+    "wikidata": "Q6978815",
+    "wikipedia": "zh:國立臺南女子高級中學"
+  }
+},
+{
+  "type": "way",
+  "id": 159307960,
+  "bounds": {
+    "minlat": 22.9799483,
+    "minlon": 120.2107175,
+    "maxlat": 22.9803461,
+    "maxlon": 120.2111035
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "台南忠烈祠"
+  }
+},
+{
+  "type": "way",
+  "id": 217430728,
+  "bounds": {
+    "minlat": 22.9771003,
+    "minlon": 120.2080688,
+    "maxlat": 22.9777734,
+    "maxlon": 120.2088893
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "temple",
+    "name": "竹溪寺",
+    "name:en": "ZhuXi Temple",
+    "name:zh": "竹溪寺",
+    "religion": "buddhist",
+    "wikidata": "Q15915402",
+    "wikipedia": "zh:竹溪寺"
+  }
+},
+{
+  "type": "way",
+  "id": 282278512,
+  "bounds": {
+    "minlat": 22.9814804,
+    "minlon": 120.2018102,
+    "maxlat": 22.9818222,
+    "maxlon": 120.2020449
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700022臺南市中西區健康路一段340號",
+    "addr:housenumber": "340",
+    "addr:postcode": "700022",
+    "addr:street": "健康路一段",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "southern_baptist",
+    "name": "健康路浸信會",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 361142257,
+  "bounds": {
+    "minlat": 22.9859978,
+    "minlon": 120.2009307,
+    "maxlat": 22.9862523,
+    "maxlon": 120.2011536
+  },
+  "tags": {
+    "amenity": "kindergarten",
+    "education": "kindergarten",
+    "name": "秀才幼稚園"
+  }
+},
+{
+  "type": "way",
+  "id": 378622968,
+  "bounds": {
+    "minlat": 22.9855461,
+    "minlon": 120.2068158,
+    "maxlat": 22.9857478,
+    "maxlon": 120.2071960
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "amenity": "library",
+    "building": "yes",
+    "name": "教學資料大樓"
+  }
+},
+{
+  "type": "way",
+  "id": 397021683,
+  "bounds": {
+    "minlat": 22.9819998,
+    "minlon": 120.2098362,
+    "maxlat": 22.9823390,
+    "maxlon": 120.2100981
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區府連路22號",
+    "addr:housenumber": "22",
+    "addr:street": "府連路",
+    "addr:village": "法華里",
+    "amenity": "community_centre",
+    "building": "office",
+    "description:emergency": "法華里",
+    "emergency:amenity": "social_facility",
+    "emergency:shelter_type": "水災",
+    "emergency:social_facility:capacity": "200",
+    "emergency:social_facility:code": "SD700-0020",
+    "emergency:social_facility:id": "4720",
+    "isIndoor": "yes",
+    "isOutdoor": "no",
+    "name": "臺南市中西區法華社區活動中心",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 397469714,
+  "bounds": {
+    "minlat": 22.9803824,
+    "minlon": 120.2071583,
+    "maxlat": 22.9804797,
+    "maxlon": 120.2073164
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "house",
+    "name": "集雅朵"
+  }
+},
+{
+  "type": "way",
+  "id": 459352966,
+  "bounds": {
+    "minlat": 22.9841275,
+    "minlon": 120.1997041,
+    "maxlat": 22.9842567,
+    "maxlon": 120.2000468
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "安樂聖教會",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 499302826,
+  "bounds": {
+    "minlat": 22.9821073,
+    "minlon": 120.2088200,
+    "maxlat": 22.9824892,
+    "maxlon": 120.2093729
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "capacity": "61",
+    "capacity:disabled": "1",
+    "charge": "NT$20/hr",
+    "fee": "yes",
+    "name": "五妃街南側停車場",
+    "opening_hours": "24/7",
+    "parking": "surface",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:notes": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 499302827,
+  "bounds": {
+    "minlat": 22.9825942,
+    "minlon": 120.2089718,
+    "maxlat": 22.9829372,
+    "maxlon": 120.2094112
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "capacity": "61",
+    "capacity:disabled": "2",
+    "charge": "NT$20/hr",
+    "fee": "yes",
+    "name": "五妃街北側停車場",
+    "opening_hours": "24/7",
+    "parking": "surface",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:notes": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 504514690,
+  "bounds": {
+    "minlat": 22.9847782,
+    "minlon": 120.2001901,
+    "maxlat": 22.9849772,
+    "maxlon": 120.2005034
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區南寧街47-29號",
+    "addr:housenumber": "47-29",
+    "addr:postcode": "700",
+    "addr:street": "南寧街",
+    "amenity": "community_centre",
+    "building": "yes",
+    "name": "臺南市中西區南門里活動中心"
+  }
+},
+{
+  "type": "way",
+  "id": 556390011,
+  "bounds": {
+    "minlat": 22.9818901,
+    "minlon": 120.2048883,
+    "maxlat": 22.9820288,
+    "maxlon": 120.2050370
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區五妃街201號",
+    "addr:housenumber": "201",
+    "addr:postcode": "700",
+    "addr:street": "五妃街",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "historic": "yes",
+    "name": "台南五妃廟",
+    "name:en": "WuFei Temple",
+    "name:zh": "台南五妃廟",
+    "religion": "chinese_folk",
+    "wikidata": "Q7698759",
+    "wikipedia": "zh:五妃廟"
+  }
+},
+{
+  "type": "way",
+  "id": 741029805,
+  "bounds": {
+    "minlat": 22.9810947,
+    "minlon": 120.2058249,
+    "maxlat": 22.9812093,
+    "maxlon": 120.2063680
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "capacity": "24",
+    "charge": "NT$20/hr",
+    "fee": "yes",
+    "name": "臺南市立棒球場北側路外停車場",
+    "opening_hours": "08:00-22:00",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 741029807,
+  "bounds": {
+    "minlat": 22.9832192,
+    "minlon": 120.2041722,
+    "maxlat": 22.9833870,
+    "maxlon": 120.2043168
+  },
+  "tags": {
+    "amenity": "parking",
+    "capacity": "7",
+    "charge": "NT$20/hr",
+    "fee": "yes",
+    "name": "南門路237巷停車場",
+    "opening_hours": "08:00-22:00",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 741260045,
+  "bounds": {
+    "minlat": 22.9835332,
+    "minlon": 120.2051377,
+    "maxlat": 22.9836690,
+    "maxlon": 120.2052565
+  },
+  "tags": {
+    "amenity": "parking",
+    "capacity": "10",
+    "charge": "NT$20/hr",
+    "fee": "yes",
+    "name": "南門路231巷臨時停車場",
+    "opening_hours": "08:00-22:00",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 741260049,
+  "bounds": {
+    "minlat": 22.9778277,
+    "minlon": 120.2086513,
+    "maxlat": 22.9782664,
+    "maxlon": 120.2092390
+  },
+  "tags": {
+    "amenity": "parking",
+    "capacity": "61",
+    "charge": "NT$20/hr",
+    "fee": "yes",
+    "name": "健康路一段133巷停車場",
+    "opening_hours": "08:00-22:00",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 745048965,
+  "bounds": {
+    "minlat": 22.9828815,
+    "minlon": 120.2048582,
+    "maxlat": 22.9830858,
+    "maxlon": 120.2051618
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區南門路237巷10號",
+    "addr:housenumber": "10",
+    "addr:street": "南門路237巷",
+    "addr:village": "五妃里",
+    "amenity": "community_centre",
+    "building": "yes",
+    "description:emergency": "五妃里",
+    "emergency": "assembly_point",
+    "emergency:amenity": "social_facility",
+    "emergency:shelter_type": "水災",
+    "emergency:social_facility": "shelter",
+    "emergency:social_facility:association_villages": "五妃里",
+    "emergency:social_facility:capacity": "100",
+    "emergency:social_facility:code": "SD700-0006",
+    "emergency:social_facility:for": "displaced_people",
+    "emergency:social_facility:id": "4715",
+    "emergency:social_facility:source": "內政部消防署",
+    "evacuation_center": "yes",
+    "isIndoor": "yes",
+    "isOutdoor": "no",
+    "name": "臺南市中西區五妃社區活動中心"
+  }
+},
+{
+  "type": "way",
+  "id": 777895576,
+  "bounds": {
+    "minlat": 22.9771914,
+    "minlon": 120.2025718,
+    "maxlat": 22.9772919,
+    "maxlon": 120.2026306
+  },
+  "tags": {
+    "amenity": "cafe",
+    "building": "yes",
+    "contact:instagram": "https://www.instagram.com/biancheng_coffee",
+    "cuisine": "cake;ice_cream",
+    "name": "邊城咖啡坊",
+    "name:zh": "邊城咖啡坊",
+    "opening_hours": "Sa-Su 12:00-18:00"
+  }
+},
+{
+  "type": "way",
+  "id": 777895581,
+  "bounds": {
+    "minlat": 22.9778667,
+    "minlon": 120.2011815,
+    "maxlat": 22.9779952,
+    "maxlon": 120.2012320
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "冰聚場"
+  }
+},
+{
+  "type": "way",
+  "id": 778473212,
+  "bounds": {
+    "minlat": 22.9858938,
+    "minlon": 120.2077582,
+    "maxlat": 22.9866432,
+    "maxlon": 120.2081730
+  },
+  "tags": {
+    "amenity": "library",
+    "building": "yes",
+    "name": "圖資藝文館",
+    "name:en": "Building of Library, Information Services, & Recital Hall",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 778473213,
+  "bounds": {
+    "minlat": 22.9853164,
+    "minlon": 120.2073754,
+    "maxlat": 22.9857490,
+    "maxlon": 120.2080654
+  },
+  "tags": {
+    "amenity": "parking",
+    "name": "樹林街停車場",
+    "operator": "臺南女中"
+  }
+},
+{
+  "type": "way",
+  "id": 851791569,
+  "bounds": {
+    "minlat": 22.9826852,
+    "minlon": 120.2112136,
+    "maxlat": 22.9831640,
+    "maxlon": 120.2116621
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "東區",
+    "addr:full": "701臺南市東區大同路一段257號",
+    "addr:housenumber": "257",
+    "addr:postcode": "701",
+    "addr:street": "大同路一段",
+    "amenity": "fuel",
+    "brand": "台塑石油",
+    "brand:en": "Formosa Petrochemical Corporation",
+    "brand:wikidata": "Q1437742",
+    "brand:zh": "台塑石油",
+    "fuel:diesel": "yes",
+    "fuel:octane_92": "yes",
+    "fuel:octane_95": "yes",
+    "fuel:octane_98": "yes",
+    "name": "台亞大同路站",
+    "name:en": "Formosa Petrochemical Corporation",
+    "name:zh": "台塑石油",
+    "operator": "台亞石油股份有限公司",
+    "self_service": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1038718844,
+  "bounds": {
+    "minlat": 22.9831197,
+    "minlon": 120.2045019,
+    "maxlat": 22.9835553,
+    "maxlon": 120.2052121
+  },
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "capacity": "8",
+    "capacity:disabled": "1",
+    "name": "南門路237巷停車場",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 1107691602,
+  "bounds": {
+    "minlat": 22.9854848,
+    "minlon": 120.2107944,
+    "maxlat": 22.9856149,
+    "maxlon": 120.2111815
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區開山里12鄰開山路289號",
+    "addr:hamlet": "開山里",
+    "addr:housenumber": "289",
+    "addr:neighbourhood": "12",
+    "addr:postcode": "700",
+    "addr:street": "開山路",
+    "amenity": "place_of_worship",
+    "building": "temple",
+    "name": "小南城隍廟",
+    "religion": "taoist",
+    "wikidata": "Q16928915",
+    "wikipedia": "zh:小南城隍廟"
+  }
+},
+{
+  "type": "way",
+  "id": 1191463244,
+  "bounds": {
+    "minlat": 22.9793744,
+    "minlon": 120.2095194,
+    "maxlat": 22.9795637,
+    "maxlon": 120.2097746
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "南區",
+    "addr:full": "702臺南市南區健康路一段113巷51弄1號",
+    "addr:housenumber": "1",
+    "addr:postcode": "702",
+    "addr:street": "健康路一段113巷51弄",
+    "amenity": "community_centre",
+    "building": "yes",
+    "name": "臺南市南區竹溪里活動中心"
+  }
+},
+{
+  "type": "way",
+  "id": 1254781649,
+  "bounds": {
+    "minlat": 22.9779950,
+    "minlon": 120.2012315,
+    "maxlat": 22.9780654,
+    "maxlon": 120.2013435
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "name": "相聚場",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1536577540,
+  "bounds": {
+    "minlat": 22.9809664,
+    "minlon": 120.2080234,
+    "maxlat": 22.9811677,
+    "maxlon": 120.2081705
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "南區",
+    "addr:full": "702臺南市南區健康路一段173號",
+    "addr:housenumber": "173",
+    "addr:postcode": "702",
+    "addr:street": "健康路一段",
+    "amenity": "fast_food",
+    "branch": "台南健康店",
+    "brand": "摩斯漢堡",
+    "brand:en": "MOS Burger",
+    "brand:wikidata": "Q1204169",
+    "brand:wikipedia": "zh:摩斯漢堡",
+    "brand:zh": "摩斯漢堡",
+    "building": "yes",
+    "cuisine": "burger",
+    "drive_through": "no",
+    "indoor_seating": "yes",
+    "name": "摩斯漢堡",
+    "name:en": "MOS Burger",
+    "name:ja": "モスバーガー",
+    "name:zh": "摩斯漢堡",
+    "opening_hours": "Mo-Su 06:00-22:00",
+    "outdoor_seating": "no",
+    "phone": "+886 6 213 4635",
+    "takeaway": "yes",
+    "website": "https://www.mos.com.tw/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2878946,
+  "bounds": {
+    "minlat": 22.9818674,
+    "minlon": 120.2057794,
+    "maxlat": 22.9855549,
+    "maxlon": 120.2090183
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區樹林街二段33號",
+    "addr:housenumber": "33",
+    "addr:postcode": "700",
+    "addr:street": "樹林街二段",
+    "amenity": "university",
+    "education": "university",
+    "name": "國立臺南大學府城校區",
+    "name:en": "National University of Tainan",
+    "name:zh": "國立臺南大學府城校區",
+    "type": "multipolygon",
+    "wikidata": "Q697289",
+    "wikipedia": "zh:國立臺南大學"
+  }
+},
+{
+  "type": "relation",
+  "id": 7740691,
+  "bounds": {
+    "minlat": 22.9756530,
+    "minlon": 120.2019633,
+    "maxlat": 22.9768852,
+    "maxlon": 120.2034979
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "南區",
+    "addr:full": "702臺南市南區南門路232號",
+    "addr:housenumber": "232",
+    "addr:postcode": "702",
+    "addr:street": "南門路",
+    "amenity": "school",
+    "education": "school",
+    "grades": "1-6",
+    "name": "志開實小",
+    "official_name": "臺南市南區志開實驗小學",
+    "religion": "none",
+    "type": "multipolygon",
+    "website": "https://www.zkes.tn.edu.tw/",
+    "wikidata": "Q15933964",
+    "wikipedia": "zh:臺南市南區志開實驗小學"
+  }
+},
+{
+  "type": "relation",
+  "id": 7740692,
+  "bounds": {
+    "minlat": 22.9798707,
+    "minlon": 120.2009350,
+    "maxlat": 22.9812753,
+    "maxlon": 120.2035376
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "南區",
+    "addr:full": "702023臺南市南區健康路一段327號",
+    "addr:housenumber": "327號",
+    "addr:postcode": "702023",
+    "addr:street": "健康路一段",
+    "addr:village": "明德里",
+    "amenity": "college",
+    "description:emergency": "新生里、竹溪里、大成里、荔宅里、明亮里、大林里",
+    "education": "college",
+    "emergency:amenity": "social_facility",
+    "emergency:shelter_type": "水災,震災,海嘯",
+    "emergency:social_facility:capacity": "1866",
+    "emergency:social_facility:code": "SD702-0004",
+    "emergency:social_facility:id": "4769",
+    "full_name": "臺南市南區台南高商",
+    "isIndoor": "yes",
+    "isOutdoor": "no",
+    "name": "台南高商",
+    "phone": "+886 6 261 7123",
+    "type": "multipolygon",
+    "website": "https://www.tncvs.tn.edu.tw/",
+    "wikidata": "Q10927181",
+    "wikipedia": "zh:國立臺南高級商業職業學校"
+  }
+},
+{
+  "type": "relation",
+  "id": 7787141,
+  "bounds": {
+    "minlat": 22.9826169,
+    "minlon": 120.2018049,
+    "maxlat": 22.9850214,
+    "maxlon": 120.2040017
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區南寧街45號",
+    "addr:housenumber": "45",
+    "addr:street": "南寧街",
+    "addr:village": "大南里",
+    "alt_name": "臺南市中西區中山國中",
+    "amenity": "school",
+    "description:emergency": "小西里、仙草里、大南里、進學里、法華里、五妃里、郡王里、郡西里、民生里、元安里",
+    "education": "school",
+    "emergency:amenity": "social_facility",
+    "emergency:shelter_type": "水災,震災",
+    "emergency:social_facility:capacity": "1300",
+    "emergency:social_facility:code": "SD700-0003",
+    "emergency:social_facility:id": "4703",
+    "full_name": "臺南市中西區中山國中",
+    "grades": "7-9",
+    "isIndoor": "yes",
+    "isOutdoor": "是",
+    "name": "中山國中",
+    "type": "multipolygon",
+    "wikidata": "Q16929261",
+    "wikipedia": "zh:臺南市立中山國民中學"
+  }
+},
+{
+  "type": "relation",
+  "id": 7787142,
+  "bounds": {
+    "minlat": 22.9826416,
+    "minlon": 120.2001439,
+    "maxlat": 22.9850341,
+    "maxlon": 120.2017647
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區南門里9鄰南寧街47號之29",
+    "addr:hamlet": "南門里",
+    "addr:housenumber": "47號之29",
+    "addr:neighbourhood": "9",
+    "addr:postcode": "700",
+    "addr:street": "南寧街",
+    "alt_name": "臺南市立進學國小",
+    "amenity": "school",
+    "education": "school",
+    "grades": "1-6",
+    "name": "進學國小",
+    "type": "multipolygon",
+    "wikidata": "Q75908369",
+    "wikipedia": "zh:臺南市中西區進學國民小學"
+  }
+},
+{
+  "type": "relation",
+  "id": 7787143,
+  "bounds": {
+    "minlat": 22.9814564,
+    "minlon": 120.2001569,
+    "maxlat": 22.9825897,
+    "maxlon": 120.2016976
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區健康路一段342號",
+    "addr:housenumber": "342",
+    "addr:postcode": "700",
+    "addr:street": "健康路一段",
+    "alt_name": "國立臺南家齊高級中等學校",
+    "amenity": "school",
+    "education": "school",
+    "grades": "10-12",
+    "name": "家齊高中",
+    "phone": "+886 6 213 3265",
+    "type": "multipolygon",
+    "website": "http://www.ccgsh.tn.edu.tw/",
+    "wikidata": "Q10927177",
+    "wikipedia": "zh:國立臺南家齊高級中等學校"
+  }
+},
+{
+  "type": "relation",
+  "id": 7787145,
+  "bounds": {
+    "minlat": 22.9851178,
+    "minlon": 120.1979712,
+    "maxlat": 22.9862879,
+    "maxlon": 120.2001038
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "臺南市中西區永福路一段149號",
+    "addr:housenumber": "149",
+    "addr:postcode": "700",
+    "addr:street": "永福路一段",
+    "amenity": "college",
+    "education": "college",
+    "name": "南英商工",
+    "name:en": "Tainan Nan Ying Senior Commercial & Industrial Vocational School",
+    "name:zh": "南英商工",
+    "official_name": "臺南市私立南英高級商工職業學校",
+    "official_name:zh": "臺南市私立南英高級商工職業學校",
+    "type": "multipolygon",
+    "wikidata": "Q15923746",
+    "wikipedia": "zh:臺南市私立南英高級商工職業學校"
+  }
+},
+{
+  "type": "relation",
+  "id": 14751693,
+  "bounds": {
+    "minlat": 22.9827911,
+    "minlon": 120.2040170,
+    "maxlat": 22.9831714,
+    "maxlon": 120.2044940
+  },
+  "tags": {
+    "addr:city": "臺南市",
+    "addr:country": "TW",
+    "addr:district": "中西區",
+    "addr:full": "700臺南市中西區南門路239號",
+    "addr:housenumber": "239",
+    "addr:postcode": "700",
+    "addr:street": "南門路",
+    "amenity": "restaurant",
+    "branch": "臺南市長官邸店",
+    "building": "retail",
+    "name": "享鴨",
+    "opening_hours": "Mo-Su 11:30-14:30,17:00-22:00",
+    "phone": "+886 6 213 2838",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 20196166,
+  "bounds": {
+    "minlat": 22.9781480,
+    "minlon": 120.2091202,
+    "maxlat": 22.9783110,
+    "maxlon": 120.2093504
+  },
+  "tags": {
+    "alt_name": "YouBike2.0_健康路一段133巷",
+    "alt_name:en": "YouBike2.0_Ln. 113, Sec. 1, Jiankang Rd.",
+    "alt_name:zh": "YouBike2.0_健康路一段133巷",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄐㄧㄢˋㄎㄤㄌㄨˋㄧㄉㄨㄢˋ133ㄒㄧㄤˋ",
+    "alt_name:zh-Hans": "YouBike2.0_健康路一段133巷",
+    "alt_name:zh-Hant": "YouBike2.0_健康路一段133巷",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_jiànkānglùyīduàn133xiàng",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike",
+    "brand:wikidata": "Q20687952",
+    "brand:zh": "微笑單車",
+    "capacity": "27",
+    "description": "健康路一段113巷63弄6號(對側)",
+    "description:en": "No. 6, Aly. 63, Ln. 113, Sec. 1, Jiankang Rd. (opposite side)",
+    "description:zh": "健康路一段113巷63弄6號(對側)",
+    "description:zh-Hans": "健康路一段113巷63弄6号(对侧)",
+    "description:zh-Hant": "健康路一段113巷63弄6號(對側)",
+    "fee": "yes",
+    "name": "健康路一段133巷",
+    "name:en": "Ln. 113, Sec. 1, Jiankang Rd.",
+    "name:zh": "健康路一段133巷",
+    "name:zh-Bopo": "ㄐㄧㄢˋㄎㄤㄌㄨˋㄧㄉㄨㄢˋ133ㄒㄧㄤˋ",
+    "name:zh-Hans": "健康路一段133巷",
+    "name:zh-Hant": "健康路一段133巷",
+    "name:zh-Latn-pinyin": "jiànkānglùyīduàn133xiàng",
+    "nat_ref": "TNN501323049",
+    "network": "YouBike 2.0",
+    "network:wikidata": "Q20687952",
+    "opening_hours": "24/7",
+    "operator": "Giant",
+    "operator:type": "private",
+    "operator:wikidata": "Q703557",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "501323049",
+    "rental": "city_bike",
+    "type": "multipolygon",
+    "website": "https://www.youbike.com.tw/region/tainan/"
+  }
+}
+
+  ]
+}

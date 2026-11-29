@@ -146,6 +146,16 @@ const tilePainters: ((c: Canvas) => void)[] = [
   (c) => { tileBase(c, '#a7cf95', ['#9bc58a', '#b4d9a2'], 19, 8); c.rect(0, 12, 16, 1, '#f3efe6'); },
   // 20 ground under 2.5D buildings (only shows at the edges)
   (c) => tileBase(c, '#7d7486', ['#857c8f'], 20, 6),
+  // 21 park lawn (湯德章紀念公園 island) with pink flowers
+  (c) => { tileBase(c, '#9fd18f', ['#8cc47e', '#bfe6ae'], 21, 10); c.px(4, 5, '#f7a8c4'); c.px(5, 5, '#fbc8d3'); c.px(11, 11, '#f7a8c4'); },
+  // 22 red-brick forecourt (南一中 gate)
+  (c) => {
+    c.rect(0, 0, 16, 16, '#c9725e');
+    for (let y = 0; y < 16; y += 4) { c.rect(0, y, 16, 1, '#a95a4a'); for (let x = (y / 4) % 2 ? 2 : 6; x < 16; x += 8) c.rect(x, y, 1, 4, '#a95a4a'); }
+    c.px(3, 2, '#d98a74'); c.px(12, 10, '#d98a74');
+  },
+  // 23 park edge: low hedge
+  (c) => { c.rect(0, 0, 16, 16, '#8cc47e'); c.circle(8, 8, 6.5, P.hedge); c.circle(6, 6, 2.5, P.hedgeLight); c.px(11, 10, P.hedgeDark); },
 ];
 save('tiles', sheet(16, 16, tilePainters), [16, 16]);
 
@@ -1027,6 +1037,105 @@ save('box25', sheet(20, 22, [
     c.px(7, 6, '#fff2a8'); c.px(12, 7, '#fff2a8');
   },
 ], P.ink), [20, 22]);
+
+// ---------------------------------------------------------------- real-route landmarks (2.5D, original pixel art)
+// Drawn from features seen in public photos (docs/route/sources.json); not traced, details simplified.
+
+/** 臺南一中 民族路正門: white pillars with black panels; frame 1 = the middle pillar with its vertical gold name plaque. */
+save('tnfsh_pillar', sheet(16, 40, [0, 1].map((k) => (c: Canvas) => {
+  const top = k === 0 ? 12 : 0;
+  c.rect(1, top, 14, 7, '#ffffff'); c.rect(1, top + 6, 14, 1, '#d9d3cc');
+  c.rect(1, top + 7, 14, 39 - top - 7, '#f4f0ea'); c.rect(12, top + 7, 3, 39 - top - 7, '#d9d3cc');
+  if (k === 0) { c.rect(4, top + 10, 7, 12, '#3b3540'); c.rect(4, top + 10, 7, 1, '#6b6370'); }
+  else { c.rect(3, 9, 9, 24, '#2e2a33'); c.rect(4, 10, 7, 22, '#d9a93a'); for (let y = 12; y < 31; y += 5) c.rect(6, y, 3, 3, '#8a6420'); }
+  c.rect(1, 36, 14, 3, '#cfc6bd');
+}), P.ink), [16, 40]);
+/** the gatehouse: red brick with a white arched top */
+save('tnfsh_guard', sheet(40, 42, [(c) => {
+  c.rect(2, 4, 36, 8, '#e9e3dc'); // roof
+  c.rect(2, 12, 36, 8, '#ffffff'); c.ellipse(20, 20, 14, 7, '#f4f0ea'); c.rect(2, 19, 36, 1, '#d9d3cc');
+  c.rect(4, 20, 32, 21, '#c9725e');
+  for (let y = 23; y < 41; y += 3) c.rect(4, y, 32, 1, '#a95a4a');
+  c.rect(9, 24, 10, 7, '#bfe3f2'); c.rect(9, 24, 10, 1, '#ffffff');
+  c.rect(24, 26, 8, 15, '#8a5a3c');
+}], P.ink));
+/** the school's stone with red characters, on the forecourt */
+save('tnfsh_rock', sheet(34, 22, [(c) => {
+  c.ellipse(17, 13, 16, 8, '#a8a2a0'); c.ellipse(15, 11, 13, 6, '#c3bdb9'); c.ellipse(11, 9, 5, 2, '#d8d3cf');
+  for (const x of [9, 15, 21]) { c.rect(x, 10, 3, 3, '#c8323a'); c.px(x + 1, 13, '#c8323a'); }
+}], P.ink));
+/** the old grey hall seen through the gate: gable with the triangle emblem */
+save('tnfsh_hall', sheet(96, 64, [(c) => {
+  c.rect(0, 10, 96, 10, '#b5b0b4'); // roof top
+  c.poly([[34, 10], [48, 0], [62, 10]], '#c9c4c8'); c.poly([[42, 9], [48, 4], [54, 9]], '#5c8a5a'); // gable + emblem
+  c.rect(0, 20, 96, 44, '#d7d2d0'); c.rect(0, 20, 96, 2, '#a9a3a6');
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 9; i++) c.rect(5 + i * 10, 26 + row * 12, 6, 7, '#8fb6c9');
+  c.rect(40, 50, 16, 14, '#6d5e6e');
+}], P.ink));
+/** big banyan with hanging roots */
+save('banyan25', sheet(56, 60, [(c) => {
+  c.rect(24, 34, 9, 24, '#8a6a52'); for (const x of [18, 22, 36, 39]) c.rect(x, 30, 1, 22, '#9a7a62');
+  c.circle(28, 22, 22, '#4f8f4c'); c.circle(18, 18, 12, '#5ea05a'); c.circle(38, 16, 12, '#5ea05a'); c.circle(26, 10, 9, '#73b56c');
+}], P.ink));
+/** 湯德章紀念公園: the statue on its white pedestal */
+save('statue25', sheet(22, 46, [(c) => {
+  c.rect(3, 26, 16, 18, '#f4f0ea'); c.rect(3, 26, 16, 3, '#ffffff'); c.rect(15, 29, 4, 15, '#d9d3cc');
+  c.rect(1, 42, 20, 3, '#d9d3cc');
+  c.circle(11, 5, 3, '#8a6a4a'); c.rect(8, 8, 6, 12, '#7a5a3e'); c.rect(8, 19, 2, 7, '#6a4a32'); c.rect(12, 19, 2, 7, '#6a4a32');
+  c.px(10, 4, '#b08a62');
+}], P.ink));
+save('palm25', sheet(26, 46, [(c) => {
+  c.stroke([[13, 44], [12, 30], [13, 14]], 1.4, '#a8865e');
+  for (const [dx, dy] of [[-11, 4], [11, 4], [-8, -3], [8, -3], [0, -6]] as [number, number][]) c.stroke([[13, 13], [13 + dx * 0.6, 13 + dy - 2], [13 + dx, 13 + dy]], 1.6, '#5ea05a');
+  c.circle(13, 13, 2.5, '#4f8f4c');
+}], P.ink));
+/** 國立臺灣文學館: grey-green neoclassical block, slate mansard dome in the middle and two small side domes */
+save('nmtl25', sheet(116, 92, [(c) => {
+  c.rect(4, 30, 108, 16, '#c9cfc4'); // roof top
+  c.rect(8, 20, 16, 12, '#5d6f72'); c.ellipse(16, 20, 8, 4, '#6f8386'); c.rect(15, 12, 2, 6, '#5d6f72');
+  c.rect(92, 20, 16, 12, '#5d6f72'); c.ellipse(100, 20, 8, 4, '#6f8386'); c.rect(99, 12, 2, 6, '#5d6f72');
+  c.poly([[40, 30], [46, 10], [70, 10], [76, 30]], '#5d6f72'); c.rect(46, 6, 24, 5, '#6f8386'); c.rect(57, 0, 2, 6, '#5d6f72');
+  for (let x = 48; x < 70; x += 6) c.rect(x, 16, 3, 6, '#bfe3f2');
+  c.rect(4, 46, 108, 44, '#b9c7b5'); c.rect(4, 46, 108, 3, '#e7ece2'); c.rect(4, 86, 108, 4, '#9fae9b');
+  for (let i = 0; i < 12; i++) c.rect(9 + i * 9, 54, 5, 12, '#8fb6c9');
+  for (let i = 0; i < 12; i++) c.rect(9 + i * 9, 70, 5, 12, '#8fb6c9');
+  for (let x = 44; x <= 70; x += 6) c.rect(x, 50, 3, 36, '#f2f3ee'); // portico columns
+  c.rect(42, 48, 32, 3, '#f2f3ee');
+}], P.ink));
+/** 林百貨: five storeys of warm brown tile, round windows at the top, balconies, corner tower and a rooftop flag */
+save('hayashi25', sheet(84, 116, [(c) => {
+  c.rect(70, 0, 1, 14, '#6b6370'); c.rect(71, 1, 9, 6, '#e05a5a'); // flag
+  c.rect(60, 12, 18, 14, '#a8705a'); c.rect(60, 12, 18, 3, '#c48a72'); c.circle(69, 20, 3, '#ffe2a6'); // corner tower
+  c.rect(2, 22, 80, 10, '#c9b6a8'); // roof top
+  c.rect(2, 32, 80, 82, '#b9805f'); c.rect(2, 32, 80, 3, '#d9a383'); c.rect(76, 32, 6, 82, '#9a6a4f');
+  for (let i = 0; i < 6; i++) { c.circle(9 + i * 12, 41, 3.2, '#8fb6c9'); c.ring(9 + i * 12, 41, 3.2, '#e7d3c3'); } // porthole windows
+  for (let f = 0; f < 4; f++) {
+    const y = 50 + f * 14;
+    for (let i = 0; i < 6; i++) c.rect(5 + i * 12, y, 8, 9, '#a9cfe0');
+    c.rect(2, y + 9, 80, 2, '#e7d3c3'); // balcony ledge
+  }
+  c.rect(14, 104, 56, 10, '#5a4650'); c.rect(18, 106, 48, 8, '#ffe2a6');
+  c.rect(16, 96, 52, 6, '#3b3540'); // sign band (the name is drawn in game)
+}], P.ink));
+/** 臺南高商 健康路大門: white archway with three openings, gold name band on the middle arch, gold vertical plaques */
+save('tncvs_gate25', sheet(124, 60, [(c) => {
+  c.rect(0, 14, 124, 8, '#ffffff'); c.rect(0, 21, 124, 1, '#d9d3cc'); // top of the arch beam
+  c.rect(0, 22, 124, 36, '#f4f0ea');
+  c.rect(40, 0, 44, 16, '#ffffff'); c.rect(40, 15, 44, 1, '#d9d3cc'); c.rect(44, 3, 36, 10, '#d9a93a'); // raised middle with gold band
+  for (const [cx, rw] of [[18, 12], [62, 20], [106, 12]] as [number, number][]) {
+    c.rect(cx - rw, 34, rw * 2, 24, '#6d5e6e'); c.ellipse(cx, 34, rw, 8, '#6d5e6e');
+  }
+  for (const x of [34, 86]) { c.rect(x, 30, 4, 22, '#2e2a33'); c.rect(x + 1, 31, 2, 20, '#d9a93a'); }
+  c.rect(0, 56, 124, 3, '#cfc6bd');
+}], P.ink));
+/** the school building behind: red brick with a big green glass curtain wall */
+save('tncvs_bldg25', sheet(176, 80, [(c) => {
+  c.rect(0, 0, 176, 14, '#d9c9bf');
+  c.rect(0, 14, 176, 66, '#b8644f'); c.rect(0, 14, 176, 2, '#d98e7a');
+  for (let y = 18; y < 80; y += 4) c.rect(0, y, 176, 1, '#a25543');
+  c.rect(56, 18, 64, 58, '#3f8f78'); for (let x = 56; x < 120; x += 8) c.rect(x, 18, 1, 58, '#7fc8b0'); for (let y = 18; y < 76; y += 10) c.rect(56, y, 64, 1, '#7fc8b0');
+  for (let i = 0; i < 4; i++) for (let r = 0; r < 4; r++) { c.rect(6 + i * 12, 22 + r * 14, 7, 8, '#bfe3f2'); c.rect(126 + i * 12, 22 + r * 14, 7, 8, '#bfe3f2'); }
+}], P.ink));
 
 // ---------------------------------------------------------------- app icon
 function appIcon() {

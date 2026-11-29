@@ -353,5 +353,62 @@
   "type": "sheet",
   "fw": 20,
   "fh": 22
+ },
+ {
+  "key": "tnfsh_pillar",
+  "file": "tnfsh_pillar.png",
+  "type": "sheet",
+  "fw": 16,
+  "fh": 40
+ },
+ {
+  "key": "tnfsh_guard",
+  "file": "tnfsh_guard.png",
+  "type": "image"
+ },
+ {
+  "key": "tnfsh_rock",
+  "file": "tnfsh_rock.png",
+  "type": "image"
+ },
+ {
+  "key": "tnfsh_hall",
+  "file": "tnfsh_hall.png",
+  "type": "image"
+ },
+ {
+  "key": "banyan25",
+  "file": "banyan25.png",
+  "type": "image"
+ },
+ {
+  "key": "statue25",
+  "file": "statue25.png",
+  "type": "image"
+ },
+ {
+  "key": "palm25",
+  "file": "palm25.png",
+  "type": "image"
+ },
+ {
+  "key": "nmtl25",
+  "file": "nmtl25.png",
+  "type": "image"
+ },
+ {
+  "key": "hayashi25",
+  "file": "hayashi25.png",
+  "type": "image"
+ },
+ {
+  "key": "tncvs_gate25",
+  "file": "tncvs_gate25.png",
+  "type": "image"
+ },
+ {
+  "key": "tncvs_bldg25",
+  "file": "tncvs_bldg25.png",
+  "type": "image"
  }
 ]

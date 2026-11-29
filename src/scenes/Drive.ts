@@ -42,6 +42,8 @@ export class DriveScene extends Phaser.Scene {
   /** 2.5D look for this map (the city prototype zone); the forest stays flat top-down */
   private oblique = false;
   private cells = new Map<string, Phaser.GameObjects.Image[]>();
+  /** every 2.5D building cell, also the ones baked into the background texture */
+  private roofs = new Set<string>();
   private occluders: Phaser.GameObjects.Image[] = [];
   private faded = new Set<Phaser.GameObjects.Image>();
   private lookX = 0;
@@ -70,6 +72,7 @@ export class DriveScene extends Phaser.Scene {
     this.layout = LAYOUTS[data?.layout ?? 'city'];
     this.oblique = !!this.layout.oblique;
     this.cells = new Map();
+    this.roofs = new Set();
     this.occluders = [];
     this.faded = new Set();
     this.lookX = this.lookY = 0;
@@ -114,31 +117,30 @@ export class DriveScene extends Phaser.Scene {
       const tx = Math.floor(d.x / TILE), ty = Math.floor((d.y - 1) / TILE);
       if (inZone(tx, ty)) {
         // rooftop water tanks sit up on the raised roofs; nothing else is drawn inside the zone
-        if (d.key === 'tank_top' && this.cells.has(`${tx},${ty}`)) this.add.image(d.x, d.y - BUILDING_H, d.key, d.frame).setOrigin(0.5, 1).setDepth((ty + 1) * TILE + 1);
+        if (d.key === 'tank_top' && this.roofs.has(`${tx},${ty}`)) this.add.image(d.x, d.y - BUILDING_H, d.key, d.frame).setOrigin(0.5, 1).setDepth((ty + 1) * TILE + 1);
+        else if (d.key === 'tree_top') this.add.image(d.x, d.y, d.key, d.frame).setOrigin(0.5, 1).setDepth(d.y);
         continue;
       }
       this.add.image(d.x, d.y, d.key, d.frame).setOrigin(0.5, 1).setDepth(d.y);
     }
 
     // what stands at the start and at the end of this route
-    const [sx, sy] = L.start.tile;
-    this.add.image(sx * TILE, sy * TILE, L.start.sprite).setOrigin(0.5, 1).setDepth(sy * TILE);
-    this.add.ellipse(sx * TILE, sy * TILE - 8, 70, 22, 0xffc98a, 0.22).setDepth(sy * TILE).setBlendMode(Phaser.BlendModes.ADD);
-    if (L.start.emblem) this.add.image(sx * TILE - 20, sy * TILE - 30, L.start.emblem).setDepth(sy * TILE + 1).setScale(0.8);
-    text(this, sx * TILE + (L.start.emblem ? 6 : 0), sy * TILE - 30, L.start.label, 12).setOrigin(0.5).setDepth(sy * TILE + 1).setStroke('#fff4dc', 3);
-    const end = this.route[this.route.length - 1];
-    this.add.image(end.x, end.y + 6, 'arch_top').setOrigin(0.5, 1).setDepth(10000);
-    if (L.end.emblem) this.add.image(end.x - 16, end.y - 11, L.end.emblem).setDepth(10001).setScale(0.55);
-    text(this, end.x + (L.end.emblem ? 5 : 0), end.y - 11, L.end.label, 12).setOrigin(0.5).setDepth(10001);
+    if (L.landmarks) this.placeLandmarks();
+    else this.placeStartEnd();
     if (L.roadSign) {
       this.roadSign = { x: (L.roadSign.tile[0] + 0.5) * TILE, y: (L.roadSign.tile[1] + 1) * TILE };
       this.add.image(this.roadSign.x, this.roadSign.y, 'sign_big').setOrigin(0.5, 1).setDepth(9990);
       text(this, this.roadSign.x, this.roadSign.y - 22, L.roadSign.text, 12, '#5a4650').setOrigin(0.5).setDepth(9991);
     } else this.roadSign = null;
+    for (const sn of L.streetNames ?? []) {
+      const [tx, ty] = sn.tile;
+      text(this, (tx + 0.5) * TILE, (ty + 0.5) * TILE, sn.text, 12, '#ffffff').setOrigin(0.5).setDepth(9000)
+        .setBackgroundColor('#2f6fb0').setPadding(3, 1, 3, 1);
+    }
     for (const sg of L.shopSigns ?? []) {
       const [tx, ty] = sg.tile;
       // inside the 2.5D zone a shop sign hangs on the building front, above the arcade
-      const onFront = this.cells.has(`${tx},${ty}`);
+      const onFront = this.roofs.has(`${tx},${ty}`);
       const y = onFront ? (ty + 1) * TILE - BUILDING_H + 4 : (ty + 0.5) * TILE;
       const depth = onFront ? (ty + 1) * TILE + 2 : 5000;
       text(this, (tx + 0.5) * TILE, y, sg.text, 12, '#fff8ee').setOrigin(0.5).setDepth(depth).setBackgroundColor('#5a4650').setPadding(3, 1, 3, 1);
@@ -239,6 +241,15 @@ export class DriveScene extends Phaser.Scene {
       building.add(`${tx},${ty}`);
     }
     const shopOutside = (tx: number, ty: number) => !inZone(tx, ty) && isShop(tx, ty);
+    // a piece can only ever overlap the kart if a drivable tile is close by; the rest is baked into one texture
+    const nearRoad = (tx: number, ty: number) => {
+      for (let dy = -3; dy <= 4; dy++) for (let dx = -3; dx <= 3; dx++) {
+        const nx = tx + dx, ny = ty + dy;
+        if (nx >= 0 && ny >= 0 && nx < L.mapW && ny < L.mapH && this.world.ground[ny * L.mapW + nx] !== Ground.Blocked) return true;
+      }
+      return false;
+    };
+    const baked: Phaser.GameObjects.Image[] = [];
     for (const key of building) {
       const [tx, ty] = key.split(',').map(Number);
       tiles[ty][tx] = T.LOT;
@@ -251,7 +262,89 @@ export class DriveScene extends Phaser.Scene {
       if (!building.has(`${tx},${ty + 1}`)) {
         pieces.push(this.add.image(tx * TILE, (ty + 1) * TILE - BUILDING_H, 'b_front', (house + ty) % 3).setOrigin(0).setDepth((ty + 1) * TILE));
       }
-      this.cells.set(key, pieces);
+      this.roofs.add(key);
+      if (nearRoad(tx, ty)) this.cells.set(key, pieces);
+      else baked.push(...pieces);
+    }
+    if (baked.length) {
+      const rt = this.add.renderTexture(0, -BUILDING_H, L.mapW * TILE, L.mapH * TILE + BUILDING_H).setOrigin(0).setDepth(-5);
+      baked.sort((a, b) => a.depth - b.depth);
+      for (const o of baked) o.y += BUILDING_H;
+      rt.draw(baked);
+      for (const o of baked) o.destroy();
+    }
+  }
+
+  /** The forest's cottage at the start and the flower arch at the end. */
+  private placeStartEnd() {
+    const L = this.layout;
+    const [sx, sy] = L.start.tile;
+    this.add.image(sx * TILE, sy * TILE, L.start.sprite).setOrigin(0.5, 1).setDepth(sy * TILE);
+    this.add.ellipse(sx * TILE, sy * TILE - 8, 70, 22, 0xffc98a, 0.22).setDepth(sy * TILE).setBlendMode(Phaser.BlendModes.ADD);
+    if (L.start.emblem) this.add.image(sx * TILE - 20, sy * TILE - 30, L.start.emblem).setDepth(sy * TILE + 1).setScale(0.8);
+    text(this, sx * TILE + (L.start.emblem ? 6 : 0), sy * TILE - 30, L.start.label, 12).setOrigin(0.5).setDepth(sy * TILE + 1).setStroke('#fff4dc', 3);
+    const end = this.route[this.route.length - 1];
+    this.add.image(end.x, end.y + 6, 'arch_top').setOrigin(0.5, 1).setDepth(10000);
+    if (L.end.emblem) this.add.image(end.x - 16, end.y - 11, L.end.emblem).setDepth(10001).setScale(0.55);
+    text(this, end.x + (L.end.emblem ? 5 : 0), end.y - 11, L.end.label, 12).setOrigin(0.5).setDepth(10001);
+  }
+
+  /**
+   * The real places along the city route (docs/route/), redrawn as original 2.5D pixel art: each sprite stands
+   * with its feet at (x, y) in world px and is depth-sorted there. Name plates use the layout's labels.
+   */
+  private placeLandmarks() {
+    const L = this.layout;
+    const put = (key: string, tx: number, ty: number, frame = 0, occludes = true) => {
+      const img = this.add.image(tx * TILE, ty * TILE, key, frame).setOrigin(0.5, 1).setDepth(ty * TILE);
+      if (occludes) this.occluders.push(img);
+      return img;
+    };
+    const plate = (label: string, x: number, y: number, depth: number, bg = '#5a4650') =>
+      text(this, x, y, label, 12, '#fff8ee').setOrigin(0.5).setDepth(depth).setBackgroundColor(bg).setPadding(3, 1, 3, 1);
+    for (const lm of L.landmarks ?? []) {
+      if (lm.key === 'tnfsh_gate') {
+        // ① 民族路正門 faces west, down 民族路: three pillars across the road's end, the gatehouse to the north,
+        // the stone on the brick forecourt, banyans and the old hall behind
+        put('tnfsh_hall', 84.5, 13, 0, false);
+        put('banyan25', 81.5, 9.5, 0, false);
+        put('banyan25', 87.5, 9, 0, false);
+        put('tnfsh_guard', 80.5, 13.4);
+        put('tnfsh_pillar', 78.5, 13.6);
+        const mid = put('tnfsh_pillar', 78.5, 16.8, 1);
+        put('tnfsh_pillar', 78.5, 20);
+        put('tnfsh_rock', 81, 22.4);
+        put('banyan25', 84, 25.5, 0, false);
+        this.add.ellipse(78.5 * TILE, 16.9 * TILE - 10, 90, 30, 0xffc98a, 0.22).setDepth(mid.depth).setBlendMode(Phaser.BlendModes.ADD);
+        if (L.start.emblem) this.add.image(78.5 * TILE - 24, mid.y - 60, L.start.emblem).setDepth(mid.depth + 1).setScale(0.8);
+        text(this, 78.5 * TILE + 6, mid.y - 60, L.start.label, 12).setOrigin(0.5).setDepth(mid.depth + 1).setStroke('#fff4dc', 3);
+      } else if (lm.key === 'roundabout' && L.roundabout) {
+        // ③ 湯德章紀念公園: the statue on its white pedestal in the middle, palms and flowers round it
+        const r = L.roundabout;
+        const cx = r.x + 0.5, cy = r.y + 0.5;
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2 + 0.4;
+          put('palm25', cx + Math.cos(a) * 2.5, cy + Math.sin(a) * 2.5 + 0.4, 0, false);
+        }
+        const st = put('statue25', cx, cy + 0.6, 0, false);
+        plate(lm.name, cx * TILE, st.y - 56, 9000, '#4f8f4c');
+      } else if (lm.key === 'nmtl') {
+        const b = put('nmtl25', 21.5, 44.5);
+        plate('臺灣文學館', b.x, b.y - 34, 9000);
+      } else if (lm.key === 'hayashi') {
+        const b = put('hayashi25', 5.2, 45);
+        plate('林百貨', b.x - 2, b.y - 17, 9000, '#3b3540');
+      } else if (lm.key === 'tncvs_gate') {
+        // ⑦ 健康路大門, on the right as we arrive heading east; the school building with its green glass behind
+        const end = this.route[this.route.length - 1];
+        const gx = end.x / TILE + 1;
+        const bl = put('tncvs_bldg25', gx, 72.6, 0, false);
+        text(this, bl.x, bl.y - 72, '台南高商', 12, '#fff8ee').setOrigin(0.5).setDepth(bl.depth + 1).setStroke('#3f8f78', 3);
+        const g = put('tncvs_gate25', gx, 67.6);
+        if (L.end.emblem) this.add.image(g.x - 30, g.y - 52, L.end.emblem).setDepth(g.depth + 1).setScale(0.55);
+        text(this, g.x, g.y - 52, L.end.label, 12, '#5a4650').setOrigin(0.5).setDepth(g.depth + 1);
+        this.add.ellipse(g.x, g.y - 20, 120, 34, 0xffc98a, 0.2).setDepth(g.depth).setBlendMode(Phaser.BlendModes.ADD);
+      }
     }
   }
 
@@ -580,7 +673,7 @@ export class DriveScene extends Phaser.Scene {
         if (f && (!f.tutorialOnly || this.tutorial)) this.time.delayedCall(f.delay, () => this.say(cat(f.who), f.line, 3800));
       });
     }
-    if (this.roadSign && Math.hypot(this.car.x - this.roadSign.x, this.car.y - this.roadSign.y) < 80) report.roadSignSeen = true;
+    if (this.roadSign && Math.hypot(this.car.x - this.roadSign.x, this.car.y - (this.roadSign.y - 22)) < 80) report.roadSignSeen = true;
     if (i >= this.route.length - 6) this.finish();
   }
 
