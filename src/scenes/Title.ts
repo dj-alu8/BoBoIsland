@@ -35,7 +35,6 @@ export class TitleScene extends Phaser.Scene {
     const title = text(this, 340, 52, '泡泡島兜風日', 24).setOrigin(0.5).setStroke('#ffffff', 4);
     this.tweens.add({ targets: title, y: 48, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
     text(this, 340, 82, CONFIG.story.subtitle, 12, '#c0607a').setOrigin(0.5).setStroke('#ffffff', 3);
-    text(this, 340, 100, `${CONFIG.cats.tabby} & ${CONFIG.cats.mischief}`, 12, '#8a6f7d').setOrigin(0.5).setStroke('#ffffff', 3);
 
     const start = () => {
       sfx.unlock();
