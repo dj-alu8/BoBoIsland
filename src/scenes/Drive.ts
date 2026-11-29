@@ -350,7 +350,7 @@ export class DriveScene extends Phaser.Scene {
   private placeStartEnd() {
     const L = this.layout;
     const [sx, sy] = L.start.tile;
-    this.add.image(sx * TILE, sy * TILE, L.start.sprite).setOrigin(0.5, 1).setDepth(sy * TILE);
+    if (L.start.sprite) this.add.image(sx * TILE, sy * TILE, L.start.sprite).setOrigin(0.5, 1).setDepth(sy * TILE);
     this.add.ellipse(sx * TILE, sy * TILE - 8, 70, 22, 0xffc98a, 0.22).setDepth(sy * TILE).setBlendMode(Phaser.BlendModes.ADD);
     if (L.start.emblem) this.add.image(sx * TILE - 20, sy * TILE - 30, L.start.emblem).setDepth(sy * TILE + 1).setScale(0.8);
     text(this, sx * TILE + (L.start.emblem ? 6 : 0), sy * TILE - 30, L.start.label, 12).setOrigin(0.5).setDepth(sy * TILE + 1).setStroke('#fff4dc', 3);

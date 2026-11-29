@@ -1,5 +1,6 @@
 // Drive map layouts. The Drive scene is shared; each layout supplies the road, the crate clearing,
 // what stands at the start and the end, the little lines the cats say along the way, and where it ends up.
+import type { AssetKey } from '../assetKeys';
 import { CONFIG } from '../config';
 
 export type LayoutId = 'city' | 'forest' | 'taipei';
@@ -41,8 +42,9 @@ export interface DriveLayout {
   decorDense?: Rect;
   /** blocked areas drawn as school grounds instead of shop roofs (city only) */
   campus?: Rect[];
-  start: { label: string; sprite: string; tile: Tile; emblem?: string };
-  end: { label: string; emblem?: string };
+  /** the sprite and emblem are drawn only on a map without landmarks (where the landmarks stand instead) */
+  start: { label: string; sprite?: AssetKey; tile: Tile; emblem?: AssetKey };
+  end: { label: string; emblem?: AssetKey };
   fruitStand?: Tile;
   /** half width (tiles) of the stall sprite incl. its awning, centred on the fruitStand tile */
   fruitStandHalfW?: number;
@@ -57,7 +59,7 @@ export interface DriveLayout {
   /** fixed oblique (2.5D) look inside this tile rect; the rest keeps the flat top-down look */
   oblique?: Rect;
   /** the kart's 16-view sprite sheet in the 2.5D look (default 'car25') */
-  kartSprite?: string;
+  kartSprite?: AssetKey;
   /** a colour wash over the whole map, under the HUD (the date drive is at dusk) */
   wash?: { color: number; alpha: number };
   /** real places along the route (docs/route/), in driving order; `fictional` marks game additions */
@@ -98,7 +100,7 @@ export interface Landmark {
  * is placed in px from its feet.
  */
 export interface LandmarkSprite {
-  key: string;
+  key: AssetKey;
   at: [number, number];
   frame?: number;
   /** fades when the kart is behind it (default true; false for things set back from the road) */
@@ -106,7 +108,7 @@ export interface LandmarkSprite {
   /** a soft light on the ground, just in front of the sprite */
   glow?: { dx?: number; dy: number; w: number; h: number; color: number; alpha: number };
   /** a school emblem beside the label */
-  emblem?: { key: string; dx: number; dy: number; scale: number };
+  emblem?: { key: AssetKey; dx: number; dy: number; scale: number };
   /** a name written on the sprite, just in front of it */
   label?: { text: string; dx?: number; dy: number; color?: string; stroke?: string };
   /** a coloured name plate, drawn above the whole map */
@@ -219,7 +221,7 @@ export const CITY: DriveLayout = {
   roadsideStrawberries: CONFIG.cityRoadsideStrawberries,
   berryPicks: [0.45, 0.62, 0.8],
   campus: [{ x0: 76, y0: 1, x1: 88, y1: 32 }, { x0: 18, y0: 65, x1: 50, y1: 72 }],
-  start: { label: S.schools.boy, sprite: 'tnfsh_gate25', tile: [76, 19], emblem: 'emblem_tnfsh' },
+  start: { label: S.schools.boy, tile: [76, 19], emblem: 'emblem_tnfsh' },
   end: { label: S.schools.girl, emblem: 'emblem_tncvs' },
   fruitStand: [42, 12],
   fruitStandHalfW: 2,

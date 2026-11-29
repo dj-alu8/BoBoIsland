@@ -294,10 +294,8 @@ async function suite(device, opts) {
   await page.evaluate(() => localStorage.clear());
   await waitScene(page, 'Title');
   // every picture in the asset list really loaded (no green-framed "missing texture" boxes)
-  const missing = await page.evaluate(async () => {
-    const list = await (await fetch('assets/manifest.json')).json();
-    return list.filter((e) => !window.__game.textures.exists(e.key)).map((e) => e.key);
-  });
+  const { ASSETS } = await import('../src/assetKeys.ts');
+  const missing = await page.evaluate((keys) => keys.filter((k) => !window.__game.textures.exists(k)), ASSETS.map((e) => e.key));
   check(`${device}: every sprite in the asset list is loaded`, missing.length === 0, missing.join(', '));
 
   const a = await playTrip(page, 'A', `${device}-A`);
