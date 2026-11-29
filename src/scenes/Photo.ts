@@ -4,9 +4,11 @@ import Phaser from 'phaser';
 import { CONFIG, FONT } from '../config';
 import { sfx } from '../audio';
 import { report } from '../debug';
-import { Storage, latestChapter1Photo, type Photo, type Spot } from '../storage';
+import { Storage, type Photo, type Spot } from '../storage';
+import { chapterPhoto, type SceneInputs } from '../story/flow';
+import { play } from '../story/play';
 import { MAT_HALF, seating, snackSpread, type Snack } from '../story/picnic';
-import { Trip, type TripData } from '../story/trip';
+import { Trip } from '../story/trip';
 import { ambientBubbles, button, goto, text } from '../ui';
 
 export const PHOTO_W = 212;
@@ -45,18 +47,17 @@ export class PhotoScene extends Phaser.Scene {
   private trip!: Trip;
   private spot: Spot = 'tree';
   private swatted: Snack | null = null;
-  /** 1 = 放學後，南商見 (picnic photo), 2 = 下課了，北科見 (at the 北科 gate) */
-  private chapter: 1 | 2 = 1;
+  private given!: SceneInputs['Photo'];
 
   constructor() {
     super('Photo');
   }
 
-  init(data: { trip?: Partial<TripData>; strawberries?: number; spot?: Spot; swatted?: Snack | null; chapter?: 1 | 2 }) {
-    this.chapter = data.chapter ?? 1;
-    this.trip = Trip.from(data.trip ?? { fromCrates: data.strawberries ?? 0 }, CONFIG.cookies);
-    this.spot = data.spot ?? 'tree';
-    this.swatted = data.swatted ?? null;
+  init(data: SceneInputs['Photo']) {
+    this.given = data;
+    this.trip = Trip.from(data.trip, CONFIG.cookies);
+    this.spot = data.spot;
+    this.swatted = data.swatted;
   }
 
   create() {
@@ -66,7 +67,7 @@ export class PhotoScene extends Phaser.Scene {
     this.cameras.main.fadeIn(300, 255, 255, 255);
 
     const createdAt = Date.now();
-    const rt = this.chapter === 2 ? this.composePhoto2(createdAt) : this.composePhoto(createdAt);
+    const rt = this.given.content === 'gate' ? this.composePhoto2(createdAt) : this.composePhoto(createdAt);
     rt.setPosition(150, 132).setRotation(-0.035).setDepth(10);
     const shadow = this.add.rectangle(153, 136, PHOTO_W, PHOTO_H, 0x5a4650, 0.25).setRotation(-0.035).setDepth(9);
     rt.setScale(0.2).setAlpha(0);
@@ -82,8 +83,8 @@ export class PhotoScene extends Phaser.Scene {
           strawberries: this.trip.strawberries,
           cookies: this.trip.cookies,
           spot: this.spot,
-          title: this.chapter === 2 ? CONFIG.chapter2.photoTitle : CONFIG.story.photoTitle,
-          chapter: this.chapter,
+          title: this.given.title,
+          chapter: this.given.chapter,
           kind: 'meet',
         };
         this.afterSnapshot(photo, [rt, shadow]);
@@ -92,16 +93,15 @@ export class PhotoScene extends Phaser.Scene {
   }
 
   private afterSnapshot(photo: Photo, shown: Phaser.GameObjects.Components.Visible[]) {
-    const first1 = latestChapter1Photo(Storage.photos());
+    const first1 = chapterPhoto(Storage.photos(), 1);
     const full = Storage.photos().length >= CONFIG.maxPhotos;
     const saved = !full && Storage.addPhoto(photo);
     report.photoSaved = saved;
     report.photoStrawberries = photo.strawberries;
     report.spot = photo.spot;
-    report.chapter = this.chapter;
+    report.chapter = this.given.chapter;
     // the first time chapter 2 is finished: the 南商 photo and the 北科 photo side by side
-    if (this.chapter === 2 && !Storage.chapter2Done()) {
-      Storage.setChapter2Done();
+    if (this.given.pair) {
       shown.forEach((o) => o.setVisible(false));
       this.showPair(first1, photo, () => {
         shown.forEach((o) => o.setVisible(true));
@@ -154,10 +154,11 @@ export class PhotoScene extends Phaser.Scene {
     if (CONFIG.dedication) text(this, x, 104, CONFIG.dedication, 12, '#c0607a').setOrigin(0.5).setWordWrapWidth(150, true).setStroke('#fff8ee', 3);
     button(this, x, 150, saved ? '看相簿' : '去相簿整理', () => goto(this, 'Album'), { width: 110 });
     button(this, x, 184, '回到標題', () => goto(this, 'Title'), { width: 110 });
-    // chapter 1 → on to chapter 2 (the HSR ride north)
-    if (this.chapter === 1) button(this, x, 116, CONFIG.chapter2.nextChapter, () => goto(this, 'Train'), { width: 120, fill: 0xd6ecff });
+    // on to the next chapter (chapter 1 → the HSR ride north)
+    const next = this.given.next;
+    if (next) button(this, x, 116, CONFIG.chapter2.nextChapter, () => play.start(this, next), { width: 120, fill: 0xd6ecff });
     // secondary: take the cats for a free spin through the long forest loop
-    button(this, x, 222, '再去兜風', () => goto(this, 'Drive', { layout: 'forest' }), { width: 90, fill: 0xe6f2dc });
+    button(this, x, 222, '再去兜風', () => play.start(this, 'forest'), { width: 90, fill: 0xe6f2dc });
     this.input.keyboard?.once('keydown-ENTER', () => goto(this, 'Title'));
   }
 
@@ -192,7 +193,7 @@ export class PhotoScene extends Phaser.Scene {
       rt.draw(t, Math.round(PHOTO_W / 2 - t.width / 2), Math.round(y - t.height / 2));
       t.destroy();
     };
-    label(150, `${CONFIG.chapter2.photoTitle}・${formatDate(createdAt)}`);
+    label(150, `${this.given.title}・${formatDate(createdAt)}`);
     label(166, `${CONFIG.cats.tabby} ♥ ${CONFIG.cats.mischief}`, '#c0607a');
     pic.destroy();
     glow.destroy();
@@ -252,7 +253,7 @@ export class PhotoScene extends Phaser.Scene {
     rt.fill(0xe9e0d6, 1, 5, 5, PIC_W + 2, PIC_H + 2);
     rt.draw(pic, 6, 6);
     // Text sits on whole pixels: a half-pixel offset makes 1px-wide glyphs such as「1」vanish.
-    rt.draw(label(PHOTO_W / 2, 150, `${CONFIG.story.photoTitle}・${formatDate(createdAt)}`));
+    rt.draw(label(PHOTO_W / 2, 150, `${this.given.title}・${formatDate(createdAt)}`));
     rt.draw(img(78, 172, 'strawberry'));
     rt.draw(this.make.text({ x: 86, y: 160, text: `× ${this.trip.strawberries}`, style: { fontFamily: FONT, fontSize: '12px', color: '#c94b5e' }, add: false }));
     rt.draw(img(122, 171, 'cookie'));

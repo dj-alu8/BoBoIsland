@@ -7,8 +7,10 @@ import { CONFIG } from '../config';
 import { sfx } from '../audio';
 import { Controls } from '../controls';
 import { applySpeed, hooks, report, type LayoutItem } from '../debug';
+import type { SceneInputs } from '../story/flow';
+import { play } from '../story/play';
 import type { TripData } from '../story/trip';
-import { SpeechBubble, goto, text } from '../ui';
+import { SpeechBubble, text } from '../ui';
 
 const GROUND = 232;
 const KART_X = 92;
@@ -17,7 +19,7 @@ const F = { stand: 0, walkA: 1, walkB: 2, phone: 4, wave: 5, point: 11, front: 1
 
 export class Meet2Scene extends Phaser.Scene {
   private controls!: Controls;
-  private trip: Partial<TripData> = {};
+  private trip!: TripData;
   private ready = false;
   private done = false;
   private bubbles: SpeechBubble[] = [];
@@ -26,8 +28,8 @@ export class Meet2Scene extends Phaser.Scene {
     super('Meet2');
   }
 
-  init(data: { trip?: Partial<TripData> }) {
-    this.trip = data.trip ?? {};
+  init(data: SceneInputs['Meet2']) {
+    this.trip = data.trip;
   }
 
   create() {
@@ -150,6 +152,6 @@ export class Meet2Scene extends Phaser.Scene {
     report.meet2Beat = 'photo';
     sfx.click();
     this.cameras.main.flash(220, 255, 255, 255);
-    this.time.delayedCall(300, () => goto(this, 'Photo', { chapter: 2, trip: this.trip }));
+    this.time.delayedCall(300, () => play.done(this, { trip: this.trip }));
   }
 }

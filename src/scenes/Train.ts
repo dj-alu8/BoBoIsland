@@ -6,8 +6,10 @@ import Phaser from 'phaser';
 import { CONFIG, FONT } from '../config';
 import { sfx } from '../audio';
 import { applySpeed, report, resetReport } from '../debug';
-import { Storage, latestChapter1Photo } from '../storage';
-import { goto, text } from '../ui';
+import { Storage } from '../storage';
+import { chapterPhoto } from '../story/flow';
+import { play } from '../story/play';
+import { text } from '../ui';
 
 const WIN_Y = 46; // top of the window holes in hsr_wall
 const FLOOR = 262;
@@ -54,7 +56,7 @@ export class TrainScene extends Phaser.Scene {
     const room = this.add.container(0, 0, [sky, view, wall, lower, floor, led, ledText, seat, boy, bag, momo, zz, mumu, ghost]);
 
     // the 南商 photo, full size at first — the latest one from the album (or a plain card if there is none)
-    const p1 = latestChapter1Photo(Storage.photos());
+    const p1 = chapterPhoto(Storage.photos(), 1);
     const holder = this.add.container(240, 128).setDepth(30);
     const white = this.add.rectangle(240, 135, 480, 270, 0xfff8ee).setDepth(29);
     const showPhoto = (key: string | null) => {
@@ -118,6 +120,6 @@ export class TrainScene extends Phaser.Scene {
     this.done = true;
     report.trainBeat = how === 'skipped' ? 'skipped' : 'done';
     sfx.unlock();
-    goto(this, 'Intro2');
+    play.done(this);
   }
 }

@@ -4,7 +4,8 @@ import Phaser from 'phaser';
 import { CONFIG, FONT } from '../config';
 import { sfx } from '../audio';
 import { applySpeed, report, resetReport } from '../debug';
-import { SpeechBubble, goto, text } from '../ui';
+import { play } from '../story/play';
+import { SpeechBubble, text } from '../ui';
 
 const GROUND = 232;
 
@@ -110,7 +111,7 @@ export class IntroScene extends Phaser.Scene {
     this.done = true;
     report.intro = how;
     sfx.unlock();
-    goto(this, 'Drive');
+    play.done(this);
   }
 }
 

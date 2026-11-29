@@ -49,6 +49,8 @@ export interface DriveLayout {
   roadSign?: { tile: Tile; text: string };
   shopSigns?: { tile: Tile; text: string }[];
   startLine: string;
+  /** what a cat says when the route's end is reached */
+  arriveLine: { by: 'tabby' | 'mischief'; text: string };
   beats: Beat[];
   /** the test autopilot's one-balloon run through the clearing */
   balloonPlan: { trigger: Tile; waypoints: Tile[]; drop: Tile; waitAt: number; stopToDrop?: boolean };
@@ -126,6 +128,7 @@ export const FOREST: DriveLayout = {
   start: { label: CONFIG.forest.startLabel, sprite: 'house_top', tile: [8, 84] },
   end: { label: CONFIG.forest.endLabel },
   startLine: CONFIG.forest.startLine,
+  arriveLine: { by: 'mischief', text: '兜風完畢～' },
   beats: [
     {
       key: 'curve', at: [60, 79], from: -45, to: 0, who: 'tabby', line: '大彎道來囉～', ms: 4200,
@@ -189,6 +192,7 @@ export const CITY: DriveLayout = {
   roadSign: { tile: [16, 65], text: S.roadSign },
   shopSigns: [{ tile: [66, 12], text: '書局' }, { tile: [58, 12], text: '冰果室' }, { tile: [33, 15], text: '雞蛋糕' }],
   startLine: `出發囉～把野餐籃送去${S.schools.girl}！`,
+  arriveLine: { by: 'tabby', text: `${S.schools.girl}到了～` },
   landmarks: [
     { key: 'tnfsh_gate', name: '臺南一中 民族路正門', tile: [77, 16], foot: { x0: 76, y0: 6, x1: 88, y1: 26 } },
     { key: 'fruit_stand', name: '水果攤與三個箱子（遊戲改編）', tile: [42, 12], fictional: true },
@@ -287,6 +291,7 @@ export const TAIPEI: DriveLayout = {
   end: { label: S2.schools.girl },
   shopSigns: [{ tile: [52, 9], text: '咖啡' }, { tile: [63, 9], text: '書店' }],
   startLine: S2.startLine,
+  arriveLine: { by: 'tabby', text: S2.arriveLine },
   landmarks: [
     { key: 'utaipei_gate', name: '臺北市立大學博愛校區 愛國西路大門', short: S2.schools.boy, tile: TAIPEI_ENDS.start.gate, foot: TAIPEI_ENDS.start.campus },
     { key: 'chongqing_turn', name: '愛國西路 → 重慶南路（右轉）', tile: [16, 63] },

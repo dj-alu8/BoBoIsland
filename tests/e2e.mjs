@@ -348,7 +348,7 @@ async function suite(device, opts) {
   // ---- chapter 2, straight on from chapter 1's photo page (a fresh chapter-1 photo first), then again from the title
   await page.goto(`${BASE}?test&autopilot=plain&speed=4`);
   await waitScene(page, 'Title');
-  await page.evaluate(() => window.__game.scene.getScene('Title').scene.start('Photo', { trip: { fromRoadside: 0, fromCrates: 3, cookies: 3 } }));
+  await page.evaluate(() => window.__bubble.jump('chapter1', 'photo', { trip: { fromRoadside: 0, fromCrates: 3, cookies: 3 } }));
   await waitFor(page, () => window.__bubble.report.scene === 'Photo' && window.__bubble.report.photoSaved, null, 20000);
   await page.waitForTimeout(700);
   for (const entry of ['next', 'title']) {
@@ -437,7 +437,7 @@ try {
     pp.__touch = true;
     await pp.goto(`${BASE}?test&autopilot=rock&speed=4`);
     await waitScene(pp, 'Title');
-    await pp.evaluate(() => window.__game.scene.getScene('Title').scene.start('Picnic', { trip: { fromRoadside: 1, fromCrates: 1, cookies: 3 } }));
+    await pp.evaluate(() => window.__bubble.jump('chapter1', 'picnic', { trip: { fromRoadside: 1, fromCrates: 1, cookies: 3 } }));
     await waitScene(pp, 'Picnic');
     await waitFor(pp, () => window.__bubble.report.meetingDone, null, 60000);
     await waitFor(pp, () => window.__bubble.report.onRock, null, 30000);

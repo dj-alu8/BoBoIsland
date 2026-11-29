@@ -9,6 +9,7 @@ import { DEBUG, applySpeed, hooks, report, virtualInput, type LayoutItem } from 
 import type { Spot } from '../storage';
 import { MAT_HALF, seating, snackSpread, swatTarget, type Snack } from '../story/picnic';
 import { GROUND_Y, STAGE, framing } from '../story/stage';
+import { play } from '../story/play';
 import { Trip, type TripData } from '../story/trip';
 import { SpeechBubble, ambientBubbles, button, goto, iconButton, muteButton, panel, text } from '../ui';
 
@@ -666,7 +667,7 @@ export class PicnicScene extends Phaser.Scene {
     this.idleTimers.forEach((t) => t.remove());
     sfx.shutter();
     this.cameras.main.flash(250, 255, 255, 255);
-    this.time.delayedCall(400, () => goto(this, 'Photo', { trip: this.trip.toJSON(), spot: this.mat!.spot, swatted: this.swatted }));
+    this.time.delayedCall(400, () => play.done(this, { trip: this.trip.toJSON(), spot: this.mat!.spot, swatted: this.swatted }));
   }
 
   // ------------------------------------------------------------------ pause

@@ -7,7 +7,9 @@ import { Trip, type BerrySource } from '../story/trip';
 import { Storage } from '../storage';
 import { SpeechBubble, button, goto, iconButton, muteButton, panel, text } from '../ui';
 import { Ground, T, TILE, buildWorld, nearestSample, type Sample, type WorldData } from '../drive/world';
-import { LAYOUTS, type Beat, type DriveLayout, type LayoutId } from '../drive/layouts';
+import { LAYOUTS, type Beat, type DriveLayout } from '../drive/layouts';
+import type { SceneInputs } from '../story/flow';
+import { play } from '../story/play';
 import { composePolaroid, formatDate } from './Photo';
 
 /** a point on a cubic Bézier curve */
@@ -49,6 +51,9 @@ export class DriveScene extends Phaser.Scene {
   private berries: Berry[] = [];
   private trip = new Trip(CONFIG.cookies);
   private layout: DriveLayout = LAYOUTS.city;
+  private startData!: SceneInputs['Drive'];
+  /** a side trip: the end offers another go instead of moving the story on */
+  private freeDrive = false;
   /** 2.5D look for this map (the city prototype zone); the forest stays flat top-down */
   private oblique = false;
   private cells = new Map<string, Phaser.GameObjects.Image[]>();
@@ -85,8 +90,10 @@ export class DriveScene extends Phaser.Scene {
     super('Drive');
   }
 
-  init(data: { layout?: LayoutId }) {
-    this.layout = LAYOUTS[data?.layout ?? 'city'];
+  init(data: SceneInputs['Drive']) {
+    this.startData = data;
+    this.layout = LAYOUTS[data.route];
+    this.freeDrive = data.freeDrive;
     this.oblique = !!this.layout.oblique;
     this.cells = new Map();
     this.roofs = new Set();
@@ -110,7 +117,7 @@ export class DriveScene extends Phaser.Scene {
     });
     this.tutorial = !Storage.tutorialDone();
     // the forest is a free drive: its strawberries are counted on their own and never reach the date
-    if (this.layout.id !== 'forest') report.trip = this.trip.toJSON();
+    if (!this.freeDrive) report.trip = this.trip.toJSON();
     else report.forestTrip = this.trip.toJSON();
 
     const L = this.layout;
@@ -745,7 +752,7 @@ export class DriveScene extends Phaser.Scene {
       onComplete: () => {
         s.destroy();
         this.trip.collect(source);
-        if (this.layout.id !== 'forest') report.trip = this.trip.toJSON();
+        if (!this.freeDrive) report.trip = this.trip.toJSON();
         else report.forestTrip = this.trip.toJSON();
         this.hudCount.setText(`× ${this.trip.strawberries}`);
         this.tweens.add({ targets: this.basket, scale: 1.3, yoyo: true, duration: 100 });
@@ -868,18 +875,14 @@ export class DriveScene extends Phaser.Scene {
     sfx.fanfare();
     Storage.setTutorialDone();
     if (!this.parking) this.tweens.add({ targets: this.car, y: this.car.y - 10, duration: 600, ease: 'Sine.Out' });
-    if (this.layout.id === 'city') {
-      this.say(CONFIG.cats.tabby, `${CONFIG.story.schools.girl}到了～`, 2000);
-      if (report.park) Object.assign(report.park, { lineAt: this.driveTime, lineClock: this.time.now, lineGapMs: (this.time.now - (report.park.stoppedClock ?? this.time.now)) * this.time.timeScale });
-      this.time.delayedCall(1500, () => goto(this, 'Picnic', { trip: this.trip.toJSON() }));
-    } else if (this.layout.id === 'taipei') {
-      this.say(CONFIG.cats.tabby, CONFIG.chapter2.arriveLine, 2000);
-      if (report.park) Object.assign(report.park, { lineAt: this.driveTime, lineClock: this.time.now, lineGapMs: (this.time.now - (report.park.stoppedClock ?? this.time.now)) * this.time.timeScale });
-      this.time.delayedCall(1500, () => goto(this, 'Meet2', { trip: this.trip.toJSON() }));
-    } else {
-      this.say(CONFIG.cats.mischief, '兜風完畢～', 2000);
+    const A = this.layout.arriveLine;
+    this.say(CONFIG.cats[A.by], A.text, 2000);
+    if (this.freeDrive) {
       this.time.delayedCall(1200, () => this.forestEnd());
+      return;
     }
+    if (report.park) Object.assign(report.park, { lineAt: this.driveTime, lineClock: this.time.now, lineGapMs: (this.time.now - (report.park.stoppedClock ?? this.time.now)) * this.time.timeScale });
+    this.time.delayedCall(1500, () => play.done(this, { trip: this.trip.toJSON() }));
   }
 
   /** End of a free forest drive: what was picked up this time, and where to go next. */
@@ -889,12 +892,12 @@ export class DriveScene extends Phaser.Scene {
     const t = text(this, 240, 92, `${CONFIG.forest.endLabel}到了！`, 12).setOrigin(0.5);
     const berry = this.add.image(214, 116, 'strawberry');
     const n = text(this, 224, 109, `× ${this.trip.strawberries}　這趟撿到的`, 12);
-    const again = button(this, 240, 146, '再跑一次', () => this.scene.restart({ layout: 'forest' }), { width: 120 });
+    const again = button(this, 240, 146, '再跑一次', () => this.scene.restart(this.startData), { width: 120 });
     const home = button(this, 240, 180, '回首頁', () => goto(this, 'Title'), { width: 120 });
     report.forestEndShown = true;
     [dim, p, t, berry, n, again, home].forEach((o, i) =>
       (o as unknown as Phaser.GameObjects.Components.ScrollFactor & Phaser.GameObjects.Components.Depth).setScrollFactor(0).setDepth(20000 + i));
-    this.input.keyboard?.once('keydown-ENTER', () => this.scene.restart({ layout: 'forest' }));
+    this.input.keyboard?.once('keydown-ENTER', () => this.scene.restart(this.startData));
   }
 
   // ------------------------------------------------------------------ test autopilot

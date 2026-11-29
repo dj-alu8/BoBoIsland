@@ -36,11 +36,6 @@ export interface Photo {
   kind?: 'meet' | 'roadside';
 }
 
-/** The latest photo of chapter 1's meeting, if any (older photos count as chapter 1). */
-export function latestChapter1Photo(list: Photo[]) {
-  return list.filter((p) => (p.chapter ?? 1) === 1 && p.kind !== 'roadside').at(-1) ?? null;
-}
-
 export const Storage = {
   photos(): Photo[] {
     return read<Photo[]>('photos', []);
