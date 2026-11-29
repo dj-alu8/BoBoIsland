@@ -46,8 +46,6 @@ export class TitleScene extends Phaser.Scene {
     button(this, 352, 174, '相簿', () => goto(this, 'Album'), { width: 110 });
     muteButton(this, 460, 16);
     if (CONFIG.dedication) text(this, 240, 256, CONFIG.dedication, 12, '#c0607a').setOrigin(0.5).setStroke('#ffffff', 3);
-    // prototype build only: say so, so it isn't mistaken for the real game
-    text(this, 352, 206, '試玩版・水果攤 2.5D', 12, '#8a6f7d').setOrigin(0.5).setStroke('#ffffff', 3);
 
     this.input.keyboard?.once('keydown-ENTER', start);
     this.input.once('pointerdown', () => sfx.unlock());
