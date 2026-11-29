@@ -1,5 +1,7 @@
 name: Deploy to GitHub Pages
 
+# The game (main) is published at /BoBoIsland/.
+# The 2.5D prototype (branch oblique-prototype) is built alongside it at /BoBoIsland/prototype/.
 on:
   push:
     branches: [main]
@@ -19,13 +21,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: oblique-prototype
+          path: prototype-src
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npx vitest run tests/unit
-      - run: npm run build
+      - name: Build the game
+        run: |
+          npm ci
+          npx vitest run tests/unit
+          npm run build
+      - name: Build the 2.5D prototype into /prototype/
+        working-directory: prototype-src
+        run: |
+          npm ci
+          npm run build
+          mkdir -p ../dist/prototype
+          cp -r dist/. ../dist/prototype/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
