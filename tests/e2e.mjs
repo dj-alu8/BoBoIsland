@@ -109,7 +109,7 @@ async function playTrip(page, plan, label) {
   await page.goto(`${BASE}?test&autopilot=${ap}&speed=4`);
   await waitScene(page, 'Title');
   await page.waitForTimeout(500);
-  await press(page, 352, 140); // 出發
+  await press(page, 352, 140); // 序章・南商見
   await waitScene(page, 'Intro');
   if (plan === 'A') {
     if (page.__touch) await press(page, 440, 18); // 略過 button
@@ -221,7 +221,7 @@ async function chapter2Run(page, device, entry) {
     await page.goto(`${BASE}?test&autopilot=plain&speed=4`);
     await waitScene(page, 'Title');
     await page.waitForTimeout(500);
-    await press(page, 352, 208); // 第二章・北科見
+    await press(page, 352, 174); // 第二章・北科見 (unlocked: second of 序章 / 第二章 / 相簿)
   }
   await waitScene(page, 'Train');
   if (watch) {
@@ -335,7 +335,7 @@ async function suite(device, opts) {
   await page.goto(`${BASE}?test`);
   await waitScene(page, 'Title');
   await page.waitForTimeout(400);
-  await press(page, 352, 174); // 相簿
+  await press(page, 352, 208); // 相簿 (under both chapters)
   await waitScene(page, 'Album');
   await waitFor(page, () => window.__bubble.report.album.shown >= 1, null, 10000);
   const album = await report(page);
@@ -389,7 +389,7 @@ try {
     await page.reload();
     await waitScene(page, 'Title');
     await page.waitForTimeout(400);
-    await press(page, 352, 174);
+    await press(page, 352, 208); // 相簿 (an old photo counts as 序章, so 第二章 shows too)
     await waitScene(page, 'Album');
     await waitFor(page, () => window.__bubble.report.album.shown >= 1, null, 10000).catch(() => {});
     check('Old photo from 草莓野餐 still opens', (await report(page)).album.shown === 1);
