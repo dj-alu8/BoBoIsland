@@ -56,6 +56,10 @@ export interface DriveLayout {
   balloonPlan: { trigger: Tile; waypoints: Tile[]; drop: Tile; waitAt: number; stopToDrop?: boolean };
   /** fixed oblique (2.5D) look inside this tile rect; the rest keeps the flat top-down look */
   oblique?: Rect;
+  /** the kart's 16-view sprite sheet in the 2.5D look (default 'car25') */
+  kartSprite?: string;
+  /** a colour wash over the whole map, under the HUD (the date drive is at dusk) */
+  wash?: { color: number; alpha: number };
   /** real places along the route (docs/route/), in driving order; `fictional` marks game additions */
   landmarks?: Landmark[];
   /** a roundabout: ring centre (tile) and ring radius in tiles; the island inside is a little park */
@@ -83,10 +87,40 @@ export interface Landmark {
   fictional?: boolean;
   /** short name for captions (roadside photos) */
   short?: string;
+  /** what the ground under the foot looks like (default: a plain lot) */
+  ground?: 'brick' | 'paved' | 'lot';
+  /** the landmark's own sprites, drawn in this order */
+  art?: LandmarkSprite[];
+}
+
+/**
+ * One sprite of a landmark, standing with its feet at `at` (tiles) and depth-sorted there. Everything attached to it
+ * is placed in px from its feet.
+ */
+export interface LandmarkSprite {
+  key: string;
+  at: [number, number];
+  frame?: number;
+  /** fades when the kart is behind it (default true; false for things set back from the road) */
+  occludes?: boolean;
+  /** a soft light on the ground, just in front of the sprite */
+  glow?: { dx?: number; dy: number; w: number; h: number; color: number; alpha: number };
+  /** a school emblem beside the label */
+  emblem?: { key: string; dx: number; dy: number; scale: number };
+  /** a name written on the sprite, just in front of it */
+  label?: { text: string; dx?: number; dy: number; color?: string; stroke?: string };
+  /** a coloured name plate, drawn above the whole map */
+  plate?: { text: string; dx?: number; dy: number; bg?: string };
 }
 
 const S = CONFIG.story;
 const S2 = CONFIG.chapter2;
+
+/** 湯德章紀念公園 roundabout and the parking spot by the 南商 gate (the 南商 sprites stand on the spot's column) */
+const CITY_RING = { x: 24, y: 30, r: 6.5, island: 3.9, ring: 2.6 };
+const CITY_PARK = { x: 34.1, y: 63.85, heading: 0, from: [31, 62] as Tile };
+/** 景福門 roundabout */
+const TAIPEI_RING = { x: 37, y: 41, r: 6.4, island: 3.2, ring: 3.2 };
 
 /** The original long forest loop: cottage, wide bend, clearing, flower field, bridge, meadow loop. Kept as it was. */
 export const FOREST: DriveLayout = {
@@ -194,20 +228,68 @@ export const CITY: DriveLayout = {
   startLine: `出發囉～把野餐籃送去${S.schools.girl}！`,
   arriveLine: { by: 'tabby', text: `${S.schools.girl}到了～` },
   landmarks: [
-    { key: 'tnfsh_gate', name: '臺南一中 民族路正門', tile: [77, 16], foot: { x0: 76, y0: 6, x1: 88, y1: 26 } },
+    {
+      // ① 民族路正門 faces west, down 民族路: three pillars across the road's end, the gatehouse to the north,
+      // the stone on the brick forecourt, banyans and the old hall behind
+      key: 'tnfsh_gate', name: '臺南一中 民族路正門', tile: [77, 16], foot: { x0: 76, y0: 6, x1: 88, y1: 26 }, ground: 'brick',
+      art: [
+        { key: 'tnfsh_hall', at: [84.5, 13], occludes: false },
+        { key: 'banyan25', at: [81.5, 9.5], occludes: false },
+        { key: 'banyan25', at: [87.5, 9], occludes: false },
+        { key: 'tnfsh_guard', at: [80.5, 13.4] },
+        { key: 'tnfsh_pillar', at: [78.5, 13.6] },
+        {
+          key: 'tnfsh_pillar', at: [78.5, 16.8], frame: 1,
+          glow: { dy: -8.4, w: 90, h: 30, color: 0xffc98a, alpha: 0.22 },
+          emblem: { key: 'emblem_tnfsh', dx: -24, dy: -60, scale: 0.8 },
+          label: { text: S.schools.boy, dx: 6, dy: -60, stroke: '#fff4dc' },
+        },
+        { key: 'tnfsh_pillar', at: [78.5, 20] },
+        { key: 'tnfsh_rock', at: [81, 22.4] },
+        { key: 'banyan25', at: [84, 25.5], occludes: false },
+      ],
+    },
     { key: 'fruit_stand', name: '水果攤與三個箱子（遊戲改編）', tile: [42, 12], fictional: true },
     { key: 'zhongshan_turn', name: '民族路 → 中山路（左轉）', tile: [36, 18] },
-    { key: 'roundabout', name: '湯德章紀念公園圓環', tile: [24, 30] },
-    { key: 'nmtl', name: '國立臺灣文學館', tile: [19, 38], foot: { x0: 16, y0: 34, x1: 25, y1: 42 } },
-    { key: 'hayashi', name: '林百貨', tile: [6, 41], foot: { x0: 2, y0: 33, x1: 8, y1: 44 } },
+    {
+      // ③ 湯德章紀念公園: the statue on its white pedestal in the middle, palms and flowers round it
+      key: 'roundabout', name: '湯德章紀念公園圓環', tile: [24, 30],
+      art: [
+        ...[0, 1, 2, 3, 4, 5].map((k): LandmarkSprite => {
+          const a = (k / 6) * Math.PI * 2 + 0.4;
+          return { key: 'palm25', at: [CITY_RING.x + 0.5 + Math.cos(a) * 2.5, CITY_RING.y + 0.5 + Math.sin(a) * 2.5 + 0.4], occludes: false };
+        }),
+        { key: 'statue25', at: [CITY_RING.x + 0.5, CITY_RING.y + 0.5 + 0.6], occludes: false, plate: { text: '湯德章紀念公園圓環', dy: -56, bg: '#4f8f4c' } },
+      ],
+    },
+    {
+      key: 'nmtl', name: '國立臺灣文學館', tile: [19, 38], foot: { x0: 16, y0: 34, x1: 25, y1: 42 },
+      art: [{ key: 'nmtl25', at: [21.5, 44.5], plate: { text: '臺灣文學館', dy: -34 } }],
+    },
+    {
+      key: 'hayashi', name: '林百貨', tile: [6, 41], foot: { x0: 2, y0: 33, x1: 8, y1: 44 },
+      art: [{ key: 'hayashi25', at: [5.2, 45], plate: { text: '林百貨', dx: -2, dy: -17, bg: '#3b3540' } }],
+    },
     { key: 'jiankang_turn', name: '忠義路底 → 健康路一段（左轉）', tile: [13, 59] },
-    { key: 'tncvs_gate', name: '臺南高商 健康路大門', tile: [33, 65], foot: { x0: 27, y0: 64, x1: 39, y1: 72 } },
+    {
+      // ⑦ 健康路大門, on the right as we arrive heading east; the school building with its green glass behind
+      key: 'tncvs_gate', name: '臺南高商 健康路大門', tile: [33, 65], foot: { x0: 27, y0: 64, x1: 39, y1: 72 },
+      art: [
+        { key: 'tncvs_bldg25', at: [CITY_PARK.x, 73.6], occludes: false, label: { text: '台南高商', dy: -72, color: '#fff8ee', stroke: '#3f8f78' } },
+        {
+          key: 'tncvs_gate25', at: [CITY_PARK.x, 68.6],
+          emblem: { key: 'emblem_tncvs', dx: -30, dy: -52, scale: 0.55 },
+          label: { text: S.schools.girl, dy: -52, color: '#5a4650' },
+          glow: { dy: -20, w: 120, h: 34, color: 0xffc98a, alpha: 0.2 },
+        },
+      ],
+    },
   ],
-  roundabout: { x: 24, y: 30, r: 6.5, island: 3.9, ring: 2.6 },
+  roundabout: CITY_RING,
   // 民族路 carries on west past 中山路; 健康路 runs both ways from the end of 忠義路 (OSM)
   sideStreets: [[35, 16.4, 2, 16, 2.2], [15, 62.5, 2, 62.5, 2.2], [32, 62.5, 88, 62.5, 2.2]],
   // beside the 南商 gate, on the asphalt by the south kerb of 健康路 (road edge at y 64.7)
-  park: { x: 34.1, y: 63.85, heading: 0, from: [31, 62] },
+  park: CITY_PARK,
   streetNames: [
     { tile: [64, 19], text: '民族路' }, { tile: [36, 23], text: '中山路' }, { tile: [9, 47], text: '忠義路' }, { tile: [22, 65], text: '健康路' },
   ],
@@ -230,6 +312,8 @@ export const CITY: DriveLayout = {
   balloonPlan: { trigger: [55, 16], waypoints: [[52, 15], [51, 13], [51, 9], [46, 9], [44, 16]], drop: [51, 11], waitAt: 4, stopToDrop: true },
   // the whole city is drawn in the fixed oblique (2.5D) look
   oblique: { x0: 0, y0: 0, x1: 89, y1: 73 },
+  // the date drive is at dusk: a warm wash over the whole map
+  wash: { color: 0xff9a50, alpha: 0.11 },
 };
 
 /**
@@ -293,16 +377,56 @@ export const TAIPEI: DriveLayout = {
   startLine: S2.startLine,
   arriveLine: { by: 'tabby', text: S2.arriveLine },
   landmarks: [
-    { key: 'utaipei_gate', name: '臺北市立大學博愛校區 愛國西路大門', short: S2.schools.boy, tile: TAIPEI_ENDS.start.gate, foot: TAIPEI_ENDS.start.campus },
+    {
+      // ① 北市大 博愛校區 愛國西路大門: the two steles and the steel canopy, palms and the white building behind
+      key: 'utaipei_gate', name: '臺北市立大學博愛校區 愛國西路大門', short: S2.schools.boy, tile: TAIPEI_ENDS.start.gate,
+      foot: TAIPEI_ENDS.start.campus, ground: 'paved',
+      art: [
+        { key: 'utaipei_bldg', at: [25.5, 56.5], occludes: false },
+        ...([[19.5, 58.4], [22, 57.6], [29.5, 57.8], [32, 58.6]] as [number, number][]).map((at): LandmarkSprite => ({ key: 'palm25', at, occludes: false })),
+        {
+          key: 'utaipei_gate25', at: [25.5, 61.6],
+          glow: { dy: -8, w: 110, h: 26, color: 0xfff2c4, alpha: 0.18 },
+          plate: { text: S2.schools.boy, dy: -74, bg: '#3b3540' },
+        },
+      ],
+    },
     { key: 'chongqing_turn', name: '愛國西路 → 重慶南路（右轉）', tile: [16, 63] },
-    { key: 'president', name: '總統府', short: '總統府', tile: [8, 42], foot: { x0: 2, y0: 32, x1: 10, y1: 47 } },
+    {
+      key: 'president', name: '總統府', short: '總統府', tile: [8, 42], foot: { x0: 2, y0: 32, x1: 10, y1: 47 },
+      art: [{ key: 'president25', at: [6.4, 47.6], plate: { text: '總統府', dy: -30, bg: '#c6463c' } }],
+    },
     { key: 'ketagalan_turn', name: '重慶南路 → 凱達格蘭大道（右轉）', tile: [16, 42] },
-    { key: 'roundabout', name: '景福門圓環', short: '景福門', tile: [37, 41] },
+    {
+      // ④ 景福門 in the middle of its roundabout, clipped shrubs round it
+      key: 'roundabout', name: '景福門圓環', short: '景福門', tile: [37, 41],
+      art: [
+        ...([[-2.4, 1.6], [2.4, 1.6], [-2.2, -1.2], [2.2, -1.2]] as [number, number][]).map(([dx, dy]): LandmarkSprite => (
+          { key: 'bush_top', at: [TAIPEI_RING.x + 0.5 + dx, TAIPEI_RING.y + 0.5 + dy], occludes: false }
+        )),
+        { key: 'jingfu25', at: [TAIPEI_RING.x + 0.5, TAIPEI_RING.y + 3.3], occludes: false, plate: { text: '景福門', dy: -104, bg: '#3f8f6a' } },
+      ],
+    },
     { key: 'zhongxiao_turn', name: '中山南路 → 忠孝東路（右轉）', tile: [38, 13] },
-    { key: 'ey', name: '行政院', short: '行政院', tile: [44, 8], foot: { x0: 39, y0: 1, x1: 49, y1: 8 } },
-    { key: 'ntut_gate', name: '國立臺北科技大學 忠孝東路正校門', short: S2.schools.girl, tile: TAIPEI_ENDS.end.gate, foot: TAIPEI_ENDS.end.campus },
+    {
+      key: 'ey', name: '行政院', short: '行政院', tile: [44, 8], foot: { x0: 39, y0: 1, x1: 49, y1: 8 },
+      art: [{ key: 'ey25', at: [44, 7.9], plate: { text: '行政院', dy: -22 } }],
+    },
+    {
+      // ⑦ 北科 忠孝東路正校門: the granite name tower beside the driveway, the tower block behind
+      key: 'ntut_gate', name: '國立臺北科技大學 忠孝東路正校門', short: S2.schools.girl, tile: TAIPEI_ENDS.end.gate,
+      foot: TAIPEI_ENDS.end.campus, ground: 'paved',
+      art: [
+        { key: 'ntut_bldg25', at: [85.5, 6.6], occludes: false },
+        {
+          key: 'ntut_gate25', at: [76.75, 8.4],
+          glow: { dx: 20, dy: -10, w: 100, h: 26, color: 0xfff2c4, alpha: 0.18 },
+          plate: { text: S2.schools.girl, dx: 27, dy: -104, bg: '#2f6fb0' },
+        },
+      ],
+    },
   ],
-  roundabout: { x: 37, y: 41, r: 6.4, island: 3.2, ring: 3.2 },
+  roundabout: TAIPEI_RING,
   // where the real roads carry on past our turns (OSM)
   sideStreets: [
     [25, 64, 44, 64, 2.4], [14, 64, 2, 64, 2.4], // 愛國西路 east / west
@@ -332,6 +456,8 @@ export const TAIPEI: DriveLayout = {
   ],
   balloonPlan: { trigger: [0, 0], waypoints: [], drop: [0, 0], waitAt: 0 },
   oblique: { x0: 0, y0: 0, x1: 91, y1: 69 },
+  // the other kart (chapter 2 has its own colours)
+  kartSprite: 'car25b',
   photoStops: true,
 };
 

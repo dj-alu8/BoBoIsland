@@ -189,7 +189,7 @@ export class DriveScene extends Phaser.Scene {
 
     const start = this.route[0];
     this.car = this.oblique
-      ? this.add.sprite(start.x, start.y, L.id === 'taipei' ? 'car25b' : 'car25', 0).setOrigin(0.5, 24 / 36).setDepth(start.y)
+      ? this.add.sprite(start.x, start.y, L.kartSprite ?? 'car25', 0).setOrigin(0.5, 24 / 36).setDepth(start.y)
       : this.add.sprite(start.x, start.y, 'car').setDepth(start.y);
     this.kart = kartAt(start.x, start.y, Math.atan2(this.route[6].y - start.y, this.route[6].x - start.x));
     if (DEBUG.enabled && DEBUG.startAt) {
@@ -222,8 +222,8 @@ export class DriveScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ESC', () => this.togglePause());
     this.input.keyboard?.on('keydown-P', () => this.togglePause());
 
-    // the date drive is at dusk: a warm wash over the whole map (HUD stays above it)
-    if (L.id === 'city') this.add.rectangle(240, 135, 480, 270, 0xff9a50, 0.11).setScrollFactor(0).setDepth(9400);
+    // a colour wash over the whole map (HUD stays above it)
+    if (L.wash) this.add.rectangle(240, 135, 480, 270, L.wash.color, L.wash.alpha).setScrollFactor(0).setDepth(9400);
     this.time.delayedCall(700, () => this.say(CONFIG.cats.tabby, L.startLine));
     if (this.tutorial) {
       this.time.delayedCall(4200, () =>
@@ -364,81 +364,26 @@ export class DriveScene extends Phaser.Scene {
    * with its feet at (x, y) in world px and is depth-sorted there. Name plates use the layout's labels.
    */
   private placeLandmarks() {
-    const L = this.layout;
-    const put = (key: string, tx: number, ty: number, frame = 0, occludes = true) => {
-      const img = this.add.image(tx * TILE, ty * TILE, key, frame).setOrigin(0.5, 1).setDepth(ty * TILE);
-      if (occludes) this.occluders.push(img);
-      return img;
-    };
-    const plate = (label: string, x: number, y: number, depth: number, bg = '#5a4650') =>
-      text(this, x, y, label, 12, '#fff8ee').setOrigin(0.5).setDepth(depth).setBackgroundColor(bg).setPadding(3, 1, 3, 1);
-    for (const lm of L.landmarks ?? []) {
-      if (lm.key === 'tnfsh_gate') {
-        // ① 民族路正門 faces west, down 民族路: three pillars across the road's end, the gatehouse to the north,
-        // the stone on the brick forecourt, banyans and the old hall behind
-        put('tnfsh_hall', 84.5, 13, 0, false);
-        put('banyan25', 81.5, 9.5, 0, false);
-        put('banyan25', 87.5, 9, 0, false);
-        put('tnfsh_guard', 80.5, 13.4);
-        put('tnfsh_pillar', 78.5, 13.6);
-        const mid = put('tnfsh_pillar', 78.5, 16.8, 1);
-        put('tnfsh_pillar', 78.5, 20);
-        put('tnfsh_rock', 81, 22.4);
-        put('banyan25', 84, 25.5, 0, false);
-        this.add.ellipse(78.5 * TILE, 16.9 * TILE - 10, 90, 30, 0xffc98a, 0.22).setDepth(mid.depth).setBlendMode(Phaser.BlendModes.ADD);
-        if (L.start.emblem) this.add.image(78.5 * TILE - 24, mid.y - 60, L.start.emblem).setDepth(mid.depth + 1).setScale(0.8);
-        text(this, 78.5 * TILE + 6, mid.y - 60, L.start.label, 12).setOrigin(0.5).setDepth(mid.depth + 1).setStroke('#fff4dc', 3);
-      } else if (lm.key === 'utaipei_gate') {
-        // ① 北市大 博愛校區 愛國西路大門: the two steles and the steel canopy, palms and the white building behind
-        put('utaipei_bldg', 25.5, 56.5, 0, false);
-        for (const [x, y] of [[19.5, 58.4], [22, 57.6], [29.5, 57.8], [32, 58.6]]) put('palm25', x, y, 0, false);
-        const g = put('utaipei_gate25', 25.5, 61.6);
-        this.add.ellipse(g.x, g.y - 8, 110, 26, 0xfff2c4, 0.18).setDepth(g.depth).setBlendMode(Phaser.BlendModes.ADD);
-        plate(L.start.label, g.x, g.y - 74, 9000, '#3b3540');
-      } else if (lm.key === 'president') {
-        const b = put('president25', 6.4, 47.6);
-        plate('總統府', b.x, b.y - 30, 9000, '#c6463c');
-      } else if (lm.key === 'roundabout' && L.roundabout && L.id === 'taipei') {
-        // ④ 景福門 in the middle of its roundabout, clipped shrubs round it
-        const r = L.roundabout;
-        for (const [dx, dy] of [[-2.4, 1.6], [2.4, 1.6], [-2.2, -1.2], [2.2, -1.2]]) put('bush_top', r.x + 0.5 + dx, r.y + 0.5 + dy, 0, false);
-        const g = put('jingfu25', r.x + 0.5, r.y + 3.3, 0, false);
-        plate('景福門', g.x, g.y - 104, 9000, '#3f8f6a');
-      } else if (lm.key === 'ey') {
-        const b = put('ey25', 44, 7.9);
-        plate('行政院', b.x, b.y - 22, 9000);
-      } else if (lm.key === 'ntut_gate') {
-        // ⑦ 北科 忠孝東路正校門: the granite name tower beside the driveway, the tower block behind
-        put('ntut_bldg25', 85.5, 6.6, 0, false);
-        const g = put('ntut_gate25', 76.75, 8.4);
-        this.add.ellipse(g.x + 20, g.y - 10, 100, 26, 0xfff2c4, 0.18).setDepth(g.depth).setBlendMode(Phaser.BlendModes.ADD);
-        plate(L.end.label, g.x + 27, g.y - 104, 9000, '#2f6fb0');
-      } else if (lm.key === 'roundabout' && L.roundabout) {
-        // ③ 湯德章紀念公園: the statue on its white pedestal in the middle, palms and flowers round it
-        const r = L.roundabout;
-        const cx = r.x + 0.5, cy = r.y + 0.5;
-        for (let k = 0; k < 6; k++) {
-          const a = (k / 6) * Math.PI * 2 + 0.4;
-          put('palm25', cx + Math.cos(a) * 2.5, cy + Math.sin(a) * 2.5 + 0.4, 0, false);
+    for (const lm of this.layout.landmarks ?? []) {
+      for (const s of lm.art ?? []) {
+        const [tx, ty] = s.at;
+        const img = this.add.image(tx * TILE, ty * TILE, s.key, s.frame ?? 0).setOrigin(0.5, 1).setDepth(ty * TILE);
+        if (s.occludes ?? true) this.occluders.push(img);
+        const { x, y, depth } = img;
+        if (s.glow) {
+          const g = s.glow;
+          this.add.ellipse(x + (g.dx ?? 0), y + g.dy, g.w, g.h, g.color, g.alpha).setDepth(depth).setBlendMode(Phaser.BlendModes.ADD);
         }
-        const st = put('statue25', cx, cy + 0.6, 0, false);
-        plate(lm.name, cx * TILE, st.y - 56, 9000, '#4f8f4c');
-      } else if (lm.key === 'nmtl') {
-        const b = put('nmtl25', 21.5, 44.5);
-        plate('臺灣文學館', b.x, b.y - 34, 9000);
-      } else if (lm.key === 'hayashi') {
-        const b = put('hayashi25', 5.2, 45);
-        plate('林百貨', b.x - 2, b.y - 17, 9000, '#3b3540');
-      } else if (lm.key === 'tncvs_gate') {
-        // ⑦ 健康路大門, on the right as we arrive heading east; the school building with its green glass behind
-        const end = this.route[this.route.length - 1];
-        const gx = L.park ? L.park.x : end.x / TILE + 1;
-        const bl = put('tncvs_bldg25', gx, 73.6, 0, false);
-        text(this, bl.x, bl.y - 72, '台南高商', 12, '#fff8ee').setOrigin(0.5).setDepth(bl.depth + 1).setStroke('#3f8f78', 3);
-        const g = put('tncvs_gate25', gx, 68.6);
-        if (L.end.emblem) this.add.image(g.x - 30, g.y - 52, L.end.emblem).setDepth(g.depth + 1).setScale(0.55);
-        text(this, g.x, g.y - 52, L.end.label, 12, '#5a4650').setOrigin(0.5).setDepth(g.depth + 1);
-        this.add.ellipse(g.x, g.y - 20, 120, 34, 0xffc98a, 0.2).setDepth(g.depth).setBlendMode(Phaser.BlendModes.ADD);
+        if (s.emblem) this.add.image(x + s.emblem.dx, y + s.emblem.dy, s.emblem.key).setDepth(depth + 1).setScale(s.emblem.scale);
+        if (s.label) {
+          const l = s.label;
+          const t = text(this, x + (l.dx ?? 0), y + l.dy, l.text, 12, l.color).setOrigin(0.5).setDepth(depth + 1);
+          if (l.stroke) t.setStroke(l.stroke, 3);
+        }
+        if (s.plate) {
+          const p = s.plate;
+          text(this, x + (p.dx ?? 0), y + p.dy, p.text, 12, '#fff8ee').setOrigin(0.5).setDepth(9000).setBackgroundColor(p.bg ?? '#5a4650').setPadding(3, 1, 3, 1);
+        }
       }
     }
   }
