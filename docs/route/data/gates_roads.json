@@ -1,0 +1,1657 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-29T04:23:57Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 3019036798,
+  "lat": 22.9920363,
+  "lon": 120.2203375,
+  "tags": {
+    "entrance": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3019036799,
+  "lat": 22.9921228,
+  "lon": 120.2193595,
+  "tags": {
+    "entrance": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5485764976,
+  "lat": 22.9942199,
+  "lon": 120.2156000,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 7942597716,
+  "lat": 22.9942555,
+  "lon": 120.2156761,
+  "tags": {
+    "access": "permissive",
+    "barrier": "gate",
+    "name": "台南一中 民族路校門口"
+  }
+},
+{
+  "type": "node",
+  "id": 8905080220,
+  "lat": 22.9943114,
+  "lon": 120.2155740,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 11833506015,
+  "lat": 22.9956264,
+  "lon": 120.2165572,
+  "tags": {
+    "barrier": "lift_gate"
+  }
+},
+{
+  "type": "node",
+  "id": 11896554958,
+  "lat": 22.9956874,
+  "lon": 120.2162554,
+  "tags": {
+    "barrier": "lift_gate"
+  }
+},
+{
+  "type": "node",
+  "id": 12787667811,
+  "lat": 22.9957738,
+  "lon": 120.2155131,
+  "tags": {
+    "entrance": "main"
+  }
+},
+{
+  "type": "node",
+  "id": 12787667812,
+  "lat": 22.9957682,
+  "lon": 120.2155717,
+  "tags": {
+    "entrance": "main"
+  }
+},
+{
+  "type": "node",
+  "id": 12787667817,
+  "lat": 22.9958145,
+  "lon": 120.2151194,
+  "tags": {
+    "entrance": "main"
+  }
+},
+{
+  "type": "node",
+  "id": 12787667818,
+  "lat": 22.9958086,
+  "lon": 120.2151809,
+  "tags": {
+    "entrance": "main"
+  }
+},
+{
+  "type": "node",
+  "id": 13374168513,
+  "lat": 22.9793996,
+  "lon": 120.2018515,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 13429726180,
+  "lat": 22.9941226,
+  "lon": 120.2163304,
+  "tags": {
+    "entrance": "main"
+  }
+},
+{
+  "type": "node",
+  "id": 13429726181,
+  "lat": 22.9941100,
+  "lon": 120.2166281,
+  "tags": {
+    "entrance": "main"
+  }
+},
+{
+  "type": "node",
+  "id": 13437878386,
+  "lat": 22.9939975,
+  "lon": 120.2178957,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 13437878390,
+  "lat": 22.9942644,
+  "lon": 120.2176791,
+  "tags": {
+    "entrance": "main"
+  }
+},
+{
+  "type": "node",
+  "id": 13437878391,
+  "lat": 22.9943050,
+  "lon": 120.2175919,
+  "tags": {
+    "entrance": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13437878392,
+  "lat": 22.9942191,
+  "lon": 120.2176750,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 13437878395,
+  "lat": 22.9942256,
+  "lon": 120.2177284,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 13437878401,
+  "lat": 22.9955972,
+  "lon": 120.2197321,
+  "tags": {
+    "entrance": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13912326013,
+  "lat": 22.9812572,
+  "lon": 120.2024219,
+  "tags": {
+    "barrier": "gate",
+    "name": "健康路大門"
+  }
+},
+{
+  "type": "node",
+  "id": 13912326014,
+  "lat": 22.9798920,
+  "lon": 120.2017648,
+  "tags": {
+    "barrier": "gate",
+    "name": "新興東路側門"
+  }
+},
+{
+  "type": "node",
+  "id": 14004333086,
+  "lat": 22.9935578,
+  "lon": 120.2150193,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 14004333088,
+  "lat": 22.9935112,
+  "lon": 120.2152226,
+  "tags": {
+    "barrier": "gate"
+  }
+},
+{
+  "type": "node",
+  "id": 14209423120,
+  "lat": 22.9953860,
+  "lon": 120.2195754,
+  "tags": {
+    "entrance": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14209423124,
+  "lat": 22.9952897,
+  "lon": 120.2196574,
+  "tags": {
+    "entrance": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 24452782,
+  "center": {
+    "lat": 22.9847289,
+    "lon": 120.2017916
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "忠義路一段",
+    "name:en": "Zhongyi Road Section 1",
+    "name:zh": "忠義路一段",
+    "ref": "213",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 24452786,
+  "center": {
+    "lat": 22.9834400,
+    "lon": 120.2057064
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "name": "慶中街",
+    "name:en": "Cingjhong Street",
+    "name:zh": "慶中街",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 31794913,
+  "center": {
+    "lat": 22.9968112,
+    "lon": 120.2143208
+  },
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "大學路西段",
+    "name:en": "Dasyue Road W. Sec.",
+    "name:zh": "大學路西段",
+    "ref": "204",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 41389169,
+  "center": {
+    "lat": 22.9914482,
+    "lon": 120.2139385
+  },
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "青年路",
+    "name:en": "Qingnian Road",
+    "name:zh": "青年路",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 111343183,
+  "center": {
+    "lat": 22.9931396,
+    "lon": 120.2140310
+  },
+  "tags": {
+    "highway": "tertiary",
+    "layer": "-1",
+    "lit": "yes",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "oneway": "yes",
+    "ref": "22",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 111343189,
+  "center": {
+    "lat": 22.9923882,
+    "lon": 120.2172480
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "ref": "22",
+    "sidewalk:left": "yes",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 111343191,
+  "center": {
+    "lat": 22.9939850,
+    "lon": 120.2133296
+  },
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "oneway": "yes",
+    "ref": "22",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 111343192,
+  "center": {
+    "lat": 22.9960848,
+    "lon": 120.2204931
+  },
+  "tags": {
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "大學路",
+    "name:en": "Dasyue Road",
+    "name:zh": "大學路",
+    "ref": "204",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 152086644,
+  "center": {
+    "lat": 22.9944537,
+    "lon": 120.2124547
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "4",
+    "layer": "-1",
+    "lit": "yes",
+    "maxheight": "2.1",
+    "name": "四維地下道",
+    "oneway": "no",
+    "ref": "22",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 152086655,
+  "center": {
+    "lat": 22.9943431,
+    "lon": 120.2144090
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "民族路一段",
+    "name:en": "MinZu Road Section 1",
+    "name:zh": "民族路一段",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 152086658,
+  "center": {
+    "lat": 22.9925874,
+    "lon": 120.2156009
+  },
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 152086662,
+  "center": {
+    "lat": 22.9925452,
+    "lon": 120.2156955
+  },
+  "tags": {
+    "highway": "tertiary",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "ref": "22",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 152195287,
+  "center": {
+    "lat": 22.9925396,
+    "lon": 120.2156009
+  },
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 158895303,
+  "center": {
+    "lat": 22.9955930,
+    "lon": 120.2119632
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "北門路一段",
+    "name:en": "Beimen Road Section 1",
+    "name:zh": "北門路一段",
+    "ref": "25",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 159279417,
+  "center": {
+    "lat": 22.9901531,
+    "lon": 120.2153340
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "no",
+    "name": "東榮街",
+    "sidewalk:both": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 159396570,
+  "center": {
+    "lat": 22.9782508,
+    "lon": 120.2021654
+  },
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "name": "水交社一街",
+    "name:en": "Shueijiaoshe 1st Street",
+    "name:zh": "水交社一街",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 160253712,
+  "center": {
+    "lat": 22.9936290,
+    "lon": 120.2228273
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "長榮路三段66巷",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 161156227,
+  "center": {
+    "lat": 22.9926753,
+    "lon": 120.2126681
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "衛民街"
+  }
+},
+{
+  "type": "way",
+  "id": 229039627,
+  "center": {
+    "lat": 22.9813483,
+    "lon": 120.2037153
+  },
+  "tags": {
+    "cycleway:both": "lane",
+    "cycleway:both:lane": "exclusive",
+    "highway": "tertiary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "南門路",
+    "name:en": "Nanmen Road",
+    "name:zh": "南門路",
+    "ref": "23",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 229039640,
+  "center": {
+    "lat": 22.9814171,
+    "lon": 120.2021968
+  },
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 253751064,
+  "center": {
+    "lat": 22.9921728,
+    "lon": 120.2197312
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "東寧路",
+    "name:en": "Dongning Road",
+    "name:zh": "東寧路",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "22",
+    "sidewalk:left": "yes",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 279039572,
+  "center": {
+    "lat": 22.9919973,
+    "lon": 120.2145282
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "育樂街",
+    "sidewalk": "left",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 279039573,
+  "center": {
+    "lat": 22.9935233,
+    "lon": 120.2141171
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "東寧路西段",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 279049706,
+  "center": {
+    "lat": 22.9928724,
+    "lon": 120.2217106
+  },
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "長榮路三段",
+    "name:en": "Changrong Road Section 3",
+    "name:zh": "長榮路三段",
+    "oneway": "yes",
+    "parking:left": "separate",
+    "parking:right": "street_side",
+    "parking:right:orientation": "parallel",
+    "ref": "255",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 279049709,
+  "center": {
+    "lat": 22.9905935,
+    "lon": 120.2206611
+  },
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "長榮路二段",
+    "name:en": "Changrong Road Section 2",
+    "name:zh": "長榮路二段",
+    "oneway": "yes",
+    "ref": "255",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 282278504,
+  "center": {
+    "lat": 22.9812672,
+    "lon": 120.2067130
+  },
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 286094870,
+  "center": {
+    "lat": 22.9842102,
+    "lon": 120.2040631
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "南門路",
+    "name:en": "Nanmen Road",
+    "name:zh": "南門路",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "23",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 298271081,
+  "center": {
+    "lat": 22.9784863,
+    "lon": 120.2037014
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "南門路",
+    "name:en": "Nanmen Road",
+    "name:zh": "南門路",
+    "oneway": "yes",
+    "ref": "23",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 298592948,
+  "center": {
+    "lat": 22.9951198,
+    "lon": 120.2181037
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "勝利路",
+    "name:en": "Shengli Road",
+    "name:zh": "勝利路",
+    "oneway": "no",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "253",
+    "sidewalk:left": "yes",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 298982165,
+  "center": {
+    "lat": 22.9983036,
+    "lon": 120.2220895
+  },
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "長榮路三段",
+    "name:en": "Changrong Road Section 3",
+    "name:zh": "長榮路三段",
+    "oneway": "yes",
+    "parking:left": "separate",
+    "parking:right": "street_side",
+    "parking:right:orientation": "parallel",
+    "ref": "255",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 306977152,
+  "center": {
+    "lat": 22.9944148,
+    "lon": 120.2128405
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "4",
+    "lit": "yes",
+    "name": "民族路一段",
+    "name:en": "Minzu Road Section 1",
+    "name:zh": "民族路一段",
+    "ref": "22",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 307096543,
+  "center": {
+    "lat": 22.9985690,
+    "lon": 120.2183773
+  },
+  "tags": {
+    "cycleway:both": "lane",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "勝利路",
+    "name:en": "Shengli Road",
+    "name:zh": "勝利路",
+    "oneway": "no",
+    "parking:left": "street_side",
+    "parking:left:orientation": "parallel",
+    "parking:right": "no",
+    "ref": "253",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 308682326,
+  "center": {
+    "lat": 22.9805358,
+    "lon": 120.2006596
+  },
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "name": "水交社路",
+    "name:en": "Shuijiaoshe Road",
+    "name:zh": "水交社路",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 313194758,
+  "center": {
+    "lat": 22.9914053,
+    "lon": 120.2129310
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "前鋒路",
+    "name:en": "Qianfeng Road",
+    "name:zh": "前鋒路",
+    "oneway": "no",
+    "ref": "251",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 316267744,
+  "center": {
+    "lat": 22.9893072,
+    "lon": 120.2202731
+  },
+  "tags": {
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "長榮路二段",
+    "name:en": "Changrong Road Section 2",
+    "name:zh": "長榮路二段",
+    "oneway": "yes",
+    "ref": "255",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 405115645,
+  "center": {
+    "lat": 22.9920144,
+    "lon": 120.2216046
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "東寧路",
+    "name:en": "Dongning Road",
+    "name:zh": "東寧路",
+    "ref": "22",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 445546026,
+  "center": {
+    "lat": 22.9934460,
+    "lon": 120.2154987
+  },
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "民族一街",
+    "name:en": "Minzu 1st Street",
+    "name:zh": "民族一街",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 486363286,
+  "center": {
+    "lat": 22.9938806,
+    "lon": 120.2146736
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "育樂街",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496249900,
+  "center": {
+    "lat": 22.9909963,
+    "lon": 120.2164917
+  },
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "慶東街",
+    "name:en": "Qingdong Street",
+    "name:zh": "慶東街",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496253675,
+  "center": {
+    "lat": 22.9813460,
+    "lon": 120.2067194
+  },
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496253677,
+  "center": {
+    "lat": 22.9825857,
+    "lon": 120.2036410
+  },
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "五妃街",
+    "name:en": "Wufei Street",
+    "name:zh": "五妃街",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 496261704,
+  "center": {
+    "lat": 22.9897794,
+    "lon": 120.2176710
+  },
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "勝利路",
+    "name:en": "Shengli Road",
+    "name:zh": "勝利路",
+    "oneway": "no",
+    "ref": "253",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 497944541,
+  "center": {
+    "lat": 22.9944804,
+    "lon": 120.2121047
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lanes": "6",
+    "lit": "yes",
+    "name": "民族路一段",
+    "name:en": "Minzu Road Section 1",
+    "name:zh": "民族路一段",
+    "oneway": "no",
+    "ref": "22",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 497944542,
+  "center": {
+    "lat": 22.9926666,
+    "lon": 120.2146647
+  },
+  "tags": {
+    "highway": "tertiary",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "ref": "22",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 504514718,
+  "center": {
+    "lat": 22.9784741,
+    "lon": 120.2036512
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "南門路",
+    "name:en": "Nanmen Road",
+    "name:zh": "南門路",
+    "oneway": "yes",
+    "ref": "23",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 520547183,
+  "center": {
+    "lat": 22.9813345,
+    "lon": 120.2021905
+  },
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "健康路一段",
+    "name:en": "Jiankang Road Section 1",
+    "name:zh": "健康路一段",
+    "oneway": "yes",
+    "ref": "26",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 536831318,
+  "center": {
+    "lat": 22.9959048,
+    "lon": 120.2230586
+  },
+  "tags": {
+    "cycleway:left": "shared_lane",
+    "cycleway:left:lane": "pictogram",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "大學路",
+    "name:en": "Dasyue Road",
+    "name:zh": "大學路",
+    "ref": "204",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 536831320,
+  "center": {
+    "lat": 22.9940025,
+    "lon": 120.2217349
+  },
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "長榮路三段",
+    "name:en": "Changrong Road Section 3",
+    "name:zh": "長榮路三段",
+    "oneway": "yes",
+    "parking:left": "separate",
+    "parking:right": "street_side",
+    "parking:right:orientation": "parallel",
+    "ref": "255",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 537706053,
+  "center": {
+    "lat": 22.9964930,
+    "lon": 120.2165837
+  },
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "大學路西段",
+    "name:en": "Dasyue Road W. Sec.",
+    "name:zh": "大學路西段",
+    "parking:right": "street_side",
+    "parking:right:orientation": "parallel",
+    "ref": "204",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 592381354,
+  "center": {
+    "lat": 22.9981856,
+    "lon": 120.2139267
+  },
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "前鋒路",
+    "name:en": "Qianfeng Road",
+    "name:zh": "前鋒路",
+    "oneway": "no",
+    "ref": "251",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 683948900,
+  "center": {
+    "lat": 22.9939966,
+    "lon": 120.2133414
+  },
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "no",
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "oneway": "yes",
+    "ref": "22",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 683948901,
+  "center": {
+    "lat": 22.9931511,
+    "lon": 120.2140428
+  },
+  "tags": {
+    "highway": "tertiary",
+    "layer": "-1",
+    "lit": "yes",
+    "name": "東寧路西段",
+    "name:en": "Dongning Road W. Sec.",
+    "name:zh": "東寧路西段",
+    "oneway": "yes",
+    "ref": "22",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 818034113,
+  "center": {
+    "lat": 22.9797151,
+    "lon": 120.2021855
+  },
+  "tags": {
+    "construction": "residential",
+    "highway": "residential",
+    "name": "新興東路",
+    "name:en": "Xinxing East Road",
+    "name:zh": "新興東路",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 818034114,
+  "center": {
+    "lat": 22.9796100,
+    "lon": 120.2021834
+  },
+  "tags": {
+    "construction": "residential",
+    "highway": "residential",
+    "name": "新興東路",
+    "name:en": "Xinxing East Road",
+    "name:zh": "新興東路",
+    "oneway": "yes",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 851573477,
+  "center": {
+    "lat": 22.9952271,
+    "lon": 120.2133281
+  },
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "前鋒路",
+    "name:en": "Qianfeng Road",
+    "name:zh": "前鋒路",
+    "oneway": "no",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "251",
+    "sidewalk:left": "separate",
+    "sidewalk:right": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 851573482,
+  "center": {
+    "lat": 22.9940597,
+    "lon": 120.2131422
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lit": "yes",
+    "name": "前鋒路",
+    "name:en": "Qianfeng Road",
+    "name:zh": "前鋒路",
+    "ref": "251",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 895947781,
+  "center": {
+    "lat": 22.9942942,
+    "lon": 120.2131025
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "lit": "yes",
+    "name": "前鋒路",
+    "name:en": "Qianfeng Road",
+    "name:zh": "前鋒路",
+    "ref": "251",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1110199017,
+  "center": {
+    "lat": 22.9825427,
+    "lon": 120.2076272
+  },
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "五妃街",
+    "name:en": "Wufei Street",
+    "name:zh": "五妃街",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1134541028,
+  "center": {
+    "lat": 22.9968636,
+    "lon": 120.2119038
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lane_markings": "no",
+    "name": "北門路一段",
+    "name:en": "Beimen Road Section 1",
+    "name:zh": "北門路一段",
+    "oneway": "yes",
+    "ref": "25",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1134541032,
+  "center": {
+    "lat": 22.9967543,
+    "lon": 120.2121010
+  },
+  "tags": {
+    "highway": "tertiary",
+    "name": "北門路一段",
+    "name:en": "Beimen Road Section 1",
+    "name:zh": "北門路一段",
+    "oneway": "yes",
+    "parking:both": "no",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1204345392,
+  "center": {
+    "lat": 22.9964791,
+    "lon": 120.2135857
+  },
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "前鋒路",
+    "name:en": "Qianfeng Road",
+    "name:zh": "前鋒路",
+    "oneway": "no",
+    "ref": "251",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1240667882,
+  "center": {
+    "lat": 22.9826109,
+    "lon": 120.2009271
+  },
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "五妃街",
+    "name:en": "Wufei Street",
+    "name:zh": "五妃街",
+    "sidewalk": "both",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1454062775,
+  "center": {
+    "lat": 22.9931558,
+    "lon": 120.2179571
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "勝利路",
+    "name:en": "Shengli Road",
+    "name:zh": "勝利路",
+    "oneway": "no",
+    "parking:both": "street_side",
+    "parking:both:orientation": "parallel",
+    "ref": "253",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1456634787,
+  "center": {
+    "lat": 22.9930486,
+    "lon": 120.2146166
+  },
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "name": "育樂街",
+    "sidewalk": "right",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1456640065,
+  "center": {
+    "lat": 22.9982984,
+    "lon": 120.2221706
+  },
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "長榮路三段",
+    "name:en": "Changrong Road Section 3",
+    "name:zh": "長榮路三段",
+    "oneway": "yes",
+    "parking:left": "separate",
+    "parking:right": "street_side",
+    "parking:right:orientation": "parallel",
+    "ref": "255",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1496961240,
+  "center": {
+    "lat": 22.9962190,
+    "lon": 120.2186359
+  },
+  "tags": {
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lane_markings": "yes",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "大學路",
+    "name:en": "Dasyue Road",
+    "name:zh": "大學路",
+    "ref": "204",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1499858577,
+  "center": {
+    "lat": 22.9967382,
+    "lon": 120.2120378
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "北門路一段",
+    "name:en": "Beimen Road Section 1",
+    "name:zh": "北門路一段",
+    "oneway": "yes",
+    "parking:both": "no",
+    "ref": "25",
+    "ref:en": "Provincial Highway 20",
+    "ref:zh": "台20線",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1553355054,
+  "center": {
+    "lat": 22.9948587,
+    "lon": 120.2218807
+  },
+  "tags": {
+    "cycleway:left": "separate",
+    "cycleway:right": "shared_lane",
+    "cycleway:right:lane": "pictogram",
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "長榮路三段",
+    "name:en": "Changrong Road Section 3",
+    "name:zh": "長榮路三段",
+    "oneway": "yes",
+    "parking:left": "separate",
+    "parking:right": "street_side",
+    "parking:right:orientation": "parallel",
+    "ref": "255",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1563080105,
+  "center": {
+    "lat": 22.9918750,
+    "lon": 120.2220571
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "東寧路",
+    "name:en": "Dongning Road",
+    "name:zh": "東寧路",
+    "ref": "22",
+    "sidewalk:both": "yes",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}

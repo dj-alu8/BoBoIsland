@@ -124,6 +124,8 @@ export class Controls {
       const btn = this.buttons.some((b) => b.action === a && b.pointers.size > 0 && b.container.visible);
       this.now.set(a, key || btn || virtualInput[a] || this.latched.has(a));
     }
+    // test recordings: light up the on-screen buttons the autopilot is pressing
+    if (DEBUG.enabled) for (const b of this.buttons) if (!b.pointers.size) b.base.setFrame(virtualInput[b.action] ? 1 : 0);
     this.latched.clear();
   }
 

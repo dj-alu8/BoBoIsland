@@ -98,6 +98,22 @@ describe('the short city drive for 放學後，南商見', () => {
     expect(g(signX, (sign.tile[1] + 0.5) * TILE)).not.toBe(Ground.Road);
   });
 
+  it('from the main road you can already see the three crates and the space to stop', () => {
+    const crateY = (CITY.boxTiles[0][1] + 0.5) * TILE;
+    for (const [bx] of CITY.boxTiles) {
+      const s = w.route[nearestSample(w.route, (bx + 0.5) * TILE, crateY).index];
+      // the camera shows 135px above the car; keep the crates well inside that
+      expect(s.y - crateY).toBeLessThan(110);
+    }
+  });
+
+  it("the stall's awning never covers the clearing, the crates or the balloon marks", () => {
+    const [fx] = CITY.fruitStand!;
+    const left = fx + 0.5 - CITY.fruitStandHalfW!, right = fx + 0.5 + CITY.fruitStandHalfW!;
+    expect(right).toBeLessThanOrEqual(CITY.plaza.x0);
+    for (const [x] of [...CITY.boxTiles, ...CITY.markTiles]) expect(x + 1 <= left || x >= right).toBe(true);
+  });
+
   it('lets you drive past the crates without stopping (the clearing is optional)', () => {
     for (const s of w.route) {
       const tx = Math.floor(s.x / TILE), ty = Math.floor(s.y / TILE);

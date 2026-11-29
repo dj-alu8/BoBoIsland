@@ -1,0 +1,44 @@
+[
+ {
+  "at_m": 0,
+  "name": "臺南一中 民族路校門口 (OSM node 7942597716)",
+  "side": "左手",
+  "heading": 259,
+  "distance_m": 0
+ },
+ {
+  "at_m": 1260,
+  "name": "湯德章紀念公園",
+  "side": "左手",
+  "heading": 159,
+  "distance_m": 43
+ },
+ {
+  "at_m": 1282,
+  "name": "國立臺灣文學館",
+  "side": "左手",
+  "heading": 253,
+  "distance_m": 66
+ },
+ {
+  "at_m": 1474,
+  "name": "林百貨",
+  "side": "右手",
+  "heading": 183,
+  "distance_m": 27
+ },
+ {
+  "at_m": 2649,
+  "name": "臺南高商 新興東路側門 (OSM node 13912326014)",
+  "side": "右手",
+  "heading": 92,
+  "distance_m": 161
+ },
+ {
+  "at_m": 2713,
+  "name": "臺南高商 健康路大門 (OSM node 13912326013)",
+  "side": "右手",
+  "heading": 91,
+  "distance_m": 9
+ }
+]

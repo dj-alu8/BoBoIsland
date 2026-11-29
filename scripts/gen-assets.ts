@@ -144,6 +144,18 @@ const tilePainters: ((c: Canvas) => void)[] = [
   },
   // 19 campus ground (field with a track line)
   (c) => { tileBase(c, '#a7cf95', ['#9bc58a', '#b4d9a2'], 19, 8); c.rect(0, 12, 16, 1, '#f3efe6'); },
+  // 20 ground under 2.5D buildings (only shows at the edges)
+  (c) => tileBase(c, '#7d7486', ['#857c8f'], 20, 6),
+  // 21 park lawn (湯德章紀念公園 island) with pink flowers
+  (c) => { tileBase(c, '#9fd18f', ['#8cc47e', '#bfe6ae'], 21, 10); c.px(4, 5, '#f7a8c4'); c.px(5, 5, '#fbc8d3'); c.px(11, 11, '#f7a8c4'); },
+  // 22 red-brick forecourt (南一中 gate)
+  (c) => {
+    c.rect(0, 0, 16, 16, '#c9725e');
+    for (let y = 0; y < 16; y += 4) { c.rect(0, y, 16, 1, '#a95a4a'); for (let x = (y / 4) % 2 ? 2 : 6; x < 16; x += 8) c.rect(x, y, 1, 4, '#a95a4a'); }
+    c.px(3, 2, '#d98a74'); c.px(12, 10, '#d98a74');
+  },
+  // 23 park edge: low hedge
+  (c) => { c.rect(0, 0, 16, 16, '#8cc47e'); c.circle(8, 8, 6.5, P.hedge); c.circle(6, 6, 2.5, P.hedgeLight); c.px(11, 10, P.hedgeDark); },
 ];
 save('tiles', sheet(16, 16, tilePainters), [16, 16]);
 
@@ -870,6 +882,260 @@ save('hills_dusk', sheet(960, 80, [(c) => {
     for (let y = Math.floor(80 - h2); y < 80; y++) c.px(x, y, '#aebd88');
   }
 }]));
+
+// ---------------------------------------------------------------- 2.5D city (fixed oblique view)
+// Ground stays top-down; things rise straight up the screen by their height (1px height = 1px up).
+
+/** The kart seen from 16 headings (0 = east, clockwise), with both cats facing where it goes. */
+function kart25(theta: number) {
+  return (c: Canvas) => {
+    const cx = 18, cy = 24;
+    const ct = Math.cos(theta), st = Math.sin(theta);
+    const P = (x: number, y: number, z: number): [number, number] => [cx + x * ct - y * st, cy + x * st + y * ct - z];
+    const worldNormalY = (nx: number, ny: number) => nx * st + ny * ct;
+    // shadow
+    c.ellipse(cx, cy + 1, 12, 7, '#3b2f3633');
+    // wheels (behind the body, poking out at the corners)
+    for (const [x, y] of [[7, -7.6], [7, 7.6], [-7, -7.6], [-7, 7.6]] as [number, number][]) {
+      const [sx, sy] = P(x, y, 2);
+      c.ellipse(sx, sy, 2.6, 2.4, '#4a4352');
+      c.px(sx, sy - 1, '#8a7884');
+    }
+    // body: an octagon extruded from z 3 to z 8
+    const foot: [number, number][] = [[11, -4], [11, 4], [8, 7], [-8, 7], [-11, 4], [-11, -4], [-8, -7], [8, -7]];
+    const z0 = 3, z1 = 8;
+    for (let i = 0; i < foot.length; i++) {
+      const a = foot[i], b = foot[(i + 1) % foot.length];
+      const ex = b[0] - a[0], ey = b[1] - a[1];
+      const len = Math.hypot(ex, ey);
+      const nx = ey / len, ny = -ex / len; // outward normal (clockwise order)
+      const wy = worldNormalY(nx, ny);
+      if (wy <= 0.02) continue; // faces away from the camera
+      const shade = nx > 0.5 ? '#d97a90' : '#e0879d';
+      c.poly([P(a[0], a[1], z0), P(b[0], b[1], z0), P(b[0], b[1], z1), P(a[0], a[1], z1)], shade);
+    }
+    c.poly(foot.map(([x, y]) => P(x, y, z1)), P_.pink);
+    // hood stripe and cabin
+    c.poly([P(9, -2, z1), P(9, 2, z1), P(4, 2, z1), P(4, -2, z1)], P_.pinkLight);
+    c.poly([P(3, -6, z1), P(3, 6, z1), P(-6, 6, z1), P(-6, -6, z1)], '#d47089');
+    // headlights on the nose when it faces the camera
+    if (worldNormalY(1, 0) > -0.3) for (const y of [-3, 3]) { const [sx, sy] = P(11, y, 6); c.px(sx, sy, '#fff2a8'); }
+    // picnic basket on the back
+    const bk: [number, number][] = [[-6.5, -4], [-6.5, 4], [-11, 4], [-11, -4]];
+    c.poly(bk.map(([x, y]) => P(x, y, 12)), '#d9a066');
+    for (let i = 0; i < 4; i++) {
+      const a = bk[i], b = bk[(i + 1) % 4];
+      const ex = b[0] - a[0], ey = b[1] - a[1], len = Math.hypot(ex, ey);
+      if (worldNormalY(ey / len, -ex / len) > 0.02) c.poly([P(a[0], a[1], z1), P(b[0], b[1], z1), P(b[0], b[1], 12), P(a[0], a[1], 12)], '#b9814b');
+    }
+    c.poly([P(-7.5, -3, 12.5), P(-7.5, 3, 12.5), P(-10, 3, 12.5), P(-10, -3, 12.5)], '#f7c6d0');
+    // the two cats, far one first; faces turned the way the kart is heading
+    const cats = [
+      { y: -3.4, r: 3.7, momo: true },
+      { y: 3.4, r: 3.4, momo: false },
+    ].map((k) => ({ ...k, p: P(-1, k.y, 14) })).sort((a, b) => a.p[1] - b.p[1]);
+    const dx = ct, dy = st; // heading on screen
+    for (const k of cats) {
+      const [hx, hy] = k.p;
+      const base = k.momo ? P_.tabby : P_.mumu;
+      // ears always point up the screen
+      c.poly([[hx - k.r + 0.2, hy - 1], [hx - k.r + 1.2, hy - k.r - 2.2], [hx - 0.6, hy - k.r + 0.4]], base);
+      c.poly([[hx + 0.6, hy - k.r + 0.4], [hx + k.r - 1.2, hy - k.r - 2.2], [hx + k.r - 0.2, hy - 1]], base);
+      c.circle(hx, hy, k.r, base);
+      c.px(hx - k.r + 1.4, hy - k.r - 0.6, P_.earPink); c.px(hx + k.r - 1.6, hy - k.r - 0.6, P_.earPink);
+      if (k.momo) { c.px(hx - 1, hy - k.r + 1, P_.tabbyStripe); c.px(hx + 1, hy - k.r + 1, P_.tabbyStripe); }
+      if (dy < -0.45) {
+        // facing away: back of the head
+        if (k.momo) { c.px(hx, hy, P_.tabbyStripe); c.px(hx, hy + 1, P_.tabbyStripe); }
+        continue;
+      }
+      if (Math.abs(dx) > 0.82) {
+        // profile
+        const s = Math.sign(dx);
+        c.ellipse(hx + s * 1.8, hy + 1, 2, 1.6, P_.white);
+        if (!k.momo) c.ellipse(hx + s * 0.8, hy + 0.5, 2.6, 2.2, P_.white);
+        c.px(hx + s * 1.3, hy - 0.5, P_.eye); c.px(hx + s * 1.3, hy + 0.5, P_.eye);
+        c.px(hx + s * (k.r - 0.2), hy + 1, P_.nose);
+      } else {
+        const ox = dx * 1.2;
+        if (!k.momo) c.ellipse(hx + ox, hy + 1, k.r - 0.6, k.r - 1.2, P_.white);
+        else { c.ellipse(hx + ox, hy + 2, 2, 1.4, P_.white); c.rect(hx + ox - 0.5, hy - 1.5, 1, 2.5, P_.white); }
+        c.px(hx + ox - 1.6, hy, P_.eye); c.px(hx + ox - 1.6, hy + 1, P_.eye);
+        c.px(hx + ox + 1.6, hy, P_.eye); c.px(hx + ox + 1.6, hy + 1, P_.eye);
+        c.px(hx + ox, hy + 2, P_.nose);
+        c.px(hx + ox - 2.6, hy + 2, P_.blush); c.px(hx + ox + 2.6, hy + 2, P_.blush);
+      }
+    }
+  };
+}
+const P_ = P;
+save('car25', sheet(36, 36, Array.from({ length: 16 }, (_, i) => kart25((i / 16) * Math.PI * 2)), P.ink), [36, 36]);
+
+/** Building pieces for the oblique city: roof tops (16×16) and south-facing fronts (16×26, the arcade storefronts). */
+save('b_roof', sheet(16, 16, [
+  (c) => { c.rect(0, 0, 16, 16, '#e9cdb7'); c.rect(0, 0, 16, 1, '#d6b39b'); c.px(5, 6, '#f3dccb'); c.px(11, 11, '#d6b39b'); },
+  (c) => { c.rect(0, 0, 16, 16, '#d4cad8'); c.rect(0, 0, 16, 1, '#bdb2c3'); c.px(4, 9, '#e2dae6'); c.px(12, 4, '#bdb2c3'); },
+  // roof edge over the street on the far side: parapet + a glimpse of the arcade awning
+  (c) => { c.rect(0, 0, 16, 16, '#e9cdb7'); for (let x = 0; x < 16; x += 4) c.rect(x, 0, 4, 3, (x / 4) % 2 ? '#fff4e8' : '#e9767e'); c.rect(0, 3, 16, 1, '#c25c66'); },
+  (c) => { c.rect(0, 0, 16, 16, '#d4cad8'); for (let x = 0; x < 16; x += 4) c.rect(x, 0, 4, 3, (x / 4) % 2 ? '#fff4e8' : '#6fa8dc'); c.rect(0, 3, 16, 1, '#4f86b8'); },
+]), [16, 16]);
+const front = (awning: string, awningDark: string, shop: string) => (c: Canvas) => {
+  c.rect(0, 0, 16, 26, '#f3dcc2');
+  c.rect(0, 0, 16, 1, '#d6b39b');
+  c.rect(4, 2, 8, 4, '#bfe3f2'); c.rect(4, 2, 8, 1, '#ffffff'); c.rect(7, 2, 1, 4, '#ffffff'); // upstairs window
+  for (let x = 0; x < 16; x += 4) c.rect(x, 7, 4, 4, (x / 4) % 2 ? '#fff4e8' : awning);
+  c.rect(0, 11, 16, 1, awningDark);
+  c.rect(0, 12, 16, 14, '#6d5e6e'); // shade under the arcade
+  c.rect(3, 14, 11, 10, shop); c.rect(3, 14, 11, 1, '#ffffff88'); // warm shopfront deep inside
+  c.rect(0, 12, 2, 14, '#e3cbb2'); c.rect(1, 12, 1, 14, '#cdb39b'); // arcade pillar
+};
+save('b_front', sheet(16, 26, [
+  front('#e9767e', '#c25c66', '#ffe2a6'),
+  front('#6fa8dc', '#4f86b8', '#ffd9b8'),
+  front('#6dbb6a', '#4f9a51', '#fff0c4'),
+  (c) => { c.rect(0, 0, 16, 26, '#e7d6c6'); c.rect(0, 0, 16, 1, '#d6b39b'); c.rect(3, 4, 10, 6, '#bfe3f2'); c.rect(5, 15, 6, 11, '#c48a5a'); },
+], P.ink), [16, 26]);
+
+/** The fruit stall, facing the road: back shelves, striped awning, fruit crates on the counter, poles to the sidewalk. */
+save('stand25', sheet(64, 72, [(c) => {
+  // back wall with shelves of fruit
+  c.rect(4, 0, 56, 22, '#f3dcc2'); c.rect(4, 0, 56, 2, '#d6b39b');
+  for (let row = 0; row < 2; row++) {
+    c.rect(6, 6 + row * 7, 52, 1, '#b07d4f');
+    for (let k = 0; k < 13; k++) c.circle(9 + k * 4, 4.5 + row * 7, 1.5, ['#ef6b7b', '#f4a64a', '#f2d55a', '#9fd36a'][(k + row) % 4]);
+  }
+  // awning sloping toward the road
+  for (let x = 0; x < 64; x += 8) c.poly([[x, 18], [x + 8, 18], [x + 8, 32], [x, 32]], (x / 8) % 2 ? '#fff4e8' : '#6dbb6a');
+  for (let x = 0; x < 64; x += 8) c.circle(x + 4, 32.5, 4, (x / 8) % 2 ? '#fff4e8' : '#6dbb6a'); // scalloped edge
+  c.rect(0, 18, 64, 1, '#4f9a51');
+  // counter with crates of fruit, tops showing
+  c.rect(6, 38, 52, 14, '#c48a5a'); c.rect(6, 38, 52, 2, '#d9a36e');
+  const fruit = ['#ef6b7b', '#f4a64a', '#f2d55a', '#9fd36a'];
+  for (let i = 0; i < 4; i++) {
+    const x = 8 + i * 12.5;
+    c.rect(x, 33, 11, 6, '#d7a46e'); c.rect(x, 33, 11, 1, '#b07d4f');
+    for (let k = 0; k < 6; k++) c.circle(x + 2 + (k % 3) * 3.5, 34.5 + Math.floor(k / 3) * 2.6, 1.4, fruit[i]);
+  }
+  c.rect(24, 42, 16, 7, '#fff8ee'); // price board
+  // poles down to the sidewalk
+  c.rect(1, 28, 2, 44, '#8a7884'); c.rect(61, 28, 2, 44, '#8a7884');
+  c.ellipse(32, 70, 30, 2.5, '#3b2f3622');
+}], P.ink));
+
+/** Strawberry crate seen at an angle: top, front and right side. Frame 1: opened. */
+save('box25', sheet(20, 22, [
+  (c) => {
+    c.poly([[1, 9], [5, 4], [19, 4], [15, 9]], '#e8c08c');
+    c.poly([[15, 9], [19, 4], [19, 16], [15, 21]], '#b98a58');
+    c.rect(1, 9, 14, 12, '#d7a46e'); c.rect(1, 14, 14, 1, '#b07d4f'); c.rect(1, 9, 14, 1, '#b07d4f');
+    c.grid(['.x.x.', 'xxxxx', '.xxx.', '..x..'], { x: '#f48ea6' }, 6, 10);
+  },
+  (c) => {
+    c.poly([[1, 9], [5, 4], [19, 4], [15, 9]], '#8a5a3c');
+    c.poly([[15, 9], [19, 4], [19, 16], [15, 21]], '#b98a58');
+    c.rect(1, 9, 14, 12, '#d7a46e'); c.rect(1, 14, 14, 1, '#b07d4f'); c.rect(1, 9, 14, 1, '#b07d4f');
+    c.px(7, 6, '#fff2a8'); c.px(12, 7, '#fff2a8');
+  },
+], P.ink), [20, 22]);
+
+// ---------------------------------------------------------------- real-route landmarks (2.5D, original pixel art)
+// Drawn from features seen in public photos (docs/route/sources.json); not traced, details simplified.
+
+/** 臺南一中 民族路正門: white pillars with black panels; frame 1 = the middle pillar with its vertical gold name plaque. */
+save('tnfsh_pillar', sheet(16, 40, [0, 1].map((k) => (c: Canvas) => {
+  const top = k === 0 ? 12 : 0;
+  c.rect(1, top, 14, 7, '#ffffff'); c.rect(1, top + 6, 14, 1, '#d9d3cc');
+  c.rect(1, top + 7, 14, 39 - top - 7, '#f4f0ea'); c.rect(12, top + 7, 3, 39 - top - 7, '#d9d3cc');
+  if (k === 0) { c.rect(4, top + 10, 7, 12, '#3b3540'); c.rect(4, top + 10, 7, 1, '#6b6370'); }
+  else { c.rect(3, 9, 9, 24, '#2e2a33'); c.rect(4, 10, 7, 22, '#d9a93a'); for (let y = 12; y < 31; y += 5) c.rect(6, y, 3, 3, '#8a6420'); }
+  c.rect(1, 36, 14, 3, '#cfc6bd');
+}), P.ink), [16, 40]);
+/** the gatehouse: red brick with a white arched top */
+save('tnfsh_guard', sheet(40, 42, [(c) => {
+  c.rect(2, 4, 36, 8, '#e9e3dc'); // roof
+  c.rect(2, 12, 36, 8, '#ffffff'); c.ellipse(20, 20, 14, 7, '#f4f0ea'); c.rect(2, 19, 36, 1, '#d9d3cc');
+  c.rect(4, 20, 32, 21, '#c9725e');
+  for (let y = 23; y < 41; y += 3) c.rect(4, y, 32, 1, '#a95a4a');
+  c.rect(9, 24, 10, 7, '#bfe3f2'); c.rect(9, 24, 10, 1, '#ffffff');
+  c.rect(24, 26, 8, 15, '#8a5a3c');
+}], P.ink));
+/** the school's stone with red characters, on the forecourt */
+save('tnfsh_rock', sheet(34, 22, [(c) => {
+  c.ellipse(17, 13, 16, 8, '#a8a2a0'); c.ellipse(15, 11, 13, 6, '#c3bdb9'); c.ellipse(11, 9, 5, 2, '#d8d3cf');
+  for (const x of [9, 15, 21]) { c.rect(x, 10, 3, 3, '#c8323a'); c.px(x + 1, 13, '#c8323a'); }
+}], P.ink));
+/** the old grey hall seen through the gate: gable with the triangle emblem */
+save('tnfsh_hall', sheet(96, 64, [(c) => {
+  c.rect(0, 10, 96, 10, '#b5b0b4'); // roof top
+  c.poly([[34, 10], [48, 0], [62, 10]], '#c9c4c8'); c.poly([[42, 9], [48, 4], [54, 9]], '#5c8a5a'); // gable + emblem
+  c.rect(0, 20, 96, 44, '#d7d2d0'); c.rect(0, 20, 96, 2, '#a9a3a6');
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 9; i++) c.rect(5 + i * 10, 26 + row * 12, 6, 7, '#8fb6c9');
+  c.rect(40, 50, 16, 14, '#6d5e6e');
+}], P.ink));
+/** big banyan with hanging roots */
+save('banyan25', sheet(56, 60, [(c) => {
+  c.rect(24, 34, 9, 24, '#8a6a52'); for (const x of [18, 22, 36, 39]) c.rect(x, 30, 1, 22, '#9a7a62');
+  c.circle(28, 22, 22, '#4f8f4c'); c.circle(18, 18, 12, '#5ea05a'); c.circle(38, 16, 12, '#5ea05a'); c.circle(26, 10, 9, '#73b56c');
+}], P.ink));
+/** 湯德章紀念公園: the statue on its white pedestal */
+save('statue25', sheet(22, 46, [(c) => {
+  c.rect(3, 26, 16, 18, '#f4f0ea'); c.rect(3, 26, 16, 3, '#ffffff'); c.rect(15, 29, 4, 15, '#d9d3cc');
+  c.rect(1, 42, 20, 3, '#d9d3cc');
+  c.circle(11, 5, 3, '#8a6a4a'); c.rect(8, 8, 6, 12, '#7a5a3e'); c.rect(8, 19, 2, 7, '#6a4a32'); c.rect(12, 19, 2, 7, '#6a4a32');
+  c.px(10, 4, '#b08a62');
+}], P.ink));
+save('palm25', sheet(26, 46, [(c) => {
+  c.stroke([[13, 44], [12, 30], [13, 14]], 1.4, '#a8865e');
+  for (const [dx, dy] of [[-11, 4], [11, 4], [-8, -3], [8, -3], [0, -6]] as [number, number][]) c.stroke([[13, 13], [13 + dx * 0.6, 13 + dy - 2], [13 + dx, 13 + dy]], 1.6, '#5ea05a');
+  c.circle(13, 13, 2.5, '#4f8f4c');
+}], P.ink));
+/** 國立臺灣文學館: grey-green neoclassical block, slate mansard dome in the middle and two small side domes */
+save('nmtl25', sheet(116, 92, [(c) => {
+  c.rect(4, 30, 108, 16, '#c9cfc4'); // roof top
+  c.rect(8, 20, 16, 12, '#5d6f72'); c.ellipse(16, 20, 8, 4, '#6f8386'); c.rect(15, 12, 2, 6, '#5d6f72');
+  c.rect(92, 20, 16, 12, '#5d6f72'); c.ellipse(100, 20, 8, 4, '#6f8386'); c.rect(99, 12, 2, 6, '#5d6f72');
+  c.poly([[40, 30], [46, 10], [70, 10], [76, 30]], '#5d6f72'); c.rect(46, 6, 24, 5, '#6f8386'); c.rect(57, 0, 2, 6, '#5d6f72');
+  for (let x = 48; x < 70; x += 6) c.rect(x, 16, 3, 6, '#bfe3f2');
+  c.rect(4, 46, 108, 44, '#b9c7b5'); c.rect(4, 46, 108, 3, '#e7ece2'); c.rect(4, 86, 108, 4, '#9fae9b');
+  for (let i = 0; i < 12; i++) c.rect(9 + i * 9, 54, 5, 12, '#8fb6c9');
+  for (let i = 0; i < 12; i++) c.rect(9 + i * 9, 70, 5, 12, '#8fb6c9');
+  for (let x = 44; x <= 70; x += 6) c.rect(x, 50, 3, 36, '#f2f3ee'); // portico columns
+  c.rect(42, 48, 32, 3, '#f2f3ee');
+}], P.ink));
+/** 林百貨: five storeys of warm brown tile, round windows at the top, balconies, corner tower and a rooftop flag */
+save('hayashi25', sheet(84, 116, [(c) => {
+  c.rect(70, 0, 1, 14, '#6b6370'); c.rect(71, 1, 9, 6, '#e05a5a'); // flag
+  c.rect(60, 12, 18, 14, '#a8705a'); c.rect(60, 12, 18, 3, '#c48a72'); c.circle(69, 20, 3, '#ffe2a6'); // corner tower
+  c.rect(2, 22, 80, 10, '#c9b6a8'); // roof top
+  c.rect(2, 32, 80, 82, '#b9805f'); c.rect(2, 32, 80, 3, '#d9a383'); c.rect(76, 32, 6, 82, '#9a6a4f');
+  for (let i = 0; i < 6; i++) { c.circle(9 + i * 12, 41, 3.2, '#8fb6c9'); c.ring(9 + i * 12, 41, 3.2, '#e7d3c3'); } // porthole windows
+  for (let f = 0; f < 4; f++) {
+    const y = 50 + f * 14;
+    for (let i = 0; i < 6; i++) c.rect(5 + i * 12, y, 8, 9, '#a9cfe0');
+    c.rect(2, y + 9, 80, 2, '#e7d3c3'); // balcony ledge
+  }
+  c.rect(14, 104, 56, 10, '#5a4650'); c.rect(18, 106, 48, 8, '#ffe2a6');
+  c.rect(16, 96, 52, 6, '#3b3540'); // sign band (the name is drawn in game)
+}], P.ink));
+/** 臺南高商 健康路大門: white archway with three openings, gold name band on the middle arch, gold vertical plaques */
+save('tncvs_gate25', sheet(124, 60, [(c) => {
+  c.rect(0, 14, 124, 8, '#ffffff'); c.rect(0, 21, 124, 1, '#d9d3cc'); // top of the arch beam
+  c.rect(0, 22, 124, 36, '#f4f0ea');
+  c.rect(40, 0, 44, 16, '#ffffff'); c.rect(40, 15, 44, 1, '#d9d3cc'); c.rect(44, 3, 36, 10, '#d9a93a'); // raised middle with gold band
+  for (const [cx, rw] of [[18, 12], [62, 20], [106, 12]] as [number, number][]) {
+    c.rect(cx - rw, 34, rw * 2, 24, '#6d5e6e'); c.ellipse(cx, 34, rw, 8, '#6d5e6e');
+  }
+  for (const x of [34, 86]) { c.rect(x, 30, 4, 22, '#2e2a33'); c.rect(x + 1, 31, 2, 20, '#d9a93a'); }
+  c.rect(0, 56, 124, 3, '#cfc6bd');
+}], P.ink));
+/** the school building behind: red brick with a big green glass curtain wall */
+save('tncvs_bldg25', sheet(176, 80, [(c) => {
+  c.rect(0, 0, 176, 14, '#d9c9bf');
+  c.rect(0, 14, 176, 66, '#b8644f'); c.rect(0, 14, 176, 2, '#d98e7a');
+  for (let y = 18; y < 80; y += 4) c.rect(0, y, 176, 1, '#a25543');
+  c.rect(56, 18, 64, 58, '#3f8f78'); for (let x = 56; x < 120; x += 8) c.rect(x, 18, 1, 58, '#7fc8b0'); for (let y = 18; y < 76; y += 10) c.rect(56, y, 64, 1, '#7fc8b0');
+  for (let i = 0; i < 4; i++) for (let r = 0; r < 4; r++) { c.rect(6 + i * 12, 22 + r * 14, 7, 8, '#bfe3f2'); c.rect(126 + i * 12, 22 + r * 14, 7, 8, '#bfe3f2'); }
+}], P.ink));
 
 // ---------------------------------------------------------------- app icon
 function appIcon() {
