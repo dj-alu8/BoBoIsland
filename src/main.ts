@@ -5,6 +5,9 @@ import { AlbumScene } from './scenes/Album';
 import { BootScene } from './scenes/Boot';
 import { DriveScene } from './scenes/Drive';
 import { IntroScene } from './scenes/Intro';
+import { Intro2Scene } from './scenes/Intro2';
+import { Meet2Scene } from './scenes/Meet2';
+import { TrainScene } from './scenes/Train';
 import { PhotoScene } from './scenes/Photo';
 import { PicnicScene } from './scenes/Picnic';
 import { TitleScene } from './scenes/Title';
@@ -32,7 +35,7 @@ async function boot() {
     scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: computeZoom() },
     input: { activePointers: 4 },
     render: { preserveDrawingBuffer: false },
-    scene: [BootScene, TitleScene, IntroScene, DriveScene, PicnicScene, PhotoScene, AlbumScene],
+    scene: [BootScene, TitleScene, IntroScene, DriveScene, PicnicScene, PhotoScene, AlbumScene, TrainScene, Intro2Scene, Meet2Scene],
   });
   const onResize = () => game.scale.setZoom(computeZoom());
   window.addEventListener('resize', onResize);

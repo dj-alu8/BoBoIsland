@@ -410,5 +410,87 @@
   "key": "tncvs_bldg25",
   "file": "tncvs_bldg25.png",
   "type": "image"
+ },
+ {
+  "key": "car25b",
+  "file": "car25b.png",
+  "type": "sheet",
+  "fw": 36,
+  "fh": 36
+ },
+ {
+  "key": "hsr_view",
+  "file": "hsr_view.png",
+  "type": "image"
+ },
+ {
+  "key": "hsr_wall",
+  "file": "hsr_wall.png",
+  "type": "image"
+ },
+ {
+  "key": "hsr_seat",
+  "file": "hsr_seat.png",
+  "type": "image"
+ },
+ {
+  "key": "photo_card",
+  "file": "photo_card.png",
+  "type": "image"
+ },
+ {
+  "key": "utaipei_gate",
+  "file": "utaipei_gate.png",
+  "type": "image"
+ },
+ {
+  "key": "utaipei_bldg",
+  "file": "utaipei_bldg.png",
+  "type": "image"
+ },
+ {
+  "key": "ntut_gate",
+  "file": "ntut_gate.png",
+  "type": "image"
+ },
+ {
+  "key": "ntut_bldg",
+  "file": "ntut_bldg.png",
+  "type": "image"
+ },
+ {
+  "key": "skyline",
+  "file": "skyline.png",
+  "type": "image"
+ },
+ {
+  "key": "utaipei_gate25",
+  "file": "utaipei_gate25.png",
+  "type": "image"
+ },
+ {
+  "key": "president25",
+  "file": "president25.png",
+  "type": "image"
+ },
+ {
+  "key": "jingfu25",
+  "file": "jingfu25.png",
+  "type": "image"
+ },
+ {
+  "key": "ey25",
+  "file": "ey25.png",
+  "type": "image"
+ },
+ {
+  "key": "ntut_gate25",
+  "file": "ntut_gate25.png",
+  "type": "image"
+ },
+ {
+  "key": "ntut_bldg25",
+  "file": "ntut_bldg25.png",
+  "type": "image"
  }
 ]

@@ -1,0 +1,1899 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-29T13:07:06Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2347623249,
+  "lat": 25.0453808,
+  "lon": 121.5271060,
+  "tags": {
+    "name": "華山1914",
+    "name:ru": "Louis Motorrad",
+    "office": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2348914577,
+  "lat": 25.0411672,
+  "lon": 121.5199340,
+  "tags": {
+    "name": "臺大醫院急診部",
+    "office": "hospital"
+  }
+},
+{
+  "type": "node",
+  "id": 2509549139,
+  "lat": 25.0377036,
+  "lon": 121.5174815,
+  "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "景福門",
+    "name:en": "Jingfu Gate",
+    "name:nan": "Kéng-hok-mn̂g",
+    "name:nan-Hant": "景福門",
+    "name:nan-Latn-pehoeji": "Kéng-hok-mn̂g",
+    "name:nan-Latn-tailo": "Kíng-hok-mn̂g",
+    "name:zh": "景福門",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:wikipedia": "zh:臺北市市區公車",
+    "network:zh": "臺北市市區公車",
+    "public_transport": "platform",
+    "shelter": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2509549195,
+  "lat": 25.0415470,
+  "lon": 121.5185578,
+  "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "covered": "yes",
+    "description": "中山南路",
+    "highway": "bus_stop",
+    "name": "臺大醫院",
+    "name:en": "NTU Hospital",
+    "name:ja": "台大医院",
+    "name:nan": "Tâi-tāi Pīⁿ-īⁿ",
+    "name:nan-Hant": "臺大病院",
+    "name:nan-Latn-pehoeji": "Tâi-tāi Pīⁿ-īⁿ",
+    "name:nan-Latn-tailo": "Tâi-tāi Pīnn-īnn",
+    "name:zh": "臺大醫院",
+    "name:zh-Hans": "台大医院",
+    "name:zh-Hant": "臺大醫院",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:zh": "臺北市市區公車",
+    "public_transport": "platform",
+    "ref": "1000087",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2509549196,
+  "lat": 25.0423076,
+  "lon": 121.5184514,
+  "tags": {
+    "bench": "yes",
+    "bin": "no",
+    "bus": "yes",
+    "covered": "yes",
+    "description": "中山南路與徐州路交叉口東南側候車亭",
+    "highway": "bus_stop",
+    "name": "臺大醫院",
+    "name:en": "NTU Hospital",
+    "name:ja": "台大医院",
+    "name:nan": "Tâi-tāi Pīⁿ-īⁿ",
+    "name:nan-Hant": "臺大病院",
+    "name:nan-Latn-pehoeji": "Tâi-tāi Pīⁿ-īⁿ",
+    "name:nan-Latn-tailo": "Tâi-tāi Pīnn-īnn",
+    "name:zh": "臺大醫院",
+    "name:zh-Hans": "台大医院",
+    "name:zh-Hant": "臺大醫院",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:wikipedia": "zh:臺北市市區公車",
+    "network:zh": "臺北市市區公車",
+    "public_transport": "platform",
+    "ref": "50687",
+    "shelter": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2702178932,
+  "lat": 25.0464173,
+  "lon": 121.5197789,
+  "tags": {
+    "bench": "no",
+    "bus": "yes",
+    "check_date": "2024-08-31",
+    "departures_board": "realtime",
+    "highway": "bus_stop",
+    "level": "0;1",
+    "lit": "yes",
+    "name": "行政院",
+    "name:en": "Executive Yuan",
+    "name:zh": "行政院",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:zh": "臺北市市區公車",
+    "public_transport": "platform",
+    "shelter": "no",
+    "tactile_paving": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2702178933,
+  "lat": 25.0463828,
+  "lon": 121.5201631,
+  "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "行政院",
+    "name:en": "Executive Yuan",
+    "name:zh": "行政院",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:wikipedia": "zh:臺北市市區公車",
+    "network:zh": "臺北市市區公車",
+    "public_transport": "platform",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2744612493,
+  "lat": 25.0399404,
+  "lon": 121.5201165,
+  "tags": {
+    "access": "permit",
+    "amenity": "parking",
+    "layer": "1",
+    "name": "臺大醫院員工停車場",
+    "operator": "臺大醫院",
+    "operator:type": "government",
+    "parking": "underground",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "node",
+  "id": 3156268000,
+  "lat": 25.0449187,
+  "lon": 121.5214473,
+  "tags": {
+    "bench": "yes",
+    "bin": "no",
+    "bus": "yes",
+    "description": "青島東路(向南)",
+    "highway": "bus_stop",
+    "lit": "no",
+    "name": "行政院",
+    "name:en": "Executive Yuan",
+    "name:nan": "Hêng-chèng-īⁿ",
+    "name:nan-Hant": "行政院",
+    "name:nan-Latn-pehoeji": "Hêng-chèng-īⁿ",
+    "name:nan-Latn-tailo": "Hîng-tsìng-īnn",
+    "name:zh": "行政院",
+    "name:zh-Hans": "行政院",
+    "name:zh-Hant": "行政院",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:zh": "臺北市市區公車",
+    "public_transport": "platform",
+    "ref": "1000498",
+    "shelter": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3192386004,
+  "lat": 25.0466973,
+  "lon": 121.5216119,
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "100235臺北市中正區北平東路2號",
+    "addr:housenumber": "2",
+    "addr:postcode": "100235",
+    "addr:street": "北平東路",
+    "alt_name": "中華郵政;郵局",
+    "amenity": "post_office",
+    "branch": "臺北12支",
+    "fax": "+886 2 2356 3100",
+    "name": "行政院郵局",
+    "name:en": "Executive Yuan Post Office",
+    "name:zh": "行政院郵局",
+    "opening_hours": "Mo-Fr 08:30-17:00",
+    "operator": "中華郵政",
+    "operator:en": "Chunghwa Post",
+    "operator:nan": "Tiong-hôa Iû-chèng",
+    "operator:nan-Hant": "中華郵政",
+    "operator:nan-Latn-pehoeji": "Tiong-hôa Iû-chèng",
+    "operator:nan-Latn-tailo": "Tiong-huâ Iû-tsìng",
+    "operator:wikidata": "Q709259",
+    "operator:zh": "中華郵政",
+    "phone": "+886 2 2321 4874",
+    "ref": "12",
+    "source": "中華郵政股份有限公司",
+    "source:date": "2026-04-10",
+    "source:url": "https://data.gov.tw/dataset/5950",
+    "website": "https://www.post.gov.tw/"
+  }
+},
+{
+  "type": "node",
+  "id": 5132456282,
+  "lat": 25.0399345,
+  "lon": 121.5116472,
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "100006臺北市中正區重慶南路一段122號",
+    "addr:housenumber": "122",
+    "addr:postcode": "100006",
+    "addr:street": "重慶南路一段",
+    "alt_name": "中華郵政;郵局",
+    "amenity": "post_office",
+    "branch": "臺北15支",
+    "fax": "+886 2 2361 1823",
+    "name": "總統府郵局",
+    "name:en": "Presidential Office Building Post Office",
+    "name:ja": "総統府郵便局",
+    "name:zh": "總統府郵局",
+    "opening_hours": "Mo-Fr 08:30-17:30",
+    "operator": "中華郵政",
+    "operator:en": "Chunghwa Post",
+    "operator:nan": "Tiong-hôa Iû-chèng",
+    "operator:nan-Hant": "中華郵政",
+    "operator:nan-Latn-pehoeji": "Tiong-hôa Iû-chèng",
+    "operator:nan-Latn-tailo": "Tiong-huâ Iû-tsìng",
+    "operator:wikidata": "Q709259",
+    "operator:zh": "中華郵政",
+    "phone": "+886 2 2311 0859",
+    "ref": "7010169",
+    "source": "中華郵政股份有限公司",
+    "source:date": "2026-04-10",
+    "source:url": "https://data.gov.tw/dataset/5950",
+    "website": "https://www.post.gov.tw/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5310678049,
+  "lat": 25.0461443,
+  "lon": 121.5209031,
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "10058臺北市中正區忠孝東路一段1號",
+    "addr:housenumber": "1",
+    "addr:postcode": "10058",
+    "addr:street": "忠孝東路一段",
+    "name": "行政院",
+    "name:de": "Exekutiv-Yuan",
+    "name:en": "Executive Yuan",
+    "name:es": "Yuan Ejecutivo",
+    "name:fr": "Yuan exécutif",
+    "name:id": "Yuan Eksekutif",
+    "name:ja": "行政院",
+    "name:ko": "중화민국 행정원",
+    "name:zh": "行政院",
+    "office": "government",
+    "wikidata": "Q715055",
+    "wikipedia": "zh:行政院"
+  }
+},
+{
+  "type": "node",
+  "id": 5841020154,
+  "lat": 25.0464147,
+  "lon": 121.5205755,
+  "tags": {
+    "name": "行政院主計總處行政院區",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 5843759281,
+  "lat": 25.0404859,
+  "lon": 121.5117347,
+  "tags": {
+    "amenity": "library",
+    "name": "總統府第二局第五科圖書館",
+    "name:zh": "總統府—第二局第五科圖書館",
+    "name:zh-Hans": "总统府—第二局第五科图书馆",
+    "name:zh-Hant": "總統府—第二局第五科圖書館"
+  }
+},
+{
+  "type": "node",
+  "id": 7611384097,
+  "lat": 25.0347408,
+  "lon": 121.5102175,
+  "tags": {
+    "name": "行政院主計總處",
+    "name:en": "Directorate General of Budget, Accounting and Statistics, Executive Yuan, R.O.C.",
+    "name:zh": "行政院主計總處",
+    "office": "government",
+    "phone": "+886-2-2380-3400",
+    "website": "https://www.dgbas.gov.tw/",
+    "wikidata": "Q5280609",
+    "wikipedia": "zh:行政院主計總處"
+  }
+},
+{
+  "type": "node",
+  "id": 7749782411,
+  "lat": 25.0468821,
+  "lon": 121.5207060,
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "10058臺北市中正區忠孝東路一段1號",
+    "addr:housenumber": "1",
+    "addr:postcode": "10058",
+    "addr:street": "忠孝東路一段",
+    "amenity": "restaurant",
+    "name": "行政院員工餐廳"
+  }
+},
+{
+  "type": "node",
+  "id": 8104143567,
+  "lat": 25.0407929,
+  "lon": 121.5185167,
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "capacity": "207",
+    "fee": "yes",
+    "layer": "1",
+    "name": "臺大醫院地下停車場",
+    "opening_hours": "06:00-24:00",
+    "operator": "臺大醫院",
+    "operator:type": "business",
+    "parking": "underground",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "node",
+  "id": 8104143568,
+  "lat": 25.0402719,
+  "lon": 121.5205183,
+  "tags": {
+    "amenity": "parking",
+    "fee": "yes",
+    "layer": "1",
+    "name": "臺大醫院國際會議中心停車場",
+    "operator": "臺大醫院",
+    "operator:type": "business",
+    "parking": "underground",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "node",
+  "id": 8426944897,
+  "lat": 25.0426564,
+  "lon": 121.5093615,
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:floor": "12~14",
+    "addr:full": "100005臺北市中正區秀山街4號12~14樓",
+    "addr:housenumber": "4",
+    "addr:postcode": "100005",
+    "addr:street": "秀山街",
+    "alt_name": "環保署第二辦公室",
+    "government": "government",
+    "name": "行政院環境保護署第二辦公室",
+    "name:zh": "行政院環境保護署第二辦公室",
+    "name:zh-Hant": "行政院環境保護署第二辦公室",
+    "note": "空保處、溫減管理室、回收基管會、土污基管會等單位於第二辦公室上班",
+    "office": "government",
+    "phone": "+886 2 2371-2121"
+  }
+},
+{
+  "type": "node",
+  "id": 8889580876,
+  "lat": 25.0429700,
+  "lon": 121.5164300,
+  "tags": {
+    "alt_name": "YouBike2.0_捷運臺大醫院站(4號出口)",
+    "alt_name:en": "YouBike2.0_MRT NTU Hospital Sta. (Exit 4)",
+    "alt_name:zh": "YouBike2.0_捷運臺大醫院站(4號出口)",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄐㄧㄝˊㄩㄣˋㄊㄞˊㄉㄚˋㄧㄩㄢˋㄓㄢˋ(4ㄏㄠˋㄔㄨㄎㄡˇ)",
+    "alt_name:zh-Hans": "YouBike2.0_捷运台大医院站(4号出口)",
+    "alt_name:zh-Hant": "YouBike2.0_捷運臺大醫院站(4號出口)",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_jiéyùntáidàyīyuànzhàn(4hàochūkǒu)",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike 2.0",
+    "brand:wikidata": "Q20687952",
+    "brand:wikipedia": "en:YouBike",
+    "brand:zh": "微笑單車2.0",
+    "capacity": "60",
+    "description": "常德街1號(公園路側)",
+    "description:en": "No. 1, Changde St. (Gongyuan Rd)",
+    "description:zh": "常德街1號(公園路側)",
+    "description:zh-Hans": "常德街1号(公园路侧)",
+    "description:zh-Hant": "常德街1號(公園路側)",
+    "fee": "yes",
+    "name": "捷運臺大醫院站(4號出口)",
+    "name:en": "MRT NTU Hospital Sta. (Exit 4)",
+    "name:zh": "捷運臺大醫院站(4號出口)",
+    "name:zh-Bopo": "ㄐㄧㄝˊㄩㄣˋㄊㄞˊㄉㄚˋㄧㄩㄢˋㄓㄢˋ(4ㄏㄠˋㄔㄨㄎㄡˇ)",
+    "name:zh-Hans": "捷运台大医院站(4号出口)",
+    "name:zh-Hant": "捷運臺大醫院站(4號出口)",
+    "name:zh-Latn-pinyin": "jiéyùntáidàyīyuànzhàn(4hàochūkǒu)",
+    "nat_ref": "TPE500106062",
+    "network": "臺北市公共自行車租賃系統",
+    "network:en": "Taipei City Public Bike",
+    "network:wikidata": "Q20687952",
+    "network:zh": "臺北市公共自行車租賃系統",
+    "opening_hours": "24/7",
+    "operator": "微笑單車股份有限公司",
+    "operator:en": "YOUBIKE CO.",
+    "operator:type": "government",
+    "operator:wikidata": "Q703557",
+    "operator:zh": "微笑單車股份有限公司",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_easywallet": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "500106062",
+    "rental": "city_bike",
+    "source": "YouBike;臺北市政府",
+    "source:date": "2021-07-02 16:22:20",
+    "start_date": "2021-06-15 10:00"
+  }
+},
+{
+  "type": "node",
+  "id": 9047243270,
+  "lat": 25.0377363,
+  "lon": 121.5174239,
+  "tags": {
+    "bus": "yes",
+    "name": "景福門",
+    "name:en": "Jingfu Gate",
+    "name:nan": "Kéng-hok-mn̂g",
+    "name:nan-Hant": "景福門",
+    "name:nan-Latn-pehoeji": "Kéng-hok-mn̂g",
+    "name:nan-Latn-tailo": "Kíng-hok-mn̂g",
+    "name:zh": "景福門",
+    "network": "臺北市公車",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "node",
+  "id": 9047243286,
+  "lat": 25.0415658,
+  "lon": 121.5185330,
+  "tags": {
+    "bus": "yes",
+    "description": "中山南路",
+    "name": "臺大醫院",
+    "name:en": "NTU Hospital",
+    "name:nan": "Tâi-tāi Pīⁿ-īⁿ",
+    "name:nan-Hant": "臺大病院",
+    "name:nan-Latn-pehoeji": "Tâi-tāi Pīⁿ-īⁿ",
+    "name:nan-Latn-tailo": "Tâi-tāi Pīnn-īnn",
+    "name:zh": "臺大醫院",
+    "name:zh-Hans": "台大医院",
+    "name:zh-Hant": "臺大醫院",
+    "network": "臺北市公車",
+    "public_transport": "stop_position",
+    "ref": "1000087"
+  }
+},
+{
+  "type": "node",
+  "id": 9047243287,
+  "lat": 25.0423110,
+  "lon": 121.5184949,
+  "tags": {
+    "bus": "yes",
+    "description": "中山南路與徐州路交叉口東南側候車亭",
+    "name": "臺大醫院",
+    "name:en": "NTU Hospital",
+    "name:nan": "Tâi-tāi Pīⁿ-īⁿ",
+    "name:nan-Hant": "臺大病院",
+    "name:nan-Latn-pehoeji": "Tâi-tāi Pīⁿ-īⁿ",
+    "name:nan-Latn-tailo": "Tâi-tāi Pīnn-īnn",
+    "name:zh": "臺大醫院",
+    "name:zh-Hans": "台大医院",
+    "name:zh-Hant": "臺大醫院",
+    "network": "臺北市公車",
+    "public_transport": "stop_position",
+    "ref": "50687"
+  }
+},
+{
+  "type": "node",
+  "id": 9178787657,
+  "lat": 25.0449009,
+  "lon": 121.5215362,
+  "tags": {
+    "bus": "yes",
+    "description": "青島東路(向南)",
+    "name": "行政院",
+    "name:en": "Executive Yuan",
+    "name:nan": "Hêng-chèng-īⁿ",
+    "name:nan-Hant": "行政院",
+    "name:nan-Latn-pehoeji": "Hêng-chèng-īⁿ",
+    "name:nan-Latn-tailo": "Hîng-tsìng-īnn",
+    "name:zh": "行政院",
+    "name:zh-Hans": "行政院",
+    "name:zh-Hant": "行政院",
+    "network": "臺北市公車",
+    "public_transport": "stop_position",
+    "ref": "1000498"
+  }
+},
+{
+  "type": "node",
+  "id": 9652216792,
+  "lat": 25.0437261,
+  "lon": 121.5176015,
+  "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "臺大醫院牙科部"
+  }
+},
+{
+  "type": "node",
+  "id": 9652216797,
+  "lat": 25.0442969,
+  "lon": 121.5171512,
+  "tags": {
+    "leisure": "playground",
+    "name": "臺大醫院附設幼兒園遊樂場",
+    "operator": "臺大醫院附設幼兒園"
+  }
+},
+{
+  "type": "node",
+  "id": 9653474759,
+  "lat": 25.0413501,
+  "lon": 121.5200329,
+  "tags": {
+    "amenity": "parking",
+    "capacity": "23",
+    "lit": "yes",
+    "name": "臺大醫院急診前停車場",
+    "opening_hours": "24/7",
+    "supervised": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9653474852,
+  "lat": 25.0414437,
+  "lon": 121.5192215,
+  "tags": {
+    "access": "permit",
+    "amenity": "motorcycle_parking",
+    "lit": "yes",
+    "name": "臺大醫院東址員工機車停車場",
+    "opening_hours": "24/7",
+    "parking": "surface",
+    "supervised": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9653481946,
+  "lat": 25.0403161,
+  "lon": 121.5189372,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "景福門診",
+    "operator": "臺大醫院"
+  }
+},
+{
+  "type": "node",
+  "id": 10736562847,
+  "lat": 25.0441162,
+  "lon": 121.5179561,
+  "tags": {
+    "entrance": "yes",
+    "name": "臺大醫院東址後門"
+  }
+},
+{
+  "type": "node",
+  "id": 10736611693,
+  "lat": 25.0413584,
+  "lon": 121.5176449,
+  "tags": {
+    "access": "permit",
+    "amenity": "motorcycle_parking",
+    "name": "臺大醫院西址員工機車停車場",
+    "operator": "臺大醫院",
+    "parking": "surface"
+  }
+},
+{
+  "type": "node",
+  "id": 11293111614,
+  "lat": 25.0425495,
+  "lon": 121.5200837,
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:floor": "10",
+    "addr:full": "100219臺北市中正區濟南路一段2之2號10樓",
+    "addr:housenumber": "2-2",
+    "addr:postcode": "100219",
+    "addr:street": "濟南路一段",
+    "name": "行政院人事行政總處",
+    "name:en": "Directorate-General of Personnel Administration, Executive Yuan",
+    "name:zh": "行政院人事行政總處",
+    "office": "government",
+    "official_name": "行政院人事行政總處",
+    "official_ref": "A58000000A",
+    "old_name": "行政院人事行政局",
+    "operator": "行政院",
+    "phone": "+886 2 2397 9298",
+    "short_name": "人事總處",
+    "website": "https://www.dgpa.gov.tw/",
+    "wikidata": "Q5280612",
+    "wikipedia": "zh:行政院人事行政總處"
+  }
+},
+{
+  "type": "node",
+  "id": 11453087651,
+  "lat": 25.0446100,
+  "lon": 121.5188000,
+  "tags": {
+    "alt_name": "YouBike2.0_臺大醫院兒童醫院",
+    "alt_name:en": "YouBike2.0_National Taiwan University Children's Hospital",
+    "alt_name:zh": "YouBike2.0_臺大醫院兒童醫院",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄊㄞˊㄉㄚˋㄧㄩㄢˋㄦˊㄊㄨㄥˊㄧㄩㄢˋ",
+    "alt_name:zh-Hans": "YouBike2.0_台大医院儿童医院",
+    "alt_name:zh-Hant": "YouBike2.0_臺大醫院兒童醫院",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_táidàyīyuànértóngyīyuàn",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike 2.0",
+    "brand:wikidata": "Q20687952",
+    "brand:wikipedia": "en:YouBike",
+    "brand:zh": "微笑單車2.0",
+    "capacity": "22",
+    "description": "中山南路8號(青島西路側)",
+    "description:en": "No. 8, Zhongshan S. Rd. (Qingdao W. Rd.)",
+    "description:zh": "中山南路8號(青島西路側)",
+    "description:zh-Hans": "中山南路8号(青岛西路侧)",
+    "description:zh-Hant": "中山南路8號(青島西路側)",
+    "fee": "yes",
+    "name": "臺大醫院兒童醫院",
+    "name:en": "National Taiwan University Children's Hospital",
+    "name:zh": "臺大醫院兒童醫院",
+    "name:zh-Bopo": "ㄊㄞˊㄉㄚˋㄧㄩㄢˋㄦˊㄊㄨㄥˊㄧㄩㄢˋ",
+    "name:zh-Hans": "台大医院儿童医院",
+    "name:zh-Hant": "臺大醫院兒童醫院",
+    "name:zh-Latn-pinyin": "táidàyīyuànértóngyīyuàn",
+    "nat_ref": "TPE500106105",
+    "network": "臺北市公共自行車租賃系統",
+    "network:en": "Taipei City Public Bike",
+    "network:wikidata": "Q20687952",
+    "network:zh": "臺北市公共自行車租賃系統",
+    "opening_hours": "24/7",
+    "operator": "微笑單車股份有限公司",
+    "operator:en": "YOUBIKE CO.",
+    "operator:type": "government",
+    "operator:wikidata": "Q703557",
+    "operator:zh": "微笑單車股份有限公司",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_easywallet": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "500106105",
+    "rental": "city_bike",
+    "source": "TDX",
+    "source:date": "2023-12-24T20:12:17+08:00"
+  }
+},
+{
+  "type": "node",
+  "id": 11453087652,
+  "lat": 25.0407400,
+  "lon": 121.5158600,
+  "tags": {
+    "alt_name": "YouBike2.0_捷運臺大醫院站(1號出口)",
+    "alt_name:en": "YouBike2.0_MRT NTU Hospital Sta. (Exit. 1)",
+    "alt_name:zh": "YouBike2.0_捷運臺大醫院站(1號出口)",
+    "alt_name:zh-Bopo": "YouBike2.0_ㄐㄧㄝˊㄩㄣˋㄊㄞˊㄉㄚˋㄧㄩㄢˋㄓㄢˋ(1ㄏㄠˋㄔㄨㄎㄡˇ)",
+    "alt_name:zh-Hans": "YouBike2.0_捷运台大医院站(1号出口)",
+    "alt_name:zh-Hant": "YouBike2.0_捷運臺大醫院站(1號出口)",
+    "alt_name:zh-Latn-pinyin": "YouBike2.0_jiéyùntáidàyīyuànzhàn(1hàochūkǒu)",
+    "amenity": "bicycle_rental",
+    "authentication:app": "yes",
+    "authentication:contactless": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle_rental": "docking_station",
+    "brand": "YouBike 2.0",
+    "brand:en": "YouBike 2.0",
+    "brand:wikidata": "Q20687952",
+    "brand:wikipedia": "en:YouBike",
+    "brand:zh": "微笑單車2.0",
+    "capacity": "19",
+    "description": "公園路/常德街口(西側)",
+    "description:en": "Gongyuan Rd. & Changde St. Intersection (West)",
+    "description:zh": "公園路/常德街口(西側)",
+    "description:zh-Hans": "公园路/常德街口(西侧)",
+    "description:zh-Hant": "公園路/常德街口(西側)",
+    "fee": "yes",
+    "name": "捷運臺大醫院站(1號出口)",
+    "name:en": "MRT NTU Hospital Sta. (Exit. 1)",
+    "name:zh": "捷運臺大醫院站(1號出口)",
+    "name:zh-Bopo": "ㄐㄧㄝˊㄩㄣˋㄊㄞˊㄉㄚˋㄧㄩㄢˋㄓㄢˋ(1ㄏㄠˋㄔㄨㄎㄡˇ)",
+    "name:zh-Hans": "捷运台大医院站(1号出口)",
+    "name:zh-Hant": "捷運臺大醫院站(1號出口)",
+    "name:zh-Latn-pinyin": "jiéyùntáidàyīyuànzhàn(1hàochūkǒu)",
+    "nat_ref": "TPE500106104",
+    "network": "臺北市公共自行車租賃系統",
+    "network:en": "Taipei City Public Bike",
+    "network:wikidata": "Q20687952",
+    "network:zh": "臺北市公共自行車租賃系統",
+    "opening_hours": "24/7",
+    "operator": "微笑單車股份有限公司",
+    "operator:en": "YOUBIKE CO.",
+    "operator:type": "government",
+    "operator:wikidata": "Q703557",
+    "operator:zh": "微笑單車股份有限公司",
+    "payment:credit_cards": "yes",
+    "payment:ep_easycard": "yes",
+    "payment:ep_easywallet": "yes",
+    "payment:ep_ipass": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "ref": "500106104",
+    "rental": "city_bike",
+    "source": "TDX",
+    "source:date": "2023-12-24T20:12:17+08:00",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 14014671404,
+  "lat": 25.0406129,
+  "lon": 121.5190134,
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "100225臺北市中正區中山南路7號",
+    "addr:housenumber": "7",
+    "addr:postcode": "100225",
+    "addr:street": "中山南路",
+    "alt_name": "中華郵政;郵局",
+    "amenity": "post_office",
+    "branch": "臺北115支",
+    "fax": "+886 2 2395 2381",
+    "name": "臺大醫院郵局",
+    "name:en": "National Taiwan University Hospital Post Office",
+    "name:zh": "臺大醫院郵局",
+    "opening_hours": "Mo-Fr 08:30-17:00",
+    "operator": "中華郵政",
+    "operator:en": "Chunghwa Post",
+    "operator:nan": "Tiong-hôa Iû-chèng",
+    "operator:nan-Hant": "中華郵政",
+    "operator:nan-Latn-pehoeji": "Tiong-hôa Iû-chèng",
+    "operator:nan-Latn-tailo": "Tiong-huâ Iû-tsìng",
+    "operator:wikidata": "Q709259",
+    "operator:zh": "中華郵政",
+    "phone": "+886 2 2397 3983",
+    "source": "中華郵政股份有限公司",
+    "source:date": "2026-04-10",
+    "source:url": "https://data.gov.tw/dataset/5950",
+    "website": "https://www.post.gov.tw/"
+  }
+},
+{
+  "type": "node",
+  "id": 14058125506,
+  "lat": 25.0441544,
+  "lon": 121.5176746,
+  "tags": {
+    "amenity": "parking_entrance",
+    "check_date": "2026-07-27",
+    "motorcar": "designated",
+    "name": "臺大醫院健康大樓停車場 (公園路出入口)",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 14058125559,
+  "lat": 25.0437333,
+  "lon": 121.5186855,
+  "tags": {
+    "amenity": "parking_entrance",
+    "check_date": "2026-09-19",
+    "motorcar": "no",
+    "motorcycle": "designated",
+    "name": "臺大醫院健康大樓停車場 (機車出入口)",
+    "parking": "underground"
+  }
+},
+{
+  "type": "node",
+  "id": 14058125561,
+  "lat": 25.0437456,
+  "lon": 121.5186334,
+  "tags": {
+    "amenity": "parking_entrance",
+    "check_date": "2026-09-19",
+    "motorcar": "designated",
+    "name": "臺大醫院健康大樓停車場 (中山南路入口)",
+    "parking": "underground"
+  }
+},
+{
+  "type": "way",
+  "id": 39367840,
+  "center": {
+    "lat": 25.0392558,
+    "lon": 121.5133561
+  },
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "name": "總統府前廣場（南廣場）",
+    "name:zh": "總統府前廣場（南廣場）",
+    "name:zh-Hans": "总统府前广场（南广场）",
+    "name:zh-Hant": "總統府前廣場（南廣場）",
+    "parking": "surface",
+    "place": "square",
+    "surface": "grass_paver"
+  }
+},
+{
+  "type": "way",
+  "id": 39367841,
+  "center": {
+    "lat": 25.0404753,
+    "lon": 121.5134679
+  },
+  "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "name": "總統府前廣場（北廣場）",
+    "name:zh": "總統府前廣場（北廣場）",
+    "name:zh-Hans": "总统府前广场（北广场）",
+    "name:zh-Hant": "總統府前廣場（北廣場）",
+    "parking": "surface",
+    "place": "square",
+    "surface": "grass_paver"
+  }
+},
+{
+  "type": "way",
+  "id": 138956524,
+  "center": {
+    "lat": 25.0399540,
+    "lon": 121.5126075
+  },
+  "tags": {
+    "access": "private",
+    "name": "總統府前廣場（正門廣場）",
+    "name:zh": "總統府前廣場（正門廣場）",
+    "name:zh-Hans": "总统府前广场（正门广场）",
+    "name:zh-Hant": "總統府前廣場（正門廣場）",
+    "place": "square"
+  }
+},
+{
+  "type": "way",
+  "id": 139046156,
+  "center": {
+    "lat": 25.0408213,
+    "lon": 121.5201126
+  },
+  "tags": {
+    "name": "臺大醫院東址"
+  }
+},
+{
+  "type": "way",
+  "id": 192887588,
+  "center": {
+    "lat": 25.0404969,
+    "lon": 121.5195968
+  },
+  "tags": {
+    "addr:city": "台北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "台北市中正區中山南路7號",
+    "addr:housenumber": "7",
+    "addr:street": "中山南路",
+    "building": "hospital",
+    "layer": "1",
+    "name": "臺大醫院東址",
+    "name:en": "NTUH East Site Main Building",
+    "name:nan": "Tâi-tāi Pīⁿ-īⁿ Tang-chí",
+    "name:nan-Hant": "臺大病院東址",
+    "name:nan-Latn-pehoeji": "Tâi-tāi Pīⁿ-īⁿ Tang-chí",
+    "name:nan-Latn-tailo": "Tâi-tāi Pīnn-īnn Tang-tsí",
+    "name:zh": "臺大醫院東址",
+    "old_name": "醫療主體大樓(新址)",
+    "phone": "+886 2 2312 3456",
+    "ref": "CZ20",
+    "source": "Bing",
+    "start_date": "1993",
+    "website": "https://www.ntuh.gov.tw/default_SP.aspx"
+  }
+},
+{
+  "type": "way",
+  "id": 267256438,
+  "center": {
+    "lat": 25.0413489,
+    "lon": 121.5200284
+  },
+  "tags": {
+    "amenity": "parking",
+    "name": "臺大醫院急診部停車場",
+    "operator": "臺大醫院",
+    "operator:type": "business",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 269170874,
+  "center": {
+    "lat": 25.0401342,
+    "lon": 121.5203240
+  },
+  "tags": {
+    "access": "permit",
+    "amenity": "parking",
+    "name": "臺大醫院卸貨區",
+    "operator": "臺大醫院",
+    "operator:type": "business",
+    "parking": "surface",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1050349310,
+  "center": {
+    "lat": 25.0432879,
+    "lon": 121.5183853
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "2",
+    "name": "臺大醫院鍋爐室",
+    "official_name": "臺大醫院舊館西址鍋爐室",
+    "start_date": "1921",
+    "website": "https://nchdb.boch.gov.tw/assets/overview/historicalBuilding/20170913000001"
+  }
+},
+{
+  "type": "way",
+  "id": 1154453285,
+  "center": {
+    "lat": 25.0442791,
+    "lon": 121.5184926
+  },
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "10041臺北市中正區中山南路8號",
+    "addr:housenumber": "8",
+    "addr:postcode": "10041",
+    "addr:street": "中山南路",
+    "building": "hospital",
+    "building:levels": "22",
+    "height": "108",
+    "layer": "1",
+    "name": "臺大醫院兒童醫療大樓",
+    "name:en": "National Taiwan University Children's Hospital",
+    "name:zh": "臺大醫院兒童醫療大樓",
+    "start_date": "2008"
+  }
+},
+{
+  "type": "way",
+  "id": 1154453346,
+  "center": {
+    "lat": 25.0410331,
+    "lon": 121.5176285
+  },
+  "tags": {
+    "building": "hospital",
+    "building:levels": "2",
+    "historic": "building",
+    "layer": "1",
+    "name": "臺大醫院倫理中心",
+    "old_name": "兒童心理衛生中心",
+    "start_date": "1959"
+  }
+},
+{
+  "type": "way",
+  "id": 1545482757,
+  "center": {
+    "lat": 25.0389404,
+    "lon": 121.5231476
+  },
+  "tags": {
+    "construction": "hospital",
+    "landuse": "construction",
+    "name": "臺大醫院仁愛醫護大樓新建工程"
+  }
+},
+{
+  "type": "way",
+  "id": 1545631699,
+  "center": {
+    "lat": 25.0431460,
+    "lon": 121.5185162
+  },
+  "tags": {
+    "building": "industrial",
+    "height": "37",
+    "man_made": "chimney",
+    "name": "臺大醫院鍋爐室煙囪",
+    "note": "Height estiamted by satellite imagery",
+    "official_name": "臺大醫院舊館西址鍋爐室煙囪",
+    "start_date": "1921",
+    "website": "https://nchdb.boch.gov.tw/assets/overview/historicalBuilding/20170913000001"
+  }
+},
+{
+  "type": "way",
+  "id": 1545634328,
+  "center": {
+    "lat": 25.0389292,
+    "lon": 121.5231717
+  },
+  "tags": {
+    "building": "construction",
+    "building:levels": "15",
+    "building:levels:underground": "3",
+    "construction": "hospital",
+    "name": "臺大醫院仁愛醫護大樓"
+  }
+},
+{
+  "type": "way",
+  "id": 1574727780,
+  "center": {
+    "lat": 25.0437690,
+    "lon": 121.5172451
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "capacity": "38",
+    "name": "臺大醫院景福停車場",
+    "opening_hours": "06:30-23:00",
+    "parking": "surface"
+  }
+},
+{
+  "type": "relation",
+  "id": 206817,
+  "center": {
+    "lat": 25.0399972,
+    "lon": 121.5119753
+  },
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "10048臺北市中正區重慶南路一段122號",
+    "addr:housenumber": "122",
+    "addr:postcode": "10048",
+    "addr:street": "重慶南路一段",
+    "air_conditioning": "yes",
+    "alt_name": "總統府",
+    "alt_name:en": "Presidential Office Building",
+    "alt_name:nan": "Chóng-thóng-hú",
+    "alt_name:nan-Hant": "總統府",
+    "alt_name:nan-Latn-pehoeji": "Chóng-thóng-hú",
+    "alt_name:nan-Latn-tailo": "Tsóng-thóng-hú",
+    "alt_name:zh": "總統府",
+    "alt_name:zh-Hans": "总统府",
+    "alt_name:zh-Hant": "總統府",
+    "building": "government",
+    "building:architecture": "japanese_colonial",
+    "building:levels": "5",
+    "check_date": "2025-11-12",
+    "government": "yes",
+    "heritage": "2",
+    "historic": "building",
+    "name": "中華民國總統府",
+    "name:cdo": "Dṳ̆ng-huà Mìng-guók Cūng-tūng-hū",
+    "name:en": "Presidential Office Building of ROC(Taiwan)",
+    "name:es": "Palacio presidencial de República de China (ROC)",
+    "name:fr": "Palais présidentiel de la République de Chine (ROC)",
+    "name:ja": "中華民国総統府",
+    "name:ko": "총통부",
+    "name:nan": "Tiong-hôa Bîn-kok Chóng-thóng-hú",
+    "name:nan-Hant": "中華民國總統府",
+    "name:nan-Latn-pehoeji": "Tiong-hôa Bîn-kok Chóng-thóng-hú",
+    "name:nan-Latn-tailo": "Tiong-huâ Bîn-kok Tsóng-thóng-hú",
+    "name:zh": "中華民國總統府",
+    "name:zh-Hans": "中华民国总统府",
+    "name:zh-Hant": "中華民國總統府",
+    "office": "government",
+    "official_ref": "200000000A",
+    "opening_hours": "Mo-Fr 09:00-11:30",
+    "phone": "+886 2 2311 3731",
+    "type": "multipolygon",
+    "website": "https://www.president.gov.tw/",
+    "wheelchair": "yes",
+    "wikidata": "Q55601",
+    "wikipedia": "zh:總統府 (臺灣)"
+  }
+},
+{
+  "type": "relation",
+  "id": 213269,
+  "center": {
+    "lat": 25.0423543,
+    "lon": 121.4749439
+  },
+  "tags": {
+    "from": "輔大",
+    "name": "臺北市 513 輔大-捷運臺大醫院站 (往程)",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:zh": "臺北市市區公車",
+    "operator": "三重客運",
+    "operator:en": "San Chung Bus Co.",
+    "operator:zh": "三重客運",
+    "public_transport:version": "1",
+    "ref": "513",
+    "route": "bus",
+    "to": "捷運臺大醫院站",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3404668,
+  "center": {
+    "lat": 25.0743199,
+    "lon": 121.4935641
+  },
+  "tags": {
+    "from": "台北海院",
+    "name": "臺北市 2 台北海院-臺大醫院 (往臺大醫院)",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:wikipedia": "zh:臺北市市區公車",
+    "network:zh": "臺北市市區公車",
+    "operator": "首都客運",
+    "public_transport:version": "1",
+    "ref": "2",
+    "route": "bus",
+    "to": "臺大醫院",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3404669,
+  "center": {
+    "lat": 25.0744669,
+    "lon": 121.4934961
+  },
+  "tags": {
+    "from": "臺大醫院",
+    "name": "臺北市 2 台北海院-臺大醫院 (往台北海院)",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:wikipedia": "zh:臺北市市區公車",
+    "network:zh": "臺北市市區公車",
+    "operator": "首都客運",
+    "public_transport:version": "1",
+    "ref": "2",
+    "route": "bus",
+    "to": "台北海院",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 3415769,
+  "center": {
+    "lat": 25.0462311,
+    "lon": 121.5209473
+  },
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "10058臺北市中正區忠孝東路一段1號",
+    "addr:housenumber": "1",
+    "addr:postcode": "10058",
+    "addr:street": "忠孝東路一段",
+    "government": "administrative",
+    "name": "行政院",
+    "name:de": "Exekutiv-Yuan",
+    "name:en": "Executive Yuan",
+    "name:es": "Yuan Ejecutivo",
+    "name:fr": "Yuan exécutif",
+    "name:ja": "行政院",
+    "name:ko": "중화민국 행정원",
+    "name:zh": "行政院",
+    "office": "government",
+    "old_name": "臺北市役所",
+    "operator:wikidata": "Q715055",
+    "operator:wikipedia": "zh:行政院",
+    "phone": "+886 2 3356-6500",
+    "site": "office",
+    "source": "Bing",
+    "type": "site",
+    "website": "https://www.ey.gov.tw/"
+  }
+},
+{
+  "type": "relation",
+  "id": 4538720,
+  "center": {
+    "lat": 25.0225687,
+    "lon": 121.4913201
+  },
+  "tags": {
+    "from": "板橋",
+    "name": "臺北市 265區 板橋-行政院 (往程)",
+    "network": "臺北市公車",
+    "operator": "三重客運;大南汽車",
+    "public_transport:version": "2",
+    "ref": "265區",
+    "route": "bus",
+    "to": "行政院",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4538721,
+  "center": {
+    "lat": 25.0226458,
+    "lon": 121.4894846
+  },
+  "tags": {
+    "from": "行政院",
+    "name": "臺北市 265區 行政院-板橋 (返程)",
+    "network": "臺北市公車",
+    "operator": "三重客運;大南汽車",
+    "public_transport:version": "2",
+    "ref": "265區",
+    "route": "bus",
+    "to": "板橋",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4637783,
+  "center": {
+    "lat": 25.0419013,
+    "lon": 121.5191531
+  },
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "10048臺北市中正區常德街1號",
+    "addr:housenumber": "1",
+    "addr:postcode": "10048",
+    "addr:street": "常德街",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general",
+    "name": "國立臺灣大學醫學院附設醫院",
+    "name:en": "National Taiwan University Hospital",
+    "name:nan": "Kok-li̍p Tâi-oân-tāi-ha̍k I-ha̍k-īⁿ Hù-siat Pīⁿ-īⁿ",
+    "name:nan-Hant": "國立臺灣大學醫學院附設病院",
+    "name:nan-Latn-pehoeji": "Kok-li̍p Tâi-oân-tāi-ha̍k I-ha̍k-īⁿ Hù-siat Pīⁿ-īⁿ",
+    "name:nan-Latn-tailo": "Kok-li̍p Tâi-uân-tāi-ha̍k I-ha̍k-īnn Hù-siat Pīnn-īnn",
+    "name:zh": "國立臺灣大學醫學院附設醫院",
+    "name:zh-Hans": "国立台湾大学医学院附设医院",
+    "name:zh-Hant": "國立臺灣大學醫學院附設醫院",
+    "operator": "國立臺灣大學醫學院",
+    "type": "multipolygon",
+    "wikidata": "Q1418766",
+    "wikipedia": "zh:國立臺灣大學醫學院附設醫院"
+  }
+},
+{
+  "type": "relation",
+  "id": 6742181,
+  "center": {
+    "lat": 25.0425218,
+    "lon": 121.4743836
+  },
+  "tags": {
+    "from": "捷運臺大醫院站",
+    "name": "臺北市 513 輔大-捷運臺大醫院站 (返程)",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:wikipedia": "zh:臺北市市區公車",
+    "network:zh": "臺北市市區公車",
+    "operator": "三重客運",
+    "operator:en": "San Chung Bus Co.",
+    "operator:zh": "三重客運",
+    "public_transport:version": "1",
+    "ref": "513",
+    "route": "bus",
+    "to": "輔大",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 7814100,
+  "center": {
+    "lat": 25.0463222,
+    "lon": 121.5209612
+  },
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "10058臺北市中正區忠孝東路一段1號",
+    "addr:housenumber": "1",
+    "addr:postcode": "10058",
+    "addr:street": "忠孝東路一段",
+    "building": "government",
+    "heritage": "2",
+    "historic": "building",
+    "name": "行政院大廈",
+    "name:en": "Executive Yuan Central Building",
+    "name:ja": "行政院中央ビル",
+    "name:zh": "行政院中央大廈",
+    "office": "government",
+    "type": "multipolygon",
+    "wikipedia": "zh:行政院中央大樓"
+  }
+},
+{
+  "type": "relation",
+  "id": 7833119,
+  "center": {
+    "lat": 25.0402428,
+    "lon": 121.5168279
+  },
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "10048臺北市中正區凱達格蘭大道1號",
+    "addr:housenumber": "1",
+    "addr:postcode": "10048",
+    "addr:street": "凱達格蘭大道",
+    "alt_name": "台北賓館",
+    "heritage": "2",
+    "historic": "manor",
+    "name": "臺北賓館",
+    "name:en": "Taipei Guest House",
+    "name:ja": "台北賓館",
+    "name:nan": "Tâi-pak Pin-koán",
+    "name:nan-Hant": "臺北賓館",
+    "name:nan-Latn-pehoeji": "Tâi-pak Pin-koán",
+    "name:nan-Latn-tailo": "Tâi-pak-pin-kuán",
+    "name:zh": "臺北賓館",
+    "old_name": "臺灣總督官邸",
+    "old_name:ja": "台湾総督官邸",
+    "old_name:zh": "臺灣總督官邸",
+    "phone": "+886 2 2380 5678",
+    "smoking": "no",
+    "source": "Bing;survey;local knowledge",
+    "type": "site",
+    "website": "https://www.mofa.gov.tw/TGH",
+    "wikidata": "Q3699230",
+    "wikipedia": "zh:臺北賓館"
+  }
+},
+{
+  "type": "relation",
+  "id": 10907762,
+  "center": {
+    "lat": 25.0402428,
+    "lon": 121.5168279
+  },
+  "tags": {
+    "addr:city": "臺北市",
+    "addr:country": "TW",
+    "addr:district": "中正區",
+    "addr:full": "10048臺北市中正區凱達格蘭大道1號",
+    "addr:housenumber": "1",
+    "addr:postcode": "10048",
+    "addr:street": "凱達格蘭大道",
+    "alt_name": "台北賓館",
+    "heritage": "2",
+    "landuse": "commercial",
+    "name": "臺北賓館",
+    "name:en": "Taipei Guest House",
+    "name:ja": "台北賓館",
+    "name:nan": "Tâi-pak Pin-koán",
+    "name:nan-Hant": "臺北賓館",
+    "name:nan-Latn-pehoeji": "Tâi-pak Pin-koán",
+    "name:nan-Latn-tailo": "Tâi-pak-pin-kuán",
+    "name:zh": "臺北賓館",
+    "name:zh-Hans": "台北宾馆",
+    "name:zh-Hant": "臺北賓館",
+    "old_name": "臺灣總督官邸",
+    "old_name:ja": "台湾総督官邸",
+    "old_name:zh": "臺灣總督官邸",
+    "phone": "+886 2 2380 5678",
+    "smoking": "no",
+    "source": "Bing;survey;local knowledge",
+    "type": "multipolygon",
+    "website": "https://www.mofa.gov.tw/TGH",
+    "wikidata": "Q3699230",
+    "wikipedia": "zh:臺北賓館"
+  }
+},
+{
+  "type": "relation",
+  "id": 11241651,
+  "center": {
+    "lat": 25.0539349,
+    "lon": 121.4802414
+  },
+  "tags": {
+    "description": "fixed timetable departure 07:30/08:30",
+    "from": "捷運臺北車站M3",
+    "name": "行政院新莊聯合辦公大樓通勤專車(返程)",
+    "network": "台北市公車",
+    "operator": "三重客運",
+    "public_transport:version": "2",
+    "ref": "通勤",
+    "route": "bus",
+    "to": "行政院新莊聯合辦公大樓(榮華)",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 11241652,
+  "center": {
+    "lat": 25.0535531,
+    "lon": 121.4810866
+  },
+  "tags": {
+    "description": "fixed timetable departure 17:50",
+    "from": "行政院新莊聯合辦公大樓(榮華)",
+    "name": "行政院新莊聯合辦公大樓通勤專車(往程)",
+    "network": "台北市公車",
+    "operator": "三重客運",
+    "public_transport:version": "2",
+    "ref": "通勤",
+    "route": "bus",
+    "to": "捷運臺北車站M3",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13145687,
+  "center": {
+    "lat": 25.0377200,
+    "lon": 121.5174527
+  },
+  "tags": {
+    "name": "景福門",
+    "name:en": "Jingfu Gate",
+    "name:nan": "Kéng-hok-mn̂g",
+    "name:nan-Hant": "景福門",
+    "name:nan-Latn-pehoeji": "Kéng-hok-mn̂g",
+    "name:nan-Latn-tailo": "Kíng-hok-mn̂g",
+    "name:zh": "景福門",
+    "network": "臺北市公車",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 13145694,
+  "center": {
+    "lat": 25.0419290,
+    "lon": 121.5185046
+  },
+  "tags": {
+    "name": "臺大醫院",
+    "name:en": "NTU Hospital",
+    "name:nan": "Tâi-tāi Pīⁿ-īⁿ",
+    "name:nan-Hant": "臺大病院",
+    "name:nan-Latn-pehoeji": "Tâi-tāi Pīⁿ-īⁿ",
+    "name:nan-Latn-tailo": "Tâi-tāi Pīnn-īnn",
+    "name:zh": "臺大醫院",
+    "name:zh-Hans": "台大医院",
+    "name:zh-Hant": "臺大醫院",
+    "network": "臺北市公車",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 13237688,
+  "center": {
+    "lat": 25.0341353,
+    "lon": 121.5430553
+  },
+  "tags": {
+    "description": "2021-01-12 大都會客運接駛297、32、37等線，並調整行駛動線",
+    "from": "捷運臺大醫院站",
+    "from:en": "MRT NTU Hospital Sta.",
+    "interval": "Mo-Su 30; Sa-Su, PH 60",
+    "name": "臺北市 37 吳興街-捷運臺大醫院站 (返程)",
+    "name:en": "Taipei City 37 Wuxing St.-MRT NTU Hospital Sta. (Inbound)",
+    "name:zh": "臺北市 37 吳興街-捷運臺大醫院站 (返程)",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:zh": "臺北市市區公車",
+    "opening_hours": "Mo-Fr 06:00-21:30; Sa-Su, PH 07:00-21:00",
+    "operator": "大都會客運",
+    "operator:en": "MTC Bus",
+    "public_transport:version": "2",
+    "ref": "37",
+    "route": "bus",
+    "to": "吳興街站",
+    "to:en": "Wuxing St. Stop",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13237689,
+  "center": {
+    "lat": 25.0333078,
+    "lon": 121.5428013
+  },
+  "tags": {
+    "description": "2021-01-12 大都會客運接駛297、32、37等線，並調整行駛動線",
+    "from": "吳興街站",
+    "from:en": "Wuxing St. Stop",
+    "interval": "Mo-Su 30; Sa-Su, PH 60",
+    "name": "臺北市 37 吳興街-捷運臺大醫院站 (往程)",
+    "name:en": "Taipei City 37 Wuxing St.-MRT NTU Hospital Sta. (Outbound)",
+    "name:zh": "臺北市 37 吳興街-捷運臺大醫院站 (往程)",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:zh": "臺北市市區公車",
+    "opening_hours": "Mo-Fr 06:00-21:30; Sa-Su, PH 07:00-21:00",
+    "operator": "大都會客運",
+    "operator:en": "MTC Bus",
+    "public_transport:version": "2",
+    "ref": "37",
+    "route": "bus",
+    "to": "捷運臺大醫院站",
+    "to:en": "MRT NTU Hospital Sta.",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13336368,
+  "center": {
+    "lat": 25.0456591,
+    "lon": 121.5206576
+  },
+  "tags": {
+    "description": "青島東路(向南)",
+    "name": "行政院",
+    "name:en": "Executive Yuan",
+    "name:nan": "Hêng-chèng-īⁿ",
+    "name:nan-Hant": "行政院",
+    "name:nan-Latn-pehoeji": "Hêng-chèng-īⁿ",
+    "name:nan-Latn-tailo": "Hîng-tsìng-īnn",
+    "name:zh": "行政院",
+    "name:zh-Hans": "行政院",
+    "name:zh-Hant": "行政院",
+    "network": "臺北市公車",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+  }
+},
+{
+  "type": "relation",
+  "id": 14014726,
+  "center": {
+    "lat": 25.0422501,
+    "lon": 121.5168459
+  },
+  "tags": {
+    "name": "臺大醫院西址 (舊大樓)",
+    "site": "hospital",
+    "type": "site"
+  }
+},
+{
+  "type": "relation",
+  "id": 17635663,
+  "center": {
+    "lat": 25.0462311,
+    "lon": 121.5209473
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "行政院",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 19952387,
+  "center": {
+    "lat": 25.0137186,
+    "lon": 121.4820036
+  },
+  "tags": {
+    "from": "行政院",
+    "name": "臺北市 265經明德路 行政院-土城 (返程)",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:zh": "臺北市市區公車",
+    "operator": "三重客運",
+    "public_transport:version": "2",
+    "ref": "265明德",
+    "route": "bus",
+    "to": "土城",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19952388,
+  "center": {
+    "lat": 25.0136415,
+    "lon": 121.4838391
+  },
+  "tags": {
+    "from": "土城",
+    "name": "臺北市 265經明德路 土城-行政院 (往程)",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:zh": "臺北市市區公車",
+    "operator": "大南汽車",
+    "public_transport:version": "2",
+    "ref": "265明德",
+    "route": "bus",
+    "to": "行政院",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19952389,
+  "center": {
+    "lat": 25.0143161,
+    "lon": 121.4813503
+  },
+  "tags": {
+    "from": "行政院",
+    "name": "臺北市 265經中央路 行政院-土城 (返程)",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:zh": "臺北市市區公車",
+    "operator": "三重客運",
+    "public_transport:version": "2",
+    "ref": "265中央",
+    "route": "bus",
+    "to": "土城",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19952390,
+  "center": {
+    "lat": 25.0142391,
+    "lon": 121.4831858
+  },
+  "tags": {
+    "from": "土城",
+    "name": "臺北市 265經中央路 土城-行政院 (往程)",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:zh": "臺北市市區公車",
+    "operator": "三重客運",
+    "public_transport:version": "2",
+    "ref": "265中央",
+    "route": "bus",
+    "to": "行政院",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19952391,
+  "center": {
+    "lat": 25.0143161,
+    "lon": 121.4831858
+  },
+  "tags": {
+    "from": "行政院",
+    "name": "臺北市 265夜 行政院-土城 (返程)",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:zh": "臺北市市區公車",
+    "operator": "三重客運",
+    "public_transport:version": "2",
+    "ref": "265夜",
+    "route": "bus",
+    "to": "土城",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19952392,
+  "center": {
+    "lat": 25.0142391,
+    "lon": 121.4831858
+  },
+  "tags": {
+    "from": "土城",
+    "name": "臺北市 265夜 土城-行政院 (往程)",
+    "network": "臺北市市區公車",
+    "network:en": "Taipei Joint Bus System",
+    "network:nan": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Hant": "臺北市市區公車",
+    "network:nan-Latn-pehoeji": "Tâi-pak-chhī Chhī-khu Kong-chhia",
+    "network:nan-Latn-tailo": "Tâi-pak-tshiī Tshī-khu Kong-tshia",
+    "network:wikidata": "Q5972821",
+    "network:zh": "臺北市市區公車",
+    "operator": "三重客運",
+    "public_transport:version": "2",
+    "ref": "265夜",
+    "route": "bus",
+    "to": "行政院",
+    "type": "route"
+  }
+}
+
+  ]
+}

@@ -488,10 +488,18 @@ save('cat_momo', sheet(30, 24, (['idle', 'walkA', 'walkB', 'sit', 'eatA', 'eatB'
 save('cat_mumu', sheet(28, 24, (['idle', 'walkA', 'walkB', 'jump', 'sit', 'eatA', 'eatB', 'grin', 'sitB', 'paw'] as Pose[]).map(mumu), P.ink), [28, 24]);
 
 // ---------------------------------------------------------------- side view: scenery
-type KartLoad = 'both' | 'empty' | 'momoNap' | 'momoSit' | 'mumuPeek';
+type KartLoad = 'both' | 'empty' | 'momoNap' | 'momoSit' | 'mumuPeek' | 'boyBoth';
 const kartSide = (load: KartLoad) => (c: Canvas) => {
   // cats first (behind the body)
   if (load === 'both') momoHead(c, 18, 11, 5.2, 'happy');
+  if (load === 'boyBoth') {
+    // chapter 2: he drives, 摸摸 behind him, 沐沐 up front
+    momoHead(c, 12, 11, 5, 'happy');
+    c.roundRect(21, 6, 9, 11, 2, CONFIG.people.boy.shirt);
+    c.circle(25.5, 3.5, 4, CONFIG.people.boy.skin); c.ellipse(25, 1.2, 4.2, 2.4, CONFIG.people.boy.hair); c.rect(21.5, 1, 2, 3, CONFIG.people.boy.hair);
+    c.px(27.5, 3.5, P.eye);
+    mumuHead(c, 36, 12, 4.5, 'open');
+  }
   if (load === 'momoNap') momoHead(c, 18, 13.5, 5.2, 'happy');
   if (load === 'momoSit' || load === 'mumuPeek') momoHead(c, 18, 11, 5.2, 'open');
   if (load === 'both') mumuHead(c, 30, 11.5, 4.7, 'open');
@@ -503,7 +511,7 @@ const kartSide = (load: KartLoad) => (c: Canvas) => {
   c.px(45, 20, '#fff2a8'); c.px(45, 21, '#fff2a8');
   for (const x of [12, 38]) { c.circle(x, 25.5, 4.8, '#5b4a55'); c.circle(x, 25.5, 1.8, '#a796a2'); }
 };
-save('kart_side', sheet(50, 32, (['both', 'empty', 'momoNap', 'momoSit', 'mumuPeek'] as KartLoad[]).map(kartSide), P.ink), [50, 32]);
+save('kart_side', sheet(50, 32, (['both', 'empty', 'momoNap', 'momoSit', 'mumuPeek', 'boyBoth'] as KartLoad[]).map(kartSide), P.ink), [50, 32]);
 
 save('house_side', sheet(124, 104, [(c) => {
   c.rect(86, 14, 11, 24, P.brick); c.rect(85, 12, 13, 4, '#e8a796');
@@ -616,7 +624,7 @@ save('cloud', sheet(52, 20, [(c) => {
 
 // ---------------------------------------------------------------- 序章：people (colours from src/config.ts)
 type Look = 'right' | 'front' | 'down' | 'smile' | 'downSmile';
-type PersonPose = 'stand' | 'walkA' | 'walkB' | 'swing' | 'phone' | 'wave' | 'sit' | 'sitPush' | 'sitLook' | 'photo';
+type PersonPose = 'stand' | 'walkA' | 'walkB' | 'swing' | 'phone' | 'wave' | 'sit' | 'sitPush' | 'sitLook' | 'photo' | 'sitHold' | 'point' | 'standFront';
 const BOY = CONFIG.people.boy;
 const GIRL = CONFIG.people.girl as typeof CONFIG.people.girl & { hairStyle: string };
 
@@ -676,7 +684,7 @@ function head(c: Canvas, who: 'boy' | 'girl', hx: number, hy: number, look: Look
 function person(who: 'boy' | 'girl', pose: PersonPose) {
   return (c: Canvas) => {
     const L = who === 'boy' ? BOY : GIRL;
-    const sitting = pose === 'sit' || pose === 'sitPush' || pose === 'sitLook' || pose === 'photo';
+    const sitting = pose === 'sit' || pose === 'sitPush' || pose === 'sitLook' || pose === 'photo' || pose === 'sitHold';
     if (!sitting) {
       // legs
       const walk = pose === 'walkA' ? 1 : pose === 'walkB' ? -1 : 0;
@@ -717,30 +725,38 @@ function person(who: 'boy' | 'girl', pose: PersonPose) {
         c.stroke([[16, 16], [17, 22], [19, 22]], 1, L.shirt); c.rect(18, 19, 3, 4, '#3b3340'); c.px(19, 20, '#bfe3f2');
       } else if (pose === 'swing') {
         c.stroke([[16, 16], [19, 13], [18, 10]], 1, L.shirt); c.px(18, 9, L.skin);
+      } else if (pose === 'point') {
+        c.stroke([[16, 16], [20, 17], [22.5, 17]], 1, L.shirt); c.px(23, 17, L.skin);
       } else {
         c.stroke([[16, 17], [17 + swingArm, 27]], 1, L.shirt); c.px(17 + swingArm, 28, L.skin);
       }
       const hy = pose === 'phone' ? 10 : 9;
-      head(c, who, pose === 'phone' ? 12.5 : 12, hy, pose === 'phone' ? 'down' : 'right');
+      head(c, who, pose === 'phone' ? 12.5 : 12, hy, pose === 'phone' ? 'down' : pose === 'standFront' ? 'smile' : 'right');
     } else {
       // sitting, three-quarter to the front
-      const look: Look = pose === 'photo' ? 'smile' : pose === 'sitLook' ? 'downSmile' : 'front';
+      const look: Look = pose === 'photo' ? 'smile' : pose === 'sitLook' || pose === 'sitHold' ? 'downSmile' : 'front';
       c.ellipse(12, 42.5, 10, 4, L.bottom);
       c.rect(2, 43, 4, 3, who === 'boy' ? BOY.shoes : GIRL.shoes); c.rect(18, 43, 4, 3, who === 'boy' ? BOY.shoes : GIRL.shoes);
       if (who === 'girl') { c.px(5, 42, GIRL.socks); c.px(18, 42, GIRL.socks); }
       if (who === 'boy') c.roundRect(7, 27, 10, 14, 2, BOY.shirt);
       else { c.roundRect(8, 27, 8, 12, 2, GIRL.shirt); c.px(12, 28, GIRL.ribbon); c.px(11, 29, GIRL.ribbon); c.px(13, 29, GIRL.ribbon); }
       // arms
-      if (pose === 'sitPush') { c.stroke([[8, 29], [1.5, 36]], 1, L.shirt); c.px(1, 37, L.skin); }
-      else { c.stroke([[8, 29], [6, 37]], 1, L.shirt); c.px(6, 38, L.skin); }
-      c.stroke([[16, 29], [18, 37]], 1, L.shirt); c.px(18, 38, L.skin);
-      const hx = pose === 'sitLook' ? 13 : 12, hy = pose === 'sitLook' ? 21 : 20;
+      if (pose === 'sitHold') {
+        // both hands together at the chest, holding the little photo
+        c.stroke([[8, 29], [10, 35]], 1, L.shirt); c.stroke([[16, 29], [14, 35]], 1, L.shirt);
+        c.rect(9, 31, 7, 5, '#fffdf8'); c.rect(10, 32, 5, 3, '#e9a65f'); c.px(10, 36, L.skin); c.px(14, 36, L.skin);
+      } else {
+        if (pose === 'sitPush') { c.stroke([[8, 29], [1.5, 36]], 1, L.shirt); c.px(1, 37, L.skin); }
+        else { c.stroke([[8, 29], [6, 37]], 1, L.shirt); c.px(6, 38, L.skin); }
+        c.stroke([[16, 29], [18, 37]], 1, L.shirt); c.px(18, 38, L.skin);
+      }
+      const hx = pose === 'sitLook' || pose === 'sitHold' ? 13 : 12, hy = pose === 'sitLook' || pose === 'sitHold' ? 21 : 20;
       head(c, who, hx, hy, look);
     }
   };
 }
 
-const PEOPLE_POSES: PersonPose[] = ['stand', 'walkA', 'walkB', 'swing', 'phone', 'wave', 'sit', 'sitPush', 'sitLook', 'photo'];
+const PEOPLE_POSES: PersonPose[] = ['stand', 'walkA', 'walkB', 'swing', 'phone', 'wave', 'sit', 'sitPush', 'sitLook', 'photo', 'sitHold', 'point', 'standFront'];
 save('boy', sheet(24, 48, PEOPLE_POSES.map((p) => person('boy', p)), P.ink), [24, 48]);
 save('girl', sheet(24, 48, PEOPLE_POSES.map((p) => person('girl', p)), P.ink), [24, 48]);
 
@@ -887,7 +903,7 @@ save('hills_dusk', sheet(960, 80, [(c) => {
 // Ground stays top-down; things rise straight up the screen by their height (1px height = 1px up).
 
 /** The kart seen from 16 headings (0 = east, clockwise), with both cats facing where it goes. */
-function kart25(theta: number) {
+function kart25(theta: number, driver = false) {
   return (c: Canvas) => {
     const cx = 18, cy = 24;
     const ct = Math.cos(theta), st = Math.sin(theta);
@@ -931,12 +947,24 @@ function kart25(theta: number) {
     c.poly([P(-7.5, -3, 12.5), P(-7.5, 3, 12.5), P(-10, 3, 12.5), P(-10, -3, 12.5)], '#f7c6d0');
     // the two cats, far one first; faces turned the way the kart is heading
     const cats = [
-      { y: -3.4, r: 3.7, momo: true },
-      { y: 3.4, r: 3.4, momo: false },
-    ].map((k) => ({ ...k, p: P(-1, k.y, 14) })).sort((a, b) => a.p[1] - b.p[1]);
+      { y: -3.4, r: 3.7, momo: true, boy: false },
+      { y: 3.4, r: 3.4, momo: false, boy: false },
+      ...(driver ? [{ y: 0, r: 4.2, momo: false, boy: true }] : []),
+    ].map((k) => ({ ...k, p: k.boy ? P(3.5, 0, 17) : P(driver ? -4.5 : -1, k.y, 14) })).sort((a, b) => a.p[1] - b.p[1]);
     const dx = ct, dy = st; // heading on screen
     for (const k of cats) {
       const [hx, hy] = k.p;
+      if (k.boy) {
+        // him at the wheel: khaki shoulders, short dark hair; his face when he faces the camera
+        c.ellipse(hx, hy + 4.5, 4.6, 2.6, CONFIG.people.boy.shirt);
+        c.circle(hx, hy, k.r, CONFIG.people.boy.skin);
+        if (dy < -0.45) c.circle(hx, hy, k.r, CONFIG.people.boy.hair);
+        else {
+          c.ellipse(hx - dx * 0.8, hy - 2, k.r, 2.6, CONFIG.people.boy.hair);
+          c.px(hx + dx * 1.4 - 1.5, hy + 0.5, P_.eye); c.px(hx + dx * 1.4 + 1.5, hy + 0.5, P_.eye);
+        }
+        continue;
+      }
       const base = k.momo ? P_.tabby : P_.mumu;
       // ears always point up the screen
       c.poly([[hx - k.r + 0.2, hy - 1], [hx - k.r + 1.2, hy - k.r - 2.2], [hx - 0.6, hy - k.r + 0.4]], base);
@@ -1135,6 +1163,165 @@ save('tncvs_bldg25', sheet(176, 80, [(c) => {
   for (let y = 18; y < 80; y += 4) c.rect(0, y, 176, 1, '#a25543');
   c.rect(56, 18, 64, 58, '#3f8f78'); for (let x = 56; x < 120; x += 8) c.rect(x, 18, 1, 58, '#7fc8b0'); for (let y = 18; y < 76; y += 10) c.rect(56, y, 64, 1, '#7fc8b0');
   for (let i = 0; i < 4; i++) for (let r = 0; r < 4; r++) { c.rect(6 + i * 12, 22 + r * 14, 7, 8, '#bfe3f2'); c.rect(126 + i * 12, 22 + r * 14, 7, 8, '#bfe3f2'); }
+}], P.ink));
+
+// ---------------------------------------------------------------- 第二章：下課了，北科見 (original pixel art)
+// Landmarks redrawn from features in public photos (docs/route/taipei/sources.json); the HSR carriage is drawn
+// from general impressions (no specific photo).
+
+/** the kart seen at an angle, with him at the wheel and both cats behind (chapter 2: he rides along) */
+save('car25b', sheet(36, 36, Array.from({ length: 16 }, (_, i) => kart25((i / 16) * Math.PI * 2, true)), P.ink), [36, 36]);
+
+// ---- 高鐵車廂 (side scene, 480×270)
+/** the view out of the window: sky, far hills, rice fields, power poles, small towns. Tiles horizontally. */
+save('hsr_view', sheet(320, 120, [(c) => {
+  for (let y = 0; y < 70; y++) c.rect(0, y, 320, 1, y < 35 ? '#bfe3f2' : '#d8eef5');
+  const r = rng(77);
+  for (let x = 0; x < 320; x += 2) { const h = 14 + Math.sin(x / 23) * 6 + Math.sin(x / 9) * 2; c.rect(x, 70 - h, 2, h, '#9ec4b8'); }
+  for (let x = 0; x < 320; x += 2) { const h = 6 + Math.sin(x / 13 + 1) * 3; c.rect(x, 76 - h, 2, h, '#86b59a'); }
+  c.rect(0, 74, 320, 46, '#a9d48f');
+  for (let y = 78; y < 120; y += 6) c.rect(0, y, 320, 1, '#93c27b');
+  for (let k = 0; k < 6; k++) { const x = Math.floor(r() * 300); c.rect(x, 64, 14, 10, '#f3e6d6'); c.poly([[x - 1, 64], [x + 7, 58], [x + 15, 64]], '#d98e7a'); c.rect(x + 3, 67, 3, 3, '#8fb6c9'); }
+  for (let x = 20; x < 320; x += 80) { c.rect(x, 40, 2, 36, '#7d7486'); c.rect(x - 5, 42, 12, 1, '#7d7486'); }
+  c.line(0, 44, 320, 44, '#8a809233');
+}]));
+/** the carriage wall with two big windows (holes) the view scrolls behind; luggage rack and the LED board */
+save('hsr_wall', sheet(480, 170, [(c) => {
+  c.rect(0, 0, 480, 170, '#e9e4dc');
+  c.rect(0, 0, 480, 22, '#d8d2c9'); c.rect(0, 20, 480, 3, '#b9b2a8'); // luggage rack
+  for (let x = 6; x < 480; x += 24) c.rect(x, 21, 12, 1, '#9d968d');
+  for (const x0 of [26, 258]) {
+    c.roundRect(x0 - 6, 40, 208, 112, 18, '#cfc8be');
+    // clear the window hole
+    for (let y = 46; y < 146; y++) for (let x = x0; x < x0 + 196; x++) {
+      const rx = Math.min(x - x0, x0 + 195 - x), ry = Math.min(y - 46, 145 - y);
+      if (rx >= 14 || ry >= 14 || (14 - rx) ** 2 + (14 - ry) ** 2 <= 196) c.data[(y * 480 + x) * 4 + 3] = 0;
+    }
+  }
+  c.rect(0, 160, 480, 10, '#bdb5ab');
+}]));
+/** a pair of seats seen from the front (orange HSR-style upholstery) */
+save('hsr_seat', sheet(120, 92, [(c) => {
+  for (const x of [4, 62]) {
+    c.roundRect(x, 0, 54, 64, 10, '#e98a3c'); c.roundRect(x + 4, 4, 46, 54, 8, '#f3a052');
+    c.rect(x + 10, 6, 34, 10, '#fff1dc'); // head-rest cover
+    c.roundRect(x, 58, 54, 22, 6, '#d97a30');
+  }
+  c.rect(56, 40, 8, 40, '#7d7486'); c.rect(0, 80, 120, 12, '#6d6577');
+}]));
+/** the little photo he is holding (a white-bordered card) */
+save('photo_card', sheet(14, 12, [(c) => { c.rect(0, 0, 14, 12, '#fffdf8'); c.rect(1, 1, 12, 8, '#e9a65f'); c.rect(3, 3, 4, 5, '#f7c6d0'); c.rect(8, 3, 3, 5, '#5a4650'); }], P.ink));
+
+// ---- 臺北市立大學博愛校區 愛國西路大門 (side scene): two tall white stele pillars with vertical calligraphy,
+// low white walls, a grey steel canopy frame over the middle; palms and the white teaching building behind
+save('utaipei_gate', sheet(220, 120, [(c) => {
+  const stele = (x: number) => {
+    c.poly([[x, 120], [x + 3, 6], [x + 9, 0], [x + 15, 6], [x + 18, 120]], '#f6f4ef');
+    c.poly([[x + 13, 120], [x + 14, 8], [x + 15, 6], [x + 18, 120]], '#dcd8d0');
+    for (let y = 16; y < 92; y += 9) { c.rect(x + 7, y, 3, 2, '#3b3540'); c.px(x + 8, y + 3, '#3b3540'); c.px(x + 6, y + 4, '#3b3540'); }
+  };
+  c.rect(0, 92, 64, 28, '#f1eee8'); c.rect(156, 92, 64, 28, '#f1eee8'); c.rect(0, 92, 64, 2, '#ffffff'); c.rect(156, 92, 64, 2, '#ffffff');
+  c.rect(72, 50, 4, 70, '#8d8794'); c.rect(144, 50, 4, 70, '#8d8794'); c.rect(70, 48, 80, 4, '#a39dab');
+  for (let x = 78; x < 144; x += 8) c.rect(x, 52, 1, 6, '#a39dab');
+  stele(40); stele(162);
+}], P.ink));
+save('utaipei_bldg', sheet(260, 84, [(c) => {
+  c.rect(0, 0, 260, 84, '#eef0ee'); c.rect(0, 0, 260, 4, '#cfd3d0');
+  for (let row = 0; row < 4; row++) { c.rect(0, 18 + row * 18, 260, 2, '#d7dbd8'); for (let i = 0; i < 20; i++) c.rect(6 + i * 13, 8 + row * 18, 8, 8, '#9cc3d4'); }
+}]));
+
+// ---- 國立臺北科技大學 忠孝東路正校門 (side scene): a tall granite tower of stacked blocks with the school name
+// running down it and the TAIPEI TECH mark on top, a low granite wall with lettering; the grey-white tower block behind
+save('ntut_gate', sheet(200, 130, [(c) => {
+  c.rect(0, 104, 120, 26, '#d9cfc2'); c.rect(0, 104, 120, 2, '#eee6db');
+  for (let x = 8; x < 110; x += 6) c.rect(x, 112, 3, 2, '#8a7f74');
+  c.rect(130, 0, 38, 130, '#d8cec1'); c.rect(160, 0, 8, 130, '#c2b6a8');
+  for (let y = 14; y < 130; y += 16) c.rect(130, y, 38, 1, '#bfb3a5');
+  c.rect(134, 4, 22, 8, '#ffffff'); c.rect(136, 6, 6, 4, '#2f8f5f'); c.rect(143, 7, 11, 2, '#2f6fb0');
+  for (let y = 20; y < 118; y += 14) { c.rect(140, y, 6, 2, '#5a4650'); c.rect(142, y + 2, 2, 5, '#5a4650'); c.rect(139, y + 5, 8, 1, '#5a4650'); }
+  c.rect(168, 96, 32, 34, '#cfc4b6');
+}], P.ink));
+save('ntut_bldg', sheet(130, 170, [(c) => {
+  c.rect(0, 20, 130, 150, '#e3e3e1'); c.rect(0, 20, 130, 4, '#c9c9c7');
+  c.rect(52, 0, 30, 170, '#d7c2a6'); c.rect(52, 0, 30, 3, '#bfa98d'); // beige stripe / stair tower
+  for (let row = 0; row < 12; row++) for (const x0 of [6, 90]) for (let i = 0; i < 4; i++) c.rect(x0 + i * 9, 30 + row * 12, 6, 7, '#9fb9c9');
+}]));
+
+/** a hazy Taipei skyline for the side scenes of chapter 2 (covers the seaside band of the sky) */
+save('skyline', sheet(480, 90, [(c) => {
+  const r = rng(101);
+  c.rect(0, 24, 480, 66, '#d6e1e6'); // far haze of buildings: hides the sea of the island sky
+  for (let x = 0; x < 480; x += 9) c.rect(x, 18 + ((x * 7) % 11), 7, 10, '#d6e1e6');
+  c.rect(0, 70, 480, 20, '#c9d6dc');
+  for (let x = 0; x < 480;) {
+    const w = 14 + Math.floor(r() * 26), h = 24 + Math.floor(r() * 42);
+    c.rect(x, 90 - h, w - 2, h, r() < 0.5 ? '#bccbd3' : '#b1c1ca');
+    for (let y = 90 - h + 4; y < 86; y += 6) for (let k = x + 3; k < x + w - 4; k += 5) c.px(k, y, '#d9e4e9');
+    x += w;
+  }
+  // the tallest tower far away, stacked like bamboo
+  const tx = 372;
+  for (let i = 0; i < 8; i++) c.poly([[tx - 7 + i * 0.2, 86 - i * 9], [tx + 7 - i * 0.2, 86 - i * 9], [tx + 9 - i * 0.2, 80 - i * 9], [tx - 9 + i * 0.2, 80 - i * 9]], '#a6b7c1');
+  c.rect(tx - 1, 0, 2, 14, '#a6b7c1');
+}]));
+
+// ---- 2.5D route landmarks (facing the camera)
+/** 北市大 gate from above-front: the two steles, low walls and the steel canopy */
+save('utaipei_gate25', sheet(120, 70, [(c) => {
+  c.rect(0, 46, 34, 20, '#f1eee8'); c.rect(86, 46, 34, 20, '#f1eee8'); c.rect(0, 44, 34, 3, '#ffffff'); c.rect(86, 44, 34, 3, '#ffffff');
+  c.rect(36, 26, 48, 4, '#a39dab'); c.rect(36, 30, 3, 36, '#8d8794'); c.rect(81, 30, 3, 36, '#8d8794');
+  for (const x of [22, 88]) {
+    c.poly([[x, 68], [x + 2, 6], [x + 5, 0], [x + 8, 6], [x + 10, 68]], '#f6f4ef');
+    for (let y = 12; y < 54; y += 7) c.rect(x + 4, y, 2, 2, '#3b3540');
+  }
+}], P.ink));
+/** 總統府: red brick with white bands, the tall central tower, green-roofed corner pavilions, palms in front */
+save('president25', sheet(132, 132, [(c) => {
+  c.rect(56, 0, 1, 8, '#6b6370'); c.rect(57, 0, 6, 4, '#d9413a');
+  c.rect(52, 8, 28, 10, '#ffffff'); c.rect(54, 18, 24, 50, '#c6463c');
+  for (let y = 24; y < 66; y += 10) c.rect(54, y, 24, 2, '#ffffff');
+  c.circle(66, 30, 3, '#fff8ee'); c.rect(62, 40, 8, 10, '#ffffff');
+  c.rect(0, 60, 132, 10, '#d8cfc4'); // roof top
+  for (const x of [2, 108]) { c.rect(x, 50, 22, 12, '#5f9a78'); c.rect(x + 2, 46, 18, 5, '#77b38f'); }
+  c.rect(0, 70, 132, 58, '#c6463c');
+  for (let y = 76; y < 128; y += 12) c.rect(0, y, 132, 3, '#ffffff');
+  for (let i = 0; i < 14; i++) for (let row = 0; row < 3; row++) c.rect(4 + i * 9, 80 + row * 14, 4, 8, '#f3e1d6');
+  c.rect(56, 98, 20, 30, '#ffffff'); c.rect(60, 104, 12, 24, '#7d5a4a');
+  for (const x of [10, 30, 100, 120]) { c.stroke([[x, 130], [x, 106]], 1, '#a8865e'); c.circle(x, 104, 5, '#5ea05a'); }
+}], P.ink));
+/** 景福門: grey stone base with its arch, white crenellated parapet, red-pillared pavilion under a green glazed roof */
+save('jingfu25', sheet(92, 96, [(c) => {
+  c.poly([[6, 34], [18, 18], [74, 18], [86, 34]], '#3f8f6a'); c.rect(14, 16, 64, 3, '#e0a13c'); c.poly([[2, 36], [10, 30], [82, 30], [90, 36]], '#2f7a58');
+  c.rect(42, 10, 8, 6, '#e0a13c');
+  c.rect(14, 36, 64, 4, '#d65a4a'); for (let x = 16; x < 76; x += 6) c.rect(x, 37, 3, 2, '#5f9ad0');
+  c.rect(16, 40, 60, 16, '#f0d8a8'); for (const x of [16, 30, 44, 58, 72]) c.rect(x, 40, 3, 16, '#c8323a');
+  for (let x = 4; x < 88; x += 8) c.rect(x, 54, 5, 5, '#ffffff'); c.rect(4, 58, 84, 3, '#ffffff');
+  c.rect(4, 60, 84, 34, '#a8a29a'); for (let y = 64; y < 94; y += 5) c.rect(4, y, 84, 1, '#958f88');
+  c.rect(36, 72, 20, 22, '#4a4352'); c.ellipse(46, 72, 10, 6, '#4a4352');
+}], P.ink));
+/** 行政院: a taupe-tiled block with a square central tower and a flag, set back behind trees */
+save('ey25', sheet(140, 104, [(c) => {
+  c.rect(69, 0, 1, 12, '#6b6370'); c.rect(70, 0, 7, 5, '#d9413a');
+  c.rect(52, 12, 36, 8, '#b8aa9c'); c.rect(54, 20, 32, 30, '#a08f80');
+  for (let i = 0; i < 4; i++) c.rect(58 + i * 7, 24, 4, 20, '#8fb6c9');
+  c.rect(0, 46, 140, 10, '#c3b6a8');
+  c.rect(0, 56, 140, 44, '#a08f80'); c.rect(0, 56, 140, 2, '#bba99a');
+  for (let i = 0; i < 15; i++) for (let row = 0; row < 3; row++) c.rect(4 + i * 9, 62 + row * 12, 4, 8, '#9fb9c9');
+  c.rect(60, 84, 20, 16, '#5a4650');
+  for (const [x, r] of [[8, 9], [26, 7], [114, 8], [132, 9]] as [number, number][]) { c.rect(x - 1, 92, 3, 10, '#8a6a52'); c.circle(x, 88, r, '#4f8f4c'); c.circle(x - 2, 85, r - 3, '#5ea05a'); }
+}], P.ink));
+/** 北科 main gate from above-front: the granite tower with its vertical name and the TAIPEI TECH mark, low wall */
+save('ntut_gate25', sheet(84, 96, [(c) => {
+  c.rect(0, 74, 56, 18, '#d9cfc2'); c.rect(0, 72, 56, 3, '#eee6db'); for (let x = 4; x < 52; x += 5) c.rect(x, 80, 3, 2, '#8a7f74');
+  c.rect(58, 0, 22, 94, '#d8cec1'); c.rect(76, 0, 4, 94, '#c2b6a8'); for (let y = 10; y < 94; y += 12) c.rect(58, y, 22, 1, '#bfb3a5');
+  c.rect(60, 2, 14, 6, '#ffffff'); c.rect(61, 3, 4, 4, '#2f8f5f'); c.rect(66, 4, 7, 2, '#2f6fb0');
+  for (let y = 14; y < 86; y += 10) { c.rect(64, y, 5, 2, '#5a4650'); c.rect(66, y + 2, 1, 4, '#5a4650'); }
+}], P.ink));
+/** the grey-white tower block behind the 北科 gate, its beige stair stripe */
+save('ntut_bldg25', sheet(112, 120, [(c) => {
+  c.rect(0, 0, 112, 20, '#cfcfcd'); c.rect(0, 20, 112, 100, '#e3e3e1');
+  c.rect(46, 0, 22, 120, '#d7c2a6');
+  for (let row = 0; row < 8; row++) for (const x0 of [4, 72]) for (let i = 0; i < 4; i++) c.rect(x0 + i * 9, 26 + row * 12, 6, 7, '#9fb9c9');
 }], P.ink));
 
 // ---------------------------------------------------------------- app icon

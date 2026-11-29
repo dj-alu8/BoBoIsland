@@ -8,6 +8,16 @@ import { Storage } from '../storage';
 import { SpeechBubble, button, goto, iconButton, muteButton, panel, text } from '../ui';
 import { Ground, T, TILE, buildWorld, nearestSample, type Sample, type WorldData } from '../drive/world';
 import { LAYOUTS, type Beat, type DriveLayout, type LayoutId } from '../drive/layouts';
+import { composePolaroid, formatDate } from './Photo';
+
+/** a point on a cubic Bézier curve */
+function bezier(p: [number, number][], t: number): [number, number] {
+  const a = 1 - t;
+  return [
+    a * a * a * p[0][0] + 3 * a * a * t * p[1][0] + 3 * a * t * t * p[2][0] + t * t * t * p[3][0],
+    a * a * a * p[0][1] + 3 * a * a * t * p[1][1] + 3 * a * t * t * p[2][1] + t * t * t * p[3][1],
+  ];
+}
 
 interface Box { tx: number; ty: number; sprite: Phaser.GameObjects.Sprite; open: boolean }
 interface Balloon { tx: number; ty: number; sprite: Phaser.GameObjects.Sprite; fuse: number; id: number }
@@ -58,7 +68,12 @@ export class DriveScene extends Phaser.Scene {
   private driftFx!: Phaser.GameObjects.Particles.ParticleEmitter;
   private paused = false;
   /** the scripted pull-in at the end of the city drive (player input ignored while it runs) */
-  private parking: null | { t: number; T: number; x0: number; y0: number; D: number; L: number; done: boolean } = null;
+  private parking: null | { t: number; T: number; D: number; pts: [number, number][]; lut: number[]; h3: number; done: boolean } = null;
+  /** route index where the game takes the wheel to park (layout.park.from) */
+  private parkFrom = Infinity;
+  /** roadside photos (chapter 2): the 📷 pill shown while stopped */
+  private camBtn?: Phaser.GameObjects.Text;
+  private shooting = false;
   private pauseLayer?: Phaser.GameObjects.GameObject[];
   private finished = false;
   private milestones = new Set<string>();
@@ -95,13 +110,14 @@ export class DriveScene extends Phaser.Scene {
     });
     this.tutorial = !Storage.tutorialDone();
     // the forest is a free drive: its strawberries are counted on their own and never reach the date
-    if (this.layout.id === 'city') report.trip = this.trip.toJSON();
+    if (this.layout.id !== 'forest') report.trip = this.trip.toJSON();
     else report.forestTrip = this.trip.toJSON();
 
     const L = this.layout;
     this.world = buildWorld(L);
     this.route = this.world.route;
     const idx = ([x, y]: [number, number]) => nearestSample(this.route, (x + 0.5) * TILE, (y + 0.5) * TILE).index;
+    this.parkFrom = L.park ? idx(L.park.from) : Infinity;
     this.beatWindows = L.beats.map((b) => {
       const i = idx(b.at);
       return { beat: b, from: i + b.from, to: b.until ? idx(b.until) : i + (b.to ?? 0) };
@@ -160,7 +176,7 @@ export class DriveScene extends Phaser.Scene {
       this.add.image((fx + 0.5) * TILE, (fy + 1.6) * TILE, 'fruit_stand_top').setOrigin(0.5, 1).setDepth((fy + 1.6) * TILE);
       text(this, (fx + 0.5) * TILE, (fy + 1.6) * TILE - 44, '水果攤', 12, '#fff8ee').setOrigin(0.5).setDepth(5000)
         .setBackgroundColor('#4f9a51').setPadding(3, 1, 3, 1);
-    } else {
+    } else if (L.boxTiles.length) {
       const p = L.plaza;
       this.add.image((p.x1 + 1.5) * TILE, (p.y1 + 0.6) * TILE, 'sign').setOrigin(0.5, 1).setDepth((p.y1 + 0.6) * TILE);
       text(this, (p.x1 + 1.5) * TILE, (p.y1 - 0.8) * TILE - 10, '空地', 12).setOrigin(0.5).setDepth((p.y1 + 1) * TILE);
@@ -180,7 +196,7 @@ export class DriveScene extends Phaser.Scene {
 
     const start = this.route[0];
     this.car = this.oblique
-      ? this.add.sprite(start.x, start.y, 'car25', 0).setOrigin(0.5, 24 / 36).setDepth(start.y)
+      ? this.add.sprite(start.x, start.y, L.id === 'taipei' ? 'car25b' : 'car25', 0).setOrigin(0.5, 24 / 36).setDepth(start.y)
       : this.add.sprite(start.x, start.y, 'car').setDepth(start.y);
     this.heading = this.moveAngle = Math.atan2(this.route[6].y - start.y, this.route[6].x - start.x);
     if (DEBUG.enabled && DEBUG.startAt) {
@@ -209,6 +225,7 @@ export class DriveScene extends Phaser.Scene {
     this.controls = new Controls(this, 'drive');
     this.bubble = new SpeechBubble(this);
     this.buildHud();
+    if (L.photoStops) this.buildPhotoStop();
 
     this.input.keyboard?.on('keydown-ESC', () => this.togglePause());
     this.input.keyboard?.on('keydown-P', () => this.togglePause());
@@ -278,6 +295,64 @@ export class DriveScene extends Phaser.Scene {
     }
   }
 
+  /** a C press since the last frame (latched, so a quick tap is never missed) */
+  private wantShot = false;
+
+  /** Chapter 2: stop anywhere and press 📷 (C / Space) for a roadside photo; the 💧 button is not used here. */
+  private buildPhotoStop() {
+    this.controls.setVisible('balloon', false);
+    this.input.keyboard?.on('keydown-C', () => (this.wantShot = true));
+    this.camBtn = text(this, 240, 16, '📷 拍照', 12, '#ffffff').setOrigin(0.5).setScrollFactor(0).setDepth(9500)
+      .setBackgroundColor('#5a4650').setPadding(8, 3, 8, 3).setVisible(false).setInteractive({ useHandCursor: true });
+    this.camBtn.on('pointerup', () => this.takeRoadsidePhoto());
+    report.roadsidePhotos = 0;
+  }
+
+  /** The nearest named place, for the roadside photo's caption. */
+  private placeName() {
+    const L = this.layout;
+    let best: string = CONFIG.chapter2.schools.girl, bestD = Infinity;
+    for (const l of L.landmarks ?? []) {
+      if (!l.short) continue;
+      const d = Math.hypot((l.tile[0] + 0.5) * TILE - this.car.x, (l.tile[1] + 0.5) * TILE - this.car.y);
+      if (d < bestD && d < 14 * TILE) { bestD = d; best = l.short; }
+    }
+    if (bestD === Infinity) for (const n of L.streetNames ?? []) {
+      const d = Math.hypot((n.tile[0] + 0.5) * TILE - this.car.x, (n.tile[1] + 0.5) * TILE - this.car.y);
+      if (d < bestD) { bestD = d; best = n.text; }
+    }
+    return best;
+  }
+
+  /** Snap what is on screen (without the buttons) into a polaroid and keep it in the album. */
+  private takeRoadsidePhoto() {
+    if (this.shooting || this.finished || this.parking) return;
+    this.shooting = true;
+    const hidden = this.children.list.filter((o) => (o as unknown as { scrollFactorX?: number }).scrollFactorX === 0 && (o as unknown as { visible: boolean }).visible) as unknown as Phaser.GameObjects.Components.Visible[];
+    hidden.forEach((o) => o.setVisible(false));
+    const title = `${CONFIG.chapter2.roadsidePrefix}${this.placeName()}`;
+    this.game.renderer.snapshot((img) => {
+      hidden.forEach((o) => o.setVisible(true));
+      sfx.click();
+      this.cameras.main.flash(180, 255, 255, 255);
+      const key = `roadside-${Date.now()}`;
+      this.textures.addImage(key, img as HTMLImageElement);
+      const createdAt = Date.now();
+      const rt = composePolaroid(this, key, `${title}・${formatDate(createdAt)}`);
+      rt.snapshot((out) => {
+        const ok = Storage.addPhoto({
+          id: `${createdAt}-${Math.floor(Math.random() * 1e6)}`, dataURL: (out as HTMLImageElement).src, createdAt,
+          strawberries: 0, cookies: 0, spot: 'tree', title, chapter: 2, kind: 'roadside',
+        });
+        rt.destroy();
+        this.textures.remove(key);
+        report.roadsidePhotos += ok ? 1 : 0;
+        this.say(CONFIG.cats.mischief, ok ? '拍好了～存進相簿！' : '相簿滿了…', 1800);
+        this.time.delayedCall(600, () => (this.shooting = false));
+      });
+    });
+  }
+
   /** The forest's cottage at the start and the flower arch at the end. */
   private placeStartEnd() {
     const L = this.layout;
@@ -321,6 +396,31 @@ export class DriveScene extends Phaser.Scene {
         this.add.ellipse(78.5 * TILE, 16.9 * TILE - 10, 90, 30, 0xffc98a, 0.22).setDepth(mid.depth).setBlendMode(Phaser.BlendModes.ADD);
         if (L.start.emblem) this.add.image(78.5 * TILE - 24, mid.y - 60, L.start.emblem).setDepth(mid.depth + 1).setScale(0.8);
         text(this, 78.5 * TILE + 6, mid.y - 60, L.start.label, 12).setOrigin(0.5).setDepth(mid.depth + 1).setStroke('#fff4dc', 3);
+      } else if (lm.key === 'utaipei_gate') {
+        // ① 北市大 博愛校區 愛國西路大門: the two steles and the steel canopy, palms and the white building behind
+        put('utaipei_bldg', 25.5, 56.5, 0, false);
+        for (const [x, y] of [[19.5, 58.4], [22, 57.6], [29.5, 57.8], [32, 58.6]]) put('palm25', x, y, 0, false);
+        const g = put('utaipei_gate25', 25.5, 61.6);
+        this.add.ellipse(g.x, g.y - 8, 110, 26, 0xfff2c4, 0.18).setDepth(g.depth).setBlendMode(Phaser.BlendModes.ADD);
+        plate(L.start.label, g.x, g.y - 74, 9000, '#3b3540');
+      } else if (lm.key === 'president') {
+        const b = put('president25', 6.4, 47.6);
+        plate('總統府', b.x, b.y - 30, 9000, '#c6463c');
+      } else if (lm.key === 'roundabout' && L.roundabout && L.id === 'taipei') {
+        // ④ 景福門 in the middle of its roundabout, clipped shrubs round it
+        const r = L.roundabout;
+        for (const [dx, dy] of [[-2.4, 1.6], [2.4, 1.6], [-2.2, -1.2], [2.2, -1.2]]) put('bush_top', r.x + 0.5 + dx, r.y + 0.5 + dy, 0, false);
+        const g = put('jingfu25', r.x + 0.5, r.y + 3.3, 0, false);
+        plate('景福門', g.x, g.y - 104, 9000, '#3f8f6a');
+      } else if (lm.key === 'ey') {
+        const b = put('ey25', 44, 7.9);
+        plate('行政院', b.x, b.y - 22, 9000);
+      } else if (lm.key === 'ntut_gate') {
+        // ⑦ 北科 忠孝東路正校門: the granite name tower beside the driveway, the tower block behind
+        put('ntut_bldg25', 85.5, 6.6, 0, false);
+        const g = put('ntut_gate25', 76.75, 8.4);
+        this.add.ellipse(g.x + 20, g.y - 10, 100, 26, 0xfff2c4, 0.18).setDepth(g.depth).setBlendMode(Phaser.BlendModes.ADD);
+        plate(L.end.label, g.x + 27, g.y - 104, 9000, '#2f6fb0');
       } else if (lm.key === 'roundabout' && L.roundabout) {
         // ③ 湯德章紀念公園: the statue on its white pedestal in the middle, palms and flowers round it
         const r = L.roundabout;
@@ -432,6 +532,12 @@ export class DriveScene extends Phaser.Scene {
     if (DEBUG.autopilot) this.autopilot();
     this.drive(dt);
     this.updateBalloons(dt);
+    if (this.camBtn) {
+      const stopped = this.speed < 3 && this.driveTime > 1.5 && !this.shooting;
+      this.camBtn.setVisible(stopped);
+      if (stopped && (this.controls.pressed('balloon') || this.wantShot)) this.takeRoadsidePhoto();
+      this.wantShot = false;
+    }
     this.checkBerries();
     this.checkMilestones();
     if (!this.finished) this.driveTime += dt;
@@ -529,7 +635,7 @@ export class DriveScene extends Phaser.Scene {
     }
     sfx.engine(this.speed / CONFIG.cruiseSpeed);
 
-    if (c.pressed('balloon')) this.dropBalloon();
+    if (c.pressed('balloon') && !this.layout.photoStops) this.dropBalloon();
   }
 
   // ------------------------------------------------------------------ balloons
@@ -639,7 +745,7 @@ export class DriveScene extends Phaser.Scene {
       onComplete: () => {
         s.destroy();
         this.trip.collect(source);
-        if (this.layout.id === 'city') report.trip = this.trip.toJSON();
+        if (this.layout.id !== 'forest') report.trip = this.trip.toJSON();
         else report.forestTrip = this.trip.toJSON();
         this.hudCount.setText(`× ${this.trip.strawberries}`);
         this.tweens.add({ targets: this.basket, scale: 1.3, yoyo: true, duration: 100 });
@@ -682,30 +788,39 @@ export class DriveScene extends Phaser.Scene {
     }
     if (this.roadSign && Math.hypot(this.car.x - this.roadSign.x, this.car.y - (this.roadSign.y - 22)) < 80) report.roadSignSeen = true;
     const P = this.layout.park;
-    if (P && this.oblique && ((this.car.x >= P.x * TILE - 50 && i > this.route.length * 0.9) || i >= this.route.length - 6)) this.startParking();
+    if (P && this.oblique && (i >= this.parkFrom || i >= this.route.length - 6)) this.startParking();
     else if (!P && i >= this.route.length - 6) this.finish();
   }
 
   /**
-   * Take the wheel for the last ~1.4 s: keep rolling east, ease over to the kerb by the gate and brake smoothly,
-   * so the kart ends up parked parallel to the kerb, nose east. The camera settles on the kart and the gate.
+   * Take the wheel for the last 1–1.5 s: keep rolling, ease over to the parking spot along a smooth curve and brake
+   * gently to a stop in the layout's final pose (南商: by the kerb, nose east; 北科: turned in at the gate, nose
+   * north). The camera settles on the kart and the gate.
    */
   private startParking() {
     if (this.parking || this.finished) return;
     const P = this.layout.park!;
-    const x0 = this.car.x, y0 = this.car.y;
-    const D = Math.max(24, P.x * TILE - x0);
+    const x0 = this.car.x, y0 = this.car.y, h0 = this.moveAngle;
+    const x3 = P.x * TILE, y3 = P.y * TILE, h3 = P.heading ?? 0;
+    const k = Math.max(12, Math.hypot(x3 - x0, y3 - y0) * 0.42);
+    const pts: [number, number][] = [[x0, y0], [x0 + Math.cos(h0) * k, y0 + Math.sin(h0) * k], [x3 - Math.cos(h3) * k, y3 - Math.sin(h3) * k], [x3, y3]];
+    // arc length table, so the speed along the curve follows the braking profile exactly
+    const lut = [0];
+    let prev = bezier(pts, 0);
+    for (let i = 1; i <= 40; i++) { const q = bezier(pts, i / 40); lut.push(lut[i - 1] + Math.hypot(q[0] - prev[0], q[1] - prev[1])); prev = q; }
+    const D = Math.max(24, lut[40]);
     const v0 = Math.max(24, this.speed);
     // s(u) = D (1.5u − 0.5u³): starts at v0, ends at rest with no jolt
     const T = Phaser.Math.Clamp((1.5 * D) / v0, 1.0, 1.5);
-    this.parking = { t: 0, T, x0, y0, D, L: P.y * TILE - y0, done: false };
+    this.parking = { t: 0, T, D, pts, lut, h3, done: false };
     this.drifting = false;
     this.driftFx.emitting = false;
     this.boostT = 0;
     report.park = { state: 'parking', startedAt: this.driveTime, inputIgnored: 0 };
     const cam = this.cameras.main;
+    const [vx, vy] = P.view ?? [-8, 18];
     cam.stopFollow();
-    cam.pan(P.x * TILE - 8, P.y * TILE + 18, T * 1000, 'Sine.easeInOut');
+    cam.pan(x3 + vx, y3 + vy, T * 1000, 'Sine.easeInOut');
   }
 
   private park(dt: number) {
@@ -720,24 +835,26 @@ export class DriveScene extends Phaser.Scene {
     this.driveTime += step;
     const u = p.t / p.T;
     const s = p.D * (1.5 * u - 0.5 * u * u * u);
-    const q = s / p.D; // how far along the pull-in, 0…1
-    const ease = q * q * (3 - 2 * q);
-    const x = p.x0 + s, y = p.y0 + p.L * ease;
-    // the nose follows the path: a little toward the kerb mid-way, straight east at the end
-    this.heading = this.moveAngle = Math.atan2((p.L * 6 * q * (1 - q)) / p.D, 1);
+    // distance along the curve → curve parameter
+    let j = 1;
+    while (j < 40 && p.lut[j] < s) j++;
+    const q = Math.min(1, (j - 1 + (s - p.lut[j - 1]) / Math.max(1e-6, p.lut[j] - p.lut[j - 1])) / 40);
+    const [x, y] = bezier(p.pts, q);
+    const [ax, ay] = bezier(p.pts, Math.max(0, q - 0.02)), [bx, by] = bezier(p.pts, Math.min(1, q + 0.02));
+    this.heading = this.moveAngle = u < 1 ? Math.atan2(by - ay, bx - ax) : p.h3;
     this.speed = ((1.5 * p.D) / p.T) * (1 - u * u);
     const f = ((Math.round(this.heading / (Math.PI / 8)) % 16) + 16) % 16;
     this.car.setPosition(x, y).setFrame(f).setDepth(y + 7);
     this.fadeOccluders();
     report.car = { x, y, heading: this.heading, speed: this.speed, drifting: false };
     if (p.t < p.T) return;
-    // stopped: a short beat so it reads as parked, then 摸摸 speaks
+    // stopped: a short beat so it reads as parked, then a cat speaks
     p.done = true;
     this.speed = 0;
-    this.heading = this.moveAngle = 0;
-    this.car.setFrame(0);
+    this.heading = this.moveAngle = p.h3;
+    this.car.setFrame(((Math.round(p.h3 / (Math.PI / 8)) % 16) + 16) % 16);
     sfx.engineOff();
-    Object.assign(report.park!, { state: 'parked', stoppedAt: this.driveTime, stoppedClock: this.time.now, x, y, heading: 0 });
+    Object.assign(report.park!, { state: 'parked', stoppedAt: this.driveTime, stoppedClock: this.time.now, x, y, heading: p.h3 });
     this.time.delayedCall(350, () => this.finish());
   }
 
@@ -755,6 +872,10 @@ export class DriveScene extends Phaser.Scene {
       this.say(CONFIG.cats.tabby, `${CONFIG.story.schools.girl}到了～`, 2000);
       if (report.park) Object.assign(report.park, { lineAt: this.driveTime, lineClock: this.time.now, lineGapMs: (this.time.now - (report.park.stoppedClock ?? this.time.now)) * this.time.timeScale });
       this.time.delayedCall(1500, () => goto(this, 'Picnic', { trip: this.trip.toJSON() }));
+    } else if (this.layout.id === 'taipei') {
+      this.say(CONFIG.cats.tabby, CONFIG.chapter2.arriveLine, 2000);
+      if (report.park) Object.assign(report.park, { lineAt: this.driveTime, lineClock: this.time.now, lineGapMs: (this.time.now - (report.park.stoppedClock ?? this.time.now)) * this.time.timeScale });
+      this.time.delayedCall(1500, () => goto(this, 'Meet2', { trip: this.trip.toJSON() }));
     } else {
       this.say(CONFIG.cats.mischief, '兜風完畢～', 2000);
       this.time.delayedCall(1200, () => this.forestEnd());

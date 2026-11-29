@@ -1,0 +1,51 @@
+[
+ {
+  "at_m": 0,
+  "name": "臺北市立大學博愛校區 門柱 (OSM node 14041125001)",
+  "side": "右手",
+  "heading": 277,
+  "distance_m": 37
+ },
+ {
+  "at_m": 615,
+  "name": "中華民國總統府 (OSM relation 206817)",
+  "side": "右手",
+  "heading": 97,
+  "distance_m": 94
+ },
+ {
+  "at_m": 1150,
+  "name": "景福門（東門圓環中心，OSM ways 198725737 等的幾何中心）",
+  "side": "左手",
+  "heading": 38,
+  "distance_m": 25
+ },
+ {
+  "at_m": 1509,
+  "name": "臺大醫院 (OSM relation 4637783)",
+  "side": "右手",
+  "heading": 15,
+  "distance_m": 51
+ },
+ {
+  "at_m": 1969,
+  "name": "行政院 (OSM relation 7814100)",
+  "side": "左手",
+  "heading": 104,
+  "distance_m": 123
+ },
+ {
+  "at_m": 2654,
+  "name": "華山1914 (OSM node 2347623249)",
+  "side": "左手",
+  "heading": 105,
+  "distance_m": 165
+ },
+ {
+  "at_m": 3576,
+  "name": "國立臺北科技大學正校門 (OSM node 2376685711)",
+  "side": "左手",
+  "heading": 7,
+  "distance_m": 13
+ }
+]

@@ -30,6 +30,15 @@ export interface Photo {
   spot: Spot;
   /** caption title (photos from before 序章 have none) */
   title?: string;
+  /** 1 = 放學後，南商見 (also older photos without this field), 2 = 下課了，北科見 */
+  chapter?: 1 | 2;
+  /** 'meet' = the chapter's own photo (default), 'roadside' = stopped along the way */
+  kind?: 'meet' | 'roadside';
+}
+
+/** The latest photo of chapter 1's meeting, if any (older photos count as chapter 1). */
+export function latestChapter1Photo(list: Photo[]) {
+  return list.filter((p) => (p.chapter ?? 1) === 1 && p.kind !== 'roadside').at(-1) ?? null;
 }
 
 export const Storage = {
@@ -50,6 +59,12 @@ export const Storage = {
   },
   setMuted(m: boolean) {
     write('muted', m);
+  },
+  chapter2Done(): boolean {
+    return read<boolean>('chapter2Done', false);
+  },
+  setChapter2Done() {
+    write('chapter2Done', true);
   },
   tutorialDone(): boolean {
     return read<boolean>('tutorialDone', false);

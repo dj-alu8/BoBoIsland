@@ -207,6 +207,86 @@ async function forestRun(page, device) {
   check(`${device} forest: 回首頁 returns to the title, saved date photos kept`, photosAfter === photosBefore, `${photosBefore} → ${photosAfter}`);
 }
 
+/**
+ * Chapter 2《下課了，北科見》: HSR ride → 北市大 → the Taipei drive → parked at the 北科 gate → the meeting →
+ * the player takes the photo. entry 'next' = the 下一章 button on chapter 1's photo page, 'title' = the title-screen
+ * entry for players who already have chapter 1's photo (cut-scenes skipped this time).
+ */
+async function chapter2Run(page, device, entry) {
+  const label = `${device}-ch2-${entry}`;
+  const watch = entry === 'next';
+  const photosBefore = await page.evaluate(() => JSON.parse(localStorage.getItem('bubble-isle.photos') || '[]').length);
+  if (entry === 'next') await press(page, 372, 116); // 下一章・北科見
+  else {
+    await page.goto(`${BASE}?test&autopilot=plain&speed=4`);
+    await waitScene(page, 'Title');
+    await page.waitForTimeout(500);
+    await press(page, 352, 208); // 第二章・北科見
+  }
+  await waitScene(page, 'Train');
+  if (watch) {
+    await waitFor(page, () => window.__bubble.report.trainBeat === 'window', null, 30000);
+    await page.screenshot({ path: `${OUT}/${label}-hsr-window.png` });
+    await waitFor(page, () => window.__bubble.report.trainBeat === 'card', null, 30000);
+    await page.screenshot({ path: `${OUT}/${label}-hsr-card.png` });
+  } else {
+    await page.waitForTimeout(300);
+    await press(page, 440, 18); // 略過
+  }
+  await waitScene(page, 'Intro2');
+  if (watch) {
+    await waitFor(page, () => window.__bubble.report.introBeat === 'message', null, 30000);
+    await page.waitForTimeout(150);
+    await page.screenshot({ path: `${OUT}/${label}-utaipei-message.png` });
+  } else {
+    await page.waitForTimeout(300);
+    if (page.__touch) await press(page, 440, 18); else await page.keyboard.press('Escape');
+  }
+  await waitFor(page, () => window.__bubble.report.scene === 'Drive' && window.__bubble.report.driveLayout === 'taipei', null, 30000);
+  if (watch) {
+    // stop near 總統府 and take a roadside photo, then carry on
+    await waitFor(page, () => { const c = window.__bubble.report.car; return c.y < 50 * 16 && c.x < 20 * 16; }, null, 120000);
+    if (page.__touch) await page.evaluate(() => { const b = window.__bubble; b.DEBUG.autopilot = null; b.virtualInput.left = b.virtualInput.right = false; b.virtualInput.stop = true; });
+    else await page.keyboard.down('ArrowDown');
+    await waitFor(page, () => window.__bubble.report.car.speed < 1, null, 20000);
+    await page.waitForTimeout(250);
+    if (page.__touch) await press(page, 240, 16); else await page.keyboard.press('c');
+    await waitFor(page, () => window.__bubble.report.roadsidePhotos >= 1, null, 15000).catch(() => {});
+    const rp = await report(page);
+    const last = await page.evaluate(() => JSON.parse(localStorage.getItem('bubble-isle.photos') || '[]').at(-1));
+    check(`${device} ch2: stopped by the road and took a photo (${page.__touch ? '📷 tapped' : 'C key'})`,
+      rp.roadsidePhotos === 1 && last?.kind === 'roadside' && last?.chapter === 2, `${last?.title}`);
+    await page.screenshot({ path: `${OUT}/${label}-roadside-stop.png` });
+    if (page.__touch) await page.evaluate(() => { window.__bubble.virtualInput.stop = false; window.__bubble.DEBUG.autopilot = 'plain'; });
+    else await page.keyboard.up('ArrowDown');
+  }
+  await waitFor(page, () => window.__bubble.report.park?.state === 'parked', null, 240000);
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: `${OUT}/${label}-parked.png` });
+  const d = await report(page);
+  await waitScene(page, 'Meet2', 30000);
+  await waitFor(page, () => window.__bubble.report.meet2Beat === 'wave', null, 30000);
+  await page.screenshot({ path: `${OUT}/${label}-meet-wave.png` });
+  await waitFor(page, () => window.__bubble.report.meet2Beat === 'point', null, 30000);
+  await page.waitForTimeout(100);
+  await page.screenshot({ path: `${OUT}/${label}-meet-point.png` });
+  if (page.__touch) await checkNothingUnderThumbs(page, 'she points at the kart');
+  await waitFor(page, () => window.__bubble.report.meet2Beat === 'peek', null, 30000);
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: `${OUT}/${label}-meet-peek.png` });
+  await action(page, '拍照');
+  if (page.__touch) await checkNothingUnderThumbs(page, 'the photo moment');
+  await waitFor(page, () => window.__bubble.report.scene === 'Photo' && window.__bubble.report.photoSaved, null, 30000);
+  await page.waitForTimeout(900);
+  const r = await report(page);
+  await page.screenshot({ path: `${OUT}/${label}-photo.png` });
+  if (r.pairShown) await press(page, 240, 250); // 繼續
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('bubble-isle.photos') || '[]'));
+  const p2 = saved.at(-1);
+  const pic = await inspectLatestPhoto(page);
+  return { drive: d, r, p2, pic, added: saved.length - photosBefore, watch };
+}
+
 async function suite(device, opts) {
   const page = await newPage(opts);
   page.__touch = !!opts.hasTouch;
@@ -257,6 +337,33 @@ async function suite(device, opts) {
   await press(page, 72, 92);
   await page.waitForTimeout(500);
   await page.screenshot({ path: `${OUT}/${device}-album-photo.png` });
+
+  // ---- chapter 2, straight on from chapter 1's photo page (a fresh chapter-1 photo first), then again from the title
+  await page.goto(`${BASE}?test&autopilot=plain&speed=4`);
+  await waitScene(page, 'Title');
+  await page.evaluate(() => window.__game.scene.getScene('Title').scene.start('Photo', { trip: { fromRoadside: 0, fromCrates: 3, cookies: 3 } }));
+  await waitFor(page, () => window.__bubble.report.scene === 'Photo' && window.__bubble.report.photoSaved, null, 20000);
+  await page.waitForTimeout(700);
+  for (const entry of ['next', 'title']) {
+    const c2 = await chapter2Run(page, device, entry);
+    const pk = c2.drive.park ?? {};
+    if (c2.watch) {
+      check(`${device} ch2: HSR ride and the 北市大 start watched in full`, c2.r.trainBeat === 'done' && c2.r.intro === 'watched', `${c2.r.trainBeat} / ${c2.r.intro}`);
+    } else {
+      check(`${device} ch2: entered from the title screen (chapter 1's photo is in the album), cut-scenes skipped`, c2.r.trainBeat === 'skipped' && c2.r.intro === 'skipped', `${c2.r.trainBeat} / ${c2.r.intro}`);
+      check(`${device} ch2: Taipei drive straight through takes 35–50 s`, c2.drive.driveTime >= 35 && c2.drive.driveTime <= 50, `${c2.drive.driveTime.toFixed(1)}s`);
+    }
+    check(`${device} ch2 (${entry}): parks turned in at the 北科 gate, nose north, then 摸摸 speaks`,
+      pk.state === 'parked' && Math.abs(pk.heading + Math.PI / 2) < 0.01 && Math.abs(pk.x - 80.5 * 16) < 1 && Math.abs(pk.y - 9.6 * 16) < 1 && pk.lineGapMs >= 300,
+      `stop (${pk.x?.toFixed(0)}, ${pk.y?.toFixed(0)}) heading ${pk.heading?.toFixed(2)}`);
+    check(`${device} ch2 (${entry}): the meeting plays to the end and the player takes the 北科 photo`, c2.r.meet2Beat === 'photo' && c2.r.photoSaved && c2.r.chapter === 2);
+    check(`${device} ch2 (${entry}): photo saved as 下課了，北科見 with both of them and both cats`,
+      c2.p2.chapter === 2 && c2.p2.kind === 'meet' && c2.p2.title === '下課了，北科見' && c2.pic.boyShirt > 20 && c2.pic.girlSkirt > 10 && c2.pic.momoGinger > 15 && c2.pic.mumuGinger > 30,
+      JSON.stringify({ title: c2.p2.title, ...c2.pic }));
+    if (entry === 'next') check(`${device} ch2: first time through, the 南商 and 北科 photos are shown side by side`, c2.r.pairShown === true);
+    else check(`${device} ch2: second time, no side-by-side again`, c2.r.pairShown === false);
+  }
+
   await page.context().close();
 }
 

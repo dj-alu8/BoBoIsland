@@ -202,7 +202,11 @@ export function buildWorld(layout: DriveLayout = FOREST): WorldData {
         else if (g === Ground.Road) t = rand() < 0.08 ? T.ASPHALT2 : T.ASPHALT;
         else if (g === Ground.Grass) t = T.SIDEWALK;
         else if (onIsland(layout, tx, ty)) t = onIsland(layout, tx, ty, -0.9) ? T.PARK : T.PARK_EDGE;
-        else if (inFoot(tx, ty)) t = inFoot(tx, ty) === 'tnfsh_gate' ? T.BRICK : T.LOT;
+        else if (inFoot(tx, ty)) {
+          const k = inFoot(tx, ty);
+          // the 南一中 brick forecourt; the paved fronts of the two Taipei campuses; plain lots under the rest
+          t = k === 'tnfsh_gate' ? T.BRICK : k === 'utaipei_gate' || k === 'ntut_gate' ? T.PLAZA : T.LOT;
+        }
         else if (onCampus(tx, ty)) t = isEdge(tx, ty) ? T.CAMPUS_WALL : T.CAMPUS;
         else t = isEdge(tx, ty) ? T.ARCADE : ((tx >> 2) + (ty >> 2)) % 2 ? T.ROOF2 : T.ROOF;
         row.push(t);
