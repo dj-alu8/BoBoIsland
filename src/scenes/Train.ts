@@ -10,6 +10,7 @@ import { Storage } from '../storage';
 import { chapterPhoto } from '../story/flow';
 import { play } from '../story/play';
 import { text } from '../ui';
+import { loadTexture } from '../photo/polaroid';
 
 const WIN_Y = 46; // top of the window holes in hsr_wall
 const FLOOR = 262;
@@ -62,11 +63,8 @@ export class TrainScene extends Phaser.Scene {
       if (key) holder.add(this.add.image(0, 0, key));
       else holder.add([this.add.rectangle(0, 0, 212, 178, 0xfffdf8), text(this, 0, 52, CONFIG.story.photoTitle, 12).setOrigin(0.5)]);
     };
-    if (p1) {
-      const key = `train-${p1.id}`;
-      if (this.textures.exists(key)) showPhoto(key);
-      else { this.textures.once(`addtexture-${key}`, () => showPhoto(key)); this.textures.addBase64(key, p1.dataURL); }
-    } else showPhoto(null);
+    if (p1) loadTexture(this, p1).then(showPhoto);
+    else showPhoto(null);
 
     const skip = this.add.text(440, 18, '略過 ▶▶', {
       fontFamily: FONT, fontSize: '12px', color: '#5a4650', backgroundColor: '#fff8eecc', padding: { x: 6, y: 3 },

@@ -10,7 +10,7 @@ import { Ground, T, TILE, buildWorld, nearestSample, type Sample, type WorldData
 import { LAYOUTS, type Beat, type DriveLayout } from '../drive/layouts';
 import type { SceneInputs } from '../story/flow';
 import { play } from '../story/play';
-import { composePolaroid, formatDate } from './Photo';
+import { compose } from '../photo/polaroid';
 import { kartAt, newPilot, parkPose, pilot, planParking, step, type Kart, type ParkPath, type Pilot } from '../drive/motion';
 
 interface Box { tx: number; ty: number; sprite: Phaser.GameObjects.Sprite; open: boolean }
@@ -330,7 +330,8 @@ export class DriveScene extends Phaser.Scene {
       const key = `roadside-${Date.now()}`;
       this.textures.addImage(key, img as HTMLImageElement);
       const createdAt = Date.now();
-      const rt = composePolaroid(this, key, `${title}・${formatDate(createdAt)}`);
+      // composed off screen
+      const rt = compose(this, { kind: 'snapshot', key }, title, createdAt).setOrigin(0).setScrollFactor(0).setPosition(-1000, -1000);
       rt.snapshot((out) => {
         const ok = Storage.addPhoto({
           id: `${createdAt}-${Math.floor(Math.random() * 1e6)}`, dataURL: (out as HTMLImageElement).src, createdAt,

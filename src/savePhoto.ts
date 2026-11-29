@@ -3,7 +3,7 @@
 // Desktop: a normal file download.
 // Anything else (e.g. iPhone home-screen mode): a big image to long-press and save.
 import type { Photo } from './storage';
-import { formatDate } from './scenes/Photo';
+import { formatDate } from './photo/polaroid';
 
 export interface PreparedPhoto {
   file: File;
