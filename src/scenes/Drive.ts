@@ -6,7 +6,7 @@ import { DEBUG, applySpeed, report, virtualInput } from '../debug';
 import { Trip, type BerrySource } from '../story/trip';
 import { Storage } from '../storage';
 import { SpeechBubble, button, goto, iconButton, muteButton, panel, text } from '../ui';
-import { Ground, TILE, buildWorld, nearestSample, type Sample, type WorldData } from '../drive/world';
+import { Ground, T, TILE, buildWorld, nearestSample, type Sample, type WorldData } from '../drive/world';
 import { LAYOUTS, type Beat, type DriveLayout, type LayoutId } from '../drive/layouts';
 
 interface Box { tx: number; ty: number; sprite: Phaser.GameObjects.Sprite; open: boolean }
@@ -17,6 +17,8 @@ const BALLOON_FUSE = 1.5;
 const SPLASH_REACH = 3;
 const CAR_R = 8;
 const BOX_R = 6;
+/** height of the 2.5D shop buildings, px */
+const BUILDING_H = 26;
 
 export class DriveScene extends Phaser.Scene {
   private world!: WorldData;
@@ -37,6 +39,13 @@ export class DriveScene extends Phaser.Scene {
   private berries: Berry[] = [];
   private trip = new Trip(CONFIG.cookies);
   private layout: DriveLayout = LAYOUTS.city;
+  /** 2.5D look for this map (the city prototype zone); the forest stays flat top-down */
+  private oblique = false;
+  private cells = new Map<string, Phaser.GameObjects.Image[]>();
+  private occluders: Phaser.GameObjects.Image[] = [];
+  private faded = new Set<Phaser.GameObjects.Image>();
+  private lookX = 0;
+  private lookY = 0;
   private roadSign: { x: number; y: number } | null = null;
   private beatWindows: { beat: Beat; from: number; to: number }[] = [];
   /** seconds of driving (game time, unaffected by the test speed-up) */
@@ -59,6 +68,11 @@ export class DriveScene extends Phaser.Scene {
 
   init(data: { layout?: LayoutId }) {
     this.layout = LAYOUTS[data?.layout ?? 'city'];
+    this.oblique = !!this.layout.oblique;
+    this.cells = new Map();
+    this.occluders = [];
+    this.faded = new Set();
+    this.lookX = this.lookY = 0;
   }
 
   create() {
@@ -87,11 +101,24 @@ export class DriveScene extends Phaser.Scene {
       return { beat: b, from: i + b.from, to: b.until ? idx(b.until) : i + (b.to ?? 0) };
     });
 
+    // 2.5D: inside the oblique zone, shops become buildings with height (roof + street front)
+    const zone = L.oblique;
+    const inZone = (tx: number, ty: number) => !!zone && tx >= zone.x0 && tx <= zone.x1 && ty >= zone.y0 && ty <= zone.y1;
+    if (zone) this.buildOblique(inZone);
+
     const map = this.make.tilemap({ data: this.world.tiles, tileWidth: TILE, tileHeight: TILE });
     const ts = map.addTilesetImage('tiles', 'tiles', TILE, TILE, 0, 0)!;
     map.createLayer(0, ts, 0, 0)!.setDepth(-10);
 
-    for (const d of this.world.decor) this.add.image(d.x, d.y, d.key, d.frame).setOrigin(0.5, 1).setDepth(d.y);
+    for (const d of this.world.decor) {
+      const tx = Math.floor(d.x / TILE), ty = Math.floor((d.y - 1) / TILE);
+      if (inZone(tx, ty)) {
+        // rooftop water tanks sit up on the raised roofs; nothing else is drawn inside the zone
+        if (d.key === 'tank_top' && this.cells.has(`${tx},${ty}`)) this.add.image(d.x, d.y - BUILDING_H, d.key, d.frame).setOrigin(0.5, 1).setDepth((ty + 1) * TILE + 1);
+        continue;
+      }
+      this.add.image(d.x, d.y, d.key, d.frame).setOrigin(0.5, 1).setDepth(d.y);
+    }
 
     // what stands at the start and at the end of this route
     const [sx, sy] = L.start.tile;
@@ -109,10 +136,21 @@ export class DriveScene extends Phaser.Scene {
       text(this, this.roadSign.x, this.roadSign.y - 22, L.roadSign.text, 12, '#5a4650').setOrigin(0.5).setDepth(9991);
     } else this.roadSign = null;
     for (const sg of L.shopSigns ?? []) {
-      text(this, (sg.tile[0] + 0.5) * TILE, (sg.tile[1] + 0.5) * TILE, sg.text, 12, '#fff8ee')
-        .setOrigin(0.5).setDepth(5000).setBackgroundColor('#5a4650').setPadding(3, 1, 3, 1);
+      const [tx, ty] = sg.tile;
+      // inside the 2.5D zone a shop sign hangs on the building front, above the arcade
+      const onFront = this.cells.has(`${tx},${ty}`);
+      const y = onFront ? (ty + 1) * TILE - BUILDING_H + 4 : (ty + 0.5) * TILE;
+      const depth = onFront ? (ty + 1) * TILE + 2 : 5000;
+      text(this, (tx + 0.5) * TILE, y, sg.text, 12, '#fff8ee').setOrigin(0.5).setDepth(depth).setBackgroundColor('#5a4650').setPadding(3, 1, 3, 1);
     }
-    if (L.fruitStand) {
+    if (L.fruitStand && zone) {
+      // the stall faces the road; drawn at its back-wall depth so the kart on the sidewalk is always in front
+      const [fx, fy] = L.fruitStand;
+      const st = this.add.image((fx + 0.5) * TILE, (fy + 2.5) * TILE, 'stand25').setOrigin(0.5, 1).setDepth((fy + 1) * TILE);
+      this.occluders.push(st);
+      text(this, (fx + 0.5) * TILE, st.y - 66, '水果攤', 12, '#fff8ee').setOrigin(0.5).setDepth((fy + 1) * TILE + 1)
+        .setBackgroundColor('#4f9a51').setPadding(3, 1, 3, 1);
+    } else if (L.fruitStand) {
       const [fx, fy] = L.fruitStand;
       this.add.image((fx + 0.5) * TILE, (fy + 1.6) * TILE, 'fruit_stand_top').setOrigin(0.5, 1).setDepth((fy + 1.6) * TILE);
       text(this, (fx + 0.5) * TILE, (fy + 1.6) * TILE - 44, '水果攤', 12, '#fff8ee').setOrigin(0.5).setDepth(5000)
@@ -124,7 +162,9 @@ export class DriveScene extends Phaser.Scene {
     }
 
     for (const [tx, ty] of L.boxTiles) {
-      const sprite = this.add.sprite((tx + 0.5) * TILE, (ty + 1) * TILE, 'box', 0).setOrigin(0.5, 1).setDepth((ty + 1) * TILE);
+      const sprite = this.oblique
+        ? this.add.sprite((tx + 0.5) * TILE, (ty + 1) * TILE, 'box25', 0).setOrigin(0.4, 1).setDepth((ty + 1) * TILE)
+        : this.add.sprite((tx + 0.5) * TILE, (ty + 1) * TILE, 'box', 0).setOrigin(0.5, 1).setDepth((ty + 1) * TILE);
       this.boxes.push({ tx, ty, sprite, open: false });
     }
     for (const b of this.world.berries) {
@@ -134,8 +174,18 @@ export class DriveScene extends Phaser.Scene {
     }
 
     const start = this.route[0];
-    this.car = this.add.sprite(start.x, start.y, 'car').setDepth(start.y);
+    this.car = this.oblique
+      ? this.add.sprite(start.x, start.y, 'car25', 0).setOrigin(0.5, 24 / 36).setDepth(start.y)
+      : this.add.sprite(start.x, start.y, 'car').setDepth(start.y);
     this.heading = this.moveAngle = Math.atan2(this.route[6].y - start.y, this.route[6].x - start.x);
+    if (DEBUG.enabled && DEBUG.startAt) {
+      // tests / recordings: start part-way along the route, e.g. just before the fruit-stand corner
+      const i = nearestSample(this.route, (DEBUG.startAt[0] + 0.5) * TILE, (DEBUG.startAt[1] + 0.5) * TILE).index;
+      const a = this.route[i], b = this.route[Math.min(this.route.length - 1, i + 6)];
+      this.car.setPosition(a.x, a.y);
+      this.routeIdx = i;
+      this.heading = this.moveAngle = Math.atan2(b.y - a.y, b.x - a.x);
+    }
 
     this.driftFx = this.add.particles(0, 0, 'bubble', {
       speed: { min: 4, max: 14 },
@@ -167,6 +217,59 @@ export class DriveScene extends Phaser.Scene {
       );
     }
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => sfx.engineOff());
+  }
+
+  /**
+   * Turn the blocked shop tiles inside the 2.5D zone into buildings: a roof lifted by BUILDING_H and, where the
+   * street is in front, a shop front with its arcade. Everything is depth-sorted by where it meets the ground.
+   */
+  private buildOblique(inZone: (tx: number, ty: number) => boolean) {
+    const L = this.layout;
+    const tiles = this.world.tiles;
+    const isShop = (tx: number, ty: number) => {
+      const t = tiles[ty]?.[tx];
+      return t === T.ARCADE || t === T.ROOF || t === T.ROOF2;
+    };
+    // the stall's footprint stays open (the stall sprite stands there)
+    const stall = L.fruitStand ? { x0: L.fruitStand[0] - 2, x1: L.fruitStand[0] + 2, y0: L.fruitStand[1] - 3, y1: L.fruitStand[1] } : null;
+    const building = new Set<string>();
+    for (let ty = 0; ty < L.mapH; ty++) for (let tx = 0; tx < L.mapW; tx++) {
+      if (!inZone(tx, ty) || !isShop(tx, ty)) continue;
+      if (stall && tx >= stall.x0 && tx <= stall.x1 && ty >= stall.y0 && ty <= stall.y1) { tiles[ty][tx] = T.LOT; continue; }
+      building.add(`${tx},${ty}`);
+    }
+    const shopOutside = (tx: number, ty: number) => !inZone(tx, ty) && isShop(tx, ty);
+    for (const key of building) {
+      const [tx, ty] = key.split(',').map(Number);
+      tiles[ty][tx] = T.LOT;
+      // one shophouse is three tiles wide: same roof and same storefront across its width
+      const house = Math.floor(tx / 3);
+      const variant = house % 2;
+      const openNorth = ty > 0 && !building.has(`${tx},${ty - 1}`) && !shopOutside(tx, ty - 1);
+      const roof = this.add.image(tx * TILE, ty * TILE - BUILDING_H, 'b_roof', openNorth ? 2 + variant : variant).setOrigin(0).setDepth((ty + 1) * TILE);
+      const pieces = [roof];
+      if (!building.has(`${tx},${ty + 1}`)) {
+        pieces.push(this.add.image(tx * TILE, (ty + 1) * TILE - BUILDING_H, 'b_front', (house + ty) % 3).setOrigin(0).setDepth((ty + 1) * TILE));
+      }
+      this.cells.set(key, pieces);
+    }
+  }
+
+  /** Fade whatever stands between the camera and the kart, so the kart is never hidden. */
+  private fadeOccluders() {
+    const car = this.car.getBounds();
+    const carDepth = this.car.depth;
+    const now = new Set<Phaser.GameObjects.Image>();
+    const ctx = Math.floor(this.car.x / TILE), cty = Math.floor(this.car.y / TILE);
+    const near: Phaser.GameObjects.Image[] = [...this.occluders];
+    for (let ty = cty; ty <= cty + 3; ty++) for (let tx = ctx - 2; tx <= ctx + 2; tx++) near.push(...(this.cells.get(`${tx},${ty}`) ?? []));
+    for (const o of near) {
+      if (o.depth <= carDepth) continue;
+      if (Phaser.Geom.Rectangle.Overlaps(car, o.getBounds())) now.add(o);
+    }
+    for (const o of this.faded) if (!now.has(o)) o.setAlpha(1);
+    for (const o of now) o.setAlpha(0.45);
+    this.faded = now;
   }
 
   private buildHud() {
@@ -232,6 +335,13 @@ export class DriveScene extends Phaser.Scene {
     this.checkBerries();
     this.checkMilestones();
     if (!this.finished) this.driveTime += dt;
+    if (this.oblique) {
+      // look a little ahead of the kart; the camera never rotates
+      const k = Math.min(1, this.speed / CONFIG.cruiseSpeed);
+      this.lookX += (Math.cos(this.moveAngle) * 40 * k - this.lookX) * Math.min(1, dt * 2);
+      this.lookY += (Math.sin(this.moveAngle) * 26 * k - this.lookY) * Math.min(1, dt * 2);
+      this.cameras.main.setFollowOffset(-this.lookX, -this.lookY);
+    }
     report.car = { x: this.car.x, y: this.car.y, heading: this.heading, speed: this.speed, drifting: this.drifting };
   }
 
@@ -309,7 +419,14 @@ export class DriveScene extends Phaser.Scene {
         this.tweens.add({ targets: this.car, scaleX: 1.15, scaleY: 0.88, yoyo: true, duration: 90 });
       }
     }
-    this.car.setPosition(nx, ny).setRotation(this.heading + Math.PI / 2).setDepth(ny + 4);
+    if (this.oblique) {
+      // 2.5D: pick the pre-drawn view for this heading; depth by where the kart touches the ground
+      const f = ((Math.round(this.heading / (Math.PI / 8)) % 16) + 16) % 16;
+      this.car.setPosition(nx, ny).setFrame(f).setDepth(ny + 7);
+      this.fadeOccluders();
+    } else {
+      this.car.setPosition(nx, ny).setRotation(this.heading + Math.PI / 2).setDepth(ny + 4);
+    }
     sfx.engine(this.speed / CONFIG.cruiseSpeed);
 
     if (c.pressed('balloon')) this.dropBalloon();
@@ -355,7 +472,9 @@ export class DriveScene extends Phaser.Scene {
     }
     let opened = 0;
     tiles.forEach(([tx, ty], i) => {
-      const s = this.add.sprite((tx + 0.5) * TILE, (ty + 0.5) * TILE, 'splash', i === 0 ? 0 : 1).setDepth(15000).setScale(0.3);
+      // 2.5D: the splash runs along the ground, drawn over this row's crates but behind anything nearer the camera
+      const s = this.add.sprite((tx + 0.5) * TILE, (ty + 0.5) * TILE, 'splash', i === 0 ? 0 : 1)
+        .setDepth(this.oblique ? (ty + 1) * TILE + 3 : 15000).setScale(0.3);
       this.tweens.add({ targets: s, scale: 1, duration: 120, delay: i === 0 ? 0 : 40, ease: 'Back.Out' });
       this.tweens.add({ targets: s, alpha: 0, delay: 380, duration: 300, onComplete: () => s.destroy() });
       const box = this.boxes.find((x) => x.tx === tx && x.ty === ty && !x.open);
@@ -529,6 +648,20 @@ export class DriveScene extends Phaser.Scene {
       if (dist(at(plan.trigger)) < 26) ap.state = 'wps';
       return;
     }
+    if (ap.state === 'braking') {
+      // pull up so the kart's rear ends on the mark, then drop the balloon while standing still
+      virtualInput.stop = true;
+      virtualInput.left = virtualInput.right = false;
+      if (this.speed < 0.5) { virtualInput.balloon = true; ap.dropped = true; ap.state = 'parked'; ap.wait = 0; }
+      return;
+    }
+    if (ap.state === 'parked') {
+      virtualInput.stop = true;
+      virtualInput.left = virtualInput.right = false;
+      ap.wait += 1;
+      if ((report.boxesOpened >= 3 && ap.wait > 50) || ap.wait > 500) ap.state = 'wps';
+      return;
+    }
     if (ap.state === 'wait') {
       virtualInput.stop = true;
       virtualInput.left = virtualInput.right = false;
@@ -539,7 +672,13 @@ export class DriveScene extends Phaser.Scene {
     const target = at(plan.waypoints[ap.wp]);
     this.steerToward(...target);
     const rx = this.car.x - Math.cos(this.heading) * 14, ry = this.car.y - Math.sin(this.heading) * 14;
-    if (!ap.dropped && Math.floor(rx / TILE) === plan.drop[0] && Math.floor(ry / TILE) === plan.drop[1]) {
+    if (!ap.dropped && plan.stopToDrop) {
+      // start braking when the rear point would come to rest on the centre of the mark
+      const [dx, dy] = at(plan.drop);
+      const ahead = (dx - rx) * Math.cos(this.heading) + (dy - ry) * Math.sin(this.heading);
+      const brake = (this.speed * this.speed) / (2 * 110);
+      if (Math.floor(rx / TILE) === plan.drop[0] && ahead <= brake + 1) { ap.state = 'braking'; return; }
+    } else if (!ap.dropped && Math.floor(rx / TILE) === plan.drop[0] && Math.floor(ry / TILE) === plan.drop[1]) {
       virtualInput.balloon = true;
       ap.dropped = true;
     }

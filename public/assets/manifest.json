@@ -320,5 +320,38 @@
   "key": "hills_dusk",
   "file": "hills_dusk.png",
   "type": "image"
+ },
+ {
+  "key": "car25",
+  "file": "car25.png",
+  "type": "sheet",
+  "fw": 36,
+  "fh": 36
+ },
+ {
+  "key": "b_roof",
+  "file": "b_roof.png",
+  "type": "sheet",
+  "fw": 16,
+  "fh": 16
+ },
+ {
+  "key": "b_front",
+  "file": "b_front.png",
+  "type": "sheet",
+  "fw": 16,
+  "fh": 26
+ },
+ {
+  "key": "stand25",
+  "file": "stand25.png",
+  "type": "image"
+ },
+ {
+  "key": "box25",
+  "file": "box25.png",
+  "type": "sheet",
+  "fw": 20,
+  "fh": 22
  }
 ]

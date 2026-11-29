@@ -44,12 +44,16 @@ export interface DriveLayout {
   start: { label: string; sprite: string; tile: Tile; emblem?: string };
   end: { label: string; emblem?: string };
   fruitStand?: Tile;
+  /** half width (tiles) of the stall sprite incl. its awning, centred on the fruitStand tile */
+  fruitStandHalfW?: number;
   roadSign?: { tile: Tile; text: string };
   shopSigns?: { tile: Tile; text: string }[];
   startLine: string;
   beats: Beat[];
   /** the test autopilot's one-balloon run through the clearing */
-  balloonPlan: { trigger: Tile; waypoints: Tile[]; drop: Tile; waitAt: number };
+  balloonPlan: { trigger: Tile; waypoints: Tile[]; drop: Tile; waitAt: number; stopToDrop?: boolean };
+  /** fixed oblique (2.5D) look inside this tile rect; the rest keeps the flat top-down look */
+  oblique?: Rect;
 }
 
 const S = CONFIG.story;
@@ -119,46 +123,52 @@ export const CITY: DriveLayout = {
   id: 'city',
   theme: 'city',
   mapW: 64,
-  mapH: 42,
+  mapH: 50,
   control: [
-    [57, 8, 2.2], // 南一中 gate
-    [43, 8, 2.2], // arcade shops (騎樓) on both sides
-    [27, 9, 2.4], // fruit-stand corner; the clearing opens to the south (left-hand side)
-    [17, 10, 2.8],
-    [8, 16, 3.4], // wide bend, good for drifting
-    [8, 26, 3.4],
-    [16, 33, 3.0],
-    [27, 34, 2.4], // 南商 campus wall from here on
-    [40, 35, 2.2],
-    [49, 33, 2.2], // last bend: 往南商 →
-    [52, 28, 2.2], // 南商 gate
+    [57, 16, 2.2], // 南一中 gate
+    [43, 16, 2.2], // arcade shops (騎樓) on both sides
+    [27, 17, 2.4], // fruit-stand corner: the clearing opens to the north (right-hand side)
+    [17, 18, 2.8],
+    [8, 24, 3.4], // wide bend, good for drifting
+    [8, 34, 3.4],
+    [16, 41, 3.0],
+    [27, 42, 2.4], // 南商 campus wall from here on
+    [40, 43, 2.2],
+    [49, 41, 2.2], // last bend: 往南商 →
+    [52, 36, 2.2], // 南商 gate
   ],
-  plaza: { x0: 22, y0: 11, x1: 33, y1: 18 },
-  boxTiles: [[26, 15], [27, 15], [28, 15]],
-  markTiles: [[25, 15], [29, 15]],
+  // the clearing north of the road, beside the fruit stand; opens straight onto the road
+  plaza: { x0: 22, y0: 8, x1: 31, y1: 14 },
+  boxTiles: [[25, 11], [26, 11], [27, 11]],
+  markTiles: [[24, 11], [28, 11]],
   roadsideStrawberries: CONFIG.cityRoadsideStrawberries,
   berryPicks: [0.62, 0.45, 0.8],
-  campus: [{ x0: 56, y0: 19, x1: 63, y1: 41 }, { x0: 19, y0: 38, x1: 55, y1: 41 }],
-  start: { label: S.schools.boy, sprite: 'school_top', tile: [56, 5], emblem: 'emblem_tnfsh' },
+  campus: [{ x0: 56, y0: 27, x1: 63, y1: 49 }, { x0: 19, y0: 46, x1: 55, y1: 49 }],
+  start: { label: S.schools.boy, sprite: 'school_top', tile: [56, 13], emblem: 'emblem_tnfsh' },
   end: { label: S.schools.girl, emblem: 'emblem_tncvs' },
-  fruitStand: [27, 19],
-  roadSign: { tile: [46, 30], text: S.roadSign },
-  shopSigns: [{ tile: [53, 4], text: '書局' }, { tile: [39, 4], text: '冰果室' }, { tile: [47, 12], text: '雞蛋糕' }],
+  // the stall stands west of the clearing, facing the road; its awning reaches over the sidewalk
+  fruitStand: [19, 12],
+  fruitStandHalfW: 2,
+  roadSign: { tile: [46, 38], text: S.roadSign },
+  shopSigns: [{ tile: [53, 12], text: '書局' }, { tile: [39, 12], text: '冰果室' }, { tile: [47, 20], text: '雞蛋糕' }],
   startLine: `出發囉～把野餐籃送去${S.schools.girl}！`,
   beats: [
-    { key: 'arcade', at: [43, 8], from: -20, to: 10, who: 'mischief', line: '騎樓下好多好吃的～', ms: 2200 },
+    { key: 'arcade', at: [43, 16], from: -20, to: 10, who: 'mischief', line: '騎樓下好多好吃的～', ms: 2200 },
     {
-      key: 'plaza', at: [33, 9], from: -8, until: [22, 9], who: 'mischief', line: '是水果攤！', ms: 4200,
-      tutorial: { kb: '左手邊是水果攤的空地！開進去按空白鍵放水球看看？', touch: '左手邊是水果攤的空地！開進去按水滴放水球看看？' },
+      key: 'plaza', at: [33, 17], from: -8, until: [22, 17], who: 'mischief', line: '是水果攤！', ms: 4200,
+      tutorial: { kb: '右手邊是水果攤的空地！開進去按空白鍵放水球看看？', touch: '右手邊是水果攤的空地！開進去按水滴放水球看看？' },
       followUp: { who: 'tabby', line: '水花是十字形的…箱子剛好排成一排呢', delay: 4400, tutorialOnly: true },
     },
     {
-      key: 'curve', at: [8, 16], from: -40, to: 0, who: 'tabby', line: '大彎道來囉～', ms: 3600,
+      key: 'curve', at: [8, 24], from: -40, to: 0, who: 'tabby', line: '大彎道來囉～', ms: 3600,
       tutorial: { kb: '大彎道～轉彎時按住 Shift 可以甩尾喔', touch: '大彎道～轉彎時按住「甩」可以甩尾喔' },
     },
-    { key: 'wall', at: [27, 34], from: -10, to: 20, who: 'mischief', line: `是${S.schools.girl}的圍牆！快到了～`, ms: 2400 },
+    { key: 'wall', at: [27, 42], from: -10, to: 20, who: 'mischief', line: `是${S.schools.girl}的圍牆！快到了～`, ms: 2400 },
   ],
-  balloonPlan: { trigger: [33, 8], waypoints: [[30, 10], [29, 12], [29, 17], [26, 17], [21, 8]], drop: [29, 15], waitAt: 4 },
+  // turn in from the road, drive up the marked column, stop on the mark, drop one balloon, wait, rejoin
+  balloonPlan: { trigger: [32, 16], waypoints: [[29, 15], [28, 13], [28, 9], [23, 9], [21, 16]], drop: [28, 11], waitAt: 4, stopToDrop: true },
+  // 2.5D prototype: drawn with height (buildings, stall, crates, kart) inside this tile rect
+  oblique: { x0: 10, y0: 0, x1: 42, y1: 24 },
 };
 
 export const LAYOUTS: Record<LayoutId, DriveLayout> = { city: CITY, forest: FOREST };

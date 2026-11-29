@@ -144,6 +144,8 @@ const tilePainters: ((c: Canvas) => void)[] = [
   },
   // 19 campus ground (field with a track line)
   (c) => { tileBase(c, '#a7cf95', ['#9bc58a', '#b4d9a2'], 19, 8); c.rect(0, 12, 16, 1, '#f3efe6'); },
+  // 20 ground under 2.5D buildings (only shows at the edges)
+  (c) => tileBase(c, '#7d7486', ['#857c8f'], 20, 6),
 ];
 save('tiles', sheet(16, 16, tilePainters), [16, 16]);
 
@@ -870,6 +872,161 @@ save('hills_dusk', sheet(960, 80, [(c) => {
     for (let y = Math.floor(80 - h2); y < 80; y++) c.px(x, y, '#aebd88');
   }
 }]));
+
+// ---------------------------------------------------------------- 2.5D city (fixed oblique view)
+// Ground stays top-down; things rise straight up the screen by their height (1px height = 1px up).
+
+/** The kart seen from 16 headings (0 = east, clockwise), with both cats facing where it goes. */
+function kart25(theta: number) {
+  return (c: Canvas) => {
+    const cx = 18, cy = 24;
+    const ct = Math.cos(theta), st = Math.sin(theta);
+    const P = (x: number, y: number, z: number): [number, number] => [cx + x * ct - y * st, cy + x * st + y * ct - z];
+    const worldNormalY = (nx: number, ny: number) => nx * st + ny * ct;
+    // shadow
+    c.ellipse(cx, cy + 1, 12, 7, '#3b2f3633');
+    // wheels (behind the body, poking out at the corners)
+    for (const [x, y] of [[7, -7.6], [7, 7.6], [-7, -7.6], [-7, 7.6]] as [number, number][]) {
+      const [sx, sy] = P(x, y, 2);
+      c.ellipse(sx, sy, 2.6, 2.4, '#4a4352');
+      c.px(sx, sy - 1, '#8a7884');
+    }
+    // body: an octagon extruded from z 3 to z 8
+    const foot: [number, number][] = [[11, -4], [11, 4], [8, 7], [-8, 7], [-11, 4], [-11, -4], [-8, -7], [8, -7]];
+    const z0 = 3, z1 = 8;
+    for (let i = 0; i < foot.length; i++) {
+      const a = foot[i], b = foot[(i + 1) % foot.length];
+      const ex = b[0] - a[0], ey = b[1] - a[1];
+      const len = Math.hypot(ex, ey);
+      const nx = ey / len, ny = -ex / len; // outward normal (clockwise order)
+      const wy = worldNormalY(nx, ny);
+      if (wy <= 0.02) continue; // faces away from the camera
+      const shade = nx > 0.5 ? '#d97a90' : '#e0879d';
+      c.poly([P(a[0], a[1], z0), P(b[0], b[1], z0), P(b[0], b[1], z1), P(a[0], a[1], z1)], shade);
+    }
+    c.poly(foot.map(([x, y]) => P(x, y, z1)), P_.pink);
+    // hood stripe and cabin
+    c.poly([P(9, -2, z1), P(9, 2, z1), P(4, 2, z1), P(4, -2, z1)], P_.pinkLight);
+    c.poly([P(3, -6, z1), P(3, 6, z1), P(-6, 6, z1), P(-6, -6, z1)], '#d47089');
+    // headlights on the nose when it faces the camera
+    if (worldNormalY(1, 0) > -0.3) for (const y of [-3, 3]) { const [sx, sy] = P(11, y, 6); c.px(sx, sy, '#fff2a8'); }
+    // picnic basket on the back
+    const bk: [number, number][] = [[-6.5, -4], [-6.5, 4], [-11, 4], [-11, -4]];
+    c.poly(bk.map(([x, y]) => P(x, y, 12)), '#d9a066');
+    for (let i = 0; i < 4; i++) {
+      const a = bk[i], b = bk[(i + 1) % 4];
+      const ex = b[0] - a[0], ey = b[1] - a[1], len = Math.hypot(ex, ey);
+      if (worldNormalY(ey / len, -ex / len) > 0.02) c.poly([P(a[0], a[1], z1), P(b[0], b[1], z1), P(b[0], b[1], 12), P(a[0], a[1], 12)], '#b9814b');
+    }
+    c.poly([P(-7.5, -3, 12.5), P(-7.5, 3, 12.5), P(-10, 3, 12.5), P(-10, -3, 12.5)], '#f7c6d0');
+    // the two cats, far one first; faces turned the way the kart is heading
+    const cats = [
+      { y: -3.4, r: 3.7, momo: true },
+      { y: 3.4, r: 3.4, momo: false },
+    ].map((k) => ({ ...k, p: P(-1, k.y, 14) })).sort((a, b) => a.p[1] - b.p[1]);
+    const dx = ct, dy = st; // heading on screen
+    for (const k of cats) {
+      const [hx, hy] = k.p;
+      const base = k.momo ? P_.tabby : P_.mumu;
+      // ears always point up the screen
+      c.poly([[hx - k.r + 0.2, hy - 1], [hx - k.r + 1.2, hy - k.r - 2.2], [hx - 0.6, hy - k.r + 0.4]], base);
+      c.poly([[hx + 0.6, hy - k.r + 0.4], [hx + k.r - 1.2, hy - k.r - 2.2], [hx + k.r - 0.2, hy - 1]], base);
+      c.circle(hx, hy, k.r, base);
+      c.px(hx - k.r + 1.4, hy - k.r - 0.6, P_.earPink); c.px(hx + k.r - 1.6, hy - k.r - 0.6, P_.earPink);
+      if (k.momo) { c.px(hx - 1, hy - k.r + 1, P_.tabbyStripe); c.px(hx + 1, hy - k.r + 1, P_.tabbyStripe); }
+      if (dy < -0.45) {
+        // facing away: back of the head
+        if (k.momo) { c.px(hx, hy, P_.tabbyStripe); c.px(hx, hy + 1, P_.tabbyStripe); }
+        continue;
+      }
+      if (Math.abs(dx) > 0.82) {
+        // profile
+        const s = Math.sign(dx);
+        c.ellipse(hx + s * 1.8, hy + 1, 2, 1.6, P_.white);
+        if (!k.momo) c.ellipse(hx + s * 0.8, hy + 0.5, 2.6, 2.2, P_.white);
+        c.px(hx + s * 1.3, hy - 0.5, P_.eye); c.px(hx + s * 1.3, hy + 0.5, P_.eye);
+        c.px(hx + s * (k.r - 0.2), hy + 1, P_.nose);
+      } else {
+        const ox = dx * 1.2;
+        if (!k.momo) c.ellipse(hx + ox, hy + 1, k.r - 0.6, k.r - 1.2, P_.white);
+        else { c.ellipse(hx + ox, hy + 2, 2, 1.4, P_.white); c.rect(hx + ox - 0.5, hy - 1.5, 1, 2.5, P_.white); }
+        c.px(hx + ox - 1.6, hy, P_.eye); c.px(hx + ox - 1.6, hy + 1, P_.eye);
+        c.px(hx + ox + 1.6, hy, P_.eye); c.px(hx + ox + 1.6, hy + 1, P_.eye);
+        c.px(hx + ox, hy + 2, P_.nose);
+        c.px(hx + ox - 2.6, hy + 2, P_.blush); c.px(hx + ox + 2.6, hy + 2, P_.blush);
+      }
+    }
+  };
+}
+const P_ = P;
+save('car25', sheet(36, 36, Array.from({ length: 16 }, (_, i) => kart25((i / 16) * Math.PI * 2)), P.ink), [36, 36]);
+
+/** Building pieces for the oblique city: roof tops (16×16) and south-facing fronts (16×26, the arcade storefronts). */
+save('b_roof', sheet(16, 16, [
+  (c) => { c.rect(0, 0, 16, 16, '#e9cdb7'); c.rect(0, 0, 16, 1, '#d6b39b'); c.px(5, 6, '#f3dccb'); c.px(11, 11, '#d6b39b'); },
+  (c) => { c.rect(0, 0, 16, 16, '#d4cad8'); c.rect(0, 0, 16, 1, '#bdb2c3'); c.px(4, 9, '#e2dae6'); c.px(12, 4, '#bdb2c3'); },
+  // roof edge over the street on the far side: parapet + a glimpse of the arcade awning
+  (c) => { c.rect(0, 0, 16, 16, '#e9cdb7'); for (let x = 0; x < 16; x += 4) c.rect(x, 0, 4, 3, (x / 4) % 2 ? '#fff4e8' : '#e9767e'); c.rect(0, 3, 16, 1, '#c25c66'); },
+  (c) => { c.rect(0, 0, 16, 16, '#d4cad8'); for (let x = 0; x < 16; x += 4) c.rect(x, 0, 4, 3, (x / 4) % 2 ? '#fff4e8' : '#6fa8dc'); c.rect(0, 3, 16, 1, '#4f86b8'); },
+]), [16, 16]);
+const front = (awning: string, awningDark: string, shop: string) => (c: Canvas) => {
+  c.rect(0, 0, 16, 26, '#f3dcc2');
+  c.rect(0, 0, 16, 1, '#d6b39b');
+  c.rect(4, 2, 8, 4, '#bfe3f2'); c.rect(4, 2, 8, 1, '#ffffff'); c.rect(7, 2, 1, 4, '#ffffff'); // upstairs window
+  for (let x = 0; x < 16; x += 4) c.rect(x, 7, 4, 4, (x / 4) % 2 ? '#fff4e8' : awning);
+  c.rect(0, 11, 16, 1, awningDark);
+  c.rect(0, 12, 16, 14, '#6d5e6e'); // shade under the arcade
+  c.rect(3, 14, 11, 10, shop); c.rect(3, 14, 11, 1, '#ffffff88'); // warm shopfront deep inside
+  c.rect(0, 12, 2, 14, '#e3cbb2'); c.rect(1, 12, 1, 14, '#cdb39b'); // arcade pillar
+};
+save('b_front', sheet(16, 26, [
+  front('#e9767e', '#c25c66', '#ffe2a6'),
+  front('#6fa8dc', '#4f86b8', '#ffd9b8'),
+  front('#6dbb6a', '#4f9a51', '#fff0c4'),
+  (c) => { c.rect(0, 0, 16, 26, '#e7d6c6'); c.rect(0, 0, 16, 1, '#d6b39b'); c.rect(3, 4, 10, 6, '#bfe3f2'); c.rect(5, 15, 6, 11, '#c48a5a'); },
+], P.ink), [16, 26]);
+
+/** The fruit stall, facing the road: back shelves, striped awning, fruit crates on the counter, poles to the sidewalk. */
+save('stand25', sheet(64, 72, [(c) => {
+  // back wall with shelves of fruit
+  c.rect(4, 0, 56, 22, '#f3dcc2'); c.rect(4, 0, 56, 2, '#d6b39b');
+  for (let row = 0; row < 2; row++) {
+    c.rect(6, 6 + row * 7, 52, 1, '#b07d4f');
+    for (let k = 0; k < 13; k++) c.circle(9 + k * 4, 4.5 + row * 7, 1.5, ['#ef6b7b', '#f4a64a', '#f2d55a', '#9fd36a'][(k + row) % 4]);
+  }
+  // awning sloping toward the road
+  for (let x = 0; x < 64; x += 8) c.poly([[x, 18], [x + 8, 18], [x + 8, 32], [x, 32]], (x / 8) % 2 ? '#fff4e8' : '#6dbb6a');
+  for (let x = 0; x < 64; x += 8) c.circle(x + 4, 32.5, 4, (x / 8) % 2 ? '#fff4e8' : '#6dbb6a'); // scalloped edge
+  c.rect(0, 18, 64, 1, '#4f9a51');
+  // counter with crates of fruit, tops showing
+  c.rect(6, 38, 52, 14, '#c48a5a'); c.rect(6, 38, 52, 2, '#d9a36e');
+  const fruit = ['#ef6b7b', '#f4a64a', '#f2d55a', '#9fd36a'];
+  for (let i = 0; i < 4; i++) {
+    const x = 8 + i * 12.5;
+    c.rect(x, 33, 11, 6, '#d7a46e'); c.rect(x, 33, 11, 1, '#b07d4f');
+    for (let k = 0; k < 6; k++) c.circle(x + 2 + (k % 3) * 3.5, 34.5 + Math.floor(k / 3) * 2.6, 1.4, fruit[i]);
+  }
+  c.rect(24, 42, 16, 7, '#fff8ee'); // price board
+  // poles down to the sidewalk
+  c.rect(1, 28, 2, 44, '#8a7884'); c.rect(61, 28, 2, 44, '#8a7884');
+  c.ellipse(32, 70, 30, 2.5, '#3b2f3622');
+}], P.ink));
+
+/** Strawberry crate seen at an angle: top, front and right side. Frame 1: opened. */
+save('box25', sheet(20, 22, [
+  (c) => {
+    c.poly([[1, 9], [5, 4], [19, 4], [15, 9]], '#e8c08c');
+    c.poly([[15, 9], [19, 4], [19, 16], [15, 21]], '#b98a58');
+    c.rect(1, 9, 14, 12, '#d7a46e'); c.rect(1, 14, 14, 1, '#b07d4f'); c.rect(1, 9, 14, 1, '#b07d4f');
+    c.grid(['.x.x.', 'xxxxx', '.xxx.', '..x..'], { x: '#f48ea6' }, 6, 10);
+  },
+  (c) => {
+    c.poly([[1, 9], [5, 4], [19, 4], [15, 9]], '#8a5a3c');
+    c.poly([[15, 9], [19, 4], [19, 16], [15, 21]], '#b98a58');
+    c.rect(1, 9, 14, 12, '#d7a46e'); c.rect(1, 14, 14, 1, '#b07d4f'); c.rect(1, 9, 14, 1, '#b07d4f');
+    c.px(7, 6, '#fff2a8'); c.px(12, 7, '#fff2a8');
+  },
+], P.ink), [20, 22]);
 
 // ---------------------------------------------------------------- app icon
 function appIcon() {

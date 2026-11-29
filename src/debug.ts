@@ -10,6 +10,8 @@ export const DEBUG = {
   autopilot: (params.has('test') ? params.get('autopilot') : null) as AutopilotPlan,
   speed: params.has('test') ? Math.max(1, Number(params.get('speed') ?? 1)) : 1,
   forceTouch: params.get('touch') === '1',
+  /** start the drive part-way along the route, at the road nearest this tile: ?startAt=44,16 */
+  startAt: params.has('test') && params.get('startAt') ? (params.get('startAt')!.split(',').map(Number) as [number, number]) : null,
 };
 
 /** Virtual buttons the autopilot presses; they go through the same Controls path as keys and touch. */
