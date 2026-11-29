@@ -11,15 +11,7 @@ import { LAYOUTS, type Beat, type DriveLayout } from '../drive/layouts';
 import type { SceneInputs } from '../story/flow';
 import { play } from '../story/play';
 import { composePolaroid, formatDate } from './Photo';
-
-/** a point on a cubic Bézier curve */
-function bezier(p: [number, number][], t: number): [number, number] {
-  const a = 1 - t;
-  return [
-    a * a * a * p[0][0] + 3 * a * a * t * p[1][0] + 3 * a * t * t * p[2][0] + t * t * t * p[3][0],
-    a * a * a * p[0][1] + 3 * a * a * t * p[1][1] + 3 * a * t * t * p[2][1] + t * t * t * p[3][1],
-  ];
-}
+import { kartAt, newPilot, parkPose, pilot, planParking, step, type Kart, type ParkPath, type Pilot } from '../drive/motion';
 
 interface Box { tx: number; ty: number; sprite: Phaser.GameObjects.Sprite; open: boolean }
 interface Balloon { tx: number; ty: number; sprite: Phaser.GameObjects.Sprite; fuse: number; id: number }
@@ -37,13 +29,7 @@ export class DriveScene extends Phaser.Scene {
   private route!: Sample[];
   private controls!: Controls;
   private car!: Phaser.GameObjects.Sprite;
-  private heading = 0;
-  private moveAngle = 0;
-  private speed = 0;
-  private routeIdx = 0;
-  private driftTime = 0;
-  private drifting = false;
-  private boostT = 0;
+  private kart: Kart = kartAt(0, 0, 0);
   private lastBoing = 0;
   private boxes: Box[] = [];
   private balloons: Balloon[] = [];
@@ -73,7 +59,7 @@ export class DriveScene extends Phaser.Scene {
   private driftFx!: Phaser.GameObjects.Particles.ParticleEmitter;
   private paused = false;
   /** the scripted pull-in at the end of the city drive (player input ignored while it runs) */
-  private parking: null | { t: number; T: number; D: number; pts: [number, number][]; lut: number[]; h3: number; done: boolean } = null;
+  private parking: null | { path: ParkPath; t: number; done: boolean } = null;
   /** route index where the game takes the wheel to park (layout.park.from) */
   private parkFrom = Infinity;
   /** roadside photos (chapter 2): the 📷 pill shown while stopped */
@@ -84,7 +70,7 @@ export class DriveScene extends Phaser.Scene {
   private milestones = new Set<string>();
   private tutorial = true;
   // autopilot (tests only)
-  private ap = { state: 'route', wp: 0, dropped: false, wait: 0 };
+  private ap: Pilot = newPilot();
 
   constructor() {
     super('Drive');
@@ -111,9 +97,9 @@ export class DriveScene extends Phaser.Scene {
     report.drive.park = null;
     applySpeed(this);
     Object.assign(this, {
-      heading: 0, moveAngle: 0, speed: 0, routeIdx: 0, driftTime: 0, drifting: false, boostT: 0, driveTime: 0,
+      driveTime: 0,
       boxes: [], balloons: [], berries: [], trip: new Trip(CONFIG.cookies), paused: false, finished: false,
-      milestones: new Set<string>(), ap: { state: 'route', wp: 0, dropped: false, wait: 0 }, parking: null,
+      milestones: new Set<string>(), ap: newPilot(), parking: null,
     });
     this.tutorial = !Storage.tutorialDone();
     // the forest is a free drive: its strawberries are counted on their own and never reach the date
@@ -205,14 +191,13 @@ export class DriveScene extends Phaser.Scene {
     this.car = this.oblique
       ? this.add.sprite(start.x, start.y, L.id === 'taipei' ? 'car25b' : 'car25', 0).setOrigin(0.5, 24 / 36).setDepth(start.y)
       : this.add.sprite(start.x, start.y, 'car').setDepth(start.y);
-    this.heading = this.moveAngle = Math.atan2(this.route[6].y - start.y, this.route[6].x - start.x);
+    this.kart = kartAt(start.x, start.y, Math.atan2(this.route[6].y - start.y, this.route[6].x - start.x));
     if (DEBUG.enabled && DEBUG.startAt) {
       // tests / recordings: start part-way along the route, e.g. just before the fruit-stand corner
       const i = nearestSample(this.route, (DEBUG.startAt[0] + 0.5) * TILE, (DEBUG.startAt[1] + 0.5) * TILE).index;
       const a = this.route[i], b = this.route[Math.min(this.route.length - 1, i + 6)];
       this.car.setPosition(a.x, a.y);
-      this.routeIdx = i;
-      this.heading = this.moveAngle = Math.atan2(b.y - a.y, b.x - a.x);
+      this.kart = kartAt(a.x, a.y, Math.atan2(b.y - a.y, b.x - a.x), i);
     }
 
     this.driftFx = this.add.particles(0, 0, 'bubble', {
@@ -536,11 +521,11 @@ export class DriveScene extends Phaser.Scene {
       this.park(dt);
       return;
     }
-    if (DEBUG.autopilot) this.autopilot();
+    if (DEBUG.autopilot) this.autopilot(dt);
     this.drive(dt);
     this.updateBalloons(dt);
     if (this.camBtn) {
-      const stopped = this.speed < 3 && this.driveTime > 1.5 && !this.shooting;
+      const stopped = this.kart.speed < 3 && this.driveTime > 1.5 && !this.shooting;
       this.camBtn.setVisible(stopped);
       if (stopped && (this.controls.pressed('balloon') || this.wantShot)) this.takeRoadsidePhoto();
       this.wantShot = false;
@@ -550,106 +535,61 @@ export class DriveScene extends Phaser.Scene {
     if (!this.finished) this.driveTime += dt;
     if (this.oblique) {
       // look a little ahead of the kart; the camera never rotates
-      const k = Math.min(1, this.speed / CONFIG.cruiseSpeed);
-      this.lookX += (Math.cos(this.moveAngle) * 40 * k - this.lookX) * Math.min(1, dt * 2);
-      this.lookY += (Math.sin(this.moveAngle) * 26 * k - this.lookY) * Math.min(1, dt * 2);
+      const k = Math.min(1, this.kart.speed / CONFIG.cruiseSpeed);
+      this.lookX += (Math.cos(this.kart.moveAngle) * 40 * k - this.lookX) * Math.min(1, dt * 2);
+      this.lookY += (Math.sin(this.kart.moveAngle) * 26 * k - this.lookY) * Math.min(1, dt * 2);
       this.cameras.main.setFollowOffset(-this.lookX, -this.lookY);
     }
-    report.drive.car = { x: this.car.x, y: this.car.y, heading: this.heading, speed: this.speed, drifting: this.drifting };
+    report.drive.car = { x: this.car.x, y: this.car.y, heading: this.kart.heading, speed: this.kart.speed, drifting: this.kart.drifting };
   }
 
   private drive(dt: number) {
     const c = this.controls;
     const steer = (c.held('right') ? 1 : 0) - (c.held('left') ? 1 : 0);
-    const ground = this.groundAt(this.car.x, this.car.y);
-
-    this.drifting = c.held('drift') && steer !== 0 && this.speed > 22;
-    if (this.drifting) {
-      this.driftTime += dt;
-      if (this.driftTime > 0.3) report.drive.usedDrift = true;
-    } else if (this.driftTime > 0) {
-      if (this.driftTime > 0.5) {
-        this.boostT = 1.1;
-        sfx.chime();
-        this.say(Math.random() < 0.5 ? CONFIG.cats.mischief : CONFIG.cats.tabby, Phaser.Utils.Array.GetRandom(['呀呼～！', '好帥的甩尾！', '泡泡好漂亮～']), 1800);
-      }
-      this.driftTime = 0;
+    const was = this.kart;
+    const { kart, events } = step(was, { steer, drift: c.held('drift'), stop: c.held('stop') }, dt, {
+      ground: (x, y) => this.groundAt(x, y),
+      blocked: (x, y) => this.blockedAt(x, y),
+      route: this.route,
+    });
+    this.kart = kart;
+    if (kart.driftTime > 0.3) report.drive.usedDrift = true;
+    if (events.includes('boost')) {
+      sfx.chime();
+      this.say(Math.random() < 0.5 ? CONFIG.cats.mischief : CONFIG.cats.tabby, Phaser.Utils.Array.GetRandom(['呀呼～！', '好帥的甩尾！', '泡泡好漂亮～']), 1800);
     }
-    this.driftFx.emitting = this.drifting;
-    if (this.drifting) {
-      const rx = this.car.x - Math.cos(this.heading) * 12, ry = this.car.y - Math.sin(this.heading) * 12;
-      this.driftFx.setPosition(rx, ry);
+    this.driftFx.emitting = kart.drifting;
+    if (kart.drifting) {
+      this.driftFx.setPosition(was.x - Math.cos(was.heading) * 12, was.y - Math.sin(was.heading) * 12);
       if (Math.random() < 0.05) sfx.bubble();
     }
-
-    const rate = this.drifting ? 3.0 : this.speed < 5 ? 1.4 : 1.9;
-    this.heading += steer * rate * dt;
-
-    // gentle steering assist along the road when no direction is held
-    const near = nearestSample(this.route, this.car.x, this.car.y, this.routeIdx);
-    this.routeIdx = near.index;
-    if (steer === 0 && !this.drifting && ground === Ground.Road && CONFIG.steerAssist > 0 && this.speed > 10) {
-      const ahead = this.route[Math.min(this.route.length - 1, this.routeIdx + 14)];
-      const want = Math.atan2(ahead.y - this.car.y, ahead.x - this.car.x);
-      const diff = Phaser.Math.Angle.Wrap(want - this.heading);
-      this.heading += Phaser.Math.Clamp(diff, -CONFIG.steerAssist * dt, CONFIG.steerAssist * dt);
-    }
-    this.heading = Phaser.Math.Angle.Wrap(this.heading);
-
-    const follow = this.drifting ? 2.2 : 12;
-    const mdiff = Phaser.Math.Angle.Wrap(this.heading - this.moveAngle);
-    this.moveAngle = Phaser.Math.Angle.Wrap(this.moveAngle + Phaser.Math.Clamp(mdiff, -follow * dt, follow * dt));
-
-    // speed
-    this.boostT = Math.max(0, this.boostT - dt);
-    let target = CONFIG.cruiseSpeed * (ground === Ground.Grass ? 0.6 : 1);
-    if (this.boostT > 0) target *= 1.5;
-    if (c.held('stop')) target = 0;
-    const accel = c.held('stop') ? 110 : this.speed > target ? 60 : 45;
-    this.speed += Phaser.Math.Clamp(target - this.speed, -accel * dt, accel * dt);
-
-    // move with soft bounce
-    const vx = Math.cos(this.moveAngle) * this.speed * dt;
-    const vy = Math.sin(this.moveAngle) * this.speed * dt;
-    const probe = (x: number, y: number) =>
-      this.blockedAt(x + Math.cos(this.moveAngle) * 6, y + Math.sin(this.moveAngle) * 6);
-    let nx = this.car.x + vx, ny = this.car.y + vy;
-    if (probe(nx, ny)) {
-      const blockX = probe(this.car.x + vx, this.car.y);
-      const blockY = probe(this.car.x, this.car.y + vy);
-      let dx = Math.cos(this.moveAngle), dy = Math.sin(this.moveAngle);
-      if (blockX || !blockY) dx = -dx;
-      if (blockY || !blockX) dy = -dy;
-      this.moveAngle = Math.atan2(dy, dx);
-      this.heading = Phaser.Math.Angle.Wrap(this.heading + Phaser.Math.Angle.Wrap(this.moveAngle - this.heading) * 0.5);
-      this.speed *= 0.5;
-      nx = this.car.x + Math.cos(this.moveAngle) * 2;
-      ny = this.car.y + Math.sin(this.moveAngle) * 2;
-      if (this.blockedAt(nx, ny)) { nx = this.car.x; ny = this.car.y; }
-      if (this.time.now - this.lastBoing > 450) {
-        this.lastBoing = this.time.now;
-        sfx.boing();
-        this.tweens.add({ targets: this.car, scaleX: 1.15, scaleY: 0.88, yoyo: true, duration: 90 });
-      }
+    if (events.includes('bump') && this.time.now - this.lastBoing > 450) {
+      this.lastBoing = this.time.now;
+      sfx.boing();
+      this.tweens.add({ targets: this.car, scaleX: 1.15, scaleY: 0.88, yoyo: true, duration: 90 });
     }
     if (this.oblique) {
       // 2.5D: pick the pre-drawn view for this heading; depth by where the kart touches the ground
-      const f = ((Math.round(this.heading / (Math.PI / 8)) % 16) + 16) % 16;
-      this.car.setPosition(nx, ny).setFrame(f).setDepth(ny + 7);
+      this.car.setPosition(kart.x, kart.y).setFrame(this.viewFrame(kart.heading)).setDepth(kart.y + 7);
       this.fadeOccluders();
     } else {
-      this.car.setPosition(nx, ny).setRotation(this.heading + Math.PI / 2).setDepth(ny + 4);
+      this.car.setPosition(kart.x, kart.y).setRotation(kart.heading + Math.PI / 2).setDepth(kart.y + 4);
     }
-    sfx.engine(this.speed / CONFIG.cruiseSpeed);
+    sfx.engine(kart.speed / CONFIG.cruiseSpeed);
 
     if (c.pressed('balloon') && !this.layout.photoStops) this.dropBalloon();
+  }
+
+  /** which of the 16 pre-drawn 2.5D views faces this way */
+  private viewFrame(heading: number) {
+    return ((Math.round(heading / (Math.PI / 8)) % 16) + 16) % 16;
   }
 
   // ------------------------------------------------------------------ balloons
   private dropBalloon() {
     if (this.balloons.length >= 6) return;
-    const rx = this.car.x - Math.cos(this.heading) * 14;
-    const ry = this.car.y - Math.sin(this.heading) * 14;
+    const rx = this.car.x - Math.cos(this.kart.heading) * 14;
+    const ry = this.car.y - Math.sin(this.kart.heading) * 14;
     const tx = Math.floor(rx / TILE), ty = Math.floor(ry / TILE);
     if (this.balloons.some((b) => b.tx === tx && b.ty === ty)) return;
     const sprite = this.add.sprite((tx + 0.5) * TILE, (ty + 0.5) * TILE, 'balloon', 0).setDepth((ty + 0.5) * TILE);
@@ -782,7 +722,7 @@ export class DriveScene extends Phaser.Scene {
   }
 
   private checkMilestones() {
-    const i = this.routeIdx;
+    const i = this.kart.routeIdx;
     const touch = this.controls.touch;
     const cat = (w: 'tabby' | 'mischief') => (w === 'tabby' ? CONFIG.cats.tabby : CONFIG.cats.mischief);
     for (const { beat: b, from, to } of this.beatWindows) {
@@ -807,27 +747,15 @@ export class DriveScene extends Phaser.Scene {
   private startParking() {
     if (this.parking || this.finished) return;
     const P = this.layout.park!;
-    const x0 = this.car.x, y0 = this.car.y, h0 = this.moveAngle;
-    const x3 = P.x * TILE, y3 = P.y * TILE, h3 = P.heading ?? 0;
-    const k = Math.max(12, Math.hypot(x3 - x0, y3 - y0) * 0.42);
-    const pts: [number, number][] = [[x0, y0], [x0 + Math.cos(h0) * k, y0 + Math.sin(h0) * k], [x3 - Math.cos(h3) * k, y3 - Math.sin(h3) * k], [x3, y3]];
-    // arc length table, so the speed along the curve follows the braking profile exactly
-    const lut = [0];
-    let prev = bezier(pts, 0);
-    for (let i = 1; i <= 40; i++) { const q = bezier(pts, i / 40); lut.push(lut[i - 1] + Math.hypot(q[0] - prev[0], q[1] - prev[1])); prev = q; }
-    const D = Math.max(24, lut[40]);
-    const v0 = Math.max(24, this.speed);
-    // s(u) = D (1.5u − 0.5u³): starts at v0, ends at rest with no jolt
-    const T = Phaser.Math.Clamp((1.5 * D) / v0, 1.0, 1.5);
-    this.parking = { t: 0, T, D, pts, lut, h3, done: false };
-    this.drifting = false;
+    const path = planParking(this.kart, P);
+    this.parking = { path, t: 0, done: false };
+    this.kart = { ...this.kart, drifting: false, boostT: 0 };
     this.driftFx.emitting = false;
-    this.boostT = 0;
     report.drive.park = { state: 'parking', startedAt: this.driveTime, inputIgnored: 0 };
     const cam = this.cameras.main;
     const [vx, vy] = P.view ?? [-8, 18];
     cam.stopFollow();
-    cam.pan(x3 + vx, y3 + vy, T * 1000, 'Sine.easeInOut');
+    cam.pan(P.x * TILE + vx, P.y * TILE + vy, path.T * 1000, 'Sine.easeInOut');
   }
 
   private park(dt: number) {
@@ -837,31 +765,20 @@ export class DriveScene extends Phaser.Scene {
     const c = this.controls;
     if (c.held('left') || c.held('right') || c.held('drift') || c.held('stop')) report.drive.park!.inputIgnored! += 1;
     if (p.t === 0) report.drive.park!.startedAt = this.driveTime;
-    const step = Math.min(dt, p.T - p.t);
-    p.t += step;
-    this.driveTime += step;
-    const u = p.t / p.T;
-    const s = p.D * (1.5 * u - 0.5 * u * u * u);
-    // distance along the curve → curve parameter
-    let j = 1;
-    while (j < 40 && p.lut[j] < s) j++;
-    const q = Math.min(1, (j - 1 + (s - p.lut[j - 1]) / Math.max(1e-6, p.lut[j] - p.lut[j - 1])) / 40);
-    const [x, y] = bezier(p.pts, q);
-    const [ax, ay] = bezier(p.pts, Math.max(0, q - 0.02)), [bx, by] = bezier(p.pts, Math.min(1, q + 0.02));
-    this.heading = this.moveAngle = u < 1 ? Math.atan2(by - ay, bx - ax) : p.h3;
-    this.speed = ((1.5 * p.D) / p.T) * (1 - u * u);
-    const f = ((Math.round(this.heading / (Math.PI / 8)) % 16) + 16) % 16;
-    this.car.setPosition(x, y).setFrame(f).setDepth(y + 7);
+    const { T } = p.path;
+    const dtp = Math.min(dt, T - p.t);
+    p.t += dtp;
+    this.driveTime += dtp;
+    const { x, y, heading, speed } = parkPose(p.path, p.t);
+    this.kart = { ...this.kart, x, y, heading, moveAngle: heading, speed };
+    this.car.setPosition(x, y).setFrame(this.viewFrame(heading)).setDepth(y + 7);
     this.fadeOccluders();
-    report.drive.car = { x, y, heading: this.heading, speed: this.speed, drifting: false };
-    if (p.t < p.T) return;
+    report.drive.car = { x, y, heading, speed, drifting: false };
+    if (p.t < T) return;
     // stopped: a short beat so it reads as parked, then a cat speaks
     p.done = true;
-    this.speed = 0;
-    this.heading = this.moveAngle = p.h3;
-    this.car.setFrame(((Math.round(p.h3 / (Math.PI / 8)) % 16) + 16) % 16);
     sfx.engineOff();
-    Object.assign(report.drive.park!, { state: 'parked', stoppedAt: this.driveTime, stoppedClock: this.time.now, x, y, heading: p.h3 });
+    Object.assign(report.drive.park!, { state: 'parked', stoppedAt: this.driveTime, stoppedClock: this.time.now, x, y, heading });
     this.time.delayedCall(350, () => this.finish());
   }
 
@@ -901,73 +818,10 @@ export class DriveScene extends Phaser.Scene {
   }
 
   // ------------------------------------------------------------------ test autopilot
-  private steerToward(x: number, y: number) {
-    const want = Math.atan2(y - this.car.y, x - this.car.x);
-    const diff = Phaser.Math.Angle.Wrap(want - this.heading);
-    virtualInput.left = diff < -0.06;
-    virtualInput.right = diff > 0.06;
-  }
-
-  /**
-   * 'plain' follows the road. 'balloon' follows it too until the layout's trigger point, then drives the
-   * clearing's waypoints, drops one balloon when the car's rear is over the mark, waits for the crates, and rejoins.
-   */
-  private autopilot() {
-    virtualInput.balloon = false;
-    virtualInput.stop = false;
-    const ap = this.ap;
-    const plan = this.layout.balloonPlan;
-    const at = ([tx, ty]: [number, number]) => [(tx + 0.5) * TILE, (ty + 0.5) * TILE] as const;
-    const dist = (p: readonly [number, number]) => Math.hypot(p[0] - this.car.x, p[1] - this.car.y);
-    const followRoute = () => {
-      const a = this.route[Math.min(this.route.length - 1, this.routeIdx + 16)];
-      this.steerToward(a.x, a.y);
-    };
-    if (DEBUG.autopilot !== 'balloon' || ap.state === 'done') return followRoute();
-
-    if (ap.state === 'route') {
-      followRoute();
-      if (dist(at(plan.trigger)) < 26) ap.state = 'wps';
-      return;
-    }
-    if (ap.state === 'braking') {
-      // pull up so the kart's rear ends on the mark, then drop the balloon while standing still
-      virtualInput.stop = true;
-      virtualInput.left = virtualInput.right = false;
-      if (this.speed < 0.5) { virtualInput.balloon = true; ap.dropped = true; ap.state = 'parked'; ap.wait = 0; }
-      return;
-    }
-    if (ap.state === 'parked') {
-      virtualInput.stop = true;
-      virtualInput.left = virtualInput.right = false;
-      ap.wait += 1;
-      if ((report.drive.boxesOpened >= 3 && ap.wait > 50) || ap.wait > 500) ap.state = 'wps';
-      return;
-    }
-    if (ap.state === 'wait') {
-      virtualInput.stop = true;
-      virtualInput.left = virtualInput.right = false;
-      ap.wait += 1;
-      if (report.drive.boxesOpened >= 3 || ap.wait > 400) ap.state = 'wps';
-      return;
-    }
-    const target = at(plan.waypoints[ap.wp]);
-    this.steerToward(...target);
-    const rx = this.car.x - Math.cos(this.heading) * 14, ry = this.car.y - Math.sin(this.heading) * 14;
-    if (!ap.dropped && plan.stopToDrop) {
-      // start braking when the rear point would come to rest on the centre of the mark
-      const [dx, dy] = at(plan.drop);
-      const ahead = (dx - rx) * Math.cos(this.heading) + (dy - ry) * Math.sin(this.heading);
-      const brake = (this.speed * this.speed) / (2 * 110);
-      if (Math.floor(rx / TILE) === plan.drop[0] && ahead <= brake + 1) { ap.state = 'braking'; return; }
-    } else if (!ap.dropped && Math.floor(rx / TILE) === plan.drop[0] && Math.floor(ry / TILE) === plan.drop[1]) {
-      virtualInput.balloon = true;
-      ap.dropped = true;
-    }
-    if (dist(target) < 12) {
-      ap.wp++;
-      if (ap.wp >= plan.waypoints.length) ap.state = 'done';
-      else if (ap.wp === plan.waitAt) { ap.state = 'wait'; ap.wait = 0; }
-    }
+  private autopilot(dt: number) {
+    const plan = DEBUG.autopilot === 'balloon' ? 'balloon' : 'other';
+    const r = pilot(this.ap, plan, this.kart, this.route, this.layout.balloonPlan, report.drive.boxesOpened, dt);
+    this.ap = r.pilot;
+    Object.assign(virtualInput, r.keys);
   }
 }
