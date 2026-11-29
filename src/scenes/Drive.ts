@@ -57,6 +57,8 @@ export class DriveScene extends Phaser.Scene {
   private bubble!: SpeechBubble;
   private driftFx!: Phaser.GameObjects.Particles.ParticleEmitter;
   private paused = false;
+  /** the scripted pull-in at the end of the city drive (player input ignored while it runs) */
+  private parking: null | { t: number; T: number; x0: number; y0: number; D: number; L: number; done: boolean } = null;
   private pauseLayer?: Phaser.GameObjects.GameObject[];
   private finished = false;
   private milestones = new Set<string>();
@@ -84,11 +86,12 @@ export class DriveScene extends Phaser.Scene {
     report.driveTime = 0;
     report.driveFinished = false;
     report.forestEndShown = false;
+    report.park = null;
     applySpeed(this);
     Object.assign(this, {
       heading: 0, moveAngle: 0, speed: 0, routeIdx: 0, driftTime: 0, drifting: false, boostT: 0, driveTime: 0,
       boxes: [], balloons: [], berries: [], trip: new Trip(CONFIG.cookies), paused: false, finished: false,
-      milestones: new Set<string>(), ap: { state: 'route', wp: 0, dropped: false, wait: 0 },
+      milestones: new Set<string>(), ap: { state: 'route', wp: 0, dropped: false, wait: 0 }, parking: null,
     });
     this.tutorial = !Storage.tutorialDone();
     // the forest is a free drive: its strawberries are counted on their own and never reach the date
@@ -337,10 +340,10 @@ export class DriveScene extends Phaser.Scene {
       } else if (lm.key === 'tncvs_gate') {
         // ⑦ 健康路大門, on the right as we arrive heading east; the school building with its green glass behind
         const end = this.route[this.route.length - 1];
-        const gx = end.x / TILE + 1;
-        const bl = put('tncvs_bldg25', gx, 72.6, 0, false);
+        const gx = L.park ? L.park.x : end.x / TILE + 1;
+        const bl = put('tncvs_bldg25', gx, 73.6, 0, false);
         text(this, bl.x, bl.y - 72, '台南高商', 12, '#fff8ee').setOrigin(0.5).setDepth(bl.depth + 1).setStroke('#3f8f78', 3);
-        const g = put('tncvs_gate25', gx, 67.6);
+        const g = put('tncvs_gate25', gx, 68.6);
         if (L.end.emblem) this.add.image(g.x - 30, g.y - 52, L.end.emblem).setDepth(g.depth + 1).setScale(0.55);
         text(this, g.x, g.y - 52, L.end.label, 12, '#5a4650').setOrigin(0.5).setDepth(g.depth + 1);
         this.add.ellipse(g.x, g.y - 20, 120, 34, 0xffc98a, 0.2).setDepth(g.depth).setBlendMode(Phaser.BlendModes.ADD);
@@ -421,8 +424,12 @@ export class DriveScene extends Phaser.Scene {
     this.bubble.update();
     if (this.paused || this.finished) return;
     const dt = Math.min(0.05, (rawDelta / 1000) * DEBUG.speed);
-    if (DEBUG.autopilot) this.autopilot();
     this.controls.update();
+    if (this.parking) {
+      this.park(dt);
+      return;
+    }
+    if (DEBUG.autopilot) this.autopilot();
     this.drive(dt);
     this.updateBalloons(dt);
     this.checkBerries();
@@ -674,7 +681,64 @@ export class DriveScene extends Phaser.Scene {
       });
     }
     if (this.roadSign && Math.hypot(this.car.x - this.roadSign.x, this.car.y - (this.roadSign.y - 22)) < 80) report.roadSignSeen = true;
-    if (i >= this.route.length - 6) this.finish();
+    const P = this.layout.park;
+    if (P && this.oblique && ((this.car.x >= P.x * TILE - 50 && i > this.route.length * 0.9) || i >= this.route.length - 6)) this.startParking();
+    else if (!P && i >= this.route.length - 6) this.finish();
+  }
+
+  /**
+   * Take the wheel for the last ~1.4 s: keep rolling east, ease over to the kerb by the gate and brake smoothly,
+   * so the kart ends up parked parallel to the kerb, nose east. The camera settles on the kart and the gate.
+   */
+  private startParking() {
+    if (this.parking || this.finished) return;
+    const P = this.layout.park!;
+    const x0 = this.car.x, y0 = this.car.y;
+    const D = Math.max(24, P.x * TILE - x0);
+    const v0 = Math.max(24, this.speed);
+    // s(u) = D (1.5u − 0.5u³): starts at v0, ends at rest with no jolt
+    const T = Phaser.Math.Clamp((1.5 * D) / v0, 1.0, 1.5);
+    this.parking = { t: 0, T, x0, y0, D, L: P.y * TILE - y0, done: false };
+    this.drifting = false;
+    this.driftFx.emitting = false;
+    this.boostT = 0;
+    report.park = { state: 'parking', startedAt: this.driveTime, inputIgnored: 0 };
+    const cam = this.cameras.main;
+    cam.stopFollow();
+    cam.pan(P.x * TILE - 8, P.y * TILE + 18, T * 1000, 'Sine.easeInOut');
+  }
+
+  private park(dt: number) {
+    const p = this.parking!;
+    if (p.done) return;
+    // the player's keys / buttons do nothing now (counted, so the tests can see they were ignored)
+    const c = this.controls;
+    if (c.held('left') || c.held('right') || c.held('drift') || c.held('stop')) report.park!.inputIgnored! += 1;
+    if (p.t === 0) report.park!.startedAt = this.driveTime;
+    const step = Math.min(dt, p.T - p.t);
+    p.t += step;
+    this.driveTime += step;
+    const u = p.t / p.T;
+    const s = p.D * (1.5 * u - 0.5 * u * u * u);
+    const q = s / p.D; // how far along the pull-in, 0…1
+    const ease = q * q * (3 - 2 * q);
+    const x = p.x0 + s, y = p.y0 + p.L * ease;
+    // the nose follows the path: a little toward the kerb mid-way, straight east at the end
+    this.heading = this.moveAngle = Math.atan2((p.L * 6 * q * (1 - q)) / p.D, 1);
+    this.speed = ((1.5 * p.D) / p.T) * (1 - u * u);
+    const f = ((Math.round(this.heading / (Math.PI / 8)) % 16) + 16) % 16;
+    this.car.setPosition(x, y).setFrame(f).setDepth(y + 7);
+    this.fadeOccluders();
+    report.car = { x, y, heading: this.heading, speed: this.speed, drifting: false };
+    if (p.t < p.T) return;
+    // stopped: a short beat so it reads as parked, then 摸摸 speaks
+    p.done = true;
+    this.speed = 0;
+    this.heading = this.moveAngle = 0;
+    this.car.setFrame(0);
+    sfx.engineOff();
+    Object.assign(report.park!, { state: 'parked', stoppedAt: this.driveTime, stoppedClock: this.time.now, x, y, heading: 0 });
+    this.time.delayedCall(350, () => this.finish());
   }
 
   private finish() {
@@ -686,9 +750,10 @@ export class DriveScene extends Phaser.Scene {
     sfx.engineOff();
     sfx.fanfare();
     Storage.setTutorialDone();
-    this.tweens.add({ targets: this.car, y: this.car.y - 10, duration: 600, ease: 'Sine.Out' });
+    if (!this.parking) this.tweens.add({ targets: this.car, y: this.car.y - 10, duration: 600, ease: 'Sine.Out' });
     if (this.layout.id === 'city') {
       this.say(CONFIG.cats.tabby, `${CONFIG.story.schools.girl}到了～`, 2000);
+      if (report.park) Object.assign(report.park, { lineAt: this.driveTime, lineClock: this.time.now, lineGapMs: (this.time.now - (report.park.stoppedClock ?? this.time.now)) * this.time.timeScale });
       this.time.delayedCall(1500, () => goto(this, 'Picnic', { trip: this.trip.toJSON() }));
     } else {
       this.say(CONFIG.cats.mischief, '兜風完畢～', 2000);

@@ -128,6 +128,19 @@ async function playTrip(page, plan, label) {
   }
   await waitFor(page, () => window.__bubble.report.roadSignSeen, null, 240000);
   await page.screenshot({ path: `${OUT}/${label}-roadsign.png` });
+  // arrival: the game takes the wheel and parks by the 南商 gate; on the keyboard run, hold keys meanwhile
+  await waitFor(page, () => window.__bubble.report.park?.state === 'parking', null, 240000);
+  if (!page.__touch && plan === 'B') {
+    await page.keyboard.down('ArrowLeft'); await page.keyboard.down('Shift');
+    await page.waitForTimeout(500);
+    await page.keyboard.up('Shift'); await page.keyboard.up('ArrowLeft');
+  }
+  await waitFor(page, () => window.__bubble.report.park?.state === 'parked', null, 20000);
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: `${OUT}/${label}-parked.png` });
+  await waitFor(page, () => window.__bubble.report.park?.lineAt != null, null, 10000);
+  await page.screenshot({ path: `${OUT}/${label}-arrived-line.png` });
+  if (page.__touch) await checkNothingUnderThumbs(page, 'parked at the 南商 gate');
   await waitScene(page, 'Picnic', 240000);
   const drive = await report(page);
 
@@ -163,7 +176,7 @@ async function playTrip(page, plan, label) {
   await waitFor(page, () => window.__bubble.report.scene === 'Photo' && window.__bubble.report.photoSaved, null, 30000);
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${OUT}/${label}-photo.png` });
-  return { ...(await report(page)), cityLayout: drive.driveLayout, cityDriveTime: drive.driveTime };
+  return { ...(await report(page)), cityLayout: drive.driveLayout, cityDriveTime: drive.driveTime, park: drive.park };
 }
 
 /** From the memory-photo page: 再去兜風 → the whole forest loop → 再跑一次 → the whole loop again → 回首頁. */
@@ -224,6 +237,13 @@ async function suite(device, opts) {
   check(`${device} B: 沐沐 swats a strawberry`, b.swat === 'strawberry', b.swat);
   const pb = await inspectLatestPhoto(page);
   check(`${device} B: photo shows 3 strawberries with everyone`, pb.strawberries === 3 && pb.boyShirt > 20 && pb.momoGinger > 40, JSON.stringify(pb));
+  for (const [k, t] of [['A', a], ['B', b]]) {
+    const pk = t.park ?? {};
+    const pull = pk.stoppedAt - pk.startedAt;
+    check(`${device} ${k}: parks by the 南商 gate — nose east, at the kerb, then 摸摸 speaks`,
+      pk.state === 'parked' && Math.abs(pk.heading) < 0.01 && Math.abs(pk.y - 63.85 * 16) < 1 && pull >= 0.99 && pull <= 1.51 && pk.lineGapMs >= 300,
+      `pull-in ${pull?.toFixed(2)}s, stop (${pk.x?.toFixed(0)}, ${pk.y?.toFixed(0)}), line ${pk.lineGapMs?.toFixed(0)} ms (game time) after stopping, input ignored ${pk.inputIgnored} frames`);
+  }
 
   // after a reload the album still has both photos and opens them
   await page.goto(`${BASE}?test`);

@@ -60,6 +60,11 @@ export interface DriveLayout {
   roundabout?: { x: number; y: number; r: number; island: number; ring: number };
   /** streets that are drawn but not on the route (where the real road carries on past a turn): [x0,y0,x1,y1,halfWidth] */
   sideStreets?: [number, number, number, number, number][];
+  /**
+   * where the kart pulls in and stops at the end, in tile units (px = value × 16): the game takes the wheel for
+   * the last stretch, eases over to the kerb and stops there heading east
+   */
+  park?: { x: number; y: number };
   /** blue street-name plates, as on Taiwanese street corners */
   streetNames?: { tile: Tile; text: string }[];
 }
@@ -192,6 +197,8 @@ export const CITY: DriveLayout = {
   roundabout: { x: 24, y: 30, r: 6.5, island: 3.9, ring: 2.6 },
   // 民族路 carries on west past 中山路; 健康路 runs both ways from the end of 忠義路 (OSM)
   sideStreets: [[35, 16.4, 2, 16, 2.2], [15, 62.5, 2, 62.5, 2.2], [32, 62.5, 88, 62.5, 2.2]],
+  // beside the 南商 gate, on the asphalt by the south kerb of 健康路 (road edge at y 64.7)
+  park: { x: 34.1, y: 63.85 },
   streetNames: [
     { tile: [64, 19], text: '民族路' }, { tile: [36, 23], text: '中山路' }, { tile: [9, 47], text: '忠義路' }, { tile: [22, 65], text: '健康路' },
   ],

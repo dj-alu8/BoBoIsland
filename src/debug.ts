@@ -38,6 +38,8 @@ export const report = {
   maxBoxesByOneBalloon: 0,
   usedDrift: false,
   roadSignSeen: false,
+  /** the city arrival: the game parks the kart by the 南商 gate, then 摸摸 speaks */
+  park: null as null | { state: 'parking' | 'parked'; startedAt: number; stoppedAt?: number; lineAt?: number; stoppedClock?: number; lineClock?: number; lineGapMs?: number; x?: number; y?: number; heading?: number; inputIgnored?: number },
   driveLayout: '' as string,
   driveTime: 0,
   driveFinished: false,
