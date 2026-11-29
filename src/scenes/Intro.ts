@@ -3,7 +3,7 @@
 import Phaser from 'phaser';
 import { CONFIG, FONT } from '../config';
 import { sfx } from '../audio';
-import { applySpeed, report, resetReport } from '../debug';
+import { applySpeed, report } from '../debug';
 import { play } from '../story/play';
 import { SpeechBubble, text } from '../ui';
 
@@ -18,7 +18,6 @@ export class IntroScene extends Phaser.Scene {
 
   create() {
     report.scene = 'Intro';
-    resetReport();
     applySpeed(this);
     this.done = false;
     const S = CONFIG.story;
@@ -56,17 +55,17 @@ export class IntroScene extends Phaser.Scene {
     const at = (ms: number, fn: () => void) => this.time.delayedCall(ms, () => { if (!this.done) fn(); });
     at(700, () => this.tweens.add({ targets: [card, cardText], alpha: 0, duration: 300 }));
     // he swings the bag onto his shoulder
-    at(1100, () => { report.introBeat = 'swing'; boy.setFrame(3); sfx.whoosh(); });
+    at(1100, () => { report.intro.beat = 'swing'; boy.setFrame(3); sfx.whoosh(); });
     at(1500, () => boy.setFrame(0));
     // texts her
     at(1700, () => {
-      report.introBeat = 'message';
+      report.intro.beat = 'message';
       boy.setFrame(4);
       this.phoneMessage(boy.x + 6, boy.y - 50, S.introMessage, S.introSent);
     });
     // pockets the phone and walks off to the right
     at(3100, () => {
-      report.introBeat = 'leave';
+      report.intro.beat = 'leave';
       boy.setFrame(1);
       let step = 0;
       this.time.addEvent({ delay: 140, repeat: 12, callback: () => boy.setFrame(++step % 2 ? 2 : 1) });
@@ -74,7 +73,7 @@ export class IntroScene extends Phaser.Scene {
     });
     // half a beat later, 沐沐 pops up in the kart next to 摸摸 and the basket
     at(5200, () => {
-      report.introBeat = 'peek';
+      report.intro.beat = 'peek';
       kart.setFrame(4);
       sfx.pop();
       this.tweens.add({ targets: kart, y: GROUND, duration: 90, yoyo: true });
@@ -109,7 +108,7 @@ export class IntroScene extends Phaser.Scene {
   private finish(how: 'skipped' | 'watched') {
     if (this.done) return;
     this.done = true;
-    report.intro = how;
+    report.intro.how = how;
     sfx.unlock();
     play.done(this);
   }

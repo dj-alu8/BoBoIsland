@@ -96,10 +96,9 @@ export class PhotoScene extends Phaser.Scene {
     const first1 = chapterPhoto(Storage.photos(), 1);
     const full = Storage.photos().length >= CONFIG.maxPhotos;
     const saved = !full && Storage.addPhoto(photo);
-    report.photoSaved = saved;
-    report.photoStrawberries = photo.strawberries;
-    report.spot = photo.spot;
-    report.chapter = this.given.chapter;
+    report.photo.saved = saved;
+    report.photo.strawberries = photo.strawberries;
+    report.photo.spot = photo.spot;
     // the first time chapter 2 is finished: the 南商 photo and the 北科 photo side by side
     if (this.given.pair) {
       shown.forEach((o) => o.setVisible(false));
@@ -135,7 +134,7 @@ export class PhotoScene extends Phaser.Scene {
       place(k2, 358, 0.025, C.second);
       layer.setAlpha(0);
       this.tweens.add({ targets: layer, alpha: 1, duration: 500 });
-      report.pairShown = true;
+      report.photo.pairShown = true;
       const go = () => { layer.destroy(); btn.destroy(); done(); };
       const btn = button(this, 240, 250, '繼續', go, { width: 80 });
       this.input.keyboard?.once('keydown-ENTER', go);

@@ -104,11 +104,11 @@ export class DriveScene extends Phaser.Scene {
 
   create() {
     report.scene = 'Drive';
-    report.driveLayout = this.layout.id;
-    report.driveTime = 0;
-    report.driveFinished = false;
-    report.forestEndShown = false;
-    report.park = null;
+    report.drive.route = this.layout.id;
+    report.drive.time = 0;
+    report.drive.finished = false;
+    report.drive.forestEndShown = false;
+    report.drive.park = null;
     applySpeed(this);
     Object.assign(this, {
       heading: 0, moveAngle: 0, speed: 0, routeIdx: 0, driftTime: 0, drifting: false, boostT: 0, driveTime: 0,
@@ -118,7 +118,7 @@ export class DriveScene extends Phaser.Scene {
     this.tutorial = !Storage.tutorialDone();
     // the forest is a free drive: its strawberries are counted on their own and never reach the date
     if (!this.freeDrive) report.trip = this.trip.toJSON();
-    else report.forestTrip = this.trip.toJSON();
+    else report.drive.forestTrip = this.trip.toJSON();
 
     const L = this.layout;
     this.world = buildWorld(L);
@@ -312,7 +312,7 @@ export class DriveScene extends Phaser.Scene {
     this.camBtn = text(this, 240, 16, '📷 拍照', 12, '#ffffff').setOrigin(0.5).setScrollFactor(0).setDepth(9500)
       .setBackgroundColor('#5a4650').setPadding(8, 3, 8, 3).setVisible(false).setInteractive({ useHandCursor: true });
     this.camBtn.on('pointerup', () => this.takeRoadsidePhoto());
-    report.roadsidePhotos = 0;
+    report.drive.roadsidePhotos = 0;
   }
 
   /** The nearest named place, for the roadside photo's caption. */
@@ -353,7 +353,7 @@ export class DriveScene extends Phaser.Scene {
         });
         rt.destroy();
         this.textures.remove(key);
-        report.roadsidePhotos += ok ? 1 : 0;
+        report.drive.roadsidePhotos += ok ? 1 : 0;
         this.say(CONFIG.cats.mischief, ok ? '拍好了～存進相簿！' : '相簿滿了…', 1800);
         this.time.delayedCall(600, () => (this.shooting = false));
       });
@@ -555,7 +555,7 @@ export class DriveScene extends Phaser.Scene {
       this.lookY += (Math.sin(this.moveAngle) * 26 * k - this.lookY) * Math.min(1, dt * 2);
       this.cameras.main.setFollowOffset(-this.lookX, -this.lookY);
     }
-    report.car = { x: this.car.x, y: this.car.y, heading: this.heading, speed: this.speed, drifting: this.drifting };
+    report.drive.car = { x: this.car.x, y: this.car.y, heading: this.heading, speed: this.speed, drifting: this.drifting };
   }
 
   private drive(dt: number) {
@@ -566,7 +566,7 @@ export class DriveScene extends Phaser.Scene {
     this.drifting = c.held('drift') && steer !== 0 && this.speed > 22;
     if (this.drifting) {
       this.driftTime += dt;
-      if (this.driftTime > 0.3) report.usedDrift = true;
+      if (this.driftTime > 0.3) report.drive.usedDrift = true;
     } else if (this.driftTime > 0) {
       if (this.driftTime > 0.5) {
         this.boostT = 1.1;
@@ -656,7 +656,7 @@ export class DriveScene extends Phaser.Scene {
     sprite.setScale(0.2);
     this.tweens.add({ targets: sprite, scale: 1, duration: 180, ease: 'Back.Out' });
     this.balloons.push({ tx, ty, sprite, fuse: BALLOON_FUSE, id: ++this.balloonSeq });
-    report.balloonsDropped++;
+    report.drive.balloonsDropped++;
     sfx.plop();
   }
 
@@ -694,8 +694,8 @@ export class DriveScene extends Phaser.Scene {
       if (box) { this.openBox(box); opened++; }
     });
     if (opened) {
-      report.boxesOpened += opened;
-      report.maxBoxesByOneBalloon = Math.max(report.maxBoxesByOneBalloon, opened);
+      report.drive.boxesOpened += opened;
+      report.drive.maxBoxesByOneBalloon = Math.max(report.drive.maxBoxesByOneBalloon, opened);
     }
     if (opened === 3) {
       this.time.delayedCall(500, () => {
@@ -753,7 +753,7 @@ export class DriveScene extends Phaser.Scene {
         s.destroy();
         this.trip.collect(source);
         if (!this.freeDrive) report.trip = this.trip.toJSON();
-        else report.forestTrip = this.trip.toJSON();
+        else report.drive.forestTrip = this.trip.toJSON();
         this.hudCount.setText(`× ${this.trip.strawberries}`);
         this.tweens.add({ targets: this.basket, scale: 1.3, yoyo: true, duration: 100 });
         sfx.pop();
@@ -793,7 +793,7 @@ export class DriveScene extends Phaser.Scene {
         if (f && (!f.tutorialOnly || this.tutorial)) this.time.delayedCall(f.delay, () => this.say(cat(f.who), f.line, 3800));
       });
     }
-    if (this.roadSign && Math.hypot(this.car.x - this.roadSign.x, this.car.y - (this.roadSign.y - 22)) < 80) report.roadSignSeen = true;
+    if (this.roadSign && Math.hypot(this.car.x - this.roadSign.x, this.car.y - (this.roadSign.y - 22)) < 80) report.drive.roadSignSeen = true;
     const P = this.layout.park;
     if (P && this.oblique && (i >= this.parkFrom || i >= this.route.length - 6)) this.startParking();
     else if (!P && i >= this.route.length - 6) this.finish();
@@ -823,7 +823,7 @@ export class DriveScene extends Phaser.Scene {
     this.drifting = false;
     this.driftFx.emitting = false;
     this.boostT = 0;
-    report.park = { state: 'parking', startedAt: this.driveTime, inputIgnored: 0 };
+    report.drive.park = { state: 'parking', startedAt: this.driveTime, inputIgnored: 0 };
     const cam = this.cameras.main;
     const [vx, vy] = P.view ?? [-8, 18];
     cam.stopFollow();
@@ -835,8 +835,8 @@ export class DriveScene extends Phaser.Scene {
     if (p.done) return;
     // the player's keys / buttons do nothing now (counted, so the tests can see they were ignored)
     const c = this.controls;
-    if (c.held('left') || c.held('right') || c.held('drift') || c.held('stop')) report.park!.inputIgnored! += 1;
-    if (p.t === 0) report.park!.startedAt = this.driveTime;
+    if (c.held('left') || c.held('right') || c.held('drift') || c.held('stop')) report.drive.park!.inputIgnored! += 1;
+    if (p.t === 0) report.drive.park!.startedAt = this.driveTime;
     const step = Math.min(dt, p.T - p.t);
     p.t += step;
     this.driveTime += step;
@@ -853,7 +853,7 @@ export class DriveScene extends Phaser.Scene {
     const f = ((Math.round(this.heading / (Math.PI / 8)) % 16) + 16) % 16;
     this.car.setPosition(x, y).setFrame(f).setDepth(y + 7);
     this.fadeOccluders();
-    report.car = { x, y, heading: this.heading, speed: this.speed, drifting: false };
+    report.drive.car = { x, y, heading: this.heading, speed: this.speed, drifting: false };
     if (p.t < p.T) return;
     // stopped: a short beat so it reads as parked, then a cat speaks
     p.done = true;
@@ -861,15 +861,15 @@ export class DriveScene extends Phaser.Scene {
     this.heading = this.moveAngle = p.h3;
     this.car.setFrame(((Math.round(p.h3 / (Math.PI / 8)) % 16) + 16) % 16);
     sfx.engineOff();
-    Object.assign(report.park!, { state: 'parked', stoppedAt: this.driveTime, stoppedClock: this.time.now, x, y, heading: p.h3 });
+    Object.assign(report.drive.park!, { state: 'parked', stoppedAt: this.driveTime, stoppedClock: this.time.now, x, y, heading: p.h3 });
     this.time.delayedCall(350, () => this.finish());
   }
 
   private finish() {
     if (this.finished) return;
     this.finished = true;
-    report.driveFinished = true;
-    report.driveTime = this.driveTime;
+    report.drive.finished = true;
+    report.drive.time = this.driveTime;
     this.driftFx.emitting = false;
     sfx.engineOff();
     sfx.fanfare();
@@ -881,7 +881,7 @@ export class DriveScene extends Phaser.Scene {
       this.time.delayedCall(1200, () => this.forestEnd());
       return;
     }
-    if (report.park) Object.assign(report.park, { lineAt: this.driveTime, lineClock: this.time.now, lineGapMs: (this.time.now - (report.park.stoppedClock ?? this.time.now)) * this.time.timeScale });
+    if (report.drive.park) Object.assign(report.drive.park, { lineAt: this.driveTime, lineClock: this.time.now, lineGapMs: (this.time.now - (report.drive.park.stoppedClock ?? this.time.now)) * this.time.timeScale });
     this.time.delayedCall(1500, () => play.done(this, { trip: this.trip.toJSON() }));
   }
 
@@ -894,7 +894,7 @@ export class DriveScene extends Phaser.Scene {
     const n = text(this, 224, 109, `× ${this.trip.strawberries}　這趟撿到的`, 12);
     const again = button(this, 240, 146, '再跑一次', () => this.scene.restart(this.startData), { width: 120 });
     const home = button(this, 240, 180, '回首頁', () => goto(this, 'Title'), { width: 120 });
-    report.forestEndShown = true;
+    report.drive.forestEndShown = true;
     [dim, p, t, berry, n, again, home].forEach((o, i) =>
       (o as unknown as Phaser.GameObjects.Components.ScrollFactor & Phaser.GameObjects.Components.Depth).setScrollFactor(0).setDepth(20000 + i));
     this.input.keyboard?.once('keydown-ENTER', () => this.scene.restart(this.startData));
@@ -941,14 +941,14 @@ export class DriveScene extends Phaser.Scene {
       virtualInput.stop = true;
       virtualInput.left = virtualInput.right = false;
       ap.wait += 1;
-      if ((report.boxesOpened >= 3 && ap.wait > 50) || ap.wait > 500) ap.state = 'wps';
+      if ((report.drive.boxesOpened >= 3 && ap.wait > 50) || ap.wait > 500) ap.state = 'wps';
       return;
     }
     if (ap.state === 'wait') {
       virtualInput.stop = true;
       virtualInput.left = virtualInput.right = false;
       ap.wait += 1;
-      if (report.boxesOpened >= 3 || ap.wait > 400) ap.state = 'wps';
+      if (report.drive.boxesOpened >= 3 || ap.wait > 400) ap.state = 'wps';
       return;
     }
     const target = at(plan.waypoints[ap.wp]);

@@ -26,59 +26,79 @@ export const virtualInput = {
   action2: false,
 };
 
-/** Facts the game reports for verification (read by tests via window.__bubble.state). */
-export const report = {
+type TripFacts = { fromRoadside: number; fromCrates: number; cookies: number };
+type ParkFacts = { state: 'parking' | 'parked'; startedAt: number; stoppedAt?: number; lineAt?: number; stoppedClock?: number; lineClock?: number; lineGapMs?: number; x?: number; y?: number; heading?: number; inputIgnored?: number };
+
+/** What the game reports for verification (read by tests via window.__bubble.report): one section per scene. */
+export interface Report {
+  scene: string;
+  /** set by the chapter flow; a 支線 keeps the chapter it was started from */
+  chapter: 1 | 2;
+  /** the chapter's Trip so far */
+  trip: TripFacts;
+  /** the context action buttons on offer (picnic, meeting): E / the action button, and the second one */
+  action: string;
+  action2: string;
+  intro: { how: '' | 'skipped' | 'watched'; beat: string };
+  train: { beat: string };
+  drive: {
+    route: string;
+    time: number;
+    finished: boolean;
+    balloonsDropped: number;
+    boxesOpened: number;
+    maxBoxesByOneBalloon: number;
+    usedDrift: boolean;
+    roadSignSeen: boolean;
+    roadsidePhotos: number;
+    /** the chapter arrival: the game parks the kart at the meeting point, then 摸摸 speaks */
+    park: null | ParkFacts;
+    car: { x: number; y: number; heading: number; speed: number; drifting: boolean };
+    /** the forest 支線 counts its strawberries on their own */
+    forestTrip: TripFacts;
+    forestEndShown: boolean;
+  };
+  picnic: {
+    phase: string;
+    strawberries: number;
+    meetBeat: string;
+    meetingDone: boolean;
+    sitBeat: string;
+    sitCount: number;
+    swat: '' | 'strawberry' | 'cookie';
+    usedJump: boolean;
+    onRock: boolean;
+    spot: string;
+  };
+  meet2: { beat: string };
+  photo: { saved: boolean; strawberries: number; spot: string; pairShown: boolean };
+  album: { count: number; shown: number };
+}
+
+const blank = (): Report => ({
   scene: '',
-  // intro
-  intro: '' as '' | 'skipped' | 'watched',
-  introBeat: '',
-  // drive
-  balloonsDropped: 0,
-  boxesOpened: 0,
-  maxBoxesByOneBalloon: 0,
-  usedDrift: false,
-  roadSignSeen: false,
-  /** the city arrival: the game parks the kart by the 南商 gate, then 摸摸 speaks */
-  park: null as null | { state: 'parking' | 'parked'; startedAt: number; stoppedAt?: number; lineAt?: number; stoppedClock?: number; lineClock?: number; lineGapMs?: number; x?: number; y?: number; heading?: number; inputIgnored?: number },
-  driveLayout: '' as string,
-  /** chapter 2 */
-  roadsidePhotos: 0,
-  trainBeat: '',
-  meet2Beat: '',
-  pairShown: false,
-  chapter: 1 as 1 | 2,
-  driveTime: 0,
-  driveFinished: false,
-  forestTrip: { fromRoadside: 0, fromCrates: 0, cookies: 0 },
-  forestEndShown: false,
+  chapter: 1,
   trip: { fromRoadside: 0, fromCrates: 0, cookies: 0 },
-  car: { x: 0, y: 0, heading: 0, speed: 0, drifting: false },
-  // picnic
-  picnicPhase: '',
-  picnicStrawberries: -1,
-  meetBeat: '',
-  meetingDone: false,
-  sitBeat: '',
-  sitCount: 0,
-  swat: '' as '' | 'strawberry' | 'cookie',
-  usedJump: false,
-  onRock: false,
-  action: '' as string,
-  action2: '' as string,
-  spot: '' as string,
-  // photo + album
-  photoSaved: false,
-  photoStrawberries: -1,
-  albumCount: 0,
-  albumShown: 0,
-};
+  action: '',
+  action2: '',
+  intro: { how: '', beat: '' },
+  train: { beat: '' },
+  drive: {
+    route: '', time: 0, finished: false, balloonsDropped: 0, boxesOpened: 0, maxBoxesByOneBalloon: 0, usedDrift: false,
+    roadSignSeen: false, roadsidePhotos: 0, park: null, car: { x: 0, y: 0, heading: 0, speed: 0, drifting: false },
+    forestTrip: { fromRoadside: 0, fromCrates: 0, cookies: 0 }, forestEndShown: false,
+  },
+  picnic: { phase: '', strawberries: -1, meetBeat: '', meetingDone: false, sitBeat: '', sitCount: 0, swat: '', usedJump: false, onRock: false, spot: '' },
+  meet2: { beat: '' },
+  photo: { saved: false, strawberries: -1, spot: '', pairShown: false },
+  album: { count: 0, shown: 0 },
+});
 
-const fresh = JSON.parse(JSON.stringify(report));
+export const report: Report = blank();
 
-/** A new trip starts: forget everything from the previous one. */
-export function resetReport() {
-  const scene = report.scene;
-  Object.assign(report, JSON.parse(JSON.stringify(fresh)), { scene });
+/** A chapter starts: forget everything from the previous one (the chapter flow calls this). */
+export function resetReport(chapter: 1 | 2) {
+  Object.assign(report, blank(), { scene: report.scene, chapter });
 }
 
 /** Screen-space layout of what matters right now, for the "nothing under a thumb" check. */

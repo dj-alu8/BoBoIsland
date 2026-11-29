@@ -5,7 +5,7 @@
 import Phaser from 'phaser';
 import { CONFIG, FONT } from '../config';
 import { sfx } from '../audio';
-import { applySpeed, report, resetReport } from '../debug';
+import { applySpeed, report } from '../debug';
 import { Storage } from '../storage';
 import { chapterPhoto } from '../story/flow';
 import { play } from '../story/play';
@@ -22,10 +22,8 @@ export class TrainScene extends Phaser.Scene {
   }
 
   create() {
-    resetReport();
     report.scene = 'Train';
-    report.chapter = 2;
-    report.trainBeat = 'photo';
+    report.train.beat = 'photo';
     applySpeed(this);
     this.done = false;
     const C = CONFIG.chapter2;
@@ -81,22 +79,22 @@ export class TrainScene extends Phaser.Scene {
     cam.fadeIn(300, 255, 248, 238);
     // the photo shrinks into his hands while the camera pulls back and the carriage appears
     at(900, () => {
-      report.trainBeat = 'pullback';
+      report.train.beat = 'pullback';
       this.tweens.add({ targets: holder, x: boy.x, y: boy.y - 12, scale: 0.05, duration: 2200, ease: 'Sine.InOut', onComplete: () => holder.setVisible(false) });
       this.tweens.add({ targets: white, alpha: 0, duration: 1500, delay: 400 });
       const z = 1.6;
       room.setScale(z).setPosition(240 - boy.x * z, 135 - (boy.y - 30) * z);
       this.tweens.add({ targets: room, scale: 1, x: 0, y: 0, duration: 2600, ease: 'Sine.InOut' });
     });
-    at(3600, () => { report.trainBeat = 'seat'; });
+    at(3600, () => { report.train.beat = 'seat'; });
     // 沐沐 leans closer to the glass; the reflection leans too
     at(4600, () => {
-      report.trainBeat = 'window';
+      report.train.beat = 'window';
       this.tweens.add({ targets: [mumu, ghost], x: '-=4', duration: 500, yoyo: true, hold: 600 });
     });
     // the arrival chime and the board
     at(6400, () => {
-      report.trainBeat = 'arrival';
+      report.train.beat = 'arrival';
       sfx.chime();
       this.time.delayedCall(260, () => sfx.chime());
       ledText.setText(C.train.board);
@@ -105,7 +103,7 @@ export class TrainScene extends Phaser.Scene {
     at(8200, () => cam.fadeOut(700, 59, 47, 54));
     // the card
     at(9000, () => {
-      report.trainBeat = 'card';
+      report.train.beat = 'card';
       room.setVisible(false);
       cam.resetFX();
       this.add.rectangle(240, 135, 480, 270, 0x3b2f36).setScrollFactor(0).setDepth(70);
@@ -118,7 +116,7 @@ export class TrainScene extends Phaser.Scene {
   private finish(how: 'skipped' | 'watched') {
     if (this.done) return;
     this.done = true;
-    report.trainBeat = how === 'skipped' ? 'skipped' : 'done';
+    report.train.beat = how === 'skipped' ? 'skipped' : 'done';
     sfx.unlock();
     play.done(this);
   }

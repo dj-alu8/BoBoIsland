@@ -48,8 +48,8 @@ export class AlbumScene extends Phaser.Scene {
     const layer = (this.layer = this.add.container(0, 0));
     const photos = this.photos();
     report.scene = 'Album';
-    report.albumCount = photos.length;
-    report.albumShown = 0;
+    report.album.count = photos.length;
+    report.album.shown = 0;
 
     const pending = this.registry.get('pendingPhoto') as Photo | undefined;
     if (pending && photos.length < CONFIG.maxPhotos) {
@@ -80,7 +80,7 @@ export class AlbumScene extends Phaser.Scene {
       layer.add(this.add.rectangle(x + 2, y + 2, PHOTO_W * THUMB, PHOTO_H * THUMB, 0x5a4650, 0.2));
       layer.add(img);
     });
-    report.albumShown = slice.length;
+    report.album.shown = slice.length;
   }
 
   private closeOverlay() {
