@@ -118,6 +118,13 @@ export function chapterPhoto(photos: Photo[], chapter: ChapterId): Photo | null 
   return photos.filter((p) => (p.chapter ?? 1) === chapter && p.kind !== 'roadside').at(-1) ?? null;
 }
 
+/** Where a photo was taken, as the album says it. */
+export function photoPlace(p: Photo): string {
+  if (p.kind === 'roadside') return '兜風路上';
+  if (p.chapter === 2) return `${CONFIG.chapter2.schools.girl}校門口`;
+  return p.spot === 'rock' ? '矮平台上' : '大樹下';
+}
+
 type Kept = Pick<Progress, 'photos' | 'done'>;
 
 /** 完成: the chapter's closing photo was reached (or, on devices from before progress was kept, is in the album). */

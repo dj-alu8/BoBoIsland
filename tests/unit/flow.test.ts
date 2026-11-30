@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONFIG } from '../../src/config';
 import type { Photo } from '../../src/storage';
-import { FLOWS, Journey, chapterPhoto, isDone, unlocked, type FlowId, type Progress } from '../../src/story/flow';
+import { FLOWS, Journey, chapterPhoto, isDone, photoPlace, unlocked, type FlowId, type Progress } from '../../src/story/flow';
 
 const photo = (id: string, extra: Partial<Photo> = {}): Photo =>
   ({ id, dataURL: '', createdAt: 0, strawberries: 0, cookies: 0, spot: 'tree', ...extra });
@@ -84,6 +84,13 @@ describe('完成 and first completion', () => {
     const list = [photo('1', { chapter: 1 }), photo('2', { chapter: 2 }), photo('3', { chapter: 1 }), photo('4', { kind: 'roadside' })];
     expect(chapterPhoto(list, 1)?.id).toBe('3');
     expect(chapterPhoto(list, 2)?.id).toBe('2');
+  });
+
+  it('the album names where each photo was taken', () => {
+    expect(photoPlace(photo('old'))).toBe('大樹下');
+    expect(photoPlace(photo('a', { chapter: 1, kind: 'meet', spot: 'rock' }))).toBe('矮平台上');
+    expect(photoPlace(photo('b', { chapter: 2, kind: 'meet' }))).toBe('北科校門口');
+    expect(photoPlace(photo('c', { chapter: 2, kind: 'roadside' }))).toBe('兜風路上');
   });
 
   it('the title only offers 第二章 once 序章 is done', () => {

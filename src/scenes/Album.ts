@@ -5,6 +5,7 @@ import { Storage, type Photo } from '../storage';
 import { button, goto, panel, text } from '../ui';
 import { preparePhoto, savePhoto, type PreparedPhoto } from '../savePhoto';
 import { PHOTO_H, PHOTO_W, formatDate, loadTexture } from '../photo/polaroid';
+import { photoPlace } from '../story/flow';
 
 const PER_PAGE = 8;
 const THUMB = 0.42;
@@ -83,7 +84,7 @@ export class AlbumScene extends Phaser.Scene {
     this.closeOverlay();
     const dim = this.add.rectangle(240, 135, 480, 270, 0x5a4650, 0.55).setInteractive();
     const img = this.add.image(150, 136, key).setScale(1.2);
-    const info = text(this, 378, 70, `${p.title ?? '草莓野餐'}\n${formatDate(p.createdAt)}\n${p.spot === 'rock' ? '矮平台上' : '大樹下'}`, 12, '#ffffff').setOrigin(0.5);
+    const info = text(this, 378, 70, `${p.title ?? '草莓野餐'}\n${formatDate(p.createdAt)}\n${photoPlace(p)}`, 12, '#ffffff').setOrigin(0.5);
     let prepared: PreparedPhoto | null = null;
     preparePhoto(p).then((r) => (prepared = r)).catch(() => {});
     const phone = window.matchMedia('(pointer: coarse)').matches;
