@@ -1,4 +1,4 @@
-// Acceptance run for 泡泡島兜風日 — 序章「放學後，南商見」.
+// Acceptance run for 泡泡島兜風日 — 第一章「放學後，南商見」.
 // Starts the Vite dev server and plays the two required trips on desktop (keyboard/mouse) and on a phone held
 // landscape (touch). Driving and walking use the in-game test autopilot, which presses the same virtual buttons
 // as the keyboard/touch; every story choice (skip, 鋪墊, 坐一下, 起身, 拍照) is a real key press or tap.
@@ -109,8 +109,29 @@ async function playTrip(page, plan, label) {
   await page.goto(`${BASE}?test&autopilot=${ap}&speed=4`);
   await waitScene(page, 'Title');
   await page.waitForTimeout(500);
-  await press(page, 352, 140); // 序章・南商見
-  await waitScene(page, 'Intro');
+  if (plan === 'A') {
+    // a new player: 開始 opens 前導 (the 國中 memory), which leads straight into 第一章
+    const label0 = await page.evaluate(() => { const out = []; const walk = (o) => { if (o.type === 'Text') out.push(o.text); (o.list ?? []).forEach(walk); }; window.__game.scene.getScene('Title').children.list.forEach(walk); return out; });
+    check(`${label}: a new player is offered 開始`, label0.includes('開始') && !label0.includes('繼續'), label0.join(' '));
+    await press(page, 352, 140); // 開始
+    await waitScene(page, 'Prologue');
+    if (page.__touch) {
+      // phone: watch 前導 all the way — the old album at home, a tap on the photo, 沐沐 walks up to the pair, the high-school spread
+      await waitFor(page, () => window.__bubble.report.prologue.beat === 'walk', null, 30000);
+      await page.screenshot({ path: `${OUT}/${label}-prologue-walk.png` });
+      await waitFor(page, () => window.__bubble.report.prologue.beat === 'highschool', null, 60000);
+      await page.screenshot({ path: `${OUT}/${label}-prologue-highschool.png` });
+    } else {
+      await waitFor(page, () => window.__bubble.report.prologue.beat === 'home', null, 20000);
+      await page.keyboard.press('Escape'); // 略過
+    }
+  } else {
+    // a returning player replays 第一章 from the 章節 menu (前導 / 第一章 / 第二章)
+    await press(page, 352, 174); // 章節
+    await page.waitForTimeout(300);
+    await press(page, 240, 132); // 第一章・南商見
+  }
+  await waitScene(page, 'Intro', 90000);
   if (plan === 'A') {
     if (page.__touch) await press(page, 440, 18); // 略過 button
     else await page.keyboard.press('Escape');
@@ -174,9 +195,13 @@ async function playTrip(page, plan, label) {
   await waitFor(page, () => window.__bubble.report.picnic.phase === 'sat', null, 15000);
   await action(page, '拍照');
   await waitFor(page, () => window.__bubble.report.scene === 'Photo' && window.__bubble.report.photo.saved, null, 30000);
+  await waitFor(page, () => window.__bubble.report.photo.pairShown, null, 15000);
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${OUT}/${label}-photo.png` });
-  return { ...(await report(page)), cityLayout: atPark.drive.route, cityDriveTime: atPark.drive.time, park: atPark.drive.park };
+  const spread = await report(page);
+  await press(page, 240, 252); // 繼續
+  await page.waitForTimeout(500);
+  return { pairWith: spread.photo.pairWith, ...(await report(page)), cityLayout: atPark.drive.route, cityDriveTime: atPark.drive.time, park: atPark.drive.park };
 }
 
 /** From the memory-photo page: 再去兜風 → the whole forest loop → 再跑一次 → the whole loop again → 回首頁. */
@@ -221,7 +246,7 @@ async function chapter2Run(page, device, entry) {
     await page.goto(`${BASE}?test&autopilot=plain&speed=4`);
     await waitScene(page, 'Title');
     await page.waitForTimeout(500);
-    await press(page, 352, 174); // 第二章・北科見 (unlocked: second of 序章 / 第二章 / 相簿)
+    await press(page, 352, 140); // 繼續: 第一章 is done, so it goes on to 第二章
   }
   await waitScene(page, 'Train');
   if (watch) {
@@ -299,6 +324,10 @@ async function suite(device, opts) {
   check(`${device}: every sprite in the asset list is loaded`, missing.length === 0, missing.join(', '));
 
   const a = await playTrip(page, 'A', `${device}-A`);
+  if (opts.hasTouch) check(`${device} A: 前導 watched to the end, 沐沐 walked up to the pair, then straight into 第一章`, a.prologue.how === 'watched' && a.prologue.mumuX >= 300, JSON.stringify(a.prologue));
+  else check(`${device} A: 前導 skipped with Esc, then straight into 第一章`, a.prologue.how === 'skipped', JSON.stringify(a.prologue));
+  check(`${device} A: 第一章's photo lands on the page after the 國中 memory`, a.pairWith === 'memory', a.pairWith);
+  check(`${device}: 前導 is remembered`, (await page.evaluate(() => localStorage.getItem('bubble-isle.prologueSeen'))) !== null);
   check(`${device} A: intro skipped`, a.intro.how === 'skipped', a.intro.how);
   check(`${device} A: no drift, no balloon, no jump`, !a.drive.usedDrift && a.drive.balloonsDropped === 0 && !a.picnic.usedJump,
     `drift=${a.drive.usedDrift} balloons=${a.drive.balloonsDropped} jump=${a.picnic.usedJump}`);
@@ -314,6 +343,8 @@ async function suite(device, opts) {
   await forestRun(page, device);
 
   const b = await playTrip(page, 'B', `${device}-B`);
+  check(`${device} B: replayed from the 章節 menu, no 前導 this time`, b.prologue.how === '', JSON.stringify(b.prologue));
+  check(`${device} B: 第一章's photo again lands after the 國中 memory`, b.pairWith === 'memory', b.pairWith);
   check(`${device} B: intro watched`, b.intro.how === 'watched', b.intro.how);
   check(`${device} B: city drive with the crate stop`, b.cityLayout === 'city', `${b.cityDriveTime.toFixed(1)}s`);
   check(`${device} B: one balloon opened all three crates`, b.drive.balloonsDropped === 1 && b.drive.maxBoxesByOneBalloon === 3,
@@ -339,19 +370,21 @@ async function suite(device, opts) {
   await waitScene(page, 'Album');
   await waitFor(page, () => window.__bubble.report.album.shown >= 1, null, 10000);
   const album = await report(page);
-  check(`${device} B: after reload the album shows both photos`, album.album.count === 2 && album.album.shown === 2, `count=${album.album.count} shown=${album.album.shown}`);
+  check(`${device} B: after reload the album shows the 國中 memory, then both photos`, album.album.count === 2 && album.album.shown === 3, `count=${album.album.count} shown=${album.album.shown}`);
   const done = await page.evaluate(() => localStorage.getItem('bubble-isle.chaptersDone'));
-  check(`${device}: reaching 序章's photo records 序章 as done`, done === '[1]', done);
+  check(`${device}: reaching 第一章's photo records 第一章 as done`, done === '[1]', done);
   await press(page, 72, 92);
   await page.waitForTimeout(500);
-  await page.screenshot({ path: `${OUT}/${device}-album-photo.png` });
+  await page.screenshot({ path: `${OUT}/${device}-album-memory.png` });
 
   // ---- chapter 2, straight on from chapter 1's photo page (a fresh chapter-1 photo first), then again from the title
   await page.goto(`${BASE}?test&autopilot=plain&speed=4`);
   await waitScene(page, 'Title');
   await page.evaluate(() => window.__bubble.jump('chapter1', 'photo', { trip: { fromRoadside: 0, fromCrates: 3, cookies: 3 } }));
-  await waitFor(page, () => window.__bubble.report.scene === 'Photo' && window.__bubble.report.photo.saved, null, 20000);
+  await waitFor(page, () => window.__bubble.report.scene === 'Photo' && window.__bubble.report.photo.pairShown, null, 20000);
   await page.waitForTimeout(700);
+  await press(page, 240, 252); // 繼續 (past the 國中 / 第一章 spread)
+  await page.waitForTimeout(500);
   for (const entry of ['next', 'title']) {
     const c2 = await chapter2Run(page, device, entry);
     const pk = c2.parked.drive.park ?? {};
@@ -379,7 +412,7 @@ try {
   await suite('desktop', DESKTOP);
   await suite('phone', PHONE);
 
-  // ---- old photos (saved before 序章) still open in the album
+  // ---- old photos (saved before 第一章) still open in the album
   {
     const page = await newPage(DESKTOP);
     await page.goto(`${BASE}?test`);
@@ -391,14 +424,21 @@ try {
     await page.reload();
     await waitScene(page, 'Title');
     await page.waitForTimeout(400);
-    await press(page, 352, 208); // 相簿 (an old photo counts as 序章, so 第二章 shows too)
+    await press(page, 352, 208); // 相簿
     await waitScene(page, 'Album');
     await waitFor(page, () => window.__bubble.report.album.shown >= 1, null, 10000).catch(() => {});
-    check('Old photo from 草莓野餐 still opens', (await report(page)).album.shown === 1);
+    check('Old photo from 草莓野餐 still opens, after the 國中 memory', (await report(page)).album.shown === 2);
+    // a player from before 前導 existed: 繼續 keeps their place (the old photo counts as 第一章), no 前導
+    await page.goto(`${BASE}?test`);
+    await waitScene(page, 'Title');
+    await page.waitForTimeout(400);
+    await press(page, 352, 140); // 繼續
+    const scene = await waitScene(page, 'Train', 10000).then(() => 'Train', () => page.evaluate(() => window.__bubble.report.scene));
+    check('Old player: 繼續 goes on to 第二章, not back to 前導', scene === 'Train', scene);
     await page.context().close();
   }
 
-  // ---- 序章 done, album emptied since: the title still offers 第二章 (progress is kept apart from the photos)
+  // ---- 第一章 done, album emptied since: the title still offers 第二章 (progress is kept apart from the photos)
   {
     const page = await newPage(DESKTOP);
     await page.goto(`${BASE}?test`);
@@ -410,9 +450,9 @@ try {
     await page.reload();
     await waitScene(page, 'Title');
     await page.waitForTimeout(400);
-    await press(page, 352, 174); // 第二章・北科見
+    await press(page, 352, 140); // 繼續
     const went = await waitScene(page, 'Train', 10000).then(() => true, () => false);
-    check('序章 done with an empty album: the title still offers 第二章', went, await page.evaluate(() => window.__bubble.report.scene));
+    check('第一章 done with an empty album: the title still offers 第二章', went, await page.evaluate(() => window.__bubble.report.scene));
     await page.context().close();
   }
 
@@ -422,7 +462,10 @@ try {
     await kb.goto(`${BASE}?test`);
     await waitScene(kb, 'Title');
     await kb.waitForTimeout(500);
-    await kb.keyboard.press('Enter');
+    await kb.keyboard.press('Enter'); // 開始 → 前導
+    await waitScene(kb, 'Prologue');
+    await kb.waitForTimeout(300);
+    await kb.keyboard.press('Escape');
     await waitScene(kb, 'Intro');
     await kb.keyboard.press('Escape');
     await waitScene(kb, 'Drive');

@@ -1,5 +1,5 @@
 // The polaroid: one white frame for every photo in the game, whatever is in the picture.
-// compose() draws a photo's content (a picnic, the 北科 gate, a roadside snapshot) into the frame with its caption;
+// compose() draws a photo's content (the 國中 memory, a picnic, the 北科 gate, a roadside snapshot) into the frame with its caption;
 // loadTexture() brings a saved photo back as a texture. Scenes only place the result on screen.
 import Phaser from 'phaser';
 import { CONFIG, FONT } from '../config';
@@ -23,7 +23,9 @@ export type PhotoContent =
   /** 第二章 — the two of them at the 北科 main gate */
   | { kind: 'gate' }
   /** a roadside snapshot: any texture, scaled to fill the picture */
-  | { kind: 'snapshot'; key: string };
+  | { kind: 'snapshot'; key: string }
+  /** 前導 — the 國中 memory: the two of them at the 國中 gate, and the cats who stepped into the photo */
+  | { kind: 'memory' };
 
 export function formatDate(ts: number) {
   const d = new Date(ts);
@@ -34,7 +36,7 @@ export function formatDate(ts: number) {
  * The polaroid as a RenderTexture at (0, 0), origin centre: the picture, then `title・date` on the white border (and,
  * for the chapter photos, a second line). The caller places it, snapshots it, and destroys it when done.
  */
-export function compose(scene: Phaser.Scene, content: PhotoContent, title: string, createdAt: number) {
+export function compose(scene: Phaser.Scene, content: PhotoContent, title: string, createdAt: number | null) {
   const pic = scene.add.renderTexture(0, 0, PIC_W, PIC_H).setOrigin(0).setVisible(false);
   const temp = PAINT[content.kind](scene, pic, content as never);
 
@@ -48,7 +50,8 @@ export function compose(scene: Phaser.Scene, content: PhotoContent, title: strin
     rt.draw(t);
     temp.push(t);
   };
-  const caption = `${title}・${formatDate(createdAt)}`;
+  // the 國中 memory has no date: it was taken long before the game
+  const caption = createdAt === null ? title : `${title}・${formatDate(createdAt)}`;
   if (content.kind === 'snapshot') label(PHOTO_W / 2, 158, caption);
   else label(PHOTO_W / 2, 150, caption);
   if (content.kind === 'picnic') {
@@ -68,6 +71,27 @@ export function compose(scene: Phaser.Scene, content: PhotoContent, title: strin
   pic.destroy();
   temp.forEach((o) => o.destroy());
   return rt;
+}
+
+let memory: Photo | null = null;
+
+/**
+ * The 國中 memory as an album page: composed from CONFIG.prologue the first time it's asked for, then kept. It is
+ * never stored — it is always the album's first page.
+ */
+export function memoryPhoto(scene: Phaser.Scene): Promise<Photo> {
+  if (memory) return Promise.resolve(memory);
+  return new Promise((resolve) => {
+    const rt = compose(scene, { kind: 'memory' }, CONFIG.prologue.photoTitle, null).setVisible(false);
+    rt.snapshot((img) => {
+      rt.destroy();
+      memory ??= {
+        id: 'memory', dataURL: (img as HTMLImageElement).src, createdAt: 0, strawberries: 0, cookies: 0, spot: 'tree',
+        title: CONFIG.prologue.photoTitle,
+      };
+      resolve(memory);
+    });
+  });
 }
 
 const pending = new Map<string, Promise<string>>();
@@ -170,6 +194,34 @@ const gate: Painter<Extract<PhotoContent, { kind: 'gate' }>> = (scene, pic) => {
   return [glow];
 };
 
+/**
+ * The 國中 gate on a warm afternoon: the two of them in their uniforms facing each other, 沐沐 sitting at their feet
+ * looking up and 摸摸 just behind, the cats who stepped into the photo. Slightly faded, like an old print.
+ */
+const memoryPic: Painter<Extract<PhotoContent, { kind: 'memory' }>> = (scene, pic) => {
+  const img = (x: number, y: number, key: string, frame = 0, ox = 0.5, oy = 1) => image(scene, x, y, key, frame, ox, oy);
+  const C = CONFIG.prologue.campus;
+  pic.draw(img(-150, -60, 'sky_dusk', 0, 0, 0));
+  pic.draw(img(CX, SURFACE - 16, 'school_bldg').setTint(C.buildingTint));
+  pic.draw(img(CX, SURFACE + 2, 'gate'));
+  pic.draw(img(CX, 46, 'plate', 0, 0.5, 0.5));
+  pic.draw(textAt(scene, CX, 46, C.school));
+  for (let x = 0; x < PIC_W; x += 16) pic.draw(img(x, SURFACE - 4, 'ground', 0, 0, 0));
+  const glow = scene.make.graphics({}, false);
+  glow.fillStyle(0xffc98a, 0.22).fillEllipse(CX + 10, SURFACE - 8, 120, 30);
+  pic.draw(glow);
+  pic.draw(img(CX - 2, SURFACE, 'boy_young', 0));
+  pic.draw(img(CX + 26, SURFACE, 'girl_young', 0).setFlipX(true));
+  pic.draw(img(CX - 34, SURFACE, 'cat_momo', 3));
+  pic.draw(img(CX - 16, SURFACE, 'cat_mumu', 4));
+  // the old print: a warm wash and soft corners
+  const age = scene.make.graphics({}, false);
+  age.fillStyle(0xf3d9a8, 0.22).fillRect(0, 0, PIC_W, PIC_H);
+  age.fillStyle(0x8a6a50, 0.12).fillRect(0, 0, PIC_W, 6).fillRect(0, PIC_H - 6, PIC_W, 6);
+  pic.draw(age);
+  return [glow, age];
+};
+
 /** Whatever was on screen, scaled to fill the picture. */
 const snapshot: Painter<Extract<PhotoContent, { kind: 'snapshot' }>> = (scene, pic, { key }) => {
   const src = scene.textures.get(key).getSourceImage() as HTMLImageElement;
@@ -178,4 +230,4 @@ const snapshot: Painter<Extract<PhotoContent, { kind: 'snapshot' }>> = (scene, p
   return [];
 };
 
-const PAINT: { [K in PhotoContent['kind']]: Painter<Extract<PhotoContent, { kind: K }>> } = { picnic, gate, snapshot };
+const PAINT: { [K in PhotoContent['kind']]: Painter<Extract<PhotoContent, { kind: K }>> } = { picnic, gate, snapshot, memory: memoryPic };

@@ -7,8 +7,12 @@ A gentle pixel gift game: the boy drives a bubble kart, with the cats 摸摸 and
 ### Story
 
 **章節 (Chapter)**:
-One self-contained date in the story, made of a fixed sequence of 步驟 and ending in a 拍立得. 序章「放學後，南商見」 is chapter 1; 第二章「下課了，北科見」 is chapter 2.
-_Avoid_: level, stage, episode
+One self-contained date in the story, made of a fixed sequence of 步驟 and ending in a 拍立得. 第一章「放學後，南商見」 is chapter 1; 第二章「下課了，北科見」 is chapter 2.
+_Avoid_: level, stage, episode, 序章 (its old name)
+
+**前導 (Prologue)**:
+The 國中 memory that comes before 第一章: the cats find an old 國中 photo at home, step into it, and see the pair already knew each other, then the album turns to their two high schools and 第一章 begins. It can be skipped and replayed, and it is not a chapter: it is never 完成 and nothing waits on it.
+_Avoid_: tutorial, intro (the 第一章 phone message is the intro)
 
 **步驟 (Step)**:
 One stop in a chapter's sequence, such as the opening phone message, the drive, the meeting, or the photo.

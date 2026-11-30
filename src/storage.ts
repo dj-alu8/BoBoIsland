@@ -28,7 +28,7 @@ export interface Photo {
   strawberries: number;
   cookies: number;
   spot: Spot;
-  /** caption title (photos from before 序章 have none) */
+  /** caption title (photos from before 第一章 have none) */
   title?: string;
   /** 1 = 放學後，南商見 (also older photos without this field), 2 = 下課了，北科見 */
   chapter?: 1 | 2;
@@ -69,6 +69,13 @@ export const Storage = {
   },
   setChapter2Done() {
     write('chapter2Done', true);
+  },
+  /** 前導 was played through (or skipped) once */
+  prologueSeen(): boolean {
+    return read<boolean>('prologueSeen', false);
+  },
+  setPrologueSeen() {
+    write('prologueSeen', true);
   },
   tutorialDone(): boolean {
     return read<boolean>('tutorialDone', false);

@@ -9,7 +9,7 @@ import { Journey, type ChapterState, type FlowId, type Progress, type SceneInput
 let current: Journey | null = null;
 
 function progress(): Progress {
-  return { photos: Storage.photos(), done: Storage.chaptersDone(), pairSeen: Storage.chapter2Done() };
+  return { photos: Storage.photos(), done: Storage.chaptersDone(), pairSeen: Storage.chapter2Done(), prologueSeen: Storage.prologueSeen() };
 }
 
 /** A chapter starts: the test report starts over with it (a 支線 keeps the chapter's report). */
@@ -23,7 +23,7 @@ function enter(scene: Phaser.Scene, journey: Journey, fade = true) {
   // reaching the closing photo completes the chapter, even if the album turns out to be full
   if (key === 'Photo' && journey.chapter) Storage.markChapterDone(journey.chapter);
   // the pair of chapter photos is shown once: from now on it counts as seen
-  if (key === 'Photo' && (data as SceneInputs['Photo']).pair) Storage.setChapter2Done();
+  if (key === 'Photo' && (data as SceneInputs['Photo']).pairWith === 'chapter1') Storage.setChapter2Done();
   if (fade) goto(scene, key, data);
   else scene.scene.start(key, data);
 }
@@ -42,6 +42,8 @@ export const play = {
   /** The current step is over, with what it gathered; on to the next step, or back to the title when the flow ends. */
   done(scene: Phaser.Scene, result: ChapterState = {}) {
     const next = current?.advance(result) ?? null;
+    // a flow that leads into a chapter (前導 → 第一章) starts that chapter afresh
+    if (next && next.flow !== current?.flow) fresh(next);
     if (next) enter(scene, next);
     else {
       current = null;

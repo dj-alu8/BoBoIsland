@@ -4,8 +4,8 @@ import { report } from '../debug';
 import { Storage, type Photo } from '../storage';
 import { button, goto, panel, text } from '../ui';
 import { preparePhoto, savePhoto, type PreparedPhoto } from '../savePhoto';
-import { PHOTO_H, PHOTO_W, formatDate, loadTexture } from '../photo/polaroid';
-import { photoPlace } from '../story/flow';
+import { PHOTO_H, PHOTO_W, formatDate, loadTexture, memoryPhoto } from '../photo/polaroid';
+import { photoPlace, storyOrder } from '../story/flow';
 
 const PER_PAGE = 8;
 const THUMB = 0.42;
@@ -31,20 +31,28 @@ export class AlbumScene extends Phaser.Scene {
     this.render();
   }
 
-  private photos() {
-    return Storage.photos().slice().reverse();
+  /** The album in story order: the 國中 page first (once 前導 was seen, or anyone with photos), then the chapters. */
+  private async photos(): Promise<Photo[]> {
+    const stored = storyOrder(Storage.photos());
+    const withMemory = Storage.prologueSeen() || stored.length > 0;
+    return withMemory ? [await memoryPhoto(this), ...stored] : stored;
+  }
+
+  private isMemory(p: Photo) {
+    return p.id === 'memory';
   }
 
   private async render() {
     this.layer?.destroy();
     const layer = (this.layer = this.add.container(0, 0));
-    const photos = this.photos();
     report.scene = 'Album';
-    report.album.count = photos.length;
+    report.album.count = Storage.photos().length;
     report.album.shown = 0;
+    const photos = await this.photos();
+    if (this.layer !== layer) return;
 
     const pending = this.registry.get('pendingPhoto') as Photo | undefined;
-    if (pending && photos.length < CONFIG.maxPhotos) {
+    if (pending && Storage.photos().length < CONFIG.maxPhotos) {
       layer.add(button(this, 400, 24, '存入剛拍的照片', () => {
         if (Storage.addPhoto(pending)) this.registry.remove('pendingPhoto');
         this.render();
@@ -84,16 +92,22 @@ export class AlbumScene extends Phaser.Scene {
     this.closeOverlay();
     const dim = this.add.rectangle(240, 135, 480, 270, 0x5a4650, 0.55).setInteractive();
     const img = this.add.image(150, 136, key).setScale(1.2);
-    const info = text(this, 378, 70, `${p.title ?? '草莓野餐'}\n${formatDate(p.createdAt)}\n${photoPlace(p)}`, 12, '#ffffff').setOrigin(0.5);
+    const memory = this.isMemory(p);
+    const about = memory ? `${p.title}
+${CONFIG.prologue.pageLabel}的回憶` : `${p.title ?? '草莓野餐'}
+${formatDate(p.createdAt)}
+${photoPlace(p)}`;
+    const info = text(this, 378, 70, about, 12, '#ffffff').setOrigin(0.5);
     let prepared: PreparedPhoto | null = null;
     preparePhoto(p).then((r) => (prepared = r)).catch(() => {});
     const phone = window.matchMedia('(pointer: coarse)').matches;
     const b1 = button(this, 378, 122, phone ? '存到手機' : '下載到裝置', () => {
       if (prepared) savePhoto(prepared);
     }, { width: 110 });
-    const b2 = button(this, 378, 156, '刪除', () => this.confirmDelete(p), { width: 110 });
-    const b3 = button(this, 378, 190, '返回', () => this.closeOverlay(), { width: 110 });
-    this.overlay = this.add.container(0, 0, [dim, img, info, b1, b2, b3]).setDepth(100);
+    // the 國中 page isn't a photo they took: it can be saved, but not deleted
+    const b2 = memory ? null : button(this, 378, 156, '刪除', () => this.confirmDelete(p), { width: 110 });
+    const b3 = button(this, 378, memory ? 156 : 190, '返回', () => this.closeOverlay(), { width: 110 });
+    this.overlay = this.add.container(0, 0, [dim, img, info, b1, ...(b2 ? [b2] : []), b3]).setDepth(100);
   }
 
   private confirmDelete(p: Photo) {

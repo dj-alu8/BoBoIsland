@@ -121,6 +121,20 @@ class Synth {
     if (this.ambientTimer != null) window.clearInterval(this.ambientTimer);
     this.ambientTimer = null;
   }
+  /** The school bell at the end of the day: the four-note chime, soft and far away. */
+  bell() {
+    [659, 523, 587, 392].forEach((f, i) => {
+      this.tone(f, 0.9, 'sine', 0.12, undefined, i * 0.42);
+      this.tone(f * 2, 0.5, 'sine', 0.03, undefined, i * 0.42);
+    });
+  }
+
+  /** Wind and far-off voices across a schoolyard: a few soft breaths of noise. */
+  schoolyard() {
+    this.noise(1.6, 0.05, 500);
+    [0.3, 0.9, 1.4].forEach((d) => window.setTimeout(() => this.noise(0.35, 0.025, 1400 + d * 300), d * 1000));
+  }
+
   meow(pitch = 1) {
     if (!this.ctx || !this.master) return;
     const t = this.ctx.currentTime;

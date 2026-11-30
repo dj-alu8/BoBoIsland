@@ -10,7 +10,7 @@ import { play } from '../story/play';
 import type { Snack } from '../story/picnic';
 import { Trip } from '../story/trip';
 import { ambientBubbles, button, goto, text } from '../ui';
-import { PHOTO_H, PHOTO_W, compose, loadTexture } from '../photo/polaroid';
+import { PHOTO_H, PHOTO_W, compose, loadTexture, memoryPhoto } from '../photo/polaroid';
 
 export class PhotoScene extends Phaser.Scene {
   private trip!: Trip;
@@ -71,10 +71,15 @@ export class PhotoScene extends Phaser.Scene {
     report.photo.saved = saved;
     report.photo.strawberries = photo.strawberries;
     report.photo.spot = photo.spot;
-    // the first time chapter 2 is finished: the 南商 photo and the 北科 photo side by side
-    if (this.given.pair) {
+    // the photo lands on its page of the album: 第一章's after the 國中 memory, 第二章's (the first time) after 第一章's
+    const pairWith = this.given.pairWith;
+    if (pairWith) {
       shown.forEach((o) => o.setVisible(false));
-      this.showPair(first1, photo, () => {
+      const left = pairWith === 'memory' ? memoryPhoto(this) : Promise.resolve(first1);
+      const lines = pairWith === 'memory'
+        ? CONFIG.prologue.spread
+        : { memory: CONFIG.chapter2.pair.first, chapter1: CONFIG.chapter2.pair.second };
+      this.showSpread(left, photo, lines.memory, lines.chapter1, () => {
         shown.forEach((o) => o.setVisible(true));
         this.afterPanel(photo, saved, full);
       });
@@ -83,27 +88,46 @@ export class PhotoScene extends Phaser.Scene {
     this.afterPanel(photo, saved, full);
   }
 
-  /** 放學了，南商見。 | 下課了，北科見。 — both photos next to each other, each with its line underneath. */
-  private showPair(first: Photo | null, second: Photo, done: () => void) {
-    const C = CONFIG.chapter2.pair;
+  /**
+   * The album lying open: the earlier page on the left, and the new photo dropping onto the right-hand page — each with
+   * its line underneath (國中，那時候就認識了。| 放學了，南商見。 or 放學了，南商見。| 下課了，北科見。).
+   */
+  private showSpread(firstP: Promise<Photo | null>, second: Photo, leftLine: string, rightLine: string, done: () => void) {
     const layer = this.add.container(0, 0).setDepth(50);
+    // the open album: two cream pages and the spine
+    const book = this.add.graphics();
+    book.fillStyle(0x5a4650, 0.25).fillRoundedRect(10, 10, 464, 236, 10);
+    book.fillStyle(0xb98d6b, 1).fillRoundedRect(6, 6, 468, 234, 10);
+    book.fillStyle(0xfff6e6, 1).fillRoundedRect(12, 10, 226, 226, 6).fillRoundedRect(242, 10, 226, 226, 6);
+    book.fillStyle(0xe9dcc6, 1).fillRect(234, 10, 12, 226);
+    layer.add(book);
     const place = (key: string | null, x: number, rot: number, caption: string) => {
-      layer.add(this.add.rectangle(x + 3, 118, PHOTO_W, PHOTO_H, 0x5a4650, 0.22).setRotation(rot));
-      if (key) layer.add(this.add.image(x, 114, key).setRotation(rot));
+      const parts: Phaser.GameObjects.GameObject[] = [this.add.rectangle(x + 3, 118, PHOTO_W, PHOTO_H, 0x5a4650, 0.22).setRotation(rot)];
+      if (key) parts.push(this.add.image(x, 114, key).setRotation(rot));
       else {
-        layer.add(this.add.rectangle(x, 114, PHOTO_W, PHOTO_H, 0xfffdf8).setRotation(rot));
-        layer.add(text(this, x, 104, '（第一章的合照）', 12, '#a8949f').setOrigin(0.5));
+        parts.push(this.add.rectangle(x, 114, PHOTO_W, PHOTO_H, 0xfffdf8).setRotation(rot));
+        parts.push(text(this, x, 104, '（第一章的合照）', 12, '#a8949f').setOrigin(0.5));
       }
-      layer.add(text(this, x, 220, caption, 12).setOrigin(0.5).setStroke('#fff8ee', 3));
+      parts.push(text(this, x, 220, caption, 12).setOrigin(0.5).setStroke('#fff8ee', 3));
+      const c = this.add.container(0, 0, parts);
+      layer.add(c);
+      return c;
     };
-    Promise.all([first ? loadTexture(this, first) : Promise.resolve(null), loadTexture(this, second)]).then(([k1, k2]) => {
-      place(k1, 122, -0.03, C.first);
-      place(k2, 358, 0.025, C.second);
+    Promise.all([firstP.then((p) => (p ? loadTexture(this, p) : null)), loadTexture(this, second)]).then(([k1, k2]) => {
+      place(k1, 125, -0.03, leftLine);
+      const right = place(k2, 355, 0.025, rightLine);
       layer.setAlpha(0);
-      this.tweens.add({ targets: layer, alpha: 1, duration: 500 });
+      this.tweens.add({ targets: layer, alpha: 1, duration: 400 });
+      // the new photo drops onto its page
+      right.y = -40;
+      right.alpha = 0;
+      this.tweens.add({ targets: right, y: 0, alpha: 1, delay: 350, duration: 450, ease: 'Back.Out' });
+      this.time.delayedCall(500, () => sfx.pop());
       report.photo.pairShown = true;
+      report.photo.pairWith = this.given.pairWith ?? '';
       const go = () => { layer.destroy(); btn.destroy(); done(); };
-      const btn = button(this, 240, 250, '繼續', go, { width: 80 });
+      const btn = button(this, 240, 252, '繼續', go, { width: 80 });
+      btn.setDepth(60);
       this.input.keyboard?.once('keydown-ENTER', go);
     });
   }

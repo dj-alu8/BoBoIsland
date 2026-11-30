@@ -3,9 +3,9 @@ import { CONFIG } from '../config';
 import { sfx } from '../audio';
 import { isTouchDevice } from '../controls';
 import { report } from '../debug';
-import { unlocked } from '../story/flow';
+import { resume, started, unlocked, type FlowId } from '../story/flow';
 import { play } from '../story/play';
-import { ambientBubbles, button, goto, muteButton, text } from '../ui';
+import { ambientBubbles, button, goto, muteButton, panel, text } from '../ui';
 
 export class TitleScene extends Phaser.Scene {
   constructor() {
@@ -35,25 +35,42 @@ export class TitleScene extends Phaser.Scene {
     this.tweens.add({ targets: title, y: 48, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
     text(this, 340, 82, CONFIG.story.subtitle, 12, '#c0607a').setOrigin(0.5).setStroke('#ffffff', 3);
 
-    const start = () => {
+    const go = (flow: FlowId) => {
       sfx.unlock();
       if (isTouchDevice(this)) {
         const el = document.documentElement;
         el.requestFullscreen?.().then(() => (screen.orientation as unknown as { lock?: (o: string) => Promise<void> }).lock?.('landscape')).catch(() => {});
       }
-      play.start(this, 'chapter1');
+      play.start(this, flow);
     };
-    // the chapters in story order, then the album underneath
-    let y = 140;
-    button(this, 352, y, CONFIG.story.entry, start, { width: 120 });
-    // anyone who already has chapter 1's photo can go straight on to chapter 2
-    if (unlocked('chapter2', play.progress())) button(this, 352, (y += 34), CONFIG.chapter2.entry, () => { sfx.unlock(); play.start(this, 'chapter2'); }, { width: 120, fill: 0xd6ecff });
-    button(this, 352, (y += 34), '相簿', () => goto(this, 'Album'), { width: 120 });
+    // 開始 for a new player (前導, then 第一章); 繼續 picks up where they are. Every chapter can be replayed from 章節.
+    const progress = play.progress();
+    const start = () => go(resume(progress));
+    button(this, 352, 140, started(progress) ? '繼續' : '開始', start, { width: 120 });
+    button(this, 352, 174, '章節', () => this.chapters(go), { width: 120, fill: 0xd6ecff });
+    button(this, 352, 208, '相簿', () => goto(this, 'Album'), { width: 120 });
     muteButton(this, 460, 16);
     if (CONFIG.dedication) text(this, 240, 256, CONFIG.dedication, 12, '#c0607a').setOrigin(0.5).setStroke('#ffffff', 3);
 
     this.input.keyboard?.once('keydown-ENTER', start);
     this.input.once('pointerdown', () => sfx.unlock());
     this.cameras.main.fadeIn(400, 253, 233, 240);
+  }
+
+  /** The chapter menu: 前導, 第一章, and 第二章 once 第一章 is done. */
+  private chapters(go: (flow: FlowId) => void) {
+    const progress = play.progress();
+    const entries: [FlowId, string][] = [
+      ['prologue', CONFIG.prologue.entry],
+      ['chapter1', CONFIG.story.entry],
+      ...(unlocked('chapter2', progress) ? [['chapter2', CONFIG.chapter2.entry] as [FlowId, string]] : []),
+    ];
+    const h = 64 + entries.length * 34;
+    const top = 135 - h / 2;
+    const parts: Phaser.GameObjects.GameObject[] = [this.add.rectangle(240, 135, 480, 270, 0x3b2f36, 0.45).setInteractive()];
+    parts.push(panel(this, 240, 135, 180, h), text(this, 240, top + 16, '章節', 12).setOrigin(0.5));
+    entries.forEach(([flow, label], i) => parts.push(button(this, 240, top + 46 + i * 34, label, () => go(flow), { width: 140 })));
+    parts.push(button(this, 240, top + 46 + entries.length * 34, '返回', () => menu.destroy(), { width: 80, fill: 0xf0e6e0 }));
+    const menu = this.add.container(0, 0, parts).setDepth(100);
   }
 }

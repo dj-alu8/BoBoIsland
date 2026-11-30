@@ -40,6 +40,8 @@ export interface Report {
   action: string;
   action2: string;
   intro: { how: '' | 'skipped' | 'watched'; beat: string };
+  /** 前導: how it ended and the beat it's on (card, home, tap, inside, walk, freeze, flip, highschool) */
+  prologue: { how: '' | 'skipped' | 'watched'; beat: string; mumuX: number };
   train: { beat: string };
   drive: {
     route: string;
@@ -71,7 +73,7 @@ export interface Report {
     spot: string;
   };
   meet2: { beat: string };
-  photo: { saved: boolean; strawberries: number; spot: string; pairShown: boolean };
+  photo: { saved: boolean; strawberries: number; spot: string; pairShown: boolean; /** which page the photo landed next to */ pairWith: string };
   album: { count: number; shown: number };
 }
 
@@ -82,6 +84,7 @@ const blank = (): Report => ({
   action: '',
   action2: '',
   intro: { how: '', beat: '' },
+  prologue: { how: '', beat: '', mumuX: 0 },
   train: { beat: '' },
   drive: {
     route: '', time: 0, finished: false, balloonsDropped: 0, boxesOpened: 0, maxBoxesByOneBalloon: 0, usedDrift: false,
@@ -90,15 +93,15 @@ const blank = (): Report => ({
   },
   picnic: { phase: '', strawberries: -1, meetBeat: '', meetingDone: false, sitBeat: '', sitCount: 0, swat: '', usedJump: false, onRock: false, spot: '' },
   meet2: { beat: '' },
-  photo: { saved: false, strawberries: -1, spot: '', pairShown: false },
+  photo: { saved: false, strawberries: -1, spot: '', pairShown: false, pairWith: '' },
   album: { count: 0, shown: 0 },
 });
 
 export const report: Report = blank();
 
-/** A chapter starts: forget everything from the previous one (the chapter flow calls this). */
+/** A chapter starts: forget everything from the previous one (the chapter flow calls this); 前導, which leads into 第一章, is kept. */
 export function resetReport(chapter: 1 | 2) {
-  Object.assign(report, blank(), { scene: report.scene, chapter });
+  Object.assign(report, blank(), { scene: report.scene, chapter, prologue: report.prologue });
 }
 
 /** Screen-space layout of what matters right now, for the "nothing under a thumb" check. */

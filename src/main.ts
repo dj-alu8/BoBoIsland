@@ -10,6 +10,7 @@ import { Meet2Scene } from './scenes/Meet2';
 import { TrainScene } from './scenes/Train';
 import { PhotoScene } from './scenes/Photo';
 import { PicnicScene } from './scenes/Picnic';
+import { PrologueScene } from './scenes/Prologue';
 import { TitleScene } from './scenes/Title';
 
 /** Integer zoom when it fills most of the screen; otherwise fit exactly (small phones). */
@@ -35,7 +36,7 @@ async function boot() {
     scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: computeZoom() },
     input: { activePointers: 4 },
     render: { preserveDrawingBuffer: false },
-    scene: [BootScene, TitleScene, IntroScene, DriveScene, PicnicScene, PhotoScene, AlbumScene, TrainScene, Intro2Scene, Meet2Scene],
+    scene: [BootScene, TitleScene, PrologueScene, IntroScene, DriveScene, PicnicScene, PhotoScene, AlbumScene, TrainScene, Intro2Scene, Meet2Scene],
   });
   const onResize = () => game.scale.setZoom(computeZoom());
   window.addEventListener('resize', onResize);

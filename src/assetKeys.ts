@@ -42,6 +42,8 @@ export type AssetKey =
   | 'cloud'
   | 'boy'
   | 'girl'
+  | 'boy_young'
+  | 'girl_young'
   | 'bag_boy'
   | 'bag_girl'
   | 'gate'
@@ -58,6 +60,7 @@ export type AssetKey =
   | 'shop'
   | 'sky_dusk'
   | 'hills_dusk'
+  | 'room'
   | 'car25'
   | 'b_roof'
   | 'b_front'
@@ -122,7 +125,7 @@ export const ASSETS: readonly AssetEntry[] = [
   { key: 'icon_drop', file: 'icon_drop.png', type: 'image', v: '00f05a8f' },
   { key: 'icon_pause', file: 'icon_pause.png', type: 'image', v: '16d32fde' },
   { key: 'icon_sound', file: 'icon_sound.png', type: 'sheet', fw: 14, fh: 12, v: '76cdc674' },
-  { key: 'cat_momo', file: 'cat_momo.png', type: 'sheet', fw: 30, fh: 24, v: '25f6cef0' },
+  { key: 'cat_momo', file: 'cat_momo.png', type: 'sheet', fw: 30, fh: 24, v: '11f29fcc' },
   { key: 'cat_mumu', file: 'cat_mumu.png', type: 'sheet', fw: 28, fh: 24, v: '37910ad2' },
   { key: 'kart_side', file: 'kart_side.png', type: 'sheet', fw: 50, fh: 32, v: 'b366d300' },
   { key: 'house_side', file: 'house_side.png', type: 'image', v: 'c3e15ff3' },
@@ -137,6 +140,8 @@ export const ASSETS: readonly AssetEntry[] = [
   { key: 'cloud', file: 'cloud.png', type: 'image', v: 'f3c083f8' },
   { key: 'boy', file: 'boy.png', type: 'sheet', fw: 24, fh: 48, v: '02f81564' },
   { key: 'girl', file: 'girl.png', type: 'sheet', fw: 24, fh: 48, v: 'fa47abc4' },
+  { key: 'boy_young', file: 'boy_young.png', type: 'sheet', fw: 24, fh: 48, v: 'ce47caf2' },
+  { key: 'girl_young', file: 'girl_young.png', type: 'sheet', fw: 24, fh: 48, v: '722aa7b7' },
   { key: 'bag_boy', file: 'bag_boy.png', type: 'image', v: 'b33ddc71' },
   { key: 'bag_girl', file: 'bag_girl.png', type: 'image', v: '77df72bb' },
   { key: 'gate', file: 'gate.png', type: 'image', v: '56ede4ed' },
@@ -153,6 +158,7 @@ export const ASSETS: readonly AssetEntry[] = [
   { key: 'shop', file: 'shop.png', type: 'image', v: '91043998' },
   { key: 'sky_dusk', file: 'sky_dusk.png', type: 'image', v: '18ca3142' },
   { key: 'hills_dusk', file: 'hills_dusk.png', type: 'image', v: '9c55c3eb' },
+  { key: 'room', file: 'room.png', type: 'image', v: '50fc1162' },
   { key: 'car25', file: 'car25.png', type: 'sheet', fw: 36, fh: 36, v: 'c96dea99' },
   { key: 'b_roof', file: 'b_roof.png', type: 'sheet', fw: 16, fh: 16, v: '9e31a99d' },
   { key: 'b_front', file: 'b_front.png', type: 'sheet', fw: 16, fh: 26, v: '56a2122b' },

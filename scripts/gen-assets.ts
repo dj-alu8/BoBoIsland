@@ -364,7 +364,7 @@ save('icon_sound', sheet(14, 12, [
 ]), [14, 12]);
 
 // ---------------------------------------------------------------- side view: cats
-type Pose = 'idle' | 'walkA' | 'walkB' | 'sit' | 'eatA' | 'eatB' | 'meow' | 'jump' | 'grin' | 'sitB' | 'climb' | 'paw';
+type Pose = 'idle' | 'walkA' | 'walkB' | 'sit' | 'eatA' | 'eatB' | 'meow' | 'jump' | 'grin' | 'sitB' | 'climb' | 'paw' | 'sleep';
 
 function earPair(c: Canvas, hx: number, hy: number, r: number, color: string, inner: string, big = 1) {
   c.poly([[hx - r * 0.95, hy - r * 0.55], [hx - r * 0.7, hy - r * 1.55 * big], [hx - r * 0.05, hy - r * 0.95]], color);
@@ -423,6 +423,24 @@ function ringTail(c: Canvas, pts: [number, number][], r: number, base: string, r
 // 摸摸: the chubby ginger tabby — stripes on back, legs and tail; white chest, belly and paws.
 function momo(pose: Pose) {
   return (c: Canvas) => {
+    if (pose === 'sleep') {
+      // curled up flat, chin on the paws, eyes shut, tail wrapped round the front
+      c.ellipse(13, 18, 10.5, 5, P.tabby);
+      for (const sx of [6, 9, 12, 15]) c.stroke([[sx, 13.5], [sx - 0.6, 17]], 0.65, P.tabbyStripe);
+      c.ellipse(14, 21, 7.5, 1.8, P.white);
+      c.roundRect(19, 19.5, 6, 3, 1.4, P.white);
+      ringTail(c, [[3, 20], [6, 22.5], [14, 22.8]], 1.5, P.tabby, P.tabbyStripe, 2);
+      const hx = 22, hy = 15.5, r = 5.8;
+      earPair(c, hx, hy, r, P.tabby, P.earPink);
+      c.circle(hx, hy, r, P.tabby);
+      c.ellipse(hx + r * 0.55, hy - r * 0.2, r * 0.2, r * 0.62, P.white);
+      c.px(hx - 1.5, hy - r + 1, P.tabbyStripe); c.px(hx + 0.5, hy - r + 1, P.tabbyStripe);
+      c.ellipse(hx + r * 0.6, hy + r * 0.35, r * 0.42, r * 0.3, P.white);
+      c.px(hx + 1, hy, P.eye); c.px(hx + 2, hy, P.eye); // shut eye
+      c.px(Math.round(hx + r * 0.95), Math.round(hy + r * 0.2), P.nose);
+      c.px(hx + 2, hy + 2, P.blush);
+      return;
+    }
     const sitting = pose === 'sit' || pose === 'eatA' || pose === 'eatB' || pose === 'sitB';
     if (!sitting) {
       ringTail(c, [[5, 15], [2.5, 11], [3, 7]], 1.5, P.tabby, P.tabbyStripe, 2);
@@ -488,7 +506,7 @@ function mumu(pose: Pose) {
   };
 }
 
-save('cat_momo', sheet(30, 24, (['idle', 'walkA', 'walkB', 'sit', 'eatA', 'eatB', 'meow', 'sitB', 'climb'] as Pose[]).map(momo), P.ink), [30, 24]);
+save('cat_momo', sheet(30, 24, (['idle', 'walkA', 'walkB', 'sit', 'eatA', 'eatB', 'meow', 'sitB', 'climb', 'sleep'] as Pose[]).map(momo), P.ink), [30, 24]);
 save('cat_mumu', sheet(28, 24, (['idle', 'walkA', 'walkB', 'jump', 'sit', 'eatA', 'eatB', 'grin', 'sitB', 'paw'] as Pose[]).map(mumu), P.ink), [28, 24]);
 
 // ---------------------------------------------------------------- side view: scenery
@@ -631,6 +649,10 @@ type Look = 'right' | 'front' | 'down' | 'smile' | 'downSmile';
 type PersonPose = 'stand' | 'walkA' | 'walkB' | 'swing' | 'phone' | 'wave' | 'sit' | 'sitPush' | 'sitLook' | 'photo' | 'sitHold' | 'point' | 'standFront';
 const BOY = CONFIG.people.boy;
 const GIRL = CONFIG.people.girl as typeof CONFIG.people.girl & { hairStyle: string };
+type BoyPalette = { [K in keyof typeof BOY]: string };
+type GirlPalette = { [K in keyof typeof GIRL]: string };
+/** whose clothes person() draws: the grown-up pair, or the 國中 pair of 前導 */
+let PAL: { boy: BoyPalette; girl: GirlPalette } = { boy: BOY, girl: GIRL };
 
 function humanFace(c: Canvas, hx: number, hy: number, look: Look) {
   const e = P.eye;
@@ -652,9 +674,9 @@ function humanFace(c: Canvas, hx: number, hy: number, look: Look) {
 /** Hair drawn behind the head (girl's hair falls behind the shoulders). */
 function hairBack(c: Canvas, who: 'boy' | 'girl', hx: number, hy: number, front: boolean) {
   if (who === 'boy') return;
-  const col = GIRL.hair;
-  if (GIRL.hairStyle === 'long') c.ellipse(hx - (front ? 0 : 2.5), hy + 7, 7.4, 12, col);
-  else if (GIRL.hairStyle === 'ponytail') {
+  const col = PAL.girl.hair;
+  if (PAL.girl.hairStyle === 'long') c.ellipse(hx - (front ? 0 : 2.5), hy + 7, 7.4, 12, col);
+  else if (PAL.girl.hairStyle === 'ponytail') {
     c.circle(hx - (front ? 0 : 2), hy, 6.4, col);
     c.stroke(front ? [[hx + 5, hy - 3], [hx + 8, hy + 4], [hx + 7, hy + 11]] : [[hx - 5, hy - 3], [hx - 8, hy + 4], [hx - 7, hy + 11]], 1.8, col);
   } else c.ellipse(hx - (front ? 0 : 2.5), hy + 2.5, 7.2, 8, col);
@@ -662,14 +684,14 @@ function hairBack(c: Canvas, who: 'boy' | 'girl', hx: number, hy: number, front:
 
 function hairFront(c: Canvas, who: 'boy' | 'girl', hx: number, hy: number, front: boolean) {
   if (who === 'boy') {
-    const col = BOY.hair;
+    const col = PAL.boy.hair;
     c.ellipse(hx - (front ? 0 : 1.5), hy - 4, 6.8, 3.8, col);
     if (!front) c.rect(hx - 6.5, hy - 3, 3, 5, col);
     else { c.px(hx - 6, hy - 1, col); c.px(hx + 5, hy - 1, col); }
     c.px(hx - 3, hy - 7, col); c.px(hx, hy - 8, col); c.px(hx + 3, hy - 7, col);
     return;
   }
-  const col = GIRL.hair;
+  const col = PAL.girl.hair;
   c.ellipse(hx + (front ? 0 : 0.5), hy - 4.3, 6.6, 3.2, col);
   if (front) { c.rect(hx - 7, hy - 2, 2, 8, col); c.rect(hx + 5, hy - 2, 2, 8, col); }
   else c.rect(hx + 5.5, hy - 2, 1.5, 6, col);
@@ -677,7 +699,7 @@ function hairFront(c: Canvas, who: 'boy' | 'girl', hx: number, hy: number, front
 
 function head(c: Canvas, who: 'boy' | 'girl', hx: number, hy: number, look: Look) {
   const front = look === 'front' || look === 'smile';
-  const skin = who === 'boy' ? BOY.skin : GIRL.skin;
+  const skin = who === 'boy' ? PAL.boy.skin : PAL.girl.skin;
   hairBack(c, who, hx, hy, front);
   c.rect(hx - 1, hy + 4, 2, 3, skin);
   c.circle(hx, hy, 6, skin);
@@ -694,34 +716,34 @@ function person(who: 'boy' | 'girl', pose: PersonPose) {
       const walk = pose === 'walkA' ? 1 : pose === 'walkB' ? -1 : 0;
       if (who === 'boy') {
         if (walk) {
-          c.stroke([[11, 30], [11 - 3 * walk, 44]], 1.8, BOY.bottom);
-          c.stroke([[13, 30], [13 + 3 * walk, 44]], 1.8, BOY.bottom);
-          c.rect(10 - 3 * walk - 1, 44, 4, 2, BOY.shoes); c.rect(12 + 3 * walk, 44, 4, 2, BOY.shoes);
+          c.stroke([[11, 30], [11 - 3 * walk, 44]], 1.8, PAL.boy.bottom);
+          c.stroke([[13, 30], [13 + 3 * walk, 44]], 1.8, PAL.boy.bottom);
+          c.rect(10 - 3 * walk - 1, 44, 4, 2, PAL.boy.shoes); c.rect(12 + 3 * walk, 44, 4, 2, PAL.boy.shoes);
         } else {
-          c.rect(8, 29, 4, 15, BOY.bottom); c.rect(12, 29, 4, 15, BOY.bottom);
-          c.rect(7, 44, 5, 2, BOY.shoes); c.rect(12, 44, 5, 2, BOY.shoes);
+          c.rect(8, 29, 4, 15, PAL.boy.bottom); c.rect(12, 29, 4, 15, PAL.boy.bottom);
+          c.rect(7, 44, 5, 2, PAL.boy.shoes); c.rect(12, 44, 5, 2, PAL.boy.shoes);
         }
       } else {
         const lx = walk ? [10 - 2 * walk, 13 + 2 * walk] : [9, 13];
-        for (const x of lx) { c.rect(x, 34, 2, 7, GIRL.skin); c.rect(x, 39, 2, 5, GIRL.socks); c.rect(x - 1, 44, 4, 2, GIRL.shoes); }
-        c.poly([[8, 26], [16, 26], [18.5, 35], [5.5, 35]], GIRL.bottom);
+        for (const x of lx) { c.rect(x, 34, 2, 7, PAL.girl.skin); c.rect(x, 39, 2, 5, PAL.girl.socks); c.rect(x - 1, 44, 4, 2, PAL.girl.shoes); }
+        c.poly([[8, 26], [16, 26], [18.5, 35], [5.5, 35]], PAL.girl.bottom);
         for (const x of [9, 12, 15]) c.px(x, 33, '#22304f');
       }
       // bag behind the body
-      if (who === 'boy' && pose !== 'swing') c.roundRect(2, 23, 8, 8, 2, BOY.bag);
-      if (who === 'boy' && pose === 'swing') c.roundRect(13, 9, 9, 8, 2, BOY.bag);
-      if (who === 'girl') c.roundRect(3, 14, 6, 13, 2, GIRL.bag);
+      if (who === 'boy' && pose !== 'swing') c.roundRect(2, 23, 8, 8, 2, PAL.boy.bag);
+      if (who === 'boy' && pose === 'swing') c.roundRect(13, 9, 9, 8, 2, PAL.boy.bag);
+      if (who === 'girl') c.roundRect(3, 14, 6, 13, 2, PAL.girl.bag);
       // back arm
       const swingArm = walk ? 2 * walk : 0;
       c.stroke([[8, 17], [7 - swingArm, 27]], 1, L.shirt);
       c.px(7 - swingArm, 28, L.skin);
       // torso
-      if (who === 'boy') c.roundRect(7, 15, 10, 15, 2, BOY.shirt);
-      else { c.roundRect(8, 15, 8, 13, 2, GIRL.shirt); c.px(12, 16, GIRL.ribbon); c.px(11, 17, GIRL.ribbon); c.px(13, 17, GIRL.ribbon); }
+      if (who === 'boy') c.roundRect(7, 15, 10, 15, 2, PAL.boy.shirt);
+      else { c.roundRect(8, 15, 8, 13, 2, PAL.girl.shirt); c.px(12, 16, PAL.girl.ribbon); c.px(11, 17, PAL.girl.ribbon); c.px(13, 17, PAL.girl.ribbon); }
       // straps
-      if (who === 'boy' && pose !== 'swing') c.line(16, 15, 9, 26, BOY.bagStrap);
-      if (who === 'boy' && pose === 'swing') c.line(16, 16, 17, 12, BOY.bagStrap);
-      if (who === 'girl') { c.line(14, 15, 14, 22, GIRL.bagStrap); c.line(10, 15, 9, 21, GIRL.bagStrap); }
+      if (who === 'boy' && pose !== 'swing') c.line(16, 15, 9, 26, PAL.boy.bagStrap);
+      if (who === 'boy' && pose === 'swing') c.line(16, 16, 17, 12, PAL.boy.bagStrap);
+      if (who === 'girl') { c.line(14, 15, 14, 22, PAL.girl.bagStrap); c.line(10, 15, 9, 21, PAL.girl.bagStrap); }
       // front arm per pose
       if (pose === 'wave') {
         c.stroke([[16, 16], [19, 10], [20, 6]], 1, L.shirt); c.circle(20.5, 4.5, 1.6, L.skin);
@@ -740,10 +762,10 @@ function person(who: 'boy' | 'girl', pose: PersonPose) {
       // sitting, three-quarter to the front
       const look: Look = pose === 'photo' ? 'smile' : pose === 'sitLook' || pose === 'sitHold' ? 'downSmile' : 'front';
       c.ellipse(12, 42.5, 10, 4, L.bottom);
-      c.rect(2, 43, 4, 3, who === 'boy' ? BOY.shoes : GIRL.shoes); c.rect(18, 43, 4, 3, who === 'boy' ? BOY.shoes : GIRL.shoes);
-      if (who === 'girl') { c.px(5, 42, GIRL.socks); c.px(18, 42, GIRL.socks); }
-      if (who === 'boy') c.roundRect(7, 27, 10, 14, 2, BOY.shirt);
-      else { c.roundRect(8, 27, 8, 12, 2, GIRL.shirt); c.px(12, 28, GIRL.ribbon); c.px(11, 29, GIRL.ribbon); c.px(13, 29, GIRL.ribbon); }
+      c.rect(2, 43, 4, 3, who === 'boy' ? PAL.boy.shoes : PAL.girl.shoes); c.rect(18, 43, 4, 3, who === 'boy' ? PAL.boy.shoes : PAL.girl.shoes);
+      if (who === 'girl') { c.px(5, 42, PAL.girl.socks); c.px(18, 42, PAL.girl.socks); }
+      if (who === 'boy') c.roundRect(7, 27, 10, 14, 2, PAL.boy.shirt);
+      else { c.roundRect(8, 27, 8, 12, 2, PAL.girl.shirt); c.px(12, 28, PAL.girl.ribbon); c.px(11, 29, PAL.girl.ribbon); c.px(13, 29, PAL.girl.ribbon); }
       // arms
       if (pose === 'sitHold') {
         // both hands together at the chest, holding the little photo
@@ -763,6 +785,11 @@ function person(who: 'boy' | 'girl', pose: PersonPose) {
 const PEOPLE_POSES: PersonPose[] = ['stand', 'walkA', 'walkB', 'swing', 'phone', 'wave', 'sit', 'sitPush', 'sitLook', 'photo', 'sitHold', 'point', 'standFront'];
 save('boy', sheet(24, 48, PEOPLE_POSES.map((p) => person('boy', p)), P.ink), [24, 48]);
 save('girl', sheet(24, 48, PEOPLE_POSES.map((p) => person('girl', p)), P.ink), [24, 48]);
+// 前導: the two of them in their 國中 uniforms (colours from CONFIG.prologue.people)
+PAL = { boy: CONFIG.prologue.people.boy, girl: CONFIG.prologue.people.girl };
+save('boy_young', sheet(24, 48, PEOPLE_POSES.map((p) => person('boy', p)), P.ink), [24, 48]);
+save('girl_young', sheet(24, 48, PEOPLE_POSES.map((p) => person('girl', p)), P.ink), [24, 48]);
+PAL = { boy: BOY, girl: GIRL };
 
 save('bag_boy', sheet(16, 12, [(c) => {
   c.roundRect(1, 3, 14, 8, 2, BOY.bag); c.rect(1, 3, 14, 3, BOY.bagStrap); c.px(8, 6, '#e2b562');
@@ -901,6 +928,41 @@ save('hills_dusk', sheet(960, 80, [(c) => {
     const h2 = 18 + Math.sin(x / 45 + 2) * 7 + Math.sin(x / 13) * 2;
     for (let y = Math.floor(80 - h2); y < 80; y++) c.px(x, y, '#aebd88');
   }
+}]));
+
+// ---------------------------------------------------------------- 前導：the room at home today
+save('room', sheet(480, 270, [(c) => {
+  // wall, with a soft stripe
+  c.rect(0, 0, 480, 200, '#f6e6d8');
+  for (let x = 0; x < 480; x += 24) c.rect(x, 0, 10, 172, '#f1dccb');
+  c.rect(0, 172, 480, 28, '#e8cdb6'); c.rect(0, 172, 480, 2, '#d6b597'); c.rect(0, 198, 480, 2, '#c9a282');
+  // window: evening outside, curtains drawn back
+  c.rect(52, 30, 104, 92, '#b89f84');
+  const sky = ['#9a85b8', '#bb8fb2', '#d898a8', '#eba39a', '#f4b38c', '#f8c48a'];
+  for (let y = 0; y < 84; y++) c.rect(56, 34 + y, 96, 1, sky[Math.floor((y / 84) * sky.length)]);
+  c.circle(126, 98, 9, '#fff0c4');
+  c.rect(102, 34, 4, 84, '#b89f84'); c.rect(56, 74, 96, 3, '#b89f84');
+  c.rect(46, 122, 116, 6, '#a88468');
+  c.poly([[40, 24], [62, 24], [54, 130], [36, 130]], '#f4a6b6'); c.poly([[146, 24], [168, 24], [172, 130], [154, 130]], '#f4a6b6');
+  c.rect(36, 20, 136, 5, '#a88468');
+  // a framed photo of the two of them on the wall
+  c.rect(208, 48, 46, 38, '#a88468'); c.rect(212, 52, 38, 30, '#fffdf8'); c.rect(214, 54, 34, 22, '#f8c48a');
+  c.circle(225, 66, 3, '#2f2a33'); c.circle(237, 66, 3, '#2b2328'); c.rect(222, 69, 6, 7, '#d8c08e'); c.rect(234, 69, 6, 7, '#fbfbf6');
+  // bookshelf
+  c.rect(360, 60, 96, 140, '#c29d80'); c.rect(364, 64, 88, 132, '#a88468');
+  const spines = ['#e9767e', '#6fa8dc', '#f3d27a', '#9ad48a', '#c9a0dc', '#f6a5b8', '#8fd3e8'];
+  for (const sy of [66, 110, 154]) {
+    let x = 366;
+    let k = sy;
+    while (x < 446) { const w = 6 + (k % 4); const h = 30 + (k % 9); c.rect(x, sy + 40 - h, w, h, spines[k % spines.length]); x += w + 1; k += 5; }
+    c.rect(364, sy + 40, 88, 4, '#c29d80');
+  }
+  // floor boards
+  c.rect(0, 200, 480, 70, '#e0b98f');
+  for (let y = 206; y < 270; y += 10) c.rect(0, y, 480, 1, '#cfa47a');
+  for (let y = 200, k = 0; y < 270; y += 10, k++) for (let x = (k * 37) % 90; x < 480; x += 90) c.rect(x, y, 1, 10, '#cfa47a');
+  // rug
+  c.ellipse(240, 238, 150, 22, '#f4c6cf'); c.ellipse(240, 238, 138, 17, '#f8d8de');
 }]));
 
 // ---------------------------------------------------------------- 2.5D city (fixed oblique view)

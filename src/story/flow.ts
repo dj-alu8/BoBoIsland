@@ -7,7 +7,7 @@ import type { Photo, Spot } from '../storage';
 import type { Snack } from './picnic';
 import type { TripData } from './trip';
 
-export type FlowId = 'chapter1' | 'chapter2' | 'forest';
+export type FlowId = 'prologue' | 'chapter1' | 'chapter2' | 'forest';
 export type ChapterId = 1 | 2;
 
 /** What a chapter has gathered so far; each step's result is merged in. */
@@ -24,12 +24,15 @@ export interface Progress {
   done: ChapterId[];
   /** the two chapter photos have been shown side by side once */
   pairSeen: boolean;
+  /** 前導 was played (watched or skipped) at least once */
+  prologueSeen: boolean;
 }
 
 type Empty = Record<string, never>;
 
 /** The input each scene gets when a step starts it. */
 export interface SceneInputs {
+  Prologue: Empty;
   Intro: Empty;
   Train: Empty;
   Intro2: Empty;
@@ -44,8 +47,11 @@ export interface SceneInputs {
     trip: TripData;
     spot: Spot;
     swatted: Snack | null;
-    /** show both chapter photos side by side before the menu */
-    pair: boolean;
+    /**
+     * the page this photo lands next to, shown as an open spread before the menu: 第一章's photo always lands after the
+     * 國中 memory; 第二章's next to 第一章's, the first time only
+     */
+    pairWith: 'memory' | 'chapter1' | null;
     /** the chapter the photo page offers to go on to */
     next: FlowId | null;
   };
@@ -61,6 +67,8 @@ export interface Flow {
   chapter: ChapterId | null;
   /** the chapter that has to be done before this one can be started from the title */
   after: ChapterId | null;
+  /** the flow that follows straight on when this one ends (前導 leads into 第一章) */
+  then?: FlowId;
   steps: Step[];
 }
 
@@ -68,6 +76,13 @@ const tripOf = (s: ChapterState): TripData => s.trip ?? { fromRoadside: 0, fromC
 const none = (): Empty => ({});
 
 export const FLOWS: Record<FlowId, Flow> = {
+  prologue: {
+    id: 'prologue',
+    chapter: null,
+    after: null,
+    then: 'chapter1',
+    steps: [{ id: 'memory', scene: 'Prologue', input: none }],
+  },
   chapter1: {
     id: 'chapter1',
     chapter: 1,
@@ -81,7 +96,7 @@ export const FLOWS: Record<FlowId, Flow> = {
         scene: 'Photo',
         input: (s) => ({
           chapter: 1, title: CONFIG.story.photoTitle, content: 'picnic',
-          trip: tripOf(s), spot: s.spot ?? 'tree', swatted: s.swatted ?? null, pair: false, next: 'chapter2',
+          trip: tripOf(s), spot: s.spot ?? 'tree', swatted: s.swatted ?? null, pairWith: 'memory', next: 'chapter2',
         }),
       },
     ],
@@ -100,7 +115,7 @@ export const FLOWS: Record<FlowId, Flow> = {
         scene: 'Photo',
         input: (s, p) => ({
           chapter: 2, title: CONFIG.chapter2.photoTitle, content: 'gate',
-          trip: tripOf(s), spot: 'tree', swatted: null, pair: !p.pairSeen, next: null,
+          trip: tripOf(s), spot: 'tree', swatted: null, pairWith: p.pairSeen ? null : 'chapter1', next: null,
         }),
       },
     ],
@@ -125,6 +140,14 @@ export function photoPlace(p: Photo): string {
   return p.spot === 'rock' ? '矮平台上' : '大樹下';
 }
 
+/** The album in story order: 國中 (the memory page, not stored), then 第一章, then 第二章; oldest first within each. */
+export function storyOrder(photos: Photo[]): Photo[] {
+  return photos
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => (a.p.chapter ?? 1) - (b.p.chapter ?? 1) || a.p.createdAt - b.p.createdAt || a.i - b.i)
+    .map(({ p }) => p);
+}
+
 type Kept = Pick<Progress, 'photos' | 'done'>;
 
 /** 完成: the chapter's closing photo was reached (or, on devices from before progress was kept, is in the album). */
@@ -136,6 +159,20 @@ export function isDone(chapter: ChapterId, p: Kept) {
 export function unlocked(flow: FlowId, p: Kept) {
   const after = FLOWS[flow].after;
   return after === null || isDone(after, p);
+}
+
+/** Anyone who has played before: the title offers 繼續 instead of 開始. */
+export function started(p: Kept & Pick<Progress, 'prologueSeen'>) {
+  return p.prologueSeen || isDone(1, p) || p.photos.length > 0;
+}
+
+/**
+ * Where 繼續 takes you: the first chapter not yet done (第二章 once everything is done). A new player starts at 前導,
+ * which leads into 第一章.
+ */
+export function resume(p: Kept & Pick<Progress, 'prologueSeen'>): FlowId {
+  if (!started(p)) return 'prologue';
+  return isDone(1, p) ? 'chapter2' : 'chapter1';
 }
 
 /** Where one play-through of a flow stands: which step, and what has been gathered. */
@@ -169,9 +206,12 @@ export class Journey {
     return { scene: step.scene, data: step.input(this.state, progress) };
   }
 
-  /** The step is over: fold in its result. Null when the flow has no further step. */
+  /** The step is over: fold in its result. At the end, the flow it leads into (from scratch), or null. */
   advance(result: ChapterState = {}): Journey | null {
-    if (this.index + 1 >= FLOWS[this.flow].steps.length) return null;
+    if (this.index + 1 >= FLOWS[this.flow].steps.length) {
+      const then = FLOWS[this.flow].then;
+      return then ? Journey.begin(then) : null;
+    }
     return new Journey(this.flow, this.index + 1, { ...this.state, ...result });
   }
 }
