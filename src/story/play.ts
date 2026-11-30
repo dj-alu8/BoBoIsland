@@ -9,7 +9,7 @@ import { Journey, type ChapterState, type FlowId, type Progress, type SceneInput
 let current: Journey | null = null;
 
 function progress(): Progress {
-  return { photos: Storage.photos(), pairSeen: Storage.chapter2Done() };
+  return { photos: Storage.photos(), done: Storage.chaptersDone(), pairSeen: Storage.chapter2Done() };
 }
 
 /** A chapter starts: the test report starts over with it (a 支線 keeps the chapter's report). */
@@ -20,6 +20,8 @@ function fresh(journey: Journey) {
 function enter(scene: Phaser.Scene, journey: Journey, fade = true) {
   current = journey;
   const { scene: key, data } = journey.enter(progress());
+  // reaching the closing photo completes the chapter, even if the album turns out to be full
+  if (key === 'Photo' && journey.chapter) Storage.markChapterDone(journey.chapter);
   // the pair of chapter photos is shown once: from now on it counts as seen
   if (key === 'Photo' && (data as SceneInputs['Photo']).pair) Storage.setChapter2Done();
   if (fade) goto(scene, key, data);
@@ -27,6 +29,9 @@ function enter(scene: Phaser.Scene, journey: Journey, fade = true) {
 }
 
 export const play = {
+  /** What this device remembers about the story (the title asks it which chapters to offer). */
+  progress,
+
   /** Begin a chapter or side trip from its first step. */
   start(scene: Phaser.Scene, flow: FlowId) {
     const j = Journey.begin(flow);

@@ -55,6 +55,15 @@ export const Storage = {
   setMuted(m: boolean) {
     write('muted', m);
   },
+  /** chapters whose closing photo was reached — kept apart from the photos, so emptying the album keeps them */
+  chaptersDone(): (1 | 2)[] {
+    return read<(1 | 2)[]>('chaptersDone', []);
+  },
+  markChapterDone(chapter: 1 | 2) {
+    const done = this.chaptersDone();
+    if (!done.includes(chapter)) write('chaptersDone', [...done, chapter]);
+  },
+  /** the two chapter photos have been shown side by side (named before chapters were tracked on their own) */
   chapter2Done(): boolean {
     return read<boolean>('chapter2Done', false);
   },

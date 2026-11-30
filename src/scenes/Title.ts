@@ -3,7 +3,6 @@ import { CONFIG } from '../config';
 import { sfx } from '../audio';
 import { isTouchDevice } from '../controls';
 import { report } from '../debug';
-import { Storage } from '../storage';
 import { unlocked } from '../story/flow';
 import { play } from '../story/play';
 import { ambientBubbles, button, goto, muteButton, text } from '../ui';
@@ -48,7 +47,7 @@ export class TitleScene extends Phaser.Scene {
     let y = 140;
     button(this, 352, y, CONFIG.story.entry, start, { width: 120 });
     // anyone who already has chapter 1's photo can go straight on to chapter 2
-    if (unlocked('chapter2', Storage.photos())) button(this, 352, (y += 34), CONFIG.chapter2.entry, () => { sfx.unlock(); play.start(this, 'chapter2'); }, { width: 120, fill: 0xd6ecff });
+    if (unlocked('chapter2', play.progress())) button(this, 352, (y += 34), CONFIG.chapter2.entry, () => { sfx.unlock(); play.start(this, 'chapter2'); }, { width: 120, fill: 0xd6ecff });
     button(this, 352, (y += 34), '相簿', () => goto(this, 'Album'), { width: 120 });
     muteButton(this, 460, 16);
     if (CONFIG.dedication) text(this, 240, 256, CONFIG.dedication, 12, '#c0607a').setOrigin(0.5).setStroke('#ffffff', 3);

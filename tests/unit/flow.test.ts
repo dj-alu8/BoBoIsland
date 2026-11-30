@@ -5,7 +5,7 @@ import { FLOWS, Journey, chapterPhoto, isDone, unlocked, type FlowId, type Progr
 
 const photo = (id: string, extra: Partial<Photo> = {}): Photo =>
   ({ id, dataURL: '', createdAt: 0, strawberries: 0, cookies: 0, spot: 'tree', ...extra });
-const fresh: Progress = { photos: [], pairSeen: false };
+const fresh: Progress = { photos: [], done: [], pairSeen: false };
 
 /** Plays a flow through, every step reporting `result`, and lists the scenes it visits. */
 function walk(flow: FlowId, progress = fresh, result = {}) {
@@ -62,11 +62,18 @@ describe('chapter routing', () => {
 });
 
 describe('完成 and first completion', () => {
-  it("a chapter is done once its closing photo is saved; a 路邊照 alone doesn't count", () => {
-    expect(isDone(1, [])).toBe(false);
-    expect(isDone(1, [photo('a', { kind: 'roadside', chapter: 1 })])).toBe(false);
-    expect(isDone(1, [photo('b', { kind: 'meet', chapter: 1 })])).toBe(true);
-    expect(isDone(2, [photo('b', { kind: 'meet', chapter: 1 })])).toBe(false);
+  const kept = (photos: Photo[], done: (1 | 2)[] = []) => ({ photos, done });
+
+  it("a chapter is done once its closing photo is reached, even if the album is emptied later", () => {
+    expect(isDone(1, kept([]))).toBe(false);
+    expect(isDone(1, kept([], [1]))).toBe(true);
+    expect(isDone(2, kept([], [1]))).toBe(false);
+  });
+
+  it("devices from before progress was kept: the chapter's photo counts; a 路邊照 alone doesn't", () => {
+    expect(isDone(1, kept([photo('a', { kind: 'roadside', chapter: 1 })]))).toBe(false);
+    expect(isDone(1, kept([photo('b', { kind: 'meet', chapter: 1 })]))).toBe(true);
+    expect(isDone(2, kept([photo('b', { kind: 'meet', chapter: 1 })]))).toBe(false);
   });
 
   it('photos from before chapters existed count as chapter 1', () => {
@@ -80,15 +87,16 @@ describe('完成 and first completion', () => {
   });
 
   it('the title only offers 第二章 once 序章 is done', () => {
-    expect(unlocked('chapter1', [])).toBe(true);
-    expect(unlocked('chapter2', [])).toBe(false);
-    expect(unlocked('chapter2', [photo('r', { kind: 'roadside' })])).toBe(false);
-    expect(unlocked('chapter2', [photo('m', { chapter: 1, kind: 'meet' })])).toBe(true);
+    expect(unlocked('chapter1', kept([]))).toBe(true);
+    expect(unlocked('chapter2', kept([]))).toBe(false);
+    expect(unlocked('chapter2', kept([photo('r', { kind: 'roadside' })]))).toBe(false);
+    expect(unlocked('chapter2', kept([photo('m', { chapter: 1, kind: 'meet' })]))).toBe(true);
+    expect(unlocked('chapter2', kept([], [1]))).toBe(true);
   });
 
   it('the two chapter photos are shown side by side only the first time 第二章 is finished', () => {
     const at = Journey.at('chapter2', 'photo');
-    expect(at.enter({ photos: [], pairSeen: false }).data).toMatchObject({ pair: true });
-    expect(at.enter({ photos: [], pairSeen: true }).data).toMatchObject({ pair: false });
+    expect(at.enter({ photos: [], done: [], pairSeen: false }).data).toMatchObject({ pair: true });
+    expect(at.enter({ photos: [], done: [], pairSeen: true }).data).toMatchObject({ pair: false });
   });
 });

@@ -19,7 +19,7 @@ Play that sits outside every chapter and can be repeated freely, such as the 自
 _Avoid_: free mode, bonus level
 
 **完成 (Chapter done)**:
-A chapter counts as done once its closing 拍立得 has been saved; a 路邊照 alone never completes a chapter.
+A chapter counts as done once the player reaches its closing 拍立得, whether or not the 拍立得 could be kept. Deleting the 拍立得 from the 相簿 later doesn't undo it, and a 路邊照 alone never completes a chapter.
 
 ### Driving
 

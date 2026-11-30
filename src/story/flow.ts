@@ -20,6 +20,8 @@ export interface ChapterState {
 /** What the device remembers about the story, as far as the flow needs it. */
 export interface Progress {
   photos: Photo[];
+  /** chapters whose closing photo was reached, kept apart from the album: deleting a photo doesn't undo it */
+  done: ChapterId[];
   /** the two chapter photos have been shown side by side once */
   pairSeen: boolean;
 }
@@ -116,15 +118,17 @@ export function chapterPhoto(photos: Photo[], chapter: ChapterId): Photo | null 
   return photos.filter((p) => (p.chapter ?? 1) === chapter && p.kind !== 'roadside').at(-1) ?? null;
 }
 
-/** 完成: the chapter's closing photo is in the album. */
-export function isDone(chapter: ChapterId, photos: Photo[]) {
-  return chapterPhoto(photos, chapter) !== null;
+type Kept = Pick<Progress, 'photos' | 'done'>;
+
+/** 完成: the chapter's closing photo was reached (or, on devices from before progress was kept, is in the album). */
+export function isDone(chapter: ChapterId, p: Kept) {
+  return p.done.includes(chapter) || chapterPhoto(p.photos, chapter) !== null;
 }
 
 /** Whether the title screen offers this flow. */
-export function unlocked(flow: FlowId, photos: Photo[]) {
+export function unlocked(flow: FlowId, p: Kept) {
   const after = FLOWS[flow].after;
-  return after === null || isDone(after, photos);
+  return after === null || isDone(after, p);
 }
 
 /** Where one play-through of a flow stands: which step, and what has been gathered. */

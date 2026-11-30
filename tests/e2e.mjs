@@ -340,6 +340,8 @@ async function suite(device, opts) {
   await waitFor(page, () => window.__bubble.report.album.shown >= 1, null, 10000);
   const album = await report(page);
   check(`${device} B: after reload the album shows both photos`, album.album.count === 2 && album.album.shown === 2, `count=${album.album.count} shown=${album.album.shown}`);
+  const done = await page.evaluate(() => localStorage.getItem('bubble-isle.chaptersDone'));
+  check(`${device}: reaching 序章's photo records 序章 as done`, done === '[1]', done);
   await press(page, 72, 92);
   await page.waitForTimeout(500);
   await page.screenshot({ path: `${OUT}/${device}-album-photo.png` });
@@ -393,6 +395,24 @@ try {
     await waitScene(page, 'Album');
     await waitFor(page, () => window.__bubble.report.album.shown >= 1, null, 10000).catch(() => {});
     check('Old photo from 草莓野餐 still opens', (await report(page)).album.shown === 1);
+    await page.context().close();
+  }
+
+  // ---- 序章 done, album emptied since: the title still offers 第二章 (progress is kept apart from the photos)
+  {
+    const page = await newPage(DESKTOP);
+    await page.goto(`${BASE}?test`);
+    await waitScene(page, 'Title');
+    await page.evaluate(() => {
+      localStorage.removeItem('bubble-isle.photos');
+      localStorage.setItem('bubble-isle.chaptersDone', JSON.stringify([1]));
+    });
+    await page.reload();
+    await waitScene(page, 'Title');
+    await page.waitForTimeout(400);
+    await press(page, 352, 174); // 第二章・北科見
+    const went = await waitScene(page, 'Train', 10000).then(() => true, () => false);
+    check('序章 done with an empty album: the title still offers 第二章', went, await page.evaluate(() => window.__bubble.report.scene));
     await page.context().close();
   }
 
