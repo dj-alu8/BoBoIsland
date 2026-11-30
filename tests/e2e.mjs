@@ -365,8 +365,8 @@ async function suite(device, opts) {
       pk.state === 'parked' && pk.lineGapMs >= 300,
       `stop (${pk.x?.toFixed(0)}, ${pk.y?.toFixed(0)}) heading ${pk.heading?.toFixed(2)}`);
     check(`${device} ch2 (${entry}): the meeting plays to the end and the player takes the 北科 photo`, c2.r.meet2.beat === 'photo' && c2.r.photo.saved && c2.r.chapter === 2);
-    check(`${device} ch2 (${entry}): photo saved as 下課了，北科見 with both of them and both cats`,
-      c2.p2.chapter === 2 && c2.p2.kind === 'meet' && c2.p2.title === '下課了，北科見' && c2.pic.boyShirt > 20 && c2.pic.girlSkirt > 10 && c2.pic.momoGinger > 15 && c2.pic.mumuGinger > 30,
+    check(`${device} ch2 (${entry}): photo saved as 下課了，北科見 with both of them and both cats under the 北科 name plate`,
+      c2.p2.chapter === 2 && c2.p2.kind === 'meet' && c2.p2.title === '下課了，北科見' && c2.pic.boyShirt > 20 && c2.pic.girlSkirt > 10 && c2.pic.momoGinger > 15 && c2.pic.mumuGinger > 30 && c2.pic.schoolPlate > 40,
       JSON.stringify({ title: c2.p2.title, ...c2.pic }));
     if (entry === 'next') check(`${device} ch2: first time through, the 南商 and 北科 photos are shown side by side`, c2.r.photo.pairShown === true);
     else check(`${device} ch2: second time, no side-by-side again`, c2.r.photo.pairShown === false);
