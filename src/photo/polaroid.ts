@@ -146,8 +146,8 @@ const picnic: Painter<Extract<PhotoContent, { kind: 'picnic' }>> = (scene, pic, 
 
 /**
  * The 北科 main gate: the name tower and the tower block behind, the two of them standing side by side facing the
- * camera, the kart parked beside them with 摸摸 just peeking out, 沐沐 sitting in front. The 北科 name plate from the
- * meeting hangs on the tower right above their heads, so the photo alone says where it was taken.
+ * camera, the kart parked beside them with 摸摸 just peeking out, 沐沐 sitting in front. The 北科 name plate hangs on the
+ * tower block just behind them, as at the meeting, so the photo alone says where it was taken.
  */
 const gate: Painter<Extract<PhotoContent, { kind: 'gate' }>> = (scene, pic) => {
   const img = (x: number, y: number, key: string, frame = 0, ox = 0.5, oy = 1) => image(scene, x, y, key, frame, ox, oy);
@@ -155,9 +155,9 @@ const gate: Painter<Extract<PhotoContent, { kind: 'gate' }>> = (scene, pic) => {
   pic.draw(img(-150, SURFACE + 2, 'skyline', 0, 0, 1));
   pic.draw(img(170, SURFACE - 2, 'ntut_bldg').setScale(0.75));
   pic.draw(img(62, SURFACE + 2, 'ntut_gate').setScale(0.75));
-  // the name plate, centred over the pair (as the 南商 plate is in 序章's photo), below the TAIPEI TECH mark
-  pic.draw(img(CX + 10, 46, 'plate', 0, 0.5, 0.5));
-  pic.draw(textAt(scene, CX + 10, 46, CONFIG.chapter2.schools.girl));
+  // the name plate on the tower block, just behind the pair, where it hangs at the meeting
+  pic.draw(img(152, 50, 'plate', 0, 0.5, 0.5));
+  pic.draw(textAt(scene, 152, 50, CONFIG.chapter2.schools.girl));
   for (let x = 0; x < PIC_W; x += 16) { pic.draw(img(x, SURFACE - 4, 'ground', 0, 0, 0)); pic.draw(img(x, SURFACE + 12, 'ground', 1, 0, 0)); }
   pic.draw(img(28, SURFACE + 2, 'kart_side', 3));
   const glow = scene.make.graphics({}, false);
