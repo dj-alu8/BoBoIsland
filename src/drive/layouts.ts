@@ -122,7 +122,7 @@ const S2 = CONFIG.chapter2;
 const CITY_RING = { x: 24, y: 30, r: 6.5, island: 3.9, ring: 2.6 };
 const CITY_PARK = { x: 34.1, y: 63.85, heading: 0, from: [31, 62] as Tile };
 /** 景福門 roundabout */
-const TAIPEI_RING = { x: 37, y: 41, r: 6.4, island: 3.2, ring: 3.2 };
+const TAIPEI_RING = { x: 37, y: 35, r: 6.4, island: 3.2, ring: 3.2 };
 
 /** The original long forest loop: cottage, wide bend, clearing, flower field, bridge, meadow loop. Kept as it was. */
 export const FOREST: DriveLayout = {
@@ -320,51 +320,58 @@ export const CITY: DriveLayout = {
 
 /**
  * The two ends of chapter 2 on the Taipei map (tile units). Change these, and the route's first / last control
- * points, if your 北市大 campus or 北科 gate is a different one (see docs/route/taipei/README.md).
+ * points, if your 北市大 campus is a different one or you meet somewhere else (see docs/route/taipei/README.md).
  */
 export const TAIPEI_ENDS = {
   /** 臺北市立大學博愛校區 愛國西路大門 (OSM node 14041125001): on the north side of 愛國西路 */
-  start: { gate: [25, 61] as Tile, campus: { x0: 17, y0: 49, x1: 33, y1: 61 } },
-  /** 國立臺北科技大學 忠孝東路正校門 (OSM node 2376685711): on the north side of 忠孝東路三段 */
-  end: { gate: [80, 8] as Tile, campus: { x0: 72, y0: 1, x1: 90, y1: 8 } },
+  start: { gate: [25, 50] as Tile, campus: { x0: 17, y0: 42, x1: 33, y1: 50 } },
+  /**
+   * 捷運忠孝新生站 4 號出口 (Taipei Metro station map; OSM node 3273605578): the north-east corner of 忠孝東路三段 ×
+   * 新生南路一段, on the 忠孝東路 sidewalk just east of the crossing. `at` is where the entrance box stands,
+   * `girl` where she waits beside its sign column.
+   */
+  exit4: { at: [70.3, 9.4] as [number, number], girl: [66.1, 9.5] as [number, number] },
+  /** 國立臺北科技大學 忠孝東路正校門 (OSM node 2376685711): further east on 忠孝東路, seen past the exit */
+  ntut: { gate: [80, 8] as Tile, campus: { x0: 74, y0: 1, x1: 90, y1: 8 } },
 };
 
 /**
  * Chapter 2《下課了，北科見》, following the real route (docs/route/taipei/README.md):
  * 愛國西路 west from the 北市大 gate → right into 重慶南路 (總統府 ahead on the left) → right into 凱達格蘭大道 →
  * counter-clockwise three-quarters round 景福門 → north up 中山南路 → right into 忠孝東路 (行政院 on the left) →
- * east along 忠孝東路 to the 北科 main gate on the left, where the game turns in and parks.
- * Straights are shortened so the drive takes about 45 s. North is up.
+ * east along 忠孝東路 to 新生南路, left at the crossing, and the game pulls in at the kerb right by 4 號出口 on the
+ * north-east corner, where she is waiting. Straights are shortened so the drive takes about half a minute. North is up.
  */
 export const TAIPEI: DriveLayout = {
   id: 'taipei',
   theme: 'city',
   mapW: 92,
-  mapH: 70,
+  mapH: 59,
   control: [
-    [25, 64, 2.4], // ① outside the 北市大 gate, heading west on 愛國西路 (campus on the right)
-    [19, 64, 2.4],
-    [15.2, 62.2, 2.6], // ② right into 重慶南路
-    [14, 57, 2.4],
-    [14, 48, 2.4], // 總統府 ahead on the left
-    [15, 43, 2.6], // ③ right into 凱達格蘭大道
-    [19, 41, 3.0],
-    [26, 41, 3.0],
-    // ④ 景福門 roundabout (centre 37,41): in from the west, round the south, east and north sides (wide, for drifting)
-    [31.2, 43.9, 3.3],
-    [35, 47.2, 3.4],
-    [41, 46.4, 3.4],
-    [43.5, 41.4, 3.4],
-    [41.4, 36, 3.3],
-    [37.8, 33.4, 2.8], // out to the north
-    [36.6, 29, 2.4], // ⑤ 中山南路 (shortened)
-    [36.4, 20, 2.4],
+    [25, 53, 2.4], // ① outside the 北市大 gate, heading west on 愛國西路 (campus on the right)
+    [19, 53, 2.4],
+    [15.2, 51.2, 2.6], // ② right into 重慶南路
+    [14, 46, 2.4],
+    [14, 42, 2.4], // 總統府 ahead on the left
+    [15, 37, 2.6], // ③ right into 凱達格蘭大道
+    [19, 35, 3.0],
+    [26, 35, 3.0],
+    // ④ 景福門 roundabout (centre 37,35): in from the west, round the south, east and north sides (wide, for drifting)
+    [31.2, 37.9, 3.3],
+    [35, 41.2, 3.4],
+    [41, 40.4, 3.4],
+    [43.5, 35.4, 3.4],
+    [41.4, 30, 3.3],
+    [37.8, 27.4, 2.8], // out to the north
+    [36.4, 20, 2.4], // ⑤ 中山南路 (shortened)
     [36.6, 15.2, 2.6],
     [39, 12.4, 2.6], // ⑥ right into 忠孝東路, 行政院 on the left
     [46, 12, 2.6],
-    [58, 12, 2.6], // 忠孝東路一段～三段 (shortened)
-    [70, 12, 2.6],
-    [76.5, 12, 2.6], // ⑦ the 北科 main gate comes up on the left
+    [54, 12, 2.6], // 忠孝東路 (shortened): the last few seconds run up to the 新生南路 crossing
+    [58.5, 12, 2.6],
+    [61.2, 11.1, 2.6], // ⑦ left at 新生南路 …
+    [62, 8.5, 2.4],
+    [62, 4, 2.4], // … and 4 號出口 is right there on the corner
   ],
   // no clearing on this route: the stops are wherever you like (stop, then 📷)
   plaza: { x0: -9, y0: -9, x1: -9, y1: -9 },
@@ -372,10 +379,10 @@ export const TAIPEI: DriveLayout = {
   markTiles: [],
   roadsideStrawberries: 0,
   berryPicks: [],
-  campus: [TAIPEI_ENDS.start.campus, TAIPEI_ENDS.end.campus],
+  campus: [TAIPEI_ENDS.start.campus, TAIPEI_ENDS.ntut.campus],
   start: { label: S2.schools.boy, sprite: 'utaipei_gate25', tile: TAIPEI_ENDS.start.gate },
-  end: { label: S2.schools.girl },
-  shopSigns: [{ tile: [52, 9], text: '咖啡' }, { tile: [63, 9], text: '書店' }],
+  end: { label: S2.meetPlace.place },
+  shopSigns: [{ tile: [50, 9], text: '咖啡' }, { tile: [56, 9], text: '書店' }],
   startLine: S2.startLine,
   arriveLine: { by: 'tabby', text: S2.arriveLine },
   landmarks: [
@@ -384,24 +391,24 @@ export const TAIPEI: DriveLayout = {
       key: 'utaipei_gate', name: '臺北市立大學博愛校區 愛國西路大門', short: S2.schools.boy, tile: TAIPEI_ENDS.start.gate,
       foot: TAIPEI_ENDS.start.campus, ground: 'paved',
       art: [
-        { key: 'utaipei_bldg', at: [25.5, 56.5], occludes: false },
-        ...([[19.5, 58.4], [22, 57.6], [29.5, 57.8], [32, 58.6]] as [number, number][]).map((at): LandmarkSprite => ({ key: 'palm25', at, occludes: false })),
+        { key: 'utaipei_bldg', at: [25.5, 45.5], occludes: false },
+        ...([[19.5, 47.4], [22, 46.6], [29.5, 46.8], [32, 47.6]] as [number, number][]).map((at): LandmarkSprite => ({ key: 'palm25', at, occludes: false })),
         {
-          key: 'utaipei_gate25', at: [25.5, 61.6],
+          key: 'utaipei_gate25', at: [25.5, 50.6],
           glow: { dy: -8, w: 110, h: 26, color: 0xfff2c4, alpha: 0.18 },
           plate: { text: S2.schools.boy, dy: -74, bg: '#3b3540' },
         },
       ],
     },
-    { key: 'chongqing_turn', name: '愛國西路 → 重慶南路（右轉）', tile: [16, 63] },
+    { key: 'chongqing_turn', name: '愛國西路 → 重慶南路（右轉）', tile: [16, 52] },
     {
-      key: 'president', name: '總統府', short: '總統府', tile: [8, 42], foot: { x0: 2, y0: 32, x1: 10, y1: 47 },
-      art: [{ key: 'president25', at: [6.4, 47.6], plate: { text: '總統府', dy: -30, bg: '#c6463c' } }],
+      key: 'president', name: '總統府', short: '總統府', tile: [8, 36], foot: { x0: 2, y0: 26, x1: 10, y1: 41 },
+      art: [{ key: 'president25', at: [6.4, 41.6], plate: { text: '總統府', dy: -30, bg: '#c6463c' } }],
     },
-    { key: 'ketagalan_turn', name: '重慶南路 → 凱達格蘭大道（右轉）', tile: [16, 42] },
+    { key: 'ketagalan_turn', name: '重慶南路 → 凱達格蘭大道（右轉）', tile: [16, 36] },
     {
       // ④ 景福門 in the middle of its roundabout, clipped shrubs round it
-      key: 'roundabout', name: '景福門圓環', short: '景福門', tile: [37, 41],
+      key: 'roundabout', name: '景福門圓環', short: '景福門', tile: [37, 35],
       art: [
         ...([[-2.4, 1.6], [2.4, 1.6], [-2.2, -1.2], [2.2, -1.2]] as [number, number][]).map(([dx, dy]): LandmarkSprite => (
           { key: 'bush_top', at: [TAIPEI_RING.x + 0.5 + dx, TAIPEI_RING.y + 0.5 + dy], occludes: false }
@@ -414,50 +421,61 @@ export const TAIPEI: DriveLayout = {
       key: 'ey', name: '行政院', short: '行政院', tile: [44, 8], foot: { x0: 39, y0: 1, x1: 49, y1: 8 },
       art: [{ key: 'ey25', at: [44, 7.9], plate: { text: '行政院', dy: -22 } }],
     },
+    { key: 'xinsheng_turn', name: '忠孝東路 → 新生南路（左轉）', tile: [60, 13] },
     {
-      // ⑦ 北科 忠孝東路正校門: the granite name tower beside the driveway, the tower block behind
-      key: 'ntut_gate', name: '國立臺北科技大學 忠孝東路正校門', short: S2.schools.girl, tile: TAIPEI_ENDS.end.gate,
-      foot: TAIPEI_ENDS.end.campus, ground: 'paved',
+      // ⑦ 4 號出口 on the north-east corner: the glass entrance box and its sign column with ④, and her, waiting
+      key: 'exit4', name: `捷運${S2.meetPlace.place}`, short: S2.meetPlace.place, tile: [65, 9],
+      foot: { x0: 65, y0: 1, x1: 74, y1: 9 }, ground: 'paved',
+      art: [
+        {
+          key: 'mrt_exit25', at: TAIPEI_ENDS.exit4.at,
+          glow: { dx: -6, dy: -6, w: 120, h: 30, color: 0xfff2c4, alpha: 0.2 },
+          plate: { text: `${S2.meetPlace.exit} ${S2.meetPlace.station}`, dx: -37, dy: -88, bg: '#1f5fa8' },
+        },
+        { key: 'girl', frame: 4, at: TAIPEI_ENDS.exit4.girl, occludes: false },
+      ],
+    },
+    {
+      // 北科 正校門 further on along 忠孝東路, the tower block behind: scenery now, the meeting is at the exit
+      key: 'ntut_gate', name: '國立臺北科技大學 忠孝東路正校門', short: S2.schools.girl, tile: TAIPEI_ENDS.ntut.gate,
+      foot: TAIPEI_ENDS.ntut.campus, ground: 'paved',
       art: [
         { key: 'ntut_bldg25', at: [85.5, 6.6], occludes: false },
-        {
-          key: 'ntut_gate25', at: [76.75, 8.4],
-          glow: { dx: 20, dy: -10, w: 100, h: 26, color: 0xfff2c4, alpha: 0.18 },
-          plate: { text: S2.schools.girl, dx: 27, dy: -104, bg: '#2f6fb0' },
-        },
+        { key: 'ntut_gate25', at: [79.75, 8.4], plate: { text: S2.schools.girl, dx: 27, dy: -104, bg: '#2f6fb0' } },
       ],
     },
   ],
   roundabout: TAIPEI_RING,
   // where the real roads carry on past our turns (OSM)
   sideStreets: [
-    [25, 64, 44, 64, 2.4], [14, 64, 2, 64, 2.4], // 愛國西路 east / west
-    [14, 43, 14, 28, 2.2], // 重慶南路 north
-    [37, 47.5, 37, 68, 2.4], // 中山南路 south of 景福門
-    [43.6, 41, 60, 41, 2.6], // 信義路 east of 景福門
+    [25, 53, 44, 53, 2.4], [14, 53, 2, 53, 2.4], // 愛國西路 east / west
+    [14, 37, 14, 24, 2.2], // 重慶南路 north
+    [37, 41.5, 37, 57, 2.4], // 中山南路 south of 景福門
+    [43.6, 35, 91, 35, 2.6], // 信義路 east of 景福門
     [36.5, 12, 36.5, 1, 2.4], // 中山北路 north
     [36.5, 12, 24, 12, 2.6], // 忠孝西路 west
-    [76.5, 12, 91, 12, 2.6], // 忠孝東路 on east
-    [80.5, 12, 80.5, 8.6, 1.4], // the driveway in at the 北科 main gate
+    [58, 12, 91, 12, 2.6], // 忠孝東路 on east, past the crossing
+    [62, 14, 62, 33, 2.4], // 新生南路 south of the crossing, down to 信義路
+    [83.5, 12, 83.5, 8.6, 1.4], // the driveway in at the 北科 main gate
   ],
   streetNames: [
-    { tile: [20, 67], text: '愛國西路' }, { tile: [17, 52], text: '重慶南路' }, { tile: [22, 45], text: '凱達格蘭大道' },
-    { tile: [40, 24], text: '中山南路' }, { tile: [60, 16], text: '忠孝東路' },
+    { tile: [20, 56], text: '愛國西路' }, { tile: [17, 44], text: '重慶南路' }, { tile: [22, 39], text: '凱達格蘭大道' },
+    { tile: [40, 22], text: '中山南路' }, { tile: [50, 16], text: '忠孝東路' }, { tile: [58.5, 16], text: '新生南路' },
   ],
-  // turn left off 忠孝東路 into the gate's driveway and stop, nose north, right beside the gate
-  park: { x: 80.5, y: 9.6, heading: -Math.PI / 2, from: [75, 12], view: [-30, -36] },
+  // left off 忠孝東路 into 新生南路 and in to the right-hand kerb, nose north, the exit and her just to the right
+  park: { x: 63.6, y: 7.4, heading: -Math.PI / 2, from: [56, 12], view: [30, 0] },
   beats: [
-    { key: 'president', at: [14, 50], from: -6, to: 18, who: 'mischief', line: '左前方是總統府～', ms: 2400 },
+    { key: 'president', at: [14, 44], from: -6, to: 18, who: 'mischief', line: '左前方是總統府～', ms: 2400 },
     {
-      key: 'curve', at: [26, 41], from: -16, to: 0, who: 'tabby', line: '景福門圓環～要繞大半圈喔', ms: 3200,
+      key: 'curve', at: [26, 35], from: -16, to: 0, who: 'tabby', line: '景福門圓環～要繞大半圈喔', ms: 3200,
       tutorial: { kb: '圓環是大彎道～轉彎時按住 Shift 可以甩尾喔', touch: '圓環是大彎道～轉彎時按住「甩」可以甩尾喔' },
     },
+    { key: 'stop', at: [36.5, 22], from: 0, to: 20, who: 'tabby', line: '想拍照就停車按 📷～', ms: 2600 },
     { key: 'ey', at: [44, 12], from: -4, to: 18, who: 'mischief', line: '左邊是行政院！', ms: 2200 },
-    { key: 'stop', at: [52, 12], from: 0, to: 20, who: 'tabby', line: '想拍照就停車按 📷～', ms: 2600 },
-    { key: 'near', at: [70, 12], from: -6, to: 10, who: 'mischief', line: `${S2.schools.girl}在左邊！`, ms: 2200 },
+    { key: 'near', at: [52, 12], from: -4, to: 10, who: 'mischief', line: S2.nearLine, ms: 2400 },
   ],
   balloonPlan: { trigger: [0, 0], waypoints: [], drop: [0, 0], waitAt: 0 },
-  oblique: { x0: 0, y0: 0, x1: 91, y1: 69 },
+  oblique: { x0: 0, y0: 0, x1: 91, y1: 58 },
   // the other kart (chapter 2 has its own colours)
   kartSprite: 'car25b',
   photoStops: true,

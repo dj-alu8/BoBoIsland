@@ -56,8 +56,11 @@ export const CONFIG = {
       /** 校舍、圍牆的色調（十六進位，0xffffff = 原色） */
       buildingTint: 0xf3e6ff,
       wallTint: 0xf0e4ff,
-      /** 走路提示 */
-      walkHint: '← → 讓沐沐走過去',
+      /** 走路提示：沐沐一能走就出現，往右走出幾步後淡出（▶ 是畫面上的右移鍵） */
+      walkHint: {
+        touch: '按住 ▶，帶沐沐去找他們',
+        keys: '按住 →，帶沐沐去找他們',
+      },
       /** 沐沐走到兩人身邊、畫面定格前的一句（這段只想說「那時我們就認識了」） */
       caption: '那時候，你們就認識了。',
       /**
@@ -153,6 +156,11 @@ export const CONFIG = {
      */
     start: { campus: '臺北市立大學博愛校區', gate: '愛國西路大門' },
     end: { campus: '國立臺北科技大學', gate: '忠孝東路正校門' },
+    /**
+     * 你們約的老地方：第二章的抵達點、碰面場景與合照背景。place 是相簿上寫的地點；exit 是出口號碼牌上的字。
+     * 地圖上的位置在 src/drive/layouts.ts 的 TAIPEI（exit4 地標與 park）。
+     */
+    meetPlace: { place: '忠孝新生站 4 號出口', exit: '④', station: '忠孝新生' },
     /** 高鐵過場 */
     train: {
       /** 車廂跑馬燈 */
@@ -163,18 +171,22 @@ export const CONFIG = {
     /** 出發前他傳出的訊息（和第一章同一個習慣） */
     introMessage: '下課了，北科見。',
     introSent: '已傳送',
+    /** 她的回覆 */
+    introReply: '好，老地方。',
     /** 上車時沐沐說的話 */
     introCatLine: '出發～去北科！',
     /** 開車第一句 */
     startLine: '這次換我們陪你去～',
     /** 停好車時摸摸說的話 */
-    arriveLine: '北科到了～',
+    arriveLine: '老地方到了～',
+    /** 快到路口時沐沐說的話 */
+    nearLine: '前面路口左轉，就是 4 號出口！',
     /** 碰面 */
     meet: {
       boyLine: '等很久了嗎？',
       girlLine: '我也是剛到。摸摸是不是又睡著了？',
       /** 拍照提示 */
-      photoHint: '留下北科的合照吧',
+      photoHint: '在 4 號出口留下合照吧',
     },
     /** 合照白邊上的標題（後面自動接日期） */
     photoTitle: '下課了，北科見',

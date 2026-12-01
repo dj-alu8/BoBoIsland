@@ -510,13 +510,13 @@ save('cat_momo', sheet(30, 24, (['idle', 'walkA', 'walkB', 'sit', 'eatA', 'eatB'
 save('cat_mumu', sheet(28, 24, (['idle', 'walkA', 'walkB', 'jump', 'sit', 'eatA', 'eatB', 'grin', 'sitB', 'paw'] as Pose[]).map(mumu), P.ink), [28, 24]);
 
 // ---------------------------------------------------------------- side view: scenery
-type KartLoad = 'both' | 'empty' | 'momoNap' | 'momoSit' | 'mumuPeek' | 'boyBoth';
+type KartLoad = 'both' | 'empty' | 'momoNap' | 'momoSit' | 'mumuPeek' | 'boyBoth' | 'boyNap';
 const kartSide = (load: KartLoad) => (c: Canvas) => {
   // cats first (behind the body)
   if (load === 'both') momoHead(c, 18, 11, 5.2, 'happy');
-  if (load === 'boyBoth') {
-    // chapter 2: he drives, 摸摸 behind him, 沐沐 up front
-    momoHead(c, 12, 11, 5, 'happy');
+  if (load === 'boyBoth' || load === 'boyNap') {
+    // chapter 2: he drives, 摸摸 behind him (asleep by the time they arrive), 沐沐 up front
+    momoHead(c, 12, load === 'boyNap' ? 13.5 : 11, 5, 'happy');
     c.roundRect(21, 6, 9, 11, 2, CONFIG.people.boy.shirt);
     c.circle(25.5, 3.5, 4, CONFIG.people.boy.skin); c.ellipse(25, 1.2, 4.2, 2.4, CONFIG.people.boy.hair); c.rect(21.5, 1, 2, 3, CONFIG.people.boy.hair);
     c.px(27.5, 3.5, P.eye);
@@ -533,7 +533,7 @@ const kartSide = (load: KartLoad) => (c: Canvas) => {
   c.px(45, 20, '#fff2a8'); c.px(45, 21, '#fff2a8');
   for (const x of [12, 38]) { c.circle(x, 25.5, 4.8, '#5b4a55'); c.circle(x, 25.5, 1.8, '#a796a2'); }
 };
-save('kart_side', sheet(50, 32, (['both', 'empty', 'momoNap', 'momoSit', 'mumuPeek', 'boyBoth'] as KartLoad[]).map(kartSide), P.ink), [50, 32]);
+save('kart_side', sheet(50, 32, (['both', 'empty', 'momoNap', 'momoSit', 'mumuPeek', 'boyBoth', 'boyNap'] as KartLoad[]).map(kartSide), P.ink), [50, 32]);
 
 save('house_side', sheet(124, 104, [(c) => {
   c.rect(86, 14, 11, 24, P.brick); c.rect(85, 12, 13, 4, '#e8a796');
@@ -1382,6 +1382,52 @@ save('ntut_gate25', sheet(84, 96, [(c) => {
   c.rect(58, 0, 22, 94, '#d8cec1'); c.rect(76, 0, 4, 94, '#c2b6a8'); for (let y = 10; y < 94; y += 12) c.rect(58, y, 22, 1, '#bfb3a5');
   c.rect(60, 2, 14, 6, '#ffffff'); c.rect(61, 3, 4, 4, '#2f8f5f'); c.rect(66, 4, 7, 2, '#2f6fb0');
   for (let y = 14; y < 86; y += 10) { c.rect(64, y, 5, 2, '#5a4650'); c.rect(66, y + 2, 1, 4, '#5a4650'); }
+}], P.ink));
+/** A circled exit number as on the station signs: white disc, blue ring, a bold blue 4 (s = pixel size of a stroke). */
+function exitFour(c: Canvas, cx: number, cy: number, r: number, s: number) {
+  c.circle(cx, cy, r, '#1f5fa8'); c.circle(cx, cy, r - s, '#ffffff');
+  const x0 = cx - 2.5 * s, y0 = cy - 3.5 * s; // the 4 in a 5×7 grid of s-sized cells
+  c.rect(x0 + 3 * s, y0, s * 1.4, 7 * s, '#1f5fa8'); // the upright
+  for (let i = 0; i < 4; i++) c.rect(x0 + (3 - i) * s, y0 + i * s, s * 1.2, s * 1.2, '#1f5fa8'); // the diagonal
+  c.rect(x0, y0 + 4 * s, 5 * s, s * 1.2, '#1f5fa8'); // the bar
+}
+
+// ---- 捷運忠孝新生站 4 號出口 (side scene): the glass entrance box over the escalator going down, open on the right,
+// a blue fascia with the exit number, and the tall blue sign column beside it with a big ④
+save('mrt_exit', sheet(170, 124, [(c) => {
+  // sign column
+  c.rect(14, 22, 4, 102, '#6b7078');
+  c.roundRect(4, 4, 26, 82, 3, '#1f5fa8'); c.rect(6, 6, 22, 2, '#3f7fc8');
+  exitFour(c, 17, 19, 10, 2);
+  c.rect(8, 34, 18, 1, '#3f7fc8'); // under the ④; the station name is written down the column in the scene
+  // the entrance box
+  c.rect(40, 40, 128, 6, '#5d6670'); c.rect(38, 36, 132, 5, '#79838e'); // roof slab
+  c.rect(42, 46, 122, 76, '#bfe3f2'); // glass
+  for (let x = 42; x < 166; x += 20) c.rect(x, 46, 3, 76, '#7d8892'); // mullions
+  for (let x = 48; x < 160; x += 20) c.stroke([[x, 110], [x + 10, 52]], 1, '#e9f7fc'); // reflections
+  // the escalator inside: handrail and steps going down to the left
+  c.stroke([[156, 96], [60, 122]], 2, '#4a5560');
+  for (let i = 0; i < 8; i++) c.rect(146 - i * 12, 102 + i * 3.2, 10, 2, '#8d98a2');
+  c.rect(160, 46, 8, 76, '#e9f7fc'); // the open end, brighter
+  // fascia: blue band with the exit number
+  c.rect(40, 26, 130, 12, '#1f5fa8'); c.rect(40, 26, 130, 2, '#3f7fc8');
+  exitFour(c, 152, 32, 7, 1.4);
+  c.rect(0, 120, 170, 4, '#a7a29b');
+}], P.ink));
+/** 4 號出口 from above-front, for the drive: the glass box with its blue fascia and the sign column with ④ */
+save('mrt_exit25', sheet(96, 76, [(c) => {
+  c.rect(26, 22, 68, 12, '#79838e'); c.rect(26, 22, 68, 3, '#9aa4ae'); // roof seen from above
+  c.rect(26, 34, 68, 8, '#1f5fa8'); c.rect(26, 34, 68, 1.5, '#3f7fc8'); // fascia
+  exitFour(c, 86, 38, 3.6, 0.8);
+  c.rect(28, 42, 64, 32, '#bfe3f2'); for (let x = 28; x < 92; x += 12) c.rect(x, 42, 2, 32, '#7d8892');
+  for (let x = 32; x < 80; x += 12) c.stroke([[x, 70], [x + 6, 46]], 1, '#e9f7fc');
+  c.rect(64, 52, 26, 22, '#4a5560'); c.rect(66, 54, 22, 20, '#8d98a2'); // the open mouth, steps going down
+  for (let y = 58; y < 74; y += 4) c.rect(66, y, 22, 1.5, '#6b7680');
+  // the sign column with a big ④
+  c.rect(9, 30, 4, 46, '#6b7078');
+  c.roundRect(0, 0, 22, 44, 3, '#1f5fa8'); c.rect(2, 2, 18, 2, '#3f7fc8');
+  exitFour(c, 11, 12, 9, 1.6);
+  for (let y = 25; y < 42; y += 5) c.rect(4, y, 14, 2, '#dfe9f5');
 }], P.ink));
 /** the grey-white tower block behind the 北科 gate, its beige stair stripe */
 save('ntut_bldg25', sheet(112, 120, [(c) => {

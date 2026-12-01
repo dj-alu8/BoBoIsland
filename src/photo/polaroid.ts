@@ -1,5 +1,5 @@
 // The polaroid: one white frame for every photo in the game, whatever is in the picture.
-// compose() draws a photo's content (the 國中 memory, a picnic, the 北科 gate, a roadside snapshot) into the frame with its caption;
+// compose() draws a photo's content (the 國中 memory, a picnic, 忠孝新生站 4 號出口, a roadside snapshot) into the frame with its caption;
 // loadTexture() brings a saved photo back as a texture. Scenes only place the result on screen.
 import Phaser from 'phaser';
 import { CONFIG, FONT } from '../config';
@@ -20,8 +20,8 @@ const CX = PIC_W / 2;
 export type PhotoContent =
   /** 第一章 — the picnic: under the tree by the 南商 gate, or on the low rock by the sea */
   | { kind: 'picnic'; spot: Spot; strawberries: number; cookies: number; swatted: Snack | null }
-  /** 第二章 — the two of them at the 北科 main gate */
-  | { kind: 'gate' }
+  /** 第二章 — the two of them at 忠孝新生站 4 號出口, the old meeting place */
+  | { kind: 'exit4' }
   /** a roadside snapshot: any texture, scaled to fill the picture */
   | { kind: 'snapshot'; key: string }
   /** 前導 — the 國中 memory: the two of them at the 國中 gate, and the cats who stepped into the photo */
@@ -66,7 +66,7 @@ export function compose(scene: Phaser.Scene, content: PhotoContent, title: strin
     rt.draw(image(scene, 122, 171, 'cookie'));
     small(130, 160, `× ${content.cookies}`, '#a8754f');
   }
-  if (content.kind === 'gate') label(PHOTO_W / 2, 166, `${CONFIG.cats.tabby} ♥ ${CONFIG.cats.mischief}`, '#c0607a');
+  if (content.kind === 'exit4') label(PHOTO_W / 2, 166, `${CONFIG.cats.tabby} ♥ ${CONFIG.cats.mischief}`, '#c0607a');
 
   pic.destroy();
   temp.forEach((o) => o.destroy());
@@ -169,29 +169,36 @@ const picnic: Painter<Extract<PhotoContent, { kind: 'picnic' }>> = (scene, pic, 
 };
 
 /**
- * The 北科 main gate: the name tower and the tower block behind, the two of them standing side by side facing the
- * camera, the kart parked beside them with 摸摸 just peeking out, 沐沐 sitting in front. The 北科 name plate hangs on the
- * tower block just behind them, as at the meeting, so the photo alone says where it was taken.
+ * 忠孝新生站 4 號出口: the glass entrance box with 捷運忠孝新生站 on its fascia and the tall sign column with a big ④,
+ * the two of them standing side by side in front of it facing the camera, the kart parked at the kerb with 摸摸 just
+ * peeking out, 沐沐 sitting at their feet. The ④ stands clear above their heads, so the photo alone says where it was.
  */
-const gate: Painter<Extract<PhotoContent, { kind: 'gate' }>> = (scene, pic) => {
+const exit4: Painter<Extract<PhotoContent, { kind: 'exit4' }>> = (scene, pic) => {
   const img = (x: number, y: number, key: string, frame = 0, ox = 0.5, oy = 1) => image(scene, x, y, key, frame, ox, oy);
+  const P = CONFIG.chapter2.meetPlace;
+  const S = 0.85; // the exit, scaled to fit the picture
+  const EX = 124; // its centre; the sign column is on its left
+  const left = EX - 85 * S, top = SURFACE + 2 - 124 * S;
+  const small = (x: number, y: number, s: string) => {
+    const t = scene.make.text({ x: 0, y: 0, text: s, style: { fontFamily: FONT, fontSize: '10px', color: '#ffffff', align: 'center' }, add: false });
+    t.setLineSpacing(-3);
+    return t.setPosition(Math.round(x - t.width / 2), Math.round(y));
+  };
   pic.draw(img(-120, -40, 'sky', 0, 0, 0));
   pic.draw(img(-150, SURFACE + 2, 'skyline', 0, 0, 1));
-  pic.draw(img(170, SURFACE - 2, 'ntut_bldg').setScale(0.75));
-  pic.draw(img(62, SURFACE + 2, 'ntut_gate').setScale(0.75));
-  // the name plate on the tower block, just behind the pair, where it hangs at the meeting
-  pic.draw(img(152, 50, 'plate', 0, 0.5, 0.5));
-  pic.draw(textAt(scene, 152, 50, CONFIG.chapter2.schools.girl));
   for (let x = 0; x < PIC_W; x += 16) { pic.draw(img(x, SURFACE - 4, 'ground', 0, 0, 0)); pic.draw(img(x, SURFACE + 12, 'ground', 1, 0, 0)); }
-  pic.draw(img(28, SURFACE + 2, 'kart_side', 3));
+  pic.draw(img(EX, SURFACE + 2, 'mrt_exit').setScale(S));
+  const names = [small(left + 17 * S, top + 32 * S, [...P.station].join('\n')), small(left + 100 * S, top + 27 * S, `捷運${P.station}站`)];
+  names.forEach((t) => pic.draw(t));
+  pic.draw(img(26, SURFACE + 2, 'kart_side', 3));
   const glow = scene.make.graphics({}, false);
-  glow.fillStyle(0xfff2c4, 0.22).fillEllipse(CX + 10, SURFACE - 8, 120, 36);
+  glow.fillStyle(0xfff2c4, 0.22).fillEllipse(CX + 24, SURFACE - 8, 110, 36);
   pic.draw(glow);
-  pic.draw(img(CX - 2, SURFACE, 'boy', 12));
-  pic.draw(img(CX + 22, SURFACE, 'girl', 12).setFlipX(true));
-  pic.draw(img(CX + 48, SURFACE, 'cat_mumu', 4).setFlipX(true));
-  pic.draw(img(CX + 10, 14, 'heart'));
-  return [glow];
+  pic.draw(img(CX + 12, SURFACE, 'boy', 12));
+  pic.draw(img(CX + 36, SURFACE, 'girl', 12).setFlipX(true));
+  pic.draw(img(CX + 62, SURFACE, 'cat_mumu', 4).setFlipX(true));
+  pic.draw(img(CX - 52, 16, 'heart'));
+  return [glow, ...names];
 };
 
 /**
@@ -230,4 +237,4 @@ const snapshot: Painter<Extract<PhotoContent, { kind: 'snapshot' }>> = (scene, p
   return [];
 };
 
-const PAINT: { [K in PhotoContent['kind']]: Painter<Extract<PhotoContent, { kind: K }>> } = { picnic, gate, snapshot, memory: memoryPic };
+const PAINT: { [K in PhotoContent['kind']]: Painter<Extract<PhotoContent, { kind: K }>> } = { picnic, exit4, snapshot, memory: memoryPic };

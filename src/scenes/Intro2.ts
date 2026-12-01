@@ -1,6 +1,6 @@
 // 第二章・北市大出發 — the same composition as chapter 1's opening, so she recognises him and the habit at once:
-// he walks out of the 北市大 gate, swings his bag on, texts her 「下課了，北科見。」, pockets the phone — and this
-// time climbs into the kart himself, with 摸摸 and 沐沐 already aboard. Skippable.
+// he walks out of the 北市大 gate, swings his bag on, texts her 「下課了，北科見。」 — she answers 「好，老地方。」 —
+// pockets the phone, and this time climbs into the kart himself, with 摸摸 and 沐沐 already aboard. Skippable.
 import Phaser from 'phaser';
 import { CONFIG, FONT } from '../config';
 import { sfx } from '../audio';
@@ -72,8 +72,14 @@ export class Intro2Scene extends Phaser.Scene {
       boy.setFrame(4);
       this.phoneMessage(boy.x + 6, boy.y - 50, C.introMessage, C.introSent);
     });
+    // her answer comes in: the old place
+    at(3700, () => {
+      report.intro.beat = 'reply';
+      this.replyMessage(boy.x - 24, boy.y - 84, C.introReply);
+    });
+    at(5400, () => boy.setFrame(0));
     // pockets the phone, walks to the kart and climbs in; 沐沐 cheers
-    at(4100, () => {
+    at(5700, () => {
       report.intro.beat = 'board';
       boy.setFrame(1).setFlipX(true);
       let step = 0;
@@ -89,7 +95,7 @@ export class Intro2Scene extends Phaser.Scene {
         },
       });
     });
-    at(7600, () => this.finish('watched'));
+    at(9200, () => this.finish('watched'));
     this.cameras.main.fadeIn(300, 255, 255, 255);
   }
 
@@ -106,6 +112,22 @@ export class Intro2Scene extends Phaser.Scene {
     this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 220, ease: 'Back.Out' });
     this.time.delayedCall(450, () => sfx.send());
     this.time.delayedCall(1300, () => this.tweens.add({ targets: c, alpha: 0, y: y - 8, duration: 250 }));
+  }
+
+  /** Her answer: a white bubble from the other side, with her name over it. */
+  private replyMessage(x: number, y: number, msg: string) {
+    const t = text(this, 0, 0, msg, 12, '#5a4650').setOrigin(0.5);
+    const w = t.width + 16;
+    const g = this.add.graphics();
+    g.fillStyle(0x5a4650, 1).fillRoundedRect(-w / 2 - 1, -11, w + 2, 22, 8);
+    g.fillStyle(0xfff8ee, 1).fillRoundedRect(-w / 2, -10, w, 20, 7);
+    g.fillTriangle(-w / 2 + 4, 9, -w / 2 + 12, 9, -w / 2 + 6, 15);
+    const parts: Phaser.GameObjects.GameObject[] = [g, t];
+    if (CONFIG.story.girlName) parts.push(text(this, -w / 2, -13, CONFIG.story.girlName, 12, '#c0607a').setOrigin(0, 1).setStroke('#fff3e0', 3));
+    const c = this.add.container(Math.min(Math.max(x, w / 2 + 6), 474 - w / 2), y, parts).setDepth(40).setScale(0.3).setAlpha(0);
+    this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 220, ease: 'Back.Out' });
+    sfx.chime();
+    this.time.delayedCall(1700, () => this.tweens.add({ targets: c, alpha: 0, y: y - 8, duration: 250 }));
   }
 
   private finish(how: 'skipped' | 'watched') {

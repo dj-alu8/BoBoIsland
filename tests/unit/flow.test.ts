@@ -47,7 +47,7 @@ describe('chapter routing', () => {
     const p1 = Journey.at('chapter1', 'photo').enter(fresh).data;
     const p2 = Journey.at('chapter2', 'photo').enter(fresh).data;
     expect(p1).toMatchObject({ title: CONFIG.story.photoTitle, content: 'picnic', next: 'chapter2', pairWith: 'memory' });
-    expect(p2).toMatchObject({ title: CONFIG.chapter2.photoTitle, content: 'gate', next: null, chapter: 2 });
+    expect(p2).toMatchObject({ title: CONFIG.chapter2.photoTitle, content: 'exit4', next: null, chapter: 2 });
   });
 
   it('a step can be entered directly with stand-in state', () => {
@@ -97,7 +97,8 @@ describe('完成 and first completion', () => {
   it('the album names where each photo was taken', () => {
     expect(photoPlace(photo('old'))).toBe('大樹下');
     expect(photoPlace(photo('a', { chapter: 1, kind: 'meet', spot: 'rock' }))).toBe('矮平台上');
-    expect(photoPlace(photo('b', { chapter: 2, kind: 'meet' }))).toBe('北科校門口');
+    expect(photoPlace(photo('b', { chapter: 2, kind: 'meet' }))).toBe('北科校門口'); // saved before the move to 4 號出口
+    expect(photoPlace(photo('e', { chapter: 2, kind: 'meet', place: 'exit4' }))).toBe('忠孝新生站 4 號出口');
     expect(photoPlace(photo('c', { chapter: 2, kind: 'roadside' }))).toBe('兜風路上');
   });
 

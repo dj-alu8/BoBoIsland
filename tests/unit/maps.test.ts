@@ -35,9 +35,9 @@ describe('the forest drive is kept exactly as it was', () => {
 });
 
 describe('the city maps are drawn from the layout data, unchanged', () => {
-  it('builds the same 南一中 → 南商 and 北市大 → 北科 maps', () => {
+  it('builds the same 南一中 → 南商 and 北市大 → 4 號出口 maps', () => {
     expect(fingerprint(buildWorld(CITY))).toBe('8dd5a3e03c2e6e08');
-    expect(fingerprint(buildWorld(TAIPEI))).toBe('c8ed0b3f961dda09');
+    expect(fingerprint(buildWorld(TAIPEI))).toBe('6c2e8a320e3be5e8');
   });
 });
 

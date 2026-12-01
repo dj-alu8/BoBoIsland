@@ -72,7 +72,7 @@ function arriving(L: DriveLayout): Kart {
 describe('停車', () => {
   for (const [name, L, pose] of [
     ['南商: by the kerb, nose east', CITY, { x: 34.1 * TILE, y: 63.85 * TILE, heading: 0 }],
-    ['北科: turned in at the gate, nose north', TAIPEI, { x: 80.5 * TILE, y: 9.6 * TILE, heading: -Math.PI / 2 }],
+    ['4 號出口: left into 新生南路, at the right-hand kerb, nose north', TAIPEI, { x: 63.6 * TILE, y: 7.4 * TILE, heading: -Math.PI / 2 }],
   ] as const) {
     it(`ends exactly in the final pose — ${name}`, () => {
       const path = planParking(arriving(L), L.park!);

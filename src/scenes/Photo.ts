@@ -36,8 +36,8 @@ export class PhotoScene extends Phaser.Scene {
     this.cameras.main.fadeIn(300, 255, 255, 255);
 
     const createdAt = Date.now();
-    const content = this.given.content === 'gate'
-      ? { kind: 'gate' as const }
+    const content = this.given.content === 'exit4'
+      ? { kind: 'exit4' as const }
       : { kind: 'picnic' as const, spot: this.spot, strawberries: this.trip.strawberries, cookies: this.trip.cookies, swatted: this.swatted };
     const rt = compose(this, content, this.given.title, createdAt);
     rt.setPosition(150, 132).setRotation(-0.035).setDepth(10);
@@ -58,6 +58,7 @@ export class PhotoScene extends Phaser.Scene {
           title: this.given.title,
           chapter: this.given.chapter,
           kind: 'meet',
+          ...(this.given.content === 'exit4' ? { place: 'exit4' as const } : {}),
         };
         this.afterSnapshot(photo, [rt, shadow]);
       });

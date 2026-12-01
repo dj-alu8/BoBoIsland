@@ -6,10 +6,11 @@
 import Phaser from 'phaser';
 import { CONFIG, FONT } from '../config';
 import { sfx } from '../audio';
-import { Controls } from '../controls';
+import { Controls, isTouchDevice } from '../controls';
 import { DEBUG, applySpeed, report, virtualInput } from '../debug';
 import { PHOTO_H, PHOTO_W, loadTexture, memoryPhoto } from '../photo/polaroid';
 import { Storage } from '../storage';
+import { PICNIC_TOUCH } from '../story/stage';
 import { play } from '../story/play';
 import { SpeechBubble, text } from '../ui';
 
@@ -17,6 +18,8 @@ const GROUND = 232;
 /** where 沐沐 stops, beside the two of them */
 const ARRIVE = 318;
 const WALK_SPEED = 64;
+/** how far right 沐沐 walks on her own before the walk hint fades */
+const HINT_STEPS = 36;
 
 type Beat = 'card' | 'home' | 'tap' | 'inside' | 'walk' | 'arrived' | 'freeze' | 'flip' | 'highschool';
 
@@ -28,6 +31,9 @@ export class PrologueScene extends Phaser.Scene {
   private mumu: Phaser.GameObjects.Sprite | null = null;
   private momo: Phaser.GameObjects.Sprite | null = null;
   private walkClock = 0;
+  /** the walk hint (and, on touch, the ring round the ▶ button) while it's up */
+  private hint: Phaser.GameObjects.GameObject[] = [];
+  private walkedRight = 0;
 
   constructor() {
     super('Prologue');
@@ -35,11 +41,13 @@ export class PrologueScene extends Phaser.Scene {
 
   create() {
     report.scene = 'Prologue';
-    report.prologue = { how: '', beat: '', mumuX: 0 };
+    report.prologue = { how: '', beat: '', mumuX: 0, hint: '', hintGone: false };
     applySpeed(this);
     this.done = false;
     this.controls = null;
     this.mumu = this.momo = null;
+    this.hint = [];
+    this.walkedRight = 0;
     this.bubble = new SpeechBubble(this);
     this.events.on('update', () => this.bubble.update());
     memoryPhoto(this); // start composing the frozen moment early
@@ -69,7 +77,12 @@ export class PrologueScene extends Phaser.Scene {
     const dir = (this.controls.held('right') ? 1 : 0) - (this.controls.held('left') ? 1 : 0);
     this.walkClock += dt;
     if (dir) {
+      const x0 = m.x;
       m.x = Phaser.Math.Clamp(m.x + dir * WALK_SPEED * dt, 14, ARRIVE);
+      if (dir > 0) {
+        this.walkedRight += m.x - x0;
+        if (this.walkedRight >= HINT_STEPS) this.fadeHint();
+      }
       m.setFlipX(dir < 0).setFrame(1 + (Math.floor(this.walkClock * 6) % 2));
     } else m.setFrame(0);
     // 摸摸 ambles after, a body-length behind
@@ -234,11 +247,9 @@ export class PrologueScene extends Phaser.Scene {
     this.momo = this.add.sprite(-10, GROUND, 'cat_momo', 0).setOrigin(0.5, 1).setDepth(5);
     this.mumu = this.add.sprite(24, GROUND, 'cat_mumu', 0).setOrigin(0.5, 1).setDepth(6);
 
-    const hint = text(this, 240, 40, C.walkHint, 12, '#5a4650').setOrigin(0.5).setStroke('#ffffff', 3);
-    this.tweens.add({ targets: hint, alpha: 0.4, duration: 700, yoyo: true, repeat: -1 });
     this.controls = new Controls(this, 'picnic');
     for (const a of ['jump', 'action', 'action2'] as const) this.controls.setVisible(a, false);
-    this.at(300, () => this.setBeat('walk'));
+    this.at(300, () => { this.setBeat('walk'); this.showHint(); });
     // their own lines, if any were written in, as 沐沐 comes close
     let said = 0;
     const listen = this.time.addEvent({
@@ -250,7 +261,34 @@ export class PrologueScene extends Phaser.Scene {
         if (said >= C.lines.length) listen.remove();
       },
     });
-    this.events.once('prologue-arrived', () => { hint.destroy(); listen.remove(); });
+    this.events.once('prologue-arrived', () => { this.fadeHint(); listen.remove(); });
+  }
+
+  /** 沐沐 can walk now: say which button and where to, in the way this device plays. */
+  private showHint() {
+    const touch = isTouchDevice(this);
+    const words = touch ? CONFIG.prologue.campus.walkHint.touch : CONFIG.prologue.campus.walkHint.keys;
+    const label = text(this, 240, 40, words, 12, '#5a4650').setOrigin(0.5).setStroke('#ffffff', 3).setAlpha(0);
+    this.hint = [label];
+    this.tweens.add({ targets: label, alpha: 1, duration: 300 });
+    if (touch) {
+      // a soft ring round the ▶ button the words point at
+      const btn = PICNIC_TOUCH.find((b) => b.action === 'right')!;
+      const ring = this.add.circle(btn.x, btn.y, btn.r + 4).setStrokeStyle(2, 0xff8fb1).setDepth(9001).setScrollFactor(0);
+      this.tweens.add({ targets: ring, scale: 1.18, alpha: 0.35, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+      this.hint.push(ring);
+    }
+    report.prologue.hint = words;
+  }
+
+  /** She's got it: the hint eases away, and she walks the rest of the way on her own. */
+  private fadeHint() {
+    if (!this.hint.length) return;
+    const parts = this.hint;
+    this.hint = [];
+    report.prologue.hintGone = true;
+    this.tweens.killTweensOf(parts);
+    this.tweens.add({ targets: parts, alpha: 0, duration: 600, ease: 'Sine.Out', onComplete: () => parts.forEach((p) => p.destroy()) });
   }
 
   private arrive() {

@@ -92,6 +92,8 @@ export type AssetKey =
   | 'jingfu25'
   | 'ey25'
   | 'ntut_gate25'
+  | 'mrt_exit'
+  | 'mrt_exit25'
   | 'ntut_bldg25';
 
 /** v = short hash of the PNG: the loader puts it in the URL, so no cache can hand out an old picture */
@@ -127,7 +129,7 @@ export const ASSETS: readonly AssetEntry[] = [
   { key: 'icon_sound', file: 'icon_sound.png', type: 'sheet', fw: 14, fh: 12, v: '76cdc674' },
   { key: 'cat_momo', file: 'cat_momo.png', type: 'sheet', fw: 30, fh: 24, v: '11f29fcc' },
   { key: 'cat_mumu', file: 'cat_mumu.png', type: 'sheet', fw: 28, fh: 24, v: '37910ad2' },
-  { key: 'kart_side', file: 'kart_side.png', type: 'sheet', fw: 50, fh: 32, v: 'b366d300' },
+  { key: 'kart_side', file: 'kart_side.png', type: 'sheet', fw: 50, fh: 32, v: 'a0d4ccb2' },
   { key: 'house_side', file: 'house_side.png', type: 'image', v: 'c3e15ff3' },
   { key: 'big_tree', file: 'big_tree.png', type: 'image', v: '415ca567' },
   { key: 'rock', file: 'rock.png', type: 'image', v: '328dc997' },
@@ -190,5 +192,7 @@ export const ASSETS: readonly AssetEntry[] = [
   { key: 'jingfu25', file: 'jingfu25.png', type: 'image', v: 'fb41747b' },
   { key: 'ey25', file: 'ey25.png', type: 'image', v: 'd33977ab' },
   { key: 'ntut_gate25', file: 'ntut_gate25.png', type: 'image', v: '98f4bd55' },
+  { key: 'mrt_exit', file: 'mrt_exit.png', type: 'image', v: '8a6cb463' },
+  { key: 'mrt_exit25', file: 'mrt_exit25.png', type: 'image', v: '1e5f251d' },
   { key: 'ntut_bldg25', file: 'ntut_bldg25.png', type: 'image', v: 'a1992c13' },
 ];

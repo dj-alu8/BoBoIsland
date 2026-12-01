@@ -34,6 +34,8 @@ export interface Photo {
   chapter?: 1 | 2;
   /** 'meet' = the chapter's own photo (default), 'roadside' = stopped along the way */
   kind?: 'meet' | 'roadside';
+  /** 第二章's photo at 忠孝新生站 4 號出口; 第二章 photos without it were taken at the 北科 main gate */
+  place?: 'exit4';
 }
 
 export const Storage = {

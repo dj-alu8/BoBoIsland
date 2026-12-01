@@ -43,7 +43,7 @@ export interface SceneInputs {
     chapter: ChapterId;
     title: string;
     /** which picture the polaroid shows */
-    content: 'picnic' | 'gate';
+    content: 'picnic' | 'exit4';
     trip: TripData;
     spot: Spot;
     swatted: Snack | null;
@@ -114,7 +114,7 @@ export const FLOWS: Record<FlowId, Flow> = {
         id: 'photo',
         scene: 'Photo',
         input: (s, p) => ({
-          chapter: 2, title: CONFIG.chapter2.photoTitle, content: 'gate',
+          chapter: 2, title: CONFIG.chapter2.photoTitle, content: 'exit4',
           trip: tripOf(s), spot: 'tree', swatted: null, pairWith: p.pairSeen ? null : 'chapter1', next: null,
         }),
       },
@@ -136,7 +136,7 @@ export function chapterPhoto(photos: Photo[], chapter: ChapterId): Photo | null 
 /** Where a photo was taken, as the album says it. */
 export function photoPlace(p: Photo): string {
   if (p.kind === 'roadside') return '兜風路上';
-  if (p.chapter === 2) return `${CONFIG.chapter2.schools.girl}校門口`;
+  if (p.chapter === 2) return p.place === 'exit4' ? CONFIG.chapter2.meetPlace.place : `${CONFIG.chapter2.schools.girl}校門口`;
   return p.spot === 'rock' ? '矮平台上' : '大樹下';
 }
 

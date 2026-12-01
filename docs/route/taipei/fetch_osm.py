@@ -60,6 +60,23 @@ out geom tags;""", "roads.json")
     for e in d["elements"]:
         if "highway" not in e["tags"]:
             print("  landmark", e["type"], e["id"], e["tags"].get("name"))
+elif step == "exit4":
+    # 捷運忠孝新生站 entrances and the 忠孝東路 / 新生南北路 roads around the crossing
+    d = overpass("""[out:json][timeout:120];
+(
+  node["railway"="subway_entrance"](25.0405,121.5300,25.0440,121.5360);
+  node["entrance"](25.0405,121.5300,25.0440,121.5360)["name"~"忠孝新生"];
+  way["highway"~"^(trunk|primary|secondary)$"]["name"~"忠孝東路|新生南路|新生北路"](25.0405,121.5300,25.0440,121.5360);
+  nwr["name"~"忠孝新生"](25.0405,121.5300,25.0440,121.5360);
+);
+out geom tags;""", "exit4.json")
+    for e in d["elements"]:
+        t = e.get("tags", {})
+        if e["type"] == "node":
+            print("node", e["id"], e["lat"], e["lon"], {k: v for k, v in t.items() if k in ("ref", "name", "railway", "entrance", "wheelchair", "level")})
+        else:
+            g = e.get("geometry", [])
+            print(e["type"], e["id"], t.get("name"), t.get("highway"), t.get("oneway"), g[:1], g[-1:])
 elif step == "route":
     a, b = sys.argv[2], sys.argv[3]  # lon,lat
     url = f"https://router.project-osrm.org/route/v1/driving/{a};{b}?steps=true&geometries=geojson&overview=full&alternatives=3"

@@ -1,4 +1,4 @@
-"""Chapter 2 route comparison: the real 臺北市立大學博愛校區 → 國立臺北科技大學 drive (OpenStreetMap / OSRM) beside
+"""Chapter 2 route comparison: the real 臺北市立大學博愛校區 → 捷運忠孝新生站 4 號出口 drive (OpenStreetMap / OSRM) beside
 the game's Taipei map. Reads data/roads.json, data/osrm_curb_gate.json, data/game_taipei.json
 (npx vite-node docs/route/taipei/dump-game.ts). Writes route-map.html; render: node docs/route/taipei/shoot-map.mjs
 Run: python docs/route/taipei/draw_route_map.py"""
@@ -24,9 +24,9 @@ REAL = {
     "5": ((121.517673, 25.039021), "景福門圓環：逆時針繞約四分之三圈，城門在左"),
     "6": ((121.519715, 25.04558), "中山南路 → 右轉忠孝東路一段"),
     "7": ((121.52096, 25.04632), "行政院（左手）"),
-    "8": ((121.5353514, 25.0421707), "國立臺北科技大學 忠孝東路正校門（左手），左轉進校門車道停車"),
+    "8": ((121.5332046, 25.0424584), "捷運忠孝新生站 4 號出口（東北角）：左轉新生南路，靠右路邊停車"),
 }
-GAME_KEYS = {"1": "utaipei_gate", "2": "chongqing_turn", "3": "president", "4": "ketagalan_turn", "5": "roundabout", "6": "zhongxiao_turn", "7": "ey", "8": "ntut_gate"}
+GAME_KEYS = {"1": "utaipei_gate", "2": "chongqing_turn", "3": "president", "4": "ketagalan_turn", "5": "roundabout", "6": "zhongxiao_turn", "7": "ey", "8": "exit4"}
 CIRC = {"1": "①", "2": "②", "3": "③", "4": "④", "5": "⑤", "6": "⑥", "7": "⑦", "8": "⑧"}
 W, H, PAD = 560, 520, 36
 
@@ -55,7 +55,12 @@ def north(x, y):
 
 
 # ---- real
-route_m = [m(*c) for c in osrm["geometry"]["coordinates"]]
+# OSRM's route runs to the 北科 gate; the date ends earlier: cut it at the 忠孝東路 × 新生南路 crossing, then a left
+# turn north up 新生南路 to 4 號出口 on the north-east corner
+CROSSING = (121.53300, 25.04225)
+coords = osrm["geometry"]["coordinates"]
+cut = min(range(len(coords)), key=lambda i: (coords[i][0] - CROSSING[0]) ** 2 + (coords[i][1] - CROSSING[1]) ** 2)
+route_m = [m(*c) for c in coords[:cut + 1]] + [m(*CROSSING), m(121.53312, 25.04246)]
 xs = [p[0] for p in route_m]; ys = [p[1] for p in route_m]
 x0, x1, y0, y1 = min(xs) - 150, max(xs) + 150, min(ys) - 150, max(ys) + 150
 s = min((W - 2 * PAD) / (x1 - x0), (H - 2 * PAD - 30) / (y1 - y0))
@@ -131,13 +136,13 @@ body{{margin:0;background:#fff8ee;font-family:"Microsoft JhengHei","Noto Sans TC
 svg{{background:#fff;border:1px solid #e6d8c8}} table{{border-collapse:collapse;font-size:13px;margin-top:10px}} td{{padding:3px 8px}}
 td.n{{background:#e0567a;color:#fff;font-weight:700;text-align:center;border-radius:10px}} .foot{{font-size:11px;color:#6b5a63;margin-top:8px}}
 </style></head><body><div class=wrap>
-<h1>第二章路線對照：臺北市立大學博愛校區 → 國立臺北科技大學（實際道路 vs 遊戲關卡）</h1>
-<p class=sub>相同編號＝相同地點／轉彎。兩張圖都北方朝上；藍線＝行車方向。實際約 3.58 km（OSRM 約 5 分鐘）；遊戲以巡航速度直達約 42 秒。</p>
+<h1>第二章路線對照：臺北市立大學博愛校區 → 捷運忠孝新生站 4 號出口（實際道路 vs 遊戲關卡）</h1>
+<p class=sub>相同編號＝相同地點／轉彎。兩張圖都北方朝上；藍線＝行車方向。實際約 3.4 km（約 5 分鐘）；遊戲以巡航速度直達約 36 秒。</p>
 <div class=panels>
 <div class=panel><h2>實際道路（OpenStreetMap / OSRM）</h2><svg width="{W}" height="{H}">{"".join(real)}</svg></div>
 <div class=panel><h2>遊戲台北關卡（1 格 = 16 px）</h2><svg width="{W}" height="{H}">{"".join(gm)}</svg></div>
 </div><table>{legend}</table>
-<div class=foot>地圖資料 © OpenStreetMap contributors（ODbL）；路線由 OSRM 依 OSM 計算（終點指定在北科正校門路緣側）。遊戲保留轉彎順序與方向、圓環繞行方向、地標與校門側別；直線縮短。</div>
+<div class=foot>地圖資料 © OpenStreetMap contributors（ODbL）；路線由 OSRM 依 OSM 計算，到忠孝東路 × 新生南路口截斷，再左轉新生南路到 4 號出口（OSM node 3273605578；出口位置依台北捷運官方站圖）。遊戲保留轉彎順序與方向、圓環繞行方向、地標與出口側別；直線縮短。</div>
 </div></body></html>"""
 (HERE / "route-map.html").write_text(page, encoding="utf8")
 print("route-map.html written")

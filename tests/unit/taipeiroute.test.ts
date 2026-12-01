@@ -1,4 +1,4 @@
-// Chapter 2 must follow the real route from 臺北市立大學博愛校區 to 國立臺北科技大學 (docs/route/taipei/):
+// Chapter 2 must follow the real route from 臺北市立大學博愛校區 to 捷運忠孝新生站 4 號出口 (docs/route/taipei/):
 // the order of turns and landmarks, which hand each is on, the way round 景福門, and how we arrive.
 import { describe, expect, it } from 'vitest';
 import { CONFIG } from '../../src/config';
@@ -31,20 +31,21 @@ const turnAt = (t: [number, number]) => {
   return wrap(heading(Math.min(route.length - 1, i + 14)) - heading(Math.max(0, i - 14)));
 };
 
-describe('chapter 2 follows the real 北市大 → 北科 route', () => {
+describe('chapter 2 follows the real 北市大 → 忠孝新生站 4 號出口 route', () => {
   it('starts outside the 北市大 gate heading west on 愛國西路, the campus on the right', () => {
     expect(Math.abs(wrap(heading(3) - Math.PI))).toBeLessThan(0.3);
     expect(sideOf(lm('utaipei_gate').tile)).toBe('right');
   });
 
   it('passes the turns and landmarks in the real order', () => {
-    const order = ['chongqing_turn', 'president', 'ketagalan_turn', 'roundabout', 'zhongxiao_turn', 'ey', 'ntut_gate'];
+    const order = ['chongqing_turn', 'president', 'ketagalan_turn', 'roundabout', 'zhongxiao_turn', 'ey', 'xinsheng_turn', 'exit4'];
     const idx = order.map((k) => at(lm(k).tile));
     for (let i = 1; i < idx.length; i++) expect(idx[i], `${order[i - 1]} before ${order[i]}`).toBeGreaterThanOrEqual(idx[i - 1]);
   });
 
-  it('turns right into 重慶南路, right into 凱達格蘭大道 and right into 忠孝東路', () => {
+  it('turns right into 重慶南路, right into 凱達格蘭大道, right into 忠孝東路, then left into 新生南路', () => {
     for (const k of ['chongqing_turn', 'ketagalan_turn', 'zhongxiao_turn']) expect(turnAt(lm(k).tile), k).toBeGreaterThan(0.7);
+    expect(turnAt(lm('xinsheng_turn').tile)).toBeLessThan(-0.7);
   });
 
   it('keeps 總統府 and 行政院 on the left, as in real life', () => {
@@ -67,20 +68,29 @@ describe('chapter 2 follows the real 北市大 → 北科 route', () => {
     expect(sideOf([r.x, r.y])).toBe('left');
   });
 
-  it('arrives heading east on 忠孝東路 with the 北科 main gate on the left (north), then turns in to park', () => {
-    expect(Math.abs(wrap(heading(route.length - 4)))).toBeLessThan(0.3);
-    expect(sideOf(lm('ntut_gate').tile)).toBe('left');
+  it('ends heading north on 新生南路 and parks at the right-hand kerb, 4 號出口 just beside on the north-east corner', () => {
+    expect(Math.abs(wrap(heading(route.length - 4) + Math.PI / 2))).toBeLessThan(0.3);
+    expect(sideOf(lm('exit4').tile)).toBe('right');
     const P = TAIPEI.park!;
-    expect(P.y * TILE).toBeLessThan(route[route.length - 1].y); // the parking spot is north of the road
-    expect(w.ground[Math.floor(P.y) * TAIPEI.mapW + Math.floor(P.x)]).not.toBe(Ground.Blocked);
+    const end = route[route.length - 1];
+    expect(P.x * TILE).toBeGreaterThan(end.x); // pulled over to the right of the lane
+    expect(w.ground[Math.floor(P.y) * TAIPEI.mapW + Math.floor(P.x)]).toBe(Ground.Road);
+    // she waits on the sidewalk a few steps from the kart; the exit's box (anchored at its middle, the ④ column on its
+    // near end) stands just beyond her
+    const exit4 = lm('exit4').art!;
+    for (const a of exit4) {
+      const [ax, ay] = a.at;
+      expect(Math.hypot(ax - P.x, ay - P.y), a.key).toBeLessThan(a.key === 'girl' ? 4 : 7.5);
+      expect(w.ground[Math.floor(ay - 0.5) * TAIPEI.mapW + Math.floor(ax)], a.key).not.toBe(Ground.Road);
+    }
   });
 
-  it('takes about 35–50 seconds straight through at the usual cruise speed', () => {
+  it('takes about half a minute straight through at the usual cruise speed', () => {
     let d = 0;
     for (let i = 1; i < route.length; i++) d += Math.hypot(route[i].x - route[i - 1].x, route[i].y - route[i - 1].y);
     const s = d / CONFIG.cruiseSpeed;
-    expect(s).toBeGreaterThanOrEqual(35);
-    expect(s).toBeLessThanOrEqual(48);
+    expect(s).toBeGreaterThanOrEqual(28);
+    expect(s).toBeLessThanOrEqual(40);
   });
 
   it('can be driven end to end', () => {

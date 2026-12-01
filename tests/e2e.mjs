@@ -74,7 +74,7 @@ const inspectLatestPhoto = (page) => page.evaluate(async () => {
   const d = ctx.getImageData(6, 6, 200, 136).data; // picture area only, not the caption
   const want = {
     strawberryRed: 0xef6b7b, momoGinger: 0xe9a65f, mumuGinger: 0xefb26e,
-    boyShirt: 0xd8c08e, girlSkirt: 0x2c3b66, boyBag: 0x2c4f86, girlBag: 0xc9976b, schoolPlate: 0xfff4dc,
+    boyShirt: 0xd8c08e, girlSkirt: 0x2c3b66, boyBag: 0x2c4f86, girlBag: 0xc9976b, schoolPlate: 0xfff4dc, exitBlue: 0x1f5fa8,
   };
   const n = Object.fromEntries(Object.keys(want).map((k) => [k, 0]));
   for (let i = 0; i < d.length; i += 4) {
@@ -233,7 +233,7 @@ async function forestRun(page, device) {
 }
 
 /**
- * Chapter 2《下課了，北科見》: HSR ride → 北市大 → the Taipei drive → parked at the 北科 gate → the meeting →
+ * Chapter 2《下課了，北科見》: HSR ride → 北市大 → the Taipei drive → parked by 忠孝新生站 4 號出口 → the meeting →
  * the player takes the photo. entry 'next' = the 下一章 button on chapter 1's photo page, 'title' = the title-screen
  * entry for players who already have chapter 1's photo (cut-scenes skipped this time).
  */
@@ -290,6 +290,17 @@ async function chapter2Run(page, device, entry) {
   await page.screenshot({ path: `${OUT}/${label}-parked.png` });
   const d = await report(page);
   await waitScene(page, 'Meet2', 30000);
+  // first the exit and its ④, then she is already there waiting; she only waves once the kart has parked
+  await waitFor(page, () => window.__bubble.report.meet2.beat === 'waiting', null, 30000);
+  await page.screenshot({ path: `${OUT}/${label}-meet-exit4.png` });
+  const parkedFirst = await page.evaluate(() => new Promise((ok) => {
+    let parked = false;
+    const t = setInterval(() => {
+      const b = window.__bubble.report.meet2.beat;
+      if (b === 'parked') parked = true;
+      if (b === 'noticed' || b === 'wave') { clearInterval(t); ok(parked); }
+    }, 10);
+  }));
   await waitFor(page, () => window.__bubble.report.meet2.beat === 'wave', null, 30000);
   await page.screenshot({ path: `${OUT}/${label}-meet-wave.png` });
   await waitFor(page, () => window.__bubble.report.meet2.beat === 'point', null, 30000);
@@ -309,7 +320,7 @@ async function chapter2Run(page, device, entry) {
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('bubble-isle.photos') || '[]'));
   const p2 = saved.at(-1);
   const pic = await inspectLatestPhoto(page);
-  return { parked: d, r, p2, pic, added: saved.length - photosBefore, watch };
+  return { parked: d, r, p2, pic, added: saved.length - photosBefore, watch, parkedFirst };
 }
 
 async function suite(device, opts) {
@@ -392,16 +403,17 @@ async function suite(device, opts) {
       check(`${device} ch2: HSR ride and the 北市大 start watched in full`, c2.r.train.beat === 'done' && c2.r.intro.how === 'watched', `${c2.r.train.beat} / ${c2.r.intro.how}`);
     } else {
       check(`${device} ch2: entered from the title screen (chapter 1's photo is in the album), cut-scenes skipped`, c2.r.train.beat === 'skipped' && c2.r.intro.how === 'skipped', `${c2.r.train.beat} / ${c2.r.intro.how}`);
-      check(`${device} ch2: Taipei drive straight through takes 35–50 s`, c2.parked.drive.time >= 35 && c2.parked.drive.time <= 50, `${c2.parked.drive.time.toFixed(1)}s`);
+      check(`${device} ch2: Taipei drive straight through takes 30–45 s`, c2.parked.drive.time >= 30 && c2.parked.drive.time <= 45, `${c2.parked.drive.time.toFixed(1)}s`);
     }
-    check(`${device} ch2 (${entry}): parks at the 北科 gate, then 摸摸 speaks`,
+    check(`${device} ch2 (${entry}): parks by 4 號出口, then 摸摸 speaks`,
       pk.state === 'parked' && pk.lineGapMs >= 300,
       `stop (${pk.x?.toFixed(0)}, ${pk.y?.toFixed(0)}) heading ${pk.heading?.toFixed(2)}`);
-    check(`${device} ch2 (${entry}): the meeting plays to the end and the player takes the 北科 photo`, c2.r.meet2.beat === 'photo' && c2.r.photo.saved && c2.r.chapter === 2);
-    check(`${device} ch2 (${entry}): photo saved as 下課了，北科見 with both of them and both cats under the 北科 name plate`,
-      c2.p2.chapter === 2 && c2.p2.kind === 'meet' && c2.p2.title === '下課了，北科見' && c2.pic.boyShirt > 20 && c2.pic.girlSkirt > 10 && c2.pic.momoGinger > 15 && c2.pic.mumuGinger > 30 && c2.pic.schoolPlate > 40,
+    check(`${device} ch2 (${entry}): at 4 號出口 she is already waiting, and only looks up and waves once the kart has parked`, c2.parkedFirst === true);
+    check(`${device} ch2 (${entry}): the meeting plays to the end and the player takes the photo at 4 號出口`, c2.r.meet2.beat === 'photo' && c2.r.photo.saved && c2.r.chapter === 2);
+    check(`${device} ch2 (${entry}): photo saved as 下課了，北科見 with both of them and both cats and the ④ of 4 號出口, its place in the album`,
+      c2.p2.chapter === 2 && c2.p2.kind === 'meet' && c2.p2.title === '下課了，北科見' && c2.pic.boyShirt > 20 && c2.pic.girlSkirt > 10 && c2.pic.momoGinger > 15 && c2.pic.mumuGinger > 30 && c2.pic.exitBlue > 200 && c2.p2.place === 'exit4',
       JSON.stringify({ title: c2.p2.title, ...c2.pic }));
-    if (entry === 'next') check(`${device} ch2: first time through, the 南商 and 北科 photos are shown side by side`, c2.r.photo.pairShown === true);
+    if (entry === 'next') check(`${device} ch2: first time through, the 南商 and 4 號出口 photos are shown side by side`, c2.r.photo.pairShown === true);
     else check(`${device} ch2: second time, no side-by-side again`, c2.r.photo.pairShown === false);
   }
 
@@ -454,6 +466,61 @@ try {
     const went = await waitScene(page, 'Train', 10000).then(() => true, () => false);
     check('第一章 done with an empty album: the title still offers 第二章', went, await page.evaluate(() => window.__bubble.report.scene));
     await page.context().close();
+  }
+
+  // ---- 前導's walk with real input, no autopilot: the hint names this device's button, short presses and releases
+  // keep her going, it fades once she has walked a few steps, and she still reaches the pair → photo → high school
+  for (const [device, opts] of [['Phone', PHONE], ['Desktop', DESKTOP]]) {
+    const pg = await newPage(opts);
+    const touch = !!opts.hasTouch;
+    await pg.goto(`${BASE}?test`);
+    await waitScene(pg, 'Title');
+    await pg.waitForTimeout(500);
+    if (touch) { pg.__touch = true; await press(pg, 352, 140); } else await pg.keyboard.press('Enter');
+    await waitScene(pg, 'Prologue');
+    // she taps the old photo (Enter on the keyboard) to step into it
+    await waitFor(pg, () => window.__bubble.report.prologue.beat === 'tap', null, 30000);
+    await pg.waitForTimeout(300);
+    if (touch) {
+      const at = await pg.evaluate(() => { const find = (l) => { for (const o of l) { if (o.type === 'Container' && o.input?.enabled) return o; const f = o.list && find(o.list); if (f) return f; } return null; }; const c = find(window.__game.scene.getScene('Prologue').children.list); const m = c.getWorldTransformMatrix(); return { x: m.tx, y: m.ty }; });
+      await press(pg, at.x, at.y);
+    } else await pg.keyboard.press('Enter');
+    await waitFor(pg, () => window.__bubble.report.prologue.beat === 'walk', null, 30000);
+    await pg.waitForTimeout(400);
+    const want = touch ? '按住 ▶，帶沐沐去找他們' : '按住 →，帶沐沐去找他們';
+    const onScreen = () => pg.evaluate(() => { const out = []; const walk = (o) => { if (o.type === 'Text' && o.visible && o.alpha > 0.05) out.push(o.text); (o.list ?? []).forEach(walk); }; window.__game.scene.getScene('Prologue').children.list.forEach(walk); return out; });
+    const r0 = (await report(pg)).prologue;
+    check(`${device} 前導: the walk hint appears once 沐沐 can move, naming ${touch ? 'the ▶ button' : 'the → key'}`, r0.hint === want && (await onScreen()).includes(want), JSON.stringify(r0));
+    await pg.screenshot({ path: `${OUT}/${device.toLowerCase()}-prologue-hint.png` });
+    // hold / release the right control, the way she would
+    const cdp = touch ? await pg.context().newCDPSession(pg) : null;
+    const btn = await gamePoint(pg, 84, 236);
+    const down = async () => touch ? cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: btn.x, y: btn.y, id: 1 }] }) : pg.keyboard.down('ArrowRight');
+    const up = async () => touch ? cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }) : pg.keyboard.up('ArrowRight');
+    const x0 = r0.mumuX;
+    await down(); await pg.waitForTimeout(120); await up();
+    await pg.waitForTimeout(300);
+    const r1 = (await report(pg)).prologue;
+    check(`${device} 前導: a short press nudges 沐沐 along; the hint stays until she has walked a few steps`, r1.mumuX > x0 && !r1.hintGone, `${x0} → ${r1.mumuX}, hintGone ${r1.hintGone}`);
+    await pg.waitForTimeout(300);
+    const r1b = (await report(pg)).prologue;
+    check(`${device} 前導: let go and 沐沐 stops`, r1b.mumuX === r1.mumuX, `${r1.mumuX} → ${r1b.mumuX}`);
+    await down(); await pg.waitForTimeout(900); await up();
+    await pg.waitForTimeout(700);
+    const r2 = (await report(pg)).prologue;
+    check(`${device} 前導: after a few steps right the hint has faded`, r2.hintGone && !(await onScreen()).includes(want), JSON.stringify(r2));
+    await pg.screenshot({ path: `${OUT}/${device.toLowerCase()}-prologue-hint-gone.png` });
+    await down();
+    await waitFor(pg, () => window.__bubble.report.prologue.beat !== 'walk', null, 20000);
+    await up();
+    await waitFor(pg, () => window.__bubble.report.prologue.beat === 'freeze', null, 10000);
+    const frozen = (await report(pg)).prologue.mumuX;
+    await waitFor(pg, () => window.__bubble.report.prologue.beat === 'highschool', null, 20000);
+    await pg.waitForTimeout(600);
+    const later = '後來，我們念了不同的高中。';
+    check(`${device} 前導: 沐沐 reaches the pair, the moment freezes, then 「${later}」`, frozen >= 318 && (await onScreen()).includes(later), `mumuX ${frozen}`);
+    await pg.screenshot({ path: `${OUT}/${device.toLowerCase()}-prologue-later.png` });
+    await pg.context().close();
   }
 
   // ---- keyboard wiring on the drive (real key presses, no autopilot)

@@ -41,7 +41,7 @@ export interface Report {
   action2: string;
   intro: { how: '' | 'skipped' | 'watched'; beat: string };
   /** 前導: how it ended and the beat it's on (card, home, tap, inside, walk, freeze, flip, highschool) */
-  prologue: { how: '' | 'skipped' | 'watched'; beat: string; mumuX: number };
+  prologue: { how: '' | 'skipped' | 'watched'; beat: string; mumuX: number; /** the walk hint shown ('' = none yet) */ hint: string; /** it faded once 沐沐 had walked right a few steps */ hintGone: boolean };
   train: { beat: string };
   drive: {
     route: string;
@@ -84,7 +84,7 @@ const blank = (): Report => ({
   action: '',
   action2: '',
   intro: { how: '', beat: '' },
-  prologue: { how: '', beat: '', mumuX: 0 },
+  prologue: { how: '', beat: '', mumuX: 0, hint: '', hintGone: false },
   train: { beat: '' },
   drive: {
     route: '', time: 0, finished: false, balloonsDropped: 0, boxesOpened: 0, maxBoxesByOneBalloon: 0, usedDrift: false,
