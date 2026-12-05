@@ -246,7 +246,10 @@ async function chapter2Run(page, device, entry) {
     await page.goto(`${BASE}?test&autopilot=plain&speed=4`);
     await waitScene(page, 'Title');
     await page.waitForTimeout(500);
-    await press(page, 352, 140); // 繼續: 第一章 is done, so it goes on to 第二章
+    // 第二章 is done too by now (繼續 would go on to 第三章): replay it from the 章節 menu
+    await press(page, 352, 174); // 章節
+    await page.waitForTimeout(300);
+    await press(page, 160, 166); // 第二章 (left column, under 前導 and 第一章)
   }
   await waitScene(page, 'Train');
   if (watch) {
@@ -321,6 +324,122 @@ async function chapter2Run(page, device, entry) {
   const p2 = saved.at(-1);
   const pic = await inspectLatestPhoto(page);
   return { parked: d, r, p2, pic, added: saved.length - photosBefore, watch, parkedFirst };
+}
+
+/**
+ * 第三章 → 第四章 → 尾聲, from a save that has finished 第二章 (seed: which keys the save has). Autopilot plays, at
+ * normal speed so the key moments can be photographed: the 台北 | 捷克 spread with her phone lit, the evening with
+ * his message answered, and the kart waiting for 「一起出發」.
+ */
+async function laterRun(device, opts, seed) {
+  const page = await newPage(opts);
+  page.__touch = !!opts.hasTouch;
+  const label = `${device}-later-${seed}`;
+  await page.goto(`${BASE}?test`);
+  await waitScene(page, 'Title');
+  await page.evaluate((seed) => {
+    localStorage.clear();
+    localStorage.setItem('bubble-isle.prologueSeen', 'true');
+    if (seed === 'flag') localStorage.setItem('bubble-isle.chapter2Done', 'true'); // from before chapters were tracked
+    else localStorage.setItem('bubble-isle.chaptersDone', JSON.stringify([1, 2]));
+  }, seed);
+  await page.goto(`${BASE}?test&autopilot=plain&speed=1`);
+  await waitScene(page, 'Title');
+  await page.waitForTimeout(500);
+  await press(page, 352, 140); // 繼續
+  const went = await waitScene(page, 'LongDistance', 10000).then(() => true, () => false);
+  check(`${label}: 第二章 done, empty album: 繼續 goes straight on to 第三章`, went, await page.evaluate(() => window.__bubble.report.scene));
+  if (!went) { await page.context().close(); return; }
+
+  // 第三章: he sends a photo, her phone lights, it is opened from her side, the page turns: half a year
+  await waitFor(page, () => window.__bubble.report.ch3.beat === 'lit', null, 60000);
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: `${OUT}/${label}-ch3-spread-lit.png` });
+  await waitFor(page, () => window.__bubble.report.ch3.beat === 'opened', null, 30000);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${OUT}/${label}-ch3-opened.png` });
+  await waitFor(page, () => window.__bubble.report.ch3.beat === 'passing', null, 60000);
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${OUT}/${label}-ch3-passing.png` });
+  const r3 = await report(page);
+  await waitFor(page, () => window.__bubble.report.scene === 'Photo' && window.__bubble.report.chapter === 3 && window.__bubble.report.photo.saved, null, 30000);
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${OUT}/${label}-ch3-photo.png` });
+  check(`${label} ch3: a photo was sent and opened on her side, then half a year passed`, r3.ch3.sent.length >= 1 && r3.ch3.opened >= 1, JSON.stringify(r3.ch3));
+  await press(page, 372, 116); // 下一章
+
+  // 第四章: the evening, then graduation
+  await waitScene(page, 'Evening');
+  await waitFor(page, () => window.__bubble.report.ch4.beat === 'reply', null, 30000);
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: `${OUT}/${label}-ch4-evening.png` });
+  await waitScene(page, 'Graduation', 30000);
+  await waitFor(page, () => window.__bubble.report.ch4.beat === 'walk', null, 30000);
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${OUT}/${label}-ch4-walk.png` });
+  await waitFor(page, () => window.__bubble.report.ch4.beat === 'ready', null, 30000);
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: `${OUT}/${label}-ch4-ready.png` });
+  const r4 = await report(page);
+  check(`${label} ch4: sent 今天幾點下班？, then 沐沐 walked up to them at 台大`, r4.ch4.sent === true && r4.ch4.mumuX >= 300, JSON.stringify(r4.ch4));
+  await waitFor(page, () => window.__bubble.report.scene === 'Photo' && window.__bubble.report.chapter === 4 && window.__bubble.report.photo.saved, null, 30000);
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${OUT}/${label}-ch4-photo.png` });
+  await press(page, 372, 116); // 下一章
+
+  // 尾聲: all four in the kart, the camera holds, 「一起出發」, the drive, 竹北
+  await waitScene(page, 'Zhubei');
+  await waitFor(page, () => window.__bubble.report.ending.beat === 'ready', null, 30000);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${OUT}/${label}-ending-ready.png` });
+  const before = await report(page);
+  check(`${label} ending: nobody drives until 一起出發 is pressed`, before.ending.departed === false && before.action === '一起出發', JSON.stringify(before.ending));
+  await waitFor(page, () => window.__bubble.report.ending.beat === 'drive', null, 30000);
+  await page.waitForTimeout(4000);
+  await page.screenshot({ path: `${OUT}/${label}-ending-drive.png` });
+  await waitFor(page, () => window.__bubble.report.ending.beat === 'linger', null, 30000);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${OUT}/${label}-ending-zhubei.png` });
+  const re = await report(page);
+  check(`${label} ending: an easy drive of 8–12 s to the 竹北 sign`, re.ending.driveTime >= 8 && re.ending.driveTime <= 12, `${re.ending.driveTime}s`);
+  await waitFor(page, () => window.__bubble.report.scene === 'Photo' && window.__bubble.report.chapter === 5 && window.__bubble.report.photo.saved, null, 30000);
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${OUT}/${label}-ending-photo.png` });
+
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('bubble-isle.photos') || '[]'));
+  const byCh = Object.fromEntries(saved.map((p) => [p.chapter, p]));
+  check(`${label}: three new photos, each with its own title and place`,
+    saved.length === 3 && byCh[3]?.place === 'distance' && byCh[4]?.place === 'graduation' && byCh[5]?.place === 'zhubei' && new Set(saved.map((p) => p.title)).size === 3,
+    JSON.stringify(saved.map((p) => [p.chapter, p.title, p.place])));
+  const done = await page.evaluate(() => JSON.parse(localStorage.getItem('bubble-isle.chaptersDone') || '[]'));
+  check(`${label}: 第三章, 第四章 and 尾聲 recorded as done`, [3, 4, 5].every((c) => done.includes(c)), JSON.stringify(done));
+
+  // back to the album: all three are there
+  await press(page, 372, 150); // 看相簿
+  await waitScene(page, 'Album');
+  await waitFor(page, () => window.__bubble.report.album.shown >= 1, null, 10000);
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: `${OUT}/${label}-album.png` });
+  check(`${label}: the album opens again with the new photos`, (await report(page)).album.count === 3, JSON.stringify((await report(page)).album));
+
+  // the chapter menu offers every chapter now; 尾聲 replays
+  await page.goto(`${BASE}?test&autopilot=plain&speed=4`);
+  await waitScene(page, 'Title');
+  await page.waitForTimeout(500);
+  await press(page, 352, 174); // 章節
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${OUT}/${label}-chapters.png` });
+  await press(page, 320, 166); // 尾聲 (right column, last)
+  const replay = await waitScene(page, 'Zhubei', 10000).then(() => true, () => false);
+  check(`${label}: 尾聲 can be replayed from the 章節 menu`, replay);
+  await page.goto(`${BASE}?test&autopilot=plain&speed=4`);
+  await waitScene(page, 'Title');
+  await page.waitForTimeout(500);
+  await press(page, 352, 174);
+  await page.waitForTimeout(400);
+  await press(page, 320, 98); // 第三章
+  check(`${label}: 第三章 can be replayed from the 章節 menu`, await waitScene(page, 'LongDistance', 10000).then(() => true, () => false));
+  await page.context().close();
 }
 
 async function suite(device, opts) {
@@ -420,9 +539,16 @@ async function suite(device, opts) {
   await page.context().close();
 }
 
+const PHONE_SHOT = { ...PHONE, deviceScaleFactor: 2 };
+
 try {
-  await suite('desktop', DESKTOP);
-  await suite('phone', PHONE);
+  if (process.env.E2E_ONLY !== 'later') {
+    await suite('desktop', DESKTOP);
+    await suite('phone', PHONE);
+  }
+  await laterRun('phone', PHONE_SHOT, 'done');
+  await laterRun('desktop', DESKTOP, 'flag');
+  if (process.env.E2E_ONLY === 'later') throw 'only';
 
   // ---- old photos (saved before 第一章) still open in the album
   {
@@ -590,8 +716,10 @@ try {
 
   check('No page errors', errors.length === 0, errors.slice(0, 3).join(' | '));
 } catch (e) {
+  if (e !== 'only') {
   check('Run completed', false, String(e).split('\n')[0]);
   console.log('page errors:', errors.slice(0, 5));
+  }
 } finally {
   await browser.close();
   stop();

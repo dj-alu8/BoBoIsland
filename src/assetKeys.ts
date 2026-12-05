@@ -44,6 +44,8 @@ export type AssetKey =
   | 'girl'
   | 'boy_young'
   | 'girl_young'
+  | 'boy_grad'
+  | 'girl_work'
   | 'bag_boy'
   | 'bag_girl'
   | 'gate'
@@ -94,7 +96,17 @@ export type AssetKey =
   | 'ntut_gate25'
   | 'mrt_exit'
   | 'mrt_exit25'
-  | 'ntut_bldg25';
+  | 'ntut_bldg25'
+  | 'kart_duo'
+  | 'phone'
+  | 'desk'
+  | 'palm'
+  | 'campus_hall'
+  | 'old_town'
+  | 'office_view'
+  | 'bouquet'
+  | 'road_sign'
+  | 'street_strip';
 
 /** v = short hash of the PNG: the loader puts it in the URL, so no cache can hand out an old picture */
 export interface AssetEntry { key: AssetKey; file: string; type: 'image' | 'sheet'; fw?: number; fh?: number; v: string }
@@ -142,8 +154,10 @@ export const ASSETS: readonly AssetEntry[] = [
   { key: 'cloud', file: 'cloud.png', type: 'image', v: 'f3c083f8' },
   { key: 'boy', file: 'boy.png', type: 'sheet', fw: 24, fh: 48, v: '02f81564' },
   { key: 'girl', file: 'girl.png', type: 'sheet', fw: 24, fh: 48, v: 'fa47abc4' },
-  { key: 'boy_young', file: 'boy_young.png', type: 'sheet', fw: 24, fh: 48, v: 'ce47caf2' },
-  { key: 'girl_young', file: 'girl_young.png', type: 'sheet', fw: 24, fh: 48, v: '722aa7b7' },
+  { key: 'boy_young', file: 'boy_young.png', type: 'sheet', fw: 24, fh: 48, v: '92a954f6' },
+  { key: 'girl_young', file: 'girl_young.png', type: 'sheet', fw: 24, fh: 48, v: '234d4031' },
+  { key: 'boy_grad', file: 'boy_grad.png', type: 'sheet', fw: 24, fh: 48, v: '8566cad3' },
+  { key: 'girl_work', file: 'girl_work.png', type: 'sheet', fw: 24, fh: 48, v: '10ae4599' },
   { key: 'bag_boy', file: 'bag_boy.png', type: 'image', v: 'b33ddc71' },
   { key: 'bag_girl', file: 'bag_girl.png', type: 'image', v: '77df72bb' },
   { key: 'gate', file: 'gate.png', type: 'image', v: '56ede4ed' },
@@ -195,4 +209,14 @@ export const ASSETS: readonly AssetEntry[] = [
   { key: 'mrt_exit', file: 'mrt_exit.png', type: 'image', v: '8a6cb463' },
   { key: 'mrt_exit25', file: 'mrt_exit25.png', type: 'image', v: '1e5f251d' },
   { key: 'ntut_bldg25', file: 'ntut_bldg25.png', type: 'image', v: 'a1992c13' },
+  { key: 'kart_duo', file: 'kart_duo.png', type: 'sheet', fw: 64, fh: 38, v: 'a26c228c' },
+  { key: 'phone', file: 'phone.png', type: 'sheet', fw: 16, fh: 26, v: 'ce5235dc' },
+  { key: 'desk', file: 'desk.png', type: 'image', v: '8e209b8f' },
+  { key: 'palm', file: 'palm.png', type: 'image', v: '5290f591' },
+  { key: 'campus_hall', file: 'campus_hall.png', type: 'image', v: '678c2aa5' },
+  { key: 'old_town', file: 'old_town.png', type: 'image', v: '65cd9e6d' },
+  { key: 'office_view', file: 'office_view.png', type: 'image', v: '3676bfee' },
+  { key: 'bouquet', file: 'bouquet.png', type: 'image', v: '57804056' },
+  { key: 'road_sign', file: 'road_sign.png', type: 'image', v: '2b0272e3' },
+  { key: 'street_strip', file: 'street_strip.png', type: 'image', v: 'fabfb7ec' },
 ];

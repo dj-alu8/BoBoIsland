@@ -20,6 +20,7 @@ function write(key: string, value: unknown): boolean {
 }
 
 export type Spot = 'tree' | 'rock';
+export type ChapterNo = 1 | 2 | 3 | 4 | 5;
 
 export interface Photo {
   id: string;
@@ -30,12 +31,15 @@ export interface Photo {
   spot: Spot;
   /** caption title (photos from before 第一章 have none) */
   title?: string;
-  /** 1 = 放學後，南商見 (also older photos without this field), 2 = 下課了，北科見 */
-  chapter?: 1 | 2;
+  /** 1 = 放學後，南商見 (also older photos without this field), 2 = 下課了，北科見, 3 = 等妳回來, 4 = 這次，一起走, 5 = 竹北 */
+  chapter?: 1 | 2 | 3 | 4 | 5;
   /** 'meet' = the chapter's own photo (default), 'roadside' = stopped along the way */
   kind?: 'meet' | 'roadside';
-  /** 第二章's photo at 忠孝新生站 4 號出口; 第二章 photos without it were taken at the 北科 main gate */
-  place?: 'exit4';
+  /**
+   * 第二章's photo at 忠孝新生站 4 號出口 (第二章 photos without it were taken at the 北科 main gate); the later chapters
+   * say which picture they are too
+   */
+  place?: 'exit4' | 'distance' | 'graduation' | 'zhubei';
 }
 
 export const Storage = {
@@ -58,10 +62,10 @@ export const Storage = {
     write('muted', m);
   },
   /** chapters whose closing photo was reached — kept apart from the photos, so emptying the album keeps them */
-  chaptersDone(): (1 | 2)[] {
-    return read<(1 | 2)[]>('chaptersDone', []);
+  chaptersDone(): ChapterNo[] {
+    return read<ChapterNo[]>('chaptersDone', []);
   },
-  markChapterDone(chapter: 1 | 2) {
+  markChapterDone(chapter: ChapterNo) {
     const done = this.chaptersDone();
     if (!done.includes(chapter)) write('chaptersDone', [...done, chapter]);
   },

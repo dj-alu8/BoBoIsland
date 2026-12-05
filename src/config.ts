@@ -143,7 +143,7 @@ export const CONFIG = {
   // ───────────────────────── 第二章「下課了，北科見」 ─────────────────────────
   // 台詞、校名、校區與校門名稱都可以直接改。
   chapter2: {
-    /** 標題畫面的入口按鈕、紀念照頁的「下一章」按鈕 */
+    /** 標題畫面的入口按鈕、第一章紀念照頁的「下一章」按鈕 */
     entry: '第二章・北科見',
     nextChapter: '下一章・北科見',
     /** 開場字幕卡 */
@@ -194,6 +194,116 @@ export const CONFIG = {
     pair: { first: '放學了，南商見。', second: '下課了，北科見。' },
     /** 沿途停車拍照的照片標題開頭 */
     roadsidePrefix: '沿途・',
+  },
+
+  // ───────────────────────── 第三章「等妳回來」 ─────────────────────────
+  // 他在台北念研究所，她去捷克交換半年。左頁台北、右頁捷克；空字串的地方先留白，之後填真實的城市、學校與對話。
+  chapter3: {
+    entry: '第三章・等妳回來',
+    /** 第二章紀念照頁的「下一章」按鈕 */
+    nextChapter: '下一章・等妳回來',
+    chapterCard: '第三章　等妳回來',
+    /** 4 號出口的合照收回相簿、翻頁後出現的字 */
+    openingLine: '後來，我上了台大研究所。她去了捷克交換，我們遠距了半年。',
+    /** 左頁：他在台北 */
+    left: { label: '台北', school: '台大研究所' },
+    /** 右頁：她在捷克。city / school / home 先留白（空字串 = 不顯示） */
+    right: { label: '捷克', city: '', school: '', home: '' },
+    /** 提示 */
+    hints: {
+      phone: '點他的手機，挑一張照片傳給她',
+      pick: '挑一張照片',
+      lit: '她的手機亮了，點右頁打開',
+      turn: '翻頁 ▶',
+    },
+    /**
+     * 他傳的照片（三張）。look 是照片裡畫的東西：'window' 研究室窗外、'food' 晚餐、'cats' 摸摸沐沐、'campus' 校園。
+     * message = 他傳照片時附的字，reply = 她打開後的回覆；空字串 = 不顯示（之後填入你們真實的對話）。
+     */
+    photos: [
+      { title: '研究室的窗外', look: 'window', message: '', reply: '' },
+      { title: '今天的晚餐', look: 'food', message: '', reply: '' },
+      { title: '摸摸沐沐想妳', look: 'cats', message: '', reply: '' },
+    ] as { title: string; look: 'window' | 'food' | 'cats' | 'campus'; message: string; reply: string }[],
+    /** 她沒填回覆時，打開照片後冒出的小貼圖 */
+    replySticker: '♥',
+    /** 時間流逝那一頁的一行字 */
+    passingLine: '半年，就這樣一天一天過去了。',
+    /** 這一章的照片（存進相簿）：白邊上的標題與相簿上寫的地點 */
+    photoTitle: '等妳回來',
+    place: '台北・捷克',
+  },
+
+  // ───────────────────────── 第四章「這次，一起走」 ─────────────────────────
+  chapter4: {
+    entry: '第四章・這次，一起走',
+    nextChapter: '下一章・這次，一起走',
+    chapterCard: '第四章　這次，一起走',
+    openingLine: '她回台北工作了，我還在念研究所。',
+    /** 傍晚：左邊他收研究資料，右邊她準備下班 */
+    evening: {
+      boyPlace: '台大・研究室',
+      girlPlace: '公司',
+      /** 和「放學了，南商見。」「下課了，北科見。」同一個習慣 */
+      message: '今天幾點下班？',
+      sent: '已傳送',
+      /** 她的回覆（空字串 = 不回） */
+      reply: '快好了，等我一下。',
+      tapHint: '點他的手機',
+      turnHint: '翻到下一頁 ▶',
+    },
+    /** 畢業 */
+    graduation: {
+      line: '後來，我畢業了。',
+      /** 校名（畫面上的名牌、相簿地點） */
+      school: '台大',
+      /** 系所、典禮日期、真實拍照地點先留白（空字串 = 不顯示） */
+      department: '',
+      date: '',
+      spot: '',
+      walkHint: { touch: '按住 ▶，帶沐沐去找他們', keys: '按住 →，帶沐沐去找他們' },
+      caption: '畢業快樂。',
+      photoButton: '拍張照',
+      /** 兩人說的話，沐沐走近時依序冒出來（先留空） */
+      lines: [] as { who: 'boy' | 'girl'; text: string }[],
+    },
+    photoTitle: '這次，一起走',
+    /** 造型（改完要重新產生素材：npm run dev / build 會自動做） */
+    people: {
+      /** 學士／碩士服：袍子顏色、披肩（hood）顏色 */
+      gown: { gown: '#2e2f45', hood: '#c94b5e', cap: '#2a2a3c', tassel: '#f2c94c' },
+      /** 她上班的樣子（配色規則同下面的 people.girl） */
+      girlWork: {
+        hairStyle: 'long',
+        hair: '#2b2328',
+        skin: '#f8d8c0',
+        shirt: '#f6efe4', // 米白襯衫
+        bottom: '#6b7a99', // 灰藍裙
+        socks: '#f0d8c8',
+        shoes: '#5a4650',
+        ribbon: '#f6efe4',
+        bag: '#b07d62', // 托特包
+        bagStrap: '#8a5a44',
+      },
+    },
+  },
+
+  // ───────────────────────── 尾聲「竹北，到了」 ─────────────────────────
+  ending: {
+    entry: '尾聲・竹北',
+    nextChapter: '尾聲・竹北，到了',
+    chapterCard: '尾聲　竹北，到了',
+    /** 出發按鈕 */
+    departButton: '一起出發',
+    /** 路牌 */
+    sign: { top: '新竹', bottom: '竹北', en: 'Zhubei' },
+    /** 抵達後的字 */
+    endText: '後來，我們一起到了竹北。',
+    /** 留給之後的故事（空字串 = 不顯示） */
+    more: '故事，還在繼續……',
+    photoButton: '拍張照',
+    photoTitle: '竹北，到了',
+    place: '新竹竹北',
   },
 
   /**

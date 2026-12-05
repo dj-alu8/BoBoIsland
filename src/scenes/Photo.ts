@@ -5,7 +5,7 @@ import { CONFIG } from '../config';
 import { sfx } from '../audio';
 import { report } from '../debug';
 import { Storage, type Photo, type Spot } from '../storage';
-import { chapterPhoto, type SceneInputs } from '../story/flow';
+import { NEXT_LABEL, chapterPhoto, type SceneInputs } from '../story/flow';
 import { play } from '../story/play';
 import type { Snack } from '../story/picnic';
 import { Trip } from '../story/trip';
@@ -36,9 +36,10 @@ export class PhotoScene extends Phaser.Scene {
     this.cameras.main.fadeIn(300, 255, 255, 255);
 
     const createdAt = Date.now();
-    const content = this.given.content === 'exit4'
-      ? { kind: 'exit4' as const }
-      : { kind: 'picnic' as const, spot: this.spot, strawberries: this.trip.strawberries, cookies: this.trip.cookies, swatted: this.swatted };
+    const kind = this.given.content;
+    const content = kind === 'picnic'
+      ? { kind: 'picnic' as const, spot: this.spot, strawberries: this.trip.strawberries, cookies: this.trip.cookies, swatted: this.swatted }
+      : { kind };
     const rt = compose(this, content, this.given.title, createdAt);
     rt.setPosition(150, 132).setRotation(-0.035).setDepth(10);
     const shadow = this.add.rectangle(153, 136, PHOTO_W, PHOTO_H, 0x5a4650, 0.25).setRotation(-0.035).setDepth(9);
@@ -58,7 +59,7 @@ export class PhotoScene extends Phaser.Scene {
           title: this.given.title,
           chapter: this.given.chapter,
           kind: 'meet',
-          ...(this.given.content === 'exit4' ? { place: 'exit4' as const } : {}),
+          ...(kind !== 'picnic' ? { place: kind } : {}),
         };
         this.afterSnapshot(photo, [rt, shadow]);
       });
@@ -145,9 +146,9 @@ export class PhotoScene extends Phaser.Scene {
     if (CONFIG.dedication) text(this, x, 104, CONFIG.dedication, 12, '#c0607a').setOrigin(0.5).setWordWrapWidth(150, true).setStroke('#fff8ee', 3);
     button(this, x, 150, saved ? '看相簿' : '去相簿整理', () => goto(this, 'Album'), { width: 110 });
     button(this, x, 184, '回到標題', () => goto(this, 'Title'), { width: 110 });
-    // on to the next chapter (chapter 1 → the HSR ride north)
+    // on to the next chapter (第一章 → the HSR ride north, 第二章 → 等妳回來, …)
     const next = this.given.next;
-    if (next) button(this, x, 116, CONFIG.chapter2.nextChapter, () => play.start(this, next), { width: 120, fill: 0xd6ecff });
+    if (next) button(this, x, 116, NEXT_LABEL[next] ?? '下一章', () => play.start(this, next), { width: 140, fill: 0xd6ecff });
     // secondary: take the cats for a free spin through the long forest loop
     button(this, x, 222, '再去兜風', () => play.start(this, 'forest'), { width: 90, fill: 0xe6f2dc });
     this.input.keyboard?.once('keydown-ENTER', () => goto(this, 'Title'));

@@ -653,6 +653,8 @@ type BoyPalette = { [K in keyof typeof BOY]: string };
 type GirlPalette = { [K in keyof typeof GIRL]: string };
 /** whose clothes person() draws: the grown-up pair, or the 國中 pair of 前導 */
 let PAL: { boy: BoyPalette; girl: GirlPalette } = { boy: BOY, girl: GIRL };
+/** 第四章's graduation: a hood over the gown and a mortarboard on the head (null = ordinary clothes) */
+let GOWN: { hood: string; cap: string; tassel: string } | null = null;
 
 function humanFace(c: Canvas, hx: number, hy: number, look: Look) {
   const e = P.eye;
@@ -705,11 +707,18 @@ function head(c: Canvas, who: 'boy' | 'girl', hx: number, hy: number, look: Look
   c.circle(hx, hy, 6, skin);
   hairFront(c, who, hx, hy, front);
   humanFace(c, hx, hy, look);
+  if (GOWN) {
+    // the mortarboard: a flat board over a little cap, the tassel hanging off one side
+    c.rect(hx - 5, hy - 7, 10, 3, GOWN.cap);
+    c.rect(hx - 8, hy - 9, 16, 2, GOWN.cap);
+    c.px(hx, hy - 10, GOWN.tassel);
+    c.line(hx + (front ? 5 : -6), hy - 8, hx + (front ? 6 : -7), hy - 4, GOWN.tassel);
+  }
 }
 
 function person(who: 'boy' | 'girl', pose: PersonPose) {
   return (c: Canvas) => {
-    const L = who === 'boy' ? BOY : GIRL;
+    const L = who === 'boy' ? PAL.boy : PAL.girl;
     const sitting = pose === 'sit' || pose === 'sitPush' || pose === 'sitLook' || pose === 'photo' || pose === 'sitHold';
     if (!sitting) {
       // legs
@@ -744,6 +753,7 @@ function person(who: 'boy' | 'girl', pose: PersonPose) {
       if (who === 'boy' && pose !== 'swing') c.line(16, 15, 9, 26, PAL.boy.bagStrap);
       if (who === 'boy' && pose === 'swing') c.line(16, 16, 17, 12, PAL.boy.bagStrap);
       if (who === 'girl') { c.line(14, 15, 14, 22, PAL.girl.bagStrap); c.line(10, 15, 9, 21, PAL.girl.bagStrap); }
+      if (GOWN) { c.line(8, 15, 12, 20, GOWN.hood); c.line(16, 15, 12, 20, GOWN.hood); c.rect(8, 15, 9, 1, GOWN.hood); }
       // front arm per pose
       if (pose === 'wave') {
         c.stroke([[16, 16], [19, 10], [20, 6]], 1, L.shirt); c.circle(20.5, 4.5, 1.6, L.skin);
@@ -789,6 +799,14 @@ save('girl', sheet(24, 48, PEOPLE_POSES.map((p) => person('girl', p)), P.ink), [
 PAL = { boy: CONFIG.prologue.people.boy, girl: CONFIG.prologue.people.girl };
 save('boy_young', sheet(24, 48, PEOPLE_POSES.map((p) => person('boy', p)), P.ink), [24, 48]);
 save('girl_young', sheet(24, 48, PEOPLE_POSES.map((p) => person('girl', p)), P.ink), [24, 48]);
+// 第四章: he graduates in a gown and mortarboard; she has gone back to work in Taipei (CONFIG.chapter4.people)
+const G = CONFIG.chapter4.people.gown;
+PAL = { boy: { ...BOY, shirt: G.gown, bottom: G.gown, bag: G.gown, bagStrap: G.gown }, girl: GIRL };
+GOWN = { hood: G.hood, cap: G.cap, tassel: G.tassel };
+save('boy_grad', sheet(24, 48, PEOPLE_POSES.map((p) => person('boy', p)), P.ink), [24, 48]);
+GOWN = null;
+PAL = { boy: BOY, girl: CONFIG.chapter4.people.girlWork };
+save('girl_work', sheet(24, 48, PEOPLE_POSES.map((p) => person('girl', p)), P.ink), [24, 48]);
 PAL = { boy: BOY, girl: GIRL };
 
 save('bag_boy', sheet(16, 12, [(c) => {
@@ -1435,6 +1453,140 @@ save('ntut_bldg25', sheet(112, 120, [(c) => {
   c.rect(46, 0, 22, 120, '#d7c2a6');
   for (let row = 0; row < 8; row++) for (const x0 of [4, 72]) for (let i = 0; i < 4; i++) c.rect(x0 + i * 9, 26 + row * 12, 6, 7, '#9fb9c9');
 }], P.ink));
+
+// ---------------------------------------------------------------- 第三章～尾聲
+/** 尾聲: a roomier kart — he drives, she sits beside him (nearer the camera), both cats in the back seat */
+const kartDuo = (load: 'full' | 'cats' | 'empty') => (c: Canvas) => {
+  const B = CONFIG.people.boy, Gl = CONFIG.people.girl;
+  if (load !== 'empty') {
+    momoHead(c, 11, 14, 5, 'happy');
+    mumuHead(c, 22, 13, 4.6, 'open');
+  }
+  if (load === 'full') {
+    // him, a little further back in the driver's seat, hands on the wheel
+    c.roundRect(40, 9, 9, 12, 2, B.shirt);
+    c.circle(45, 5, 4.2, B.skin); c.ellipse(44.5, 2.4, 4.4, 2.5, B.hair); c.rect(40.5, 2, 2, 3, B.hair);
+    c.px(47, 5, P.eye);
+    c.stroke([[47, 13], [52, 15]], 1, B.shirt);
+    // her, beside him and nearer to us
+    c.ellipse(33, 9, 4.8, 5.6, Gl.hair);
+    c.roundRect(30, 12, 8, 11, 2, Gl.shirt);
+    c.circle(34, 8, 4, Gl.skin); c.ellipse(34.4, 5.4, 4.3, 2.3, Gl.hair); c.rect(30, 5, 1.6, 6, Gl.hair);
+    c.px(36, 8, P.eye); c.px(37, 10, P.blush);
+  }
+  c.roundRect(1, 15, 8, 7, 2, '#d9a066'); c.rect(1, 15, 8, 2, '#f7c6d0');
+  c.line(52, 14, 50, 20, P.ink);
+  c.poly([[3, 28], [6, 19], [55, 19], [61, 24], [61, 30], [3, 30]], P.pink);
+  c.rect(7, 21, 46, 2, P.pinkLight);
+  c.rect(27, 19, 1, 9, P.pinkDark);
+  c.px(59, 24, '#fff2a8'); c.px(59, 25, '#fff2a8');
+  for (const x of [13, 50]) { c.circle(x, 31.5, 5, '#5b4a55'); c.circle(x, 31.5, 1.9, '#a796a2'); }
+};
+save('kart_duo', sheet(64, 38, (['full', 'cats', 'empty'] as const).map(kartDuo), P.ink), [64, 38]);
+
+/** a phone lying on a desk: dark, then lit with a new message */
+save('phone', sheet(16, 26, [false, true].map((lit) => (c: Canvas) => {
+  c.roundRect(1, 1, 14, 24, 3, '#3b3340');
+  c.rect(3, 4, 10, 16, lit ? '#bfe9ff' : '#5d5566');
+  if (lit) { c.rect(4, 6, 7, 3, '#ffffff'); c.rect(4, 11, 5, 2, '#6fa8dc'); c.circle(11, 16, 1.6, '#ef6b7b'); }
+  c.rect(6, 22, 4, 1, '#8a7f8a');
+}), P.ink), [16, 26]);
+
+/** a study desk: lamp, laptop, a pile of papers, a mug */
+save('desk', sheet(96, 44, [(c) => {
+  c.rect(0, 20, 96, 5, P.woodDark); c.rect(0, 19, 96, 2, P.wood);
+  c.rect(4, 25, 4, 19, P.woodDark); c.rect(88, 25, 4, 19, P.woodDark);
+  // lamp
+  c.rect(8, 17, 10, 2, '#5d5566'); c.line(12, 17, 16, 6, '#5d5566'); c.poly([[12, 6], [22, 2], [24, 8]], '#e9767e');
+  // laptop
+  c.poly([[38, 18], [62, 18], [64, 19], [36, 19]], '#a796a2');
+  c.rect(40, 4, 20, 14, '#5d5566'); c.rect(42, 6, 16, 10, '#bfe3f2');
+  for (let y = 8; y < 15; y += 2) c.rect(44, y, 8 + (y % 3) * 2, 1, '#8fb8cf');
+  // papers and a mug
+  c.rect(68, 14, 16, 5, '#fffaf0'); c.rect(69, 12, 14, 2, '#f3ead8'); c.rect(70, 10, 13, 2, '#fffaf0');
+  c.roundRect(25, 11, 6, 8, 1, '#f6a5b8'); c.ring(32, 15, 2, '#f6a5b8', 1);
+}], P.ink));
+
+/** a fan of palms, as along a campus avenue */
+save('palm', sheet(40, 86, [(c) => {
+  for (let y = 20; y < 86; y++) c.rect(18 + Math.round(Math.sin(y / 18) * 1.5), y, 4, 1, y % 5 === 0 ? '#a8865f' : '#c4a27a');
+  const frond = (pts: [number, number][]) => c.stroke(pts, 1.6, P.leaf);
+  frond([[20, 20], [8, 16], [0, 22]]); frond([[20, 20], [32, 16], [40, 22]]);
+  frond([[20, 20], [12, 10], [6, 6]]); frond([[20, 20], [28, 10], [34, 6]]);
+  frond([[20, 20], [20, 8], [18, 2]]); frond([[20, 20], [10, 24], [6, 32]]); frond([[20, 20], [30, 24], [34, 32]]);
+  c.circle(20, 20, 3, '#5aa158');
+}], P.ink));
+
+/** a generic old campus hall: cream walls, arched colonnade, red tile roof and a small centre tower */
+save('campus_hall', sheet(180, 92, [(c) => {
+  c.rect(4, 40, 172, 52, '#f3e2c4');
+  c.poly([[0, 42], [12, 30], [168, 30], [180, 42]], '#b65a45');
+  c.rect(0, 40, 180, 3, '#9c4a39');
+  c.rect(70, 12, 40, 30, '#f3e2c4'); c.poly([[66, 14], [90, 0], [114, 14]], '#b65a45');
+  c.circle(90, 24, 6, '#fffaf0'); c.ring(90, 24, 6, '#9c4a39', 1); c.line(90, 24, 90, 20, '#5a4650'); c.line(90, 24, 93, 24, '#5a4650');
+  for (let x = 10; x < 170; x += 16) { c.roundRect(x, 58, 10, 34, 5, '#c9b08c'); c.rect(x + 2, 64, 6, 28, '#7c6a5a'); }
+  for (let x = 12; x < 170; x += 16) c.rect(x, 46, 6, 7, '#9fc6d6');
+  c.rect(4, 88, 172, 4, '#e3cfac');
+}], P.ink));
+
+/** a generic central-European old town under a soft sky: pastel gabled houses, red roofs, one tall spire */
+save('old_town', sheet(226, 96, [(c) => {
+  const cols = ['#f4d9a8', '#f2c6c2', '#d9e6c8', '#f6ead6', '#cfe0ea', '#f1d2b0'];
+  const r = rng(77);
+  // the spire behind
+  c.rect(150, 18, 18, 78, '#e6d9c4'); c.poly([[146, 20], [159, -2], [172, 20]], '#5f6f66');
+  c.circle(159, 34, 4, '#fffaf0'); c.ring(159, 34, 4, '#8a7a66', 1);
+  for (let x = 0, i = 0; x < 226; i++) {
+    const w = 22 + Math.floor(r() * 12), h = 34 + Math.floor(r() * 24);
+    const top = 96 - h;
+    c.rect(x, top, w - 1, h, cols[i % cols.length]);
+    c.poly([[x - 1, top + 1], [x + (w - 1) / 2, top - 14], [x + w, top + 1]], i % 2 ? '#c4583f' : '#d46a4c');
+    for (let y = top + 6; y < 88; y += 10) for (let k = x + 4; k < x + w - 6; k += 8) c.rect(k, y, 4, 6, '#8fb3c4');
+    x += w;
+  }
+  c.rect(0, 90, 226, 6, '#cbbfae');
+}], P.ink));
+
+/** an office window at dusk: tower lights coming on */
+save('office_view', sheet(120, 80, [(c) => {
+  for (let y = 0; y < 80; y++) c.rect(0, y, 120, 1, y < 40 ? '#f8c9a8' : '#e9b4b8');
+  const r = rng(5);
+  for (let x = 0; x < 120;) {
+    const w = 12 + Math.floor(r() * 16), h = 26 + Math.floor(r() * 40);
+    c.rect(x, 80 - h, w - 2, h, r() < 0.5 ? '#8f8aa6' : '#7f7a98');
+    for (let y = 80 - h + 4; y < 78; y += 5) for (let k = x + 2; k < x + w - 4; k += 4) if (r() < 0.45) c.px(k, y, '#ffe6a8');
+    x += w;
+  }
+}]));
+
+/** a little bouquet for the graduate */
+save('bouquet', sheet(14, 18, [(c) => {
+  c.poly([[4, 10], [10, 10], [8, 17], [6, 17]], '#fbc8d3');
+  c.stroke([[7, 10], [7, 16]], 1, P.leaf);
+  for (const [x, y, col] of [[4, 6, '#ef6b7b'], [9, 5, '#f2c94c'], [6.5, 3, '#f6a5b8'], [11, 8, '#fffaf2'], [3, 9, '#f6a5b8']] as [number, number, string][]) c.circle(x, y, 2.3, col);
+}], P.ink));
+
+/** the green road sign: two lines of place name (drawn by the scene from CONFIG.ending.sign) on two posts */
+save('road_sign', sheet(84, 66, [(c) => {
+  c.rect(14, 34, 4, 32, '#8a8f98'); c.rect(66, 34, 4, 32, '#8a8f98');
+  c.roundRect(0, 0, 84, 40, 4, '#ffffff');
+  c.roundRect(2, 2, 80, 36, 3, '#2f8f5b');
+  c.rect(5, 20, 74, 1, '#ffffff');
+}], P.ink));
+
+/** a strip of low Zhubei-ish street front: shophouses with awnings, balconies and a few trees, tiles sideways */
+save('street_strip', sheet(240, 70, [(c) => {
+  const r = rng(303);
+  const walls = ['#f2e6d8', '#e9dccb', '#f5ece2', '#e3e8ee', '#efe0d2'];
+  for (let x = 0, i = 0; x < 240; i++) {
+    const w = 34 + Math.floor(r() * 18), h = 44 + Math.floor(r() * 24);
+    c.rect(x, 70 - h, w - 1, h, walls[i % walls.length]);
+    for (let y = 70 - h + 5; y < 46; y += 11) for (let k = x + 4; k < x + w - 8; k += 10) { c.rect(k, y, 6, 6, '#a9c9d8'); c.rect(k - 1, y + 6, 8, 1, '#c9b8a8'); }
+    c.rect(x, 50, w - 1, 3, i % 2 ? '#7fb8a4' : '#e9a27e');
+    c.rect(x + 4, 54, w - 10, 16, '#d4c6b4');
+    x += w;
+  }
+}]));
 
 // ---------------------------------------------------------------- app icon
 function appIcon() {

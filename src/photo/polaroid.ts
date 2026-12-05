@@ -25,7 +25,13 @@ export type PhotoContent =
   /** a roadside snapshot: any texture, scaled to fill the picture */
   | { kind: 'snapshot'; key: string }
   /** 前導 — the 國中 memory: the two of them at the 國中 gate, and the cats who stepped into the photo */
-  | { kind: 'memory' };
+  | { kind: 'memory' }
+  /** 第三章 — 台北 | 捷克: his window and hers, side by side, a dotted line of hearts across */
+  | { kind: 'distance' }
+  /** 第四章 — graduation day at 台大: him in his gown, her with flowers, both cats */
+  | { kind: 'graduation' }
+  /** 尾聲 — at the 竹北 road sign: the kart parked, the two of them and both cats */
+  | { kind: 'zhubei' };
 
 export function formatDate(ts: number) {
   const d = new Date(ts);
@@ -66,7 +72,11 @@ export function compose(scene: Phaser.Scene, content: PhotoContent, title: strin
     rt.draw(image(scene, 122, 171, 'cookie'));
     small(130, 160, `× ${content.cookies}`, '#a8754f');
   }
-  if (content.kind === 'exit4') label(PHOTO_W / 2, 166, `${CONFIG.cats.tabby} ♥ ${CONFIG.cats.mischief}`, '#c0607a');
+  if (content.kind === 'exit4' || content.kind === 'distance' || content.kind === 'zhubei') label(PHOTO_W / 2, 166, `${CONFIG.cats.tabby} ♥ ${CONFIG.cats.mischief}`, '#c0607a');
+  if (content.kind === 'graduation') {
+    const G = CONFIG.chapter4.graduation;
+    label(PHOTO_W / 2, 166, [G.department, G.date].filter(Boolean).join('・') || `${CONFIG.cats.tabby} ♥ ${CONFIG.cats.mischief}`, '#c0607a');
+  }
 
   pic.destroy();
   temp.forEach((o) => o.destroy());
@@ -237,4 +247,79 @@ const snapshot: Painter<Extract<PhotoContent, { kind: 'snapshot' }>> = (scene, p
   return [];
 };
 
-const PAINT: { [K in PhotoContent['kind']]: Painter<Extract<PhotoContent, { kind: K }>> } = { picnic, exit4, snapshot, memory: memoryPic };
+/** 台北 on the left at night, 捷克 on the right in the afternoon; him and her each on the phone; hearts across. */
+const distance: Painter<Extract<PhotoContent, { kind: 'distance' }>> = (scene, pic) => {
+  const img = (x: number, y: number, key: string, frame = 0, ox = 0.5, oy = 1) => image(scene, x, y, key, frame, ox, oy);
+  const half = PIC_W / 2;
+  const left = scene.make.renderTexture({ x: 0, y: 0, width: half, height: PIC_H }, false);
+  left.draw(img(-60, -60, 'sky_dusk', 0, 0, 0).setTint(0x8a8fc8));
+  left.draw(img(-90, SURFACE + 2, 'skyline', 0, 0, 1).setTint(0xb8b0e0));
+  left.fill(0xe3c59a, 1, 0, SURFACE, half, PIC_H - SURFACE);
+  left.draw(img(54, SURFACE, 'boy', 4));
+  left.draw(img(24, SURFACE, 'cat_momo', 9));
+  left.draw(img(82, SURFACE, 'cat_mumu', 4).setFlipX(true));
+  const right = scene.make.renderTexture({ x: 0, y: 0, width: half, height: PIC_H }, false);
+  right.draw(img(-40, -40, 'sky', 0, 0, 0));
+  right.draw(img(half / 2, SURFACE + 4, 'old_town').setScale(0.8));
+  right.fill(0xead7bd, 1, 0, SURFACE, half, PIC_H - SURFACE);
+  right.draw(img(48, SURFACE, 'girl_work', 4).setFlipX(true));
+  pic.draw(left, 0, 0);
+  pic.draw(right, half, 0);
+  pic.fill(0xfffdf8, 1, half - 1, 0, 2, PIC_H);
+  const labels = [textAt(scene, half / 2, 12, CONFIG.chapter3.left.label, '#ffffff'), textAt(scene, half + half / 2, 12, CONFIG.chapter3.right.label, '#5a4650')];
+  labels.forEach((t) => pic.draw(t));
+  for (let i = 0; i < 5; i++) pic.draw(img(half - 36 + i * 18, 44 - Math.sin((i / 4) * Math.PI) * 12, 'heart', 0, 0.5, 0.5));
+  return [left, right, ...labels];
+};
+
+/** Graduation day: the hall behind, palms, him in his gown and her with flowers facing the camera, both cats. */
+const graduation: Painter<Extract<PhotoContent, { kind: 'graduation' }>> = (scene, pic) => {
+  const img = (x: number, y: number, key: string, frame = 0, ox = 0.5, oy = 1) => image(scene, x, y, key, frame, ox, oy);
+  const G = CONFIG.chapter4.graduation;
+  pic.draw(img(-120, -40, 'sky', 0, 0, 0));
+  pic.draw(img(CX + 10, SURFACE + 2, 'campus_hall').setScale(0.9));
+  pic.draw(img(18, SURFACE + 2, 'palm').setScale(0.9));
+  pic.draw(img(PIC_W - 12, SURFACE + 2, 'palm').setScale(0.8));
+  for (let x = 0; x < PIC_W; x += 16) { pic.draw(img(x, SURFACE - 4, 'ground', 0, 0, 0)); pic.draw(img(x, SURFACE + 12, 'ground', 1, 0, 0)); }
+  const plateY = SURFACE + 2 - 78 * 0.9;
+  pic.draw(img(CX + 10, plateY, 'plate', 0, 0.5, 0.5));
+  const name = textAt(scene, CX + 10, plateY, G.school);
+  pic.draw(name);
+  const glow = scene.make.graphics({}, false);
+  glow.fillStyle(0xfff2c4, 0.22).fillEllipse(CX + 4, SURFACE - 8, 110, 34);
+  pic.draw(glow);
+  pic.draw(img(CX - 8, SURFACE, 'boy_grad', 12));
+  pic.draw(img(CX + 18, SURFACE, 'girl_work', 12));
+  pic.draw(img(CX + 9, SURFACE - 16, 'bouquet'));
+  pic.draw(img(CX - 40, SURFACE, 'cat_momo', 3));
+  pic.draw(img(CX + 46, SURFACE, 'cat_mumu', 4).setFlipX(true));
+  return [glow, name];
+};
+
+/** At the 竹北 sign in the evening: the street, the parked kart, the two of them and both cats. */
+const zhubei: Painter<Extract<PhotoContent, { kind: 'zhubei' }>> = (scene, pic) => {
+  const img = (x: number, y: number, key: string, frame = 0, ox = 0.5, oy = 1) => image(scene, x, y, key, frame, ox, oy);
+  const E = CONFIG.ending.sign;
+  pic.draw(img(-140, -60, 'sky_dusk', 0, 0, 0));
+  pic.draw(img(0, SURFACE - 6, 'street_strip', 0, 0, 1));
+  pic.fill(0xd8cfc4, 1, 0, SURFACE - 6, PIC_W, 8);
+  pic.fill(0x6b6872, 1, 0, SURFACE + 2, PIC_W, PIC_H - SURFACE - 2);
+  const SX = 160;
+  pic.draw(img(SX, SURFACE - 2, 'road_sign'));
+  const top = SURFACE - 2 - 66;
+  const words = [textAt(scene, SX, top + 11, E.top, '#ffffff'), textAt(scene, SX, top + 29, E.bottom, '#ffffff')];
+  words.forEach((t) => pic.draw(t));
+  pic.draw(img(40, SURFACE + 14, 'kart_duo', 2));
+  const glow = scene.make.graphics({}, false);
+  glow.fillStyle(0xffc98a, 0.22).fillEllipse(CX - 6, SURFACE - 8, 120, 34);
+  pic.draw(glow);
+  pic.draw(img(CX - 24, SURFACE, 'girl_work', 12));
+  pic.draw(img(CX, SURFACE, 'boy', 12));
+  pic.draw(img(CX + 24, SURFACE, 'cat_momo', 3));
+  pic.draw(img(CX - 46, SURFACE + 2, 'cat_mumu', 4));
+  return [glow, ...words];
+};
+
+const PAINT: { [K in PhotoContent['kind']]: Painter<Extract<PhotoContent, { kind: K }>> } = {
+  picnic, exit4, snapshot, memory: memoryPic, distance, graduation, zhubei,
+};

@@ -57,20 +57,33 @@ export class TitleScene extends Phaser.Scene {
     this.cameras.main.fadeIn(400, 253, 233, 240);
   }
 
-  /** The chapter menu: 前導, 第一章, and 第二章 once 第一章 is done. */
+  /**
+   * The chapter menu: 前導 and 第一章 always, every later chapter once the one before it is done. Up to three in one
+   * column; past that, 第三章 onwards go into a second column beside the first.
+   */
   private chapters(go: (flow: FlowId) => void) {
     const progress = play.progress();
-    const entries: [FlowId, string][] = [
+    const all: [FlowId, string][] = [
       ['prologue', CONFIG.prologue.entry],
       ['chapter1', CONFIG.story.entry],
-      ...(unlocked('chapter2', progress) ? [['chapter2', CONFIG.chapter2.entry] as [FlowId, string]] : []),
+      ['chapter2', CONFIG.chapter2.entry],
+      ['chapter3', CONFIG.chapter3.entry],
+      ['chapter4', CONFIG.chapter4.entry],
+      ['ending', CONFIG.ending.entry],
     ];
-    const h = 64 + entries.length * 34;
+    const entries = all.filter(([flow]) => unlocked(flow, progress));
+    const columns = entries.length > 3 ? [entries.slice(0, 3), entries.slice(3)] : [entries];
+    const rows = Math.max(...columns.map((c) => c.length));
+    const h = 64 + rows * 34;
     const top = 135 - h / 2;
+    const w = columns.length > 1 ? 340 : 180;
     const parts: Phaser.GameObjects.GameObject[] = [this.add.rectangle(240, 135, 480, 270, 0x3b2f36, 0.45).setInteractive()];
-    parts.push(panel(this, 240, 135, 180, h), text(this, 240, top + 16, '章節', 12).setOrigin(0.5));
-    entries.forEach(([flow, label], i) => parts.push(button(this, 240, top + 46 + i * 34, label, () => go(flow), { width: 140 })));
-    parts.push(button(this, 240, top + 46 + entries.length * 34, '返回', () => menu.destroy(), { width: 80, fill: 0xf0e6e0 }));
+    parts.push(panel(this, 240, 135, w, h), text(this, 240, top + 16, '章節', 12).setOrigin(0.5));
+    columns.forEach((col, c) => {
+      const x = columns.length > 1 ? 240 + (c ? 80 : -80) : 240;
+      col.forEach(([flow, label], i) => parts.push(button(this, x, top + 46 + i * 34, label, () => go(flow), { width: 150 })));
+    });
+    parts.push(button(this, 240, top + 46 + rows * 34, '返回', () => menu.destroy(), { width: 80, fill: 0xf0e6e0 }));
     const menu = this.add.container(0, 0, parts).setDepth(100);
   }
 }

@@ -33,7 +33,7 @@ type ParkFacts = { state: 'parking' | 'parked'; startedAt: number; stoppedAt?: n
 export interface Report {
   scene: string;
   /** set by the chapter flow; a 支線 keeps the chapter it was started from */
-  chapter: 1 | 2;
+  chapter: 1 | 2 | 3 | 4 | 5;
   /** the chapter's Trip so far */
   trip: TripFacts;
   /** the context action buttons on offer (picnic, meeting): E / the action button, and the second one */
@@ -73,6 +73,12 @@ export interface Report {
     spot: string;
   };
   meet2: { beat: string };
+  /** 第三章: the beat, which photos were sent, and how many she opened */
+  ch3: { beat: string; sent: string[]; opened: number };
+  /** 第四章: the evening beat (and whether his message went), then the 台大 walk */
+  ch4: { beat: string; sent: boolean; mumuX: number; hint: string; hintGone: boolean };
+  /** 尾聲: the beat, whether the player pressed 一起出發, and how long the drive took (s) */
+  ending: { beat: string; departed: boolean; driveTime: number };
   photo: { saved: boolean; strawberries: number; spot: string; pairShown: boolean; /** which page the photo landed next to */ pairWith: string };
   album: { count: number; shown: number };
 }
@@ -93,6 +99,9 @@ const blank = (): Report => ({
   },
   picnic: { phase: '', strawberries: -1, meetBeat: '', meetingDone: false, sitBeat: '', sitCount: 0, swat: '', usedJump: false, onRock: false, spot: '' },
   meet2: { beat: '' },
+  ch3: { beat: '', sent: [], opened: 0 },
+  ch4: { beat: '', sent: false, mumuX: 0, hint: '', hintGone: false },
+  ending: { beat: '', departed: false, driveTime: 0 },
   photo: { saved: false, strawberries: -1, spot: '', pairShown: false, pairWith: '' },
   album: { count: 0, shown: 0 },
 });
@@ -100,7 +109,7 @@ const blank = (): Report => ({
 export const report: Report = blank();
 
 /** A chapter starts: forget everything from the previous one (the chapter flow calls this); 前導, which leads into 第一章, is kept. */
-export function resetReport(chapter: 1 | 2) {
+export function resetReport(chapter: 1 | 2 | 3 | 4 | 5) {
   Object.assign(report, blank(), { scene: report.scene, chapter, prologue: report.prologue });
 }
 

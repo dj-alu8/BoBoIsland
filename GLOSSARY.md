@@ -7,12 +7,20 @@ A gentle pixel gift game: the boy drives a bubble kart, with the cats 摸摸 and
 ### Story
 
 **章節 (Chapter)**:
-One self-contained date in the story, made of a fixed sequence of 步驟 and ending in a 拍立得. 第一章「放學後，南商見」 is chapter 1; 第二章「下課了，北科見」 is chapter 2.
+One self-contained date in the story, made of a fixed sequence of 步驟 and ending in a 拍立得. 第一章「放學後，南商見」 is chapter 1; 第二章「下課了，北科見」 is chapter 2; 第三章「等妳回來」 is chapter 3; 第四章「這次，一起走」 is chapter 4; 尾聲「竹北，到了」 is chapter 5.
 _Avoid_: level, stage, episode, 序章 (its old name)
 
 **前導 (Prologue)**:
 The 國中 memory that comes before 第一章: the cats find an old 國中 photo at home, step into it, and see the pair already knew each other, then the album turns to their two high schools and 第一章 begins. It can be skipped and replayed, and it is not a chapter: it is never 完成 and nothing waits on it.
 _Avoid_: tutorial, intro (the 第一章 phone message is the intro)
+
+**尾聲 (Ending)**:
+The last chapter so far, 「竹北，到了」: all four in the kart, the player presses 「一起出發」, a short drive to the 竹北 road sign, and the closing 拍立得. It is a chapter like the others (chapter 5): it can be 完成 and replayed, and the story can carry on after it.
+_Avoid_: epilogue, finale, the end
+
+**雙頁 (Spread)**:
+The album lying open as two pages side by side, his place on the left and hers on the right, used by 第三章 and 第四章's evening. Turning the page (翻頁) moves the story on.
+_Avoid_: split screen
 
 **步驟 (Step)**:
 One stop in a chapter's sequence, such as the opening phone message, the drive, the meeting, or the photo.

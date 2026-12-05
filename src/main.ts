@@ -7,6 +7,10 @@ import { DriveScene } from './scenes/Drive';
 import { IntroScene } from './scenes/Intro';
 import { Intro2Scene } from './scenes/Intro2';
 import { Meet2Scene } from './scenes/Meet2';
+import { LongDistanceScene } from './scenes/LongDistance';
+import { EveningScene } from './scenes/Evening';
+import { GraduationScene } from './scenes/Graduation';
+import { ZhubeiScene } from './scenes/Zhubei';
 import { TrainScene } from './scenes/Train';
 import { PhotoScene } from './scenes/Photo';
 import { PicnicScene } from './scenes/Picnic';
@@ -36,7 +40,7 @@ async function boot() {
     scale: { mode: Phaser.Scale.NONE, autoCenter: Phaser.Scale.CENTER_BOTH, zoom: computeZoom() },
     input: { activePointers: 4 },
     render: { preserveDrawingBuffer: false },
-    scene: [BootScene, TitleScene, PrologueScene, IntroScene, DriveScene, PicnicScene, PhotoScene, AlbumScene, TrainScene, Intro2Scene, Meet2Scene],
+    scene: [BootScene, TitleScene, PrologueScene, IntroScene, DriveScene, PicnicScene, PhotoScene, AlbumScene, TrainScene, Intro2Scene, Meet2Scene, LongDistanceScene, EveningScene, GraduationScene, ZhubeiScene],
   });
   const onResize = () => game.scale.setZoom(computeZoom());
   window.addEventListener('resize', onResize);
