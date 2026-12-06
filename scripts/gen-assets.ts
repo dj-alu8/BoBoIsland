@@ -1781,42 +1781,70 @@ travel('trip_pohang', {
     vgrad(c, 0, 66, ['#3d3768', '#7a5a8e', '#d98a9a', '#f7c39a']);
     vgrad(c, 66, 92, ['#6b6a9a', '#8f7fa6', '#5d5a88']);
     for (let y = 70; y < 90; y += 4) c.rect(10 + ((y * 7) % 40), y, 12, 1, '#a89cc0');
-    // the hand, as it really stands: a verdigris-green bronze right hand, palm towards the shore, on a long forearm out
-    // of the water (about as long as the hand). Four fingers nearly straight up, only just apart (index on the left,
-    // middle and ring tallest, pinky leaning a little out), their tips worn pale; the thumb on the left, bent in over a
-    // big pad at the base of the palm
-    const H = '#4f8577', HL = '#7fb3a3', HD = '#365e57', TIP = '#d8d6c8', TIPD = '#b3b8ab';
-    // the forearm: narrowest at the wrist, widening down into the water, lit on the left
-    c.poly([[171, 60], [172, 70], [168, 89], [190, 89], [189, 70], [189, 60]], H);
-    c.poly([[172, 62], [173, 70], [170, 88], [173, 88], [175, 70], [174, 62]], HL);
-    c.poly([[186, 62], [186, 72], [188, 88], [190, 88], [189, 70], [189, 62]], HD);
-    // the wide, cupped palm
-    c.poly([[164, 42], [192, 42], [198, 47], [197, 54], [189, 61], [171, 61], [167, 52]], H);
-    /** one finger: thick rows leaning from its base on the palm up to its rounded, pale-grey tip */
-    const finger = (bx: number, by: number, tx: number, ty: number, w: number) => {
-      for (let y = ty; y <= by; y++) {
-        const cx = bx + ((tx - bx) * (by - y)) / (by - ty);
-        const rw = y === ty ? w - 4 : y === ty + 1 ? w - 2 : w;
-        const x = Math.round(cx - rw / 2);
-        const tip = y < ty + 6;
-        c.rect(x, y, rw, 1, tip ? TIP : H);
-        if (tip && y > ty + 1) c.px(x + rw - 1, y, TIPD);
-        if (!tip) { c.px(x, y, HL); c.px(x + rw - 1, y, HD); }
-      }
+    // the hand, drawn from our own photo of it: a verdigris-green bronze hand, palm towards the shore, on a long
+    // forearm out of the water — four thick, rounded fingers held apart, the thumb on the right over a full pad, a
+    // cupped palm, a wrist that narrows and then widens into the sea, the tips worn pale grey with gulls on them.
+    // It is modelled as a little height field (capsules for the fingers, ellipsoids for palm and pads, a tapering
+    // cylinder for the forearm) in the photo's own pixel space, then lit from the upper left onto colour ramps.
+    const S = 0.062, OX = 760, OY = 1660, PX = 180, PY = 89;
+    const GREEN = ['#1d3531', '#284840', '#335b51', '#3f6f62', '#4d8474', '#5f9986', '#77b09c', '#94c6b3'];
+    const STONE = ['#5f645e', '#787d75', '#92968c', '#acaea2', '#c4c5b8', '#d8d8cb', '#e9e8dc'];
+    type Part = { z: number; tip: boolean };
+    const capsule = (X: number, Y: number, ax: number, ay: number, bx: number, by: number, r: number, tipFrom: number): Part | null => {
+      const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
+      const t = Math.max(0, Math.min(1, ((X - ax) * dx + (Y - ay) * dy) / len2));
+      const ex = X - (ax + t * dx), ey = Y - (ay + t * dy), d2 = ex * ex + ey * ey;
+      if (d2 >= r * r) return null;
+      return { z: 18 + Math.sqrt(r * r - d2), tip: t >= tipFrom };
     };
-    finger(166, 47, 162, 30, 6);
-    finger(171, 44, 171, 25, 6);
-    finger(180, 44, 180, 26, 6);
-    finger(188, 45, 189, 28, 6);
-    // the thumb on the right: out of the full pad at the base of the palm, up to its tip
-    c.circle(194, 51, 5, H);
-    finger(196, 52, 196, 35, 7);
-    // the palm's hollow: a soft shadow running down from its middle towards the wrist, and light on the thumb's pad
-    c.poly([[179, 47], [183, 47], [188, 57], [185, 60], [182, 56]], '#427266');
-    c.rect(192, 49, 3, 4, HL);
-    c.rect(168, 88, 22, 2, '#cfc6e0');
+    const ellipsoid = (X: number, Y: number, cx: number, cy: number, a: number, b: number, h: number, base = 0): Part | null => {
+      const q = 1 - ((X - cx) / a) ** 2 - ((Y - cy) / b) ** 2;
+      return q > 0 ? { z: base + h * Math.sqrt(q), tip: false } : null;
+    };
+    // fingers from the left: base → tip, radius; the part past tipFrom along it is the pale, worn tip
+    const fingers: [number, number, number, number, number][] = [
+      [505, 840, 462, 562, 48], [600, 800, 602, 505, 64], [738, 800, 740, 515, 64], [890, 820, 905, 553, 64], [1050, 1010, 1015, 690, 72],
+    ];
+    const surface = (X: number, Y: number): Part | null => {
+      if (Y > OY) return null;
+      const parts: (Part | null)[] = fingers.map(([ax, ay, bx, by, r]) => capsule(X, Y, ax, ay, bx, by, r, 0.8));
+      // the palm, hollowed out in the middle, with the pad under the little finger and the thumb's full pad
+      const palm = ellipsoid(X, Y, 780, 955, 320, 200, 95);
+      if (palm) palm.z -= 45 * Math.exp(-(((X - 770) / 140) ** 2 + ((Y - 920) / 110) ** 2));
+      parts.push(palm, ellipsoid(X, Y, 580, 960, 100, 150, 60, 30), ellipsoid(X, Y, 990, 960, 115, 140, 70, 40));
+      // the forearm: a cylinder narrowest just under the wrist, widening and leaning a little left into the water
+      if (Y >= 1040) {
+        const k = (Y - 1040) / (OY - 1040);
+        const cx = 765 - 30 * k, hw = 172 - 14 * Math.sin(Math.min(1, k * 2.2) * Math.PI) + 40 * k * k;
+        if (Math.abs(X - cx) < hw) parts.push({ z: 0.85 * Math.sqrt(hw * hw - (X - cx) ** 2), tip: false });
+      }
+      let best: Part | null = null;
+      for (const p of parts) if (p && (!best || p.z > best.z)) best = p;
+      return best;
+    };
+    const L = (() => { const v = [-0.55, -0.6, 0.6]; const n = Math.hypot(...v); return v.map((x) => x / n); })();
+    const step = 0.5 / S;
+    for (let py = 8; py <= PY; py++) {
+      for (let px = 150; px <= 212; px++) {
+        const X = (px + 0.5 - PX) / S + OX, Y = (py + 0.5 - PY) / S + OY;
+        const here = surface(X, Y);
+        if (!here) continue;
+        const zx = (surface(X + step, Y)?.z ?? 0) - (surface(X - step, Y)?.z ?? 0);
+        const zy = (surface(X, Y + step)?.z ?? 0) - (surface(X, Y - step)?.z ?? 0);
+        const n = [-zx / (2 * step), -zy / (2 * step), 1];
+        const nl = Math.hypot(n[0], n[1], n[2]);
+        const lit = Math.max(0, (n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / nl);
+        // a little darker low on the forearm, where the sea keeps it wet
+        const wet = Y > 1450 ? (Y - 1450) / 900 : 0;
+        const ramp = here.tip ? STONE : GREEN;
+        const v = Math.max(0, Math.min(1, 0.12 + 0.95 * lit - wet)) * (ramp.length - 1) ;
+        c.px(px, py, ramp[Math.max(0, Math.min(ramp.length - 1, Math.round(v)))]);
+      }
+    }
+    c.rect(167, 88, 26, 2, '#cfc6e0');
     // gulls standing on the fingertips, as they always are
-    for (const [x, y] of [[162, 30], [171, 25], [180, 26], [196, 35]]) {
+    for (const [, , tx, ty, r] of fingers) {
+      const x = Math.round((tx - OX) * S + PX), y = Math.floor((ty - r - OY) * S + PY) + 1;
       c.rect(x - 1, y - 3, 3, 2, '#fffaf2'); c.px(x - 1, y - 2, '#8a8f99'); c.px(x + 2, y - 3, '#3d3a44'); c.px(x, y - 1, '#e0a040');
     }
     // the lighthouse on its rock
