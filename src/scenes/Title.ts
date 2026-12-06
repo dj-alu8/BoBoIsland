@@ -3,7 +3,7 @@ import { CONFIG } from '../config';
 import { sfx } from '../audio';
 import { isTouchDevice } from '../controls';
 import { report } from '../debug';
-import { resume, started, unlocked, type FlowId } from '../story/flow';
+import { resume, started, type FlowId } from '../story/flow';
 import { play } from '../story/play';
 import { ambientBubbles, button, goto, muteButton, panel, text } from '../ui';
 
@@ -58,12 +58,11 @@ export class TitleScene extends Phaser.Scene {
   }
 
   /**
-   * The chapter menu: 前導 and 第一章 always, every later chapter once the one before it is done. Up to three in one
-   * column; past that, 第三章 onwards go into a second column beside the first.
+   * The chapter menu: every chapter, always — any of them can be picked, played or not. Three in a column; 第三章
+   * onwards go into a second column beside the first.
    */
   private chapters(go: (flow: FlowId) => void) {
-    const progress = play.progress();
-    const all: [FlowId, string][] = [
+    const entries: [FlowId, string][] = [
       ['prologue', CONFIG.prologue.entry],
       ['chapter1', CONFIG.story.entry],
       ['chapter2', CONFIG.chapter2.entry],
@@ -71,7 +70,6 @@ export class TitleScene extends Phaser.Scene {
       ['chapter4', CONFIG.chapter4.entry],
       ['ending', CONFIG.ending.entry],
     ];
-    const entries = all.filter(([flow]) => unlocked(flow, progress));
     const columns = entries.length > 3 ? [entries.slice(0, 3), entries.slice(3)] : [entries];
     const rows = Math.max(...columns.map((c) => c.length));
     const h = 64 + rows * 34;

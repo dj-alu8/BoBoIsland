@@ -126,10 +126,10 @@ async function playTrip(page, plan, label) {
       await page.keyboard.press('Escape'); // 略過
     }
   } else {
-    // a returning player replays 第一章 from the 章節 menu (前導 / 第一章 / 第二章)
+    // a returning player replays 第一章 from the 章節 menu (every chapter is listed, in two columns)
     await press(page, 352, 174); // 章節
     await page.waitForTimeout(300);
-    await press(page, 240, 132); // 第一章・南商見
+    await press(page, 160, 132); // 第一章・南商見
   }
   await waitScene(page, 'Intro', 90000);
   if (plan === 'A') {
