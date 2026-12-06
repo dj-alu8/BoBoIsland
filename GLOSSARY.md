@@ -7,7 +7,7 @@ A gentle pixel gift game: the boy drives a bubble kart, with the cats 摸摸 and
 ### Story
 
 **章節 (Chapter)**:
-One self-contained date in the story, made of a fixed sequence of 步驟 and ending in a 拍立得. 第一章「放學後，南商見」 is chapter 1; 第二章「下課了，北科見」 is chapter 2; 第三章「等妳回來」 is chapter 3; 第四章「這次，一起走」 is chapter 4; 尾聲「竹北，到了」 is chapter 5.
+One self-contained date in the story, made of a fixed sequence of 步驟 and ending in a 拍立得. 第一章「放學後，南商見」 is chapter 1; 第二章「下課了，北科見」 is chapter 2; 第三章「等妳回來」 is chapter 3; 第四章「這次，一起走」 is chapter 4; 尾聲「竹北，到了」 is chapter 5; 後來「一起去過的地方」 is chapter 6.
 _Avoid_: level, stage, episode, 序章 (its old name)
 
 **前導 (Prologue)**:
@@ -15,8 +15,16 @@ The 國中 memory that comes before 第一章: the cats find an old 國中 photo
 _Avoid_: tutorial, intro (the 第一章 phone message is the intro)
 
 **尾聲 (Ending)**:
-The last chapter so far, 「竹北，到了」: all four in the kart, the player presses 「一起出發」, a short drive to the 竹北 road sign, and the closing 拍立得. It is a chapter like the others (chapter 5): it can be 完成 and replayed, and the story can carry on after it.
+「竹北，到了」: all four in the kart, the player presses 「一起出發」, a short drive to the 竹北 road sign, and the closing 拍立得. It is a chapter like the others (chapter 5): it can be 完成 and replayed, and the story goes on after it with 後來.
 _Avoid_: epilogue, finale, the end
+
+**後來 (Travels)**:
+Chapter 6, 「一起去過的地方」: a map of the places the pair travelled to together, each one a 站. The player picks the 站 in any order; once all of them are visited, the closing 拍立得 is a wall of postcards. The story can carry on after it.
+_Avoid_: level select, world map
+
+**站 (Stop)**:
+One place on the 後來 map (大阪城, 晴空塔, 釜山, 首爾, 浦項, 台北101): a backdrop, one tap that sets off its little moment, and a 拍立得 of the four of them there. A 站's photo is not a closing photo: it never makes 後來 完成.
+_Avoid_: level, destination
 
 **雙頁 (Spread)**:
 The album lying open as two pages side by side, his place on the left and hers on the right, used by 第三章 and 第四章's evening. Turning the page (翻頁) moves the story on.

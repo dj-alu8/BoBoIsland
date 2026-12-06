@@ -106,7 +106,19 @@ export type AssetKey =
   | 'office_view'
   | 'bouquet'
   | 'road_sign'
-  | 'street_strip';
+  | 'street_strip'
+  | 'trip_osaka'
+  | 'trip_tokyo'
+  | 'trip_tokyo_light'
+  | 'trip_busan'
+  | 'trip_busan_light'
+  | 'trip_seoul'
+  | 'trip_seoul_light'
+  | 'trip_pohang'
+  | 'trip_taipei101'
+  | 'trip_taipei101_light'
+  | 'travel_map'
+  | 'gull';
 
 /** v = short hash of the PNG: the loader puts it in the URL, so no cache can hand out an old picture */
 export interface AssetEntry { key: AssetKey; file: string; type: 'image' | 'sheet'; fw?: number; fh?: number; v: string }
@@ -219,4 +231,16 @@ export const ASSETS: readonly AssetEntry[] = [
   { key: 'bouquet', file: 'bouquet.png', type: 'image', v: '57804056' },
   { key: 'road_sign', file: 'road_sign.png', type: 'image', v: '2b0272e3' },
   { key: 'street_strip', file: 'street_strip.png', type: 'image', v: 'fabfb7ec' },
+  { key: 'trip_osaka', file: 'trip_osaka.png', type: 'image', v: '6b39588e' },
+  { key: 'trip_tokyo', file: 'trip_tokyo.png', type: 'image', v: '9bc318f5' },
+  { key: 'trip_tokyo_light', file: 'trip_tokyo_light.png', type: 'image', v: 'ad6b1dc3' },
+  { key: 'trip_busan', file: 'trip_busan.png', type: 'image', v: 'a5434bd5' },
+  { key: 'trip_busan_light', file: 'trip_busan_light.png', type: 'image', v: 'b76f5073' },
+  { key: 'trip_seoul', file: 'trip_seoul.png', type: 'image', v: '5642602c' },
+  { key: 'trip_seoul_light', file: 'trip_seoul_light.png', type: 'image', v: '7c360942' },
+  { key: 'trip_pohang', file: 'trip_pohang.png', type: 'image', v: '5986a1ac' },
+  { key: 'trip_taipei101', file: 'trip_taipei101.png', type: 'image', v: 'ee798408' },
+  { key: 'trip_taipei101_light', file: 'trip_taipei101_light.png', type: 'image', v: '831e3ebe' },
+  { key: 'travel_map', file: 'travel_map.png', type: 'image', v: 'a8bf9e94' },
+  { key: 'gull', file: 'gull.png', type: 'sheet', fw: 9, fh: 5, v: '2d8c910c' },
 ];

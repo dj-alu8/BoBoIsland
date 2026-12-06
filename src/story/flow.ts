@@ -7,9 +7,9 @@ import type { Photo, Spot } from '../storage';
 import type { Snack } from './picnic';
 import type { TripData } from './trip';
 
-export type FlowId = 'prologue' | 'chapter1' | 'chapter2' | 'chapter3' | 'chapter4' | 'ending' | 'forest';
-/** 1–4 are 第一章…第四章; 5 is 尾聲・竹北 */
-export type ChapterId = 1 | 2 | 3 | 4 | 5;
+export type FlowId = 'prologue' | 'chapter1' | 'chapter2' | 'chapter3' | 'chapter4' | 'ending' | 'travels' | 'forest';
+/** 1–4 are 第一章…第四章; 5 is 尾聲・竹北; 6 is 後來・一起去過的地方 */
+export type ChapterId = 1 | 2 | 3 | 4 | 5 | 6;
 
 /** What a chapter has gathered so far; each step's result is merged in. */
 export interface ChapterState {
@@ -32,7 +32,7 @@ export interface Progress {
 type Empty = Record<string, never>;
 
 /** What a chapter's closing polaroid shows. */
-export type PhotoKind = 'picnic' | 'exit4' | 'distance' | 'graduation' | 'zhubei';
+export type PhotoKind = 'picnic' | 'exit4' | 'distance' | 'graduation' | 'zhubei' | 'travels';
 
 /** The input each scene gets when a step starts it. */
 export interface SceneInputs {
@@ -47,6 +47,7 @@ export interface SceneInputs {
   Evening: Empty;
   Graduation: Empty;
   Zhubei: Empty;
+  Travels: Empty;
   Photo: {
     chapter: ChapterId;
     title: string;
@@ -93,6 +94,7 @@ export const NEXT_LABEL: Partial<Record<FlowId, string>> = {
   chapter3: CONFIG.chapter3.nextChapter,
   chapter4: CONFIG.chapter4.nextChapter,
   ending: CONFIG.ending.nextChapter,
+  travels: CONFIG.travels.nextChapter,
 };
 
 export const FLOWS: Record<FlowId, Flow> = {
@@ -165,7 +167,16 @@ export const FLOWS: Record<FlowId, Flow> = {
     after: 4,
     steps: [
       { id: 'zhubei', scene: 'Zhubei', input: none },
-      { id: 'photo', scene: 'Photo', input: (s) => closing(s, 5, CONFIG.ending.photoTitle, 'zhubei', null) },
+      { id: 'photo', scene: 'Photo', input: (s) => closing(s, 5, CONFIG.ending.photoTitle, 'zhubei', 'travels') },
+    ],
+  },
+  travels: {
+    id: 'travels',
+    chapter: 6,
+    after: 5,
+    steps: [
+      { id: 'trips', scene: 'Travels', input: none },
+      { id: 'photo', scene: 'Photo', input: (s) => closing(s, 6, CONFIG.travels.photoTitle, 'travels', null) },
     ],
   },
   forest: {
@@ -176,14 +187,19 @@ export const FLOWS: Record<FlowId, Flow> = {
   },
 };
 
-/** The latest photo that closed this chapter (older photos without a chapter count as chapter 1; 路邊照 never count). */
+/**
+ * The latest photo that closed this chapter (older photos without a chapter count as chapter 1; 路邊照 and the photos
+ * of each stop of 一起去過的地方 never count).
+ */
 export function chapterPhoto(photos: Photo[], chapter: ChapterId): Photo | null {
-  return photos.filter((p) => (p.chapter ?? 1) === chapter && p.kind !== 'roadside').at(-1) ?? null;
+  return photos.filter((p) => (p.chapter ?? 1) === chapter && p.kind !== 'roadside' && p.kind !== 'trip').at(-1) ?? null;
 }
 
 /** Where a photo was taken, as the album says it. */
 export function photoPlace(p: Photo): string {
   if (p.kind === 'roadside') return '兜風路上';
+  if (p.kind === 'trip') return CONFIG.travels.places.find((t) => t.id === p.place)?.place ?? CONFIG.travels.place;
+  if (p.chapter === 6) return CONFIG.travels.place;
   if (p.chapter === 2) return p.place === 'exit4' ? CONFIG.chapter2.meetPlace.place : `${CONFIG.chapter2.schools.girl}校門口`;
   if (p.chapter === 3) return CONFIG.chapter3.place;
   if (p.chapter === 4) return CONFIG.chapter4.graduation.spot || CONFIG.chapter4.graduation.school;
@@ -191,7 +207,7 @@ export function photoPlace(p: Photo): string {
   return p.spot === 'rock' ? '矮平台上' : '大樹下';
 }
 
-/** The album in story order: 國中 (the memory page, not stored), then 第一章 … 尾聲; oldest first within each. */
+/** The album in story order: 國中 (the memory page, not stored), then 第一章 … 尾聲, 一起去過的地方; oldest first within each. */
 export function storyOrder(photos: Photo[]): Photo[] {
   return photos
     .map((p, i) => ({ p, i }))
@@ -210,7 +226,7 @@ export function isDone(chapter: ChapterId, p: Kept) {
 }
 
 /** The story chapters in order, as 繼續 walks them. */
-const STORY: [ChapterId, FlowId][] = [[1, 'chapter1'], [2, 'chapter2'], [3, 'chapter3'], [4, 'chapter4'], [5, 'ending']];
+const STORY: [ChapterId, FlowId][] = [[1, 'chapter1'], [2, 'chapter2'], [3, 'chapter3'], [4, 'chapter4'], [5, 'ending'], [6, 'travels']];
 
 /** Whether the title screen offers this flow. */
 export function unlocked(flow: FlowId, p: Kept) {
@@ -224,12 +240,12 @@ export function started(p: Kept & Pick<Progress, 'prologueSeen'>) {
 }
 
 /**
- * Where 繼續 takes you: the first chapter not yet done (尾聲 once everything is done). A new player starts at 前導,
- * which leads into 第一章.
+ * Where 繼續 takes you: the first chapter not yet done (the last one once everything is done). A new player starts at
+ * 前導, which leads into 第一章.
  */
 export function resume(p: Kept & Pick<Progress, 'prologueSeen'>): FlowId {
   if (!started(p)) return 'prologue';
-  return STORY.find(([c]) => !isDone(c, p))?.[1] ?? 'ending';
+  return STORY.find(([c]) => !isDone(c, p))?.[1] ?? STORY[STORY.length - 1][1];
 }
 
 /** Where one play-through of a flow stands: which step, and what has been gathered. */

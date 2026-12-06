@@ -53,13 +53,16 @@ describe('chapter routing', () => {
     const p5 = Journey.at('ending', 'photo').enter(fresh).data;
     expect(p3).toMatchObject({ title: CONFIG.chapter3.photoTitle, content: 'distance', next: 'chapter4', chapter: 3, pairWith: null });
     expect(p4).toMatchObject({ title: CONFIG.chapter4.photoTitle, content: 'graduation', next: 'ending', chapter: 4, pairWith: null });
-    expect(p5).toMatchObject({ title: CONFIG.ending.photoTitle, content: 'zhubei', next: null, chapter: 5, pairWith: null });
+    expect(p5).toMatchObject({ title: CONFIG.ending.photoTitle, content: 'zhubei', next: 'travels', chapter: 5, pairWith: null });
+    const p6 = Journey.at('travels', 'photo').enter(fresh).data;
+    expect(p6).toMatchObject({ title: CONFIG.travels.photoTitle, content: 'travels', next: null, chapter: 6, pairWith: null });
   });
 
   it('第三章 is the 台北 | 捷克 spread; 第四章 the evening then graduation; 尾聲 the drive to 竹北', () => {
     expect(walk('chapter3').map((x) => x.scene)).toEqual(['LongDistance', 'Photo']);
     expect(walk('chapter4').map((x) => x.scene)).toEqual(['Evening', 'Graduation', 'Photo']);
     expect(walk('ending').map((x) => x.scene)).toEqual(['Zhubei', 'Photo']);
+    expect(walk('travels').map((x) => x.scene)).toEqual(['Travels', 'Photo']);
   });
 
   it('a step can be entered directly with stand-in state', () => {
@@ -116,6 +119,16 @@ describe('完成 and first completion', () => {
     expect(photoPlace(photo('g', { chapter: 4, kind: 'meet', place: 'graduation' }))).toBe(CONFIG.chapter4.graduation.spot || CONFIG.chapter4.graduation.school);
     expect(photoPlace(photo('z', { chapter: 5, kind: 'meet', place: 'zhubei' }))).toBe(CONFIG.ending.place);
     expect(photoPlace(photo('r5', { chapter: 5, kind: 'roadside' }))).toBe('兜風路上');
+    expect(photoPlace(photo('t1', { chapter: 6, kind: 'trip', place: 'osaka' }))).toBe('日本・大阪城');
+    expect(photoPlace(photo('t2', { chapter: 6, kind: 'meet', place: 'travels' }))).toBe(CONFIG.travels.place);
+  });
+
+  it("a stop's photo of 一起去過的地方 doesn't close the chapter; its closing photo does", () => {
+    const stop = photo('s', { chapter: 6, kind: 'trip', place: 'busan' });
+    expect(chapterPhoto([stop], 6)).toBeNull();
+    expect(isDone(6, { photos: [stop], done: [] })).toBe(false);
+    const closing = photo('c6', { chapter: 6, kind: 'meet', place: 'travels' });
+    expect(chapterPhoto([stop, closing], 6)).toBe(closing);
   });
 
   it('each later chapter is offered once the one before it is done', () => {
@@ -160,7 +173,9 @@ describe('開始 and 繼續', () => {
     expect(resume({ ...fresh, prologueSeen: true, done: [1, 2] })).toBe('chapter3');
     expect(resume({ ...fresh, prologueSeen: true, done: [1, 2, 3] })).toBe('chapter4');
     expect(resume({ ...fresh, prologueSeen: true, done: [1, 2, 3, 4] })).toBe('ending');
-    expect(resume({ ...fresh, prologueSeen: true, done: [1, 2, 3, 4, 5] })).toBe('ending');
+    expect(resume({ ...fresh, prologueSeen: true, done: [1, 2, 3, 4, 5] })).toBe('travels');
+    expect(resume({ ...fresh, prologueSeen: true, done: [1, 2, 3, 4, 5, 6] })).toBe('travels');
+    expect(unlocked('travels', { photos: [], done: [1, 2, 3, 4, 5] })).toBe(true);
   });
 
   it('a save that finished 第二章 goes on to 第三章, even with the album emptied', () => {

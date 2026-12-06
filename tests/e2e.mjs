@@ -129,7 +129,7 @@ async function playTrip(page, plan, label) {
     // a returning player replays 第一章 from the 章節 menu (every chapter is listed, in two columns)
     await press(page, 352, 174); // 章節
     await page.waitForTimeout(300);
-    await press(page, 160, 132); // 第一章・南商見
+    await press(page, 160, 115); // 第一章・南商見
   }
   await waitScene(page, 'Intro', 90000);
   if (plan === 'A') {
@@ -249,7 +249,7 @@ async function chapter2Run(page, device, entry) {
     // 第二章 is done too by now (繼續 would go on to 第三章): replay it from the 章節 menu
     await press(page, 352, 174); // 章節
     await page.waitForTimeout(300);
-    await press(page, 160, 166); // 第二章 (left column, under 前導 and 第一章)
+    await press(page, 160, 149); // 第二章 (left column, under 前導 and 第一章)
   }
   await waitScene(page, 'Train');
   if (watch) {
@@ -422,6 +422,33 @@ async function laterRun(device, opts, seed) {
   await page.screenshot({ path: `${OUT}/${label}-album.png` });
   check(`${label}: the album opens again with the new photos`, (await report(page)).album.count === 3, JSON.stringify((await report(page)).album));
 
+  // 後來・一起去過的地方, from the 章節 menu: the autopilot visits every stop, plays it and keeps its photo
+  await page.goto(`${BASE}?test&autopilot=plain&speed=2`);
+  await waitScene(page, 'Title');
+  await page.waitForTimeout(500);
+  await press(page, 352, 174); // 章節
+  await page.waitForTimeout(400);
+  await press(page, 320, 149); // 後來・一起去過的地方 (right column, last)
+  await waitScene(page, 'Travels', 10000);
+  await waitFor(page, () => window.__bubble.report.travels.beat === 'map', null, 15000);
+  await page.screenshot({ path: `${OUT}/${label}-travels-map.png` });
+  for (const id of ['taipei101', 'seoul', 'pohang', 'busan', 'osaka', 'tokyo']) {
+    await waitFor(page, (id) => window.__bubble.report.travels.at === id && window.__bubble.report.travels.beat === 'ready', id, 30000);
+    await page.screenshot({ path: `${OUT}/${label}-travels-${id}.png` });
+  }
+  await waitFor(page, () => window.__bubble.report.travels.visited.length === 6 && window.__bubble.report.travels.beat === 'map', null, 30000);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${OUT}/${label}-travels-done.png` });
+  await waitFor(page, () => window.__bubble.report.scene === 'Photo' && window.__bubble.report.chapter === 6 && window.__bubble.report.photo.saved, null, 30000);
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${OUT}/${label}-travels-photo.png` });
+  const trips = (await page.evaluate(() => JSON.parse(localStorage.getItem('bubble-isle.photos') || '[]'))).filter((p) => p.chapter === 6);
+  check(`${label}: 一起去過的地方 keeps a photo of every stop, then its own`,
+    trips.filter((p) => p.kind === 'trip').length === 6 && new Set(trips.map((p) => p.place)).size === 7 && trips.some((p) => p.place === 'travels'),
+    JSON.stringify(trips.map((p) => [p.kind, p.title, p.place])));
+  const done6 = await page.evaluate(() => JSON.parse(localStorage.getItem('bubble-isle.chaptersDone') || '[]'));
+  check(`${label}: 一起去過的地方 recorded as done`, done6.includes(6), JSON.stringify(done6));
+
   // the chapter menu offers every chapter now; 尾聲 replays
   await page.goto(`${BASE}?test&autopilot=plain&speed=4`);
   await waitScene(page, 'Title');
@@ -429,7 +456,7 @@ async function laterRun(device, opts, seed) {
   await press(page, 352, 174); // 章節
   await page.waitForTimeout(400);
   await page.screenshot({ path: `${OUT}/${label}-chapters.png` });
-  await press(page, 320, 166); // 尾聲 (right column, last)
+  await press(page, 320, 115); // 尾聲 (right column, under 第四章)
   const replay = await waitScene(page, 'Zhubei', 10000).then(() => true, () => false);
   check(`${label}: 尾聲 can be replayed from the 章節 menu`, replay);
   await page.goto(`${BASE}?test&autopilot=plain&speed=4`);
@@ -437,7 +464,7 @@ async function laterRun(device, opts, seed) {
   await page.waitForTimeout(500);
   await press(page, 352, 174);
   await page.waitForTimeout(400);
-  await press(page, 320, 98); // 第三章
+  await press(page, 160, 183); // 第三章 (left column, last)
   check(`${label}: 第三章 can be replayed from the 章節 menu`, await waitScene(page, 'LongDistance', 10000).then(() => true, () => false));
   await page.context().close();
 }

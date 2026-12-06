@@ -31,7 +31,9 @@ export type PhotoContent =
   /** 第四章 — graduation day at 台大: him in his gown, her with flowers, both cats */
   | { kind: 'graduation' }
   /** 尾聲 — at the 竹北 road sign: the kart parked, the two of them and both cats */
-  | { kind: 'zhubei' };
+  | { kind: 'zhubei' }
+  /** 後來・一起去過的地方 — a wall of postcards from every stop, and the four of them in front */
+  | { kind: 'travels' };
 
 export function formatDate(ts: number) {
   const d = new Date(ts);
@@ -72,7 +74,7 @@ export function compose(scene: Phaser.Scene, content: PhotoContent, title: strin
     rt.draw(image(scene, 122, 171, 'cookie'));
     small(130, 160, `× ${content.cookies}`, '#a8754f');
   }
-  if (content.kind === 'exit4' || content.kind === 'distance' || content.kind === 'zhubei') label(PHOTO_W / 2, 166, `${CONFIG.cats.tabby} ♥ ${CONFIG.cats.mischief}`, '#c0607a');
+  if (content.kind === 'exit4' || content.kind === 'distance' || content.kind === 'zhubei' || content.kind === 'travels') label(PHOTO_W / 2, 166, `${CONFIG.cats.tabby} ♥ ${CONFIG.cats.mischief}`, '#c0607a');
   if (content.kind === 'graduation') {
     const G = CONFIG.chapter4.graduation;
     label(PHOTO_W / 2, 166, [G.department, G.date].filter(Boolean).join('・') || `${CONFIG.cats.tabby} ♥ ${CONFIG.cats.mischief}`, '#c0607a');
@@ -320,6 +322,32 @@ const zhubei: Painter<Extract<PhotoContent, { kind: 'zhubei' }>> = (scene, pic) 
   return [glow, ...words];
 };
 
+/** Every stop of 一起去過的地方 as a little postcard pinned to a wall, and the two of them and both cats in front. */
+const travels: Painter<Extract<PhotoContent, { kind: 'travels' }>> = (scene, pic) => {
+  const img = (x: number, y: number, key: string, frame = 0, ox = 0.5, oy = 1) => image(scene, x, y, key, frame, ox, oy);
+  pic.fill(0xfff1e0);
+  pic.fill(0xe9d6c0, 1, 0, SURFACE - 8, PIC_W, PIC_H - SURFACE + 8);
+  const cards = scene.make.graphics({}, false);
+  CONFIG.travels.places.forEach((_p, i) => {
+    const x = 6 + (i % 3) * 64, y = 5 + Math.floor(i / 3) * 40;
+    cards.fillStyle(0x5a4650, 0.18).fillRect(x + 1, y + 2, 60, 36);
+    cards.fillStyle(0xffffff, 1).fillRect(x, y, 60, 36);
+  });
+  pic.draw(cards);
+  CONFIG.travels.places.forEach((p, i) => {
+    const x = 6 + (i % 3) * 64, y = 5 + Math.floor(i / 3) * 40;
+    pic.draw(scene.make.image({ x: x + 2, y: y + 2, key: `trip_${p.id}`, add: false }).setOrigin(0).setScale(56 / 240).setCrop(0, 0, 240, 138));
+  });
+  const glow = scene.make.graphics({}, false);
+  glow.fillStyle(0xffc98a, 0.22).fillEllipse(CX, SURFACE - 8, 130, 30);
+  pic.draw(glow);
+  pic.draw(img(CX - 22, SURFACE, 'girl_work', 12));
+  pic.draw(img(CX + 2, SURFACE, 'boy', 12));
+  pic.draw(img(CX + 28, SURFACE + 2, 'cat_momo', 3));
+  pic.draw(img(CX - 46, SURFACE + 2, 'cat_mumu', 4));
+  return [cards, glow];
+};
+
 const PAINT: { [K in PhotoContent['kind']]: Painter<Extract<PhotoContent, { kind: K }>> } = {
-  picnic, exit4, snapshot, memory: memoryPic, distance, graduation, zhubei,
+  picnic, exit4, snapshot, memory: memoryPic, distance, graduation, zhubei, travels,
 };

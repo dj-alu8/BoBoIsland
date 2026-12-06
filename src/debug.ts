@@ -33,7 +33,7 @@ type ParkFacts = { state: 'parking' | 'parked'; startedAt: number; stoppedAt?: n
 export interface Report {
   scene: string;
   /** set by the chapter flow; a 支線 keeps the chapter it was started from */
-  chapter: 1 | 2 | 3 | 4 | 5;
+  chapter: 1 | 2 | 3 | 4 | 5 | 6;
   /** the chapter's Trip so far */
   trip: TripFacts;
   /** the context action buttons on offer (picnic, meeting): E / the action button, and the second one */
@@ -79,6 +79,8 @@ export interface Report {
   ch4: { beat: string; sent: boolean; mumuX: number; hint: string; hintGone: boolean };
   /** 尾聲: the beat, whether the player pressed 一起出發, and how long the drive took (s) */
   ending: { beat: string; departed: boolean; driveTime: number };
+  /** 一起去過的地方: the beat, the stop being visited, the stops seen and the photos saved there */
+  travels: { beat: string; at: string; visited: string[]; saved: string[] };
   photo: { saved: boolean; strawberries: number; spot: string; pairShown: boolean; /** which page the photo landed next to */ pairWith: string };
   album: { count: number; shown: number };
 }
@@ -102,6 +104,7 @@ const blank = (): Report => ({
   ch3: { beat: '', sent: [], opened: 0 },
   ch4: { beat: '', sent: false, mumuX: 0, hint: '', hintGone: false },
   ending: { beat: '', departed: false, driveTime: 0 },
+  travels: { beat: '', at: '', visited: [], saved: [] },
   photo: { saved: false, strawberries: -1, spot: '', pairShown: false, pairWith: '' },
   album: { count: 0, shown: 0 },
 });
@@ -109,7 +112,7 @@ const blank = (): Report => ({
 export const report: Report = blank();
 
 /** A chapter starts: forget everything from the previous one (the chapter flow calls this); 前導, which leads into 第一章, is kept. */
-export function resetReport(chapter: 1 | 2 | 3 | 4 | 5) {
+export function resetReport(chapter: 1 | 2 | 3 | 4 | 5 | 6) {
   Object.assign(report, blank(), { scene: report.scene, chapter, prologue: report.prologue });
 }
 

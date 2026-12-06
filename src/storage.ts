@@ -1,4 +1,6 @@
 // Safe localStorage wrappers. Everything here must survive private mode / blocked storage.
+import type { PlaceId } from './config';
+
 const PREFIX = 'bubble-isle.';
 
 function read<T>(key: string, fallback: T): T {
@@ -20,7 +22,7 @@ function write(key: string, value: unknown): boolean {
 }
 
 export type Spot = 'tree' | 'rock';
-export type ChapterNo = 1 | 2 | 3 | 4 | 5;
+export type ChapterNo = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface Photo {
   id: string;
@@ -31,15 +33,18 @@ export interface Photo {
   spot: Spot;
   /** caption title (photos from before 第一章 have none) */
   title?: string;
-  /** 1 = 放學後，南商見 (also older photos without this field), 2 = 下課了，北科見, 3 = 等妳回來, 4 = 這次，一起走, 5 = 竹北 */
-  chapter?: 1 | 2 | 3 | 4 | 5;
-  /** 'meet' = the chapter's own photo (default), 'roadside' = stopped along the way */
-  kind?: 'meet' | 'roadside';
+  /**
+   * 1 = 放學後，南商見 (also older photos without this field), 2 = 下課了，北科見, 3 = 等妳回來, 4 = 這次，一起走, 5 = 竹北,
+   * 6 = 後來・一起去過的地方
+   */
+  chapter?: ChapterNo;
+  /** 'meet' = the chapter's own photo (default), 'roadside' = stopped along the way, 'trip' = one stop of 一起去過的地方 */
+  kind?: 'meet' | 'roadside' | 'trip';
   /**
    * 第二章's photo at 忠孝新生站 4 號出口 (第二章 photos without it were taken at the 北科 main gate); the later chapters
-   * say which picture they are too
+   * say which picture they are too; a 'trip' photo names its stop (CONFIG.travels.places)
    */
-  place?: 'exit4' | 'distance' | 'graduation' | 'zhubei';
+  place?: 'exit4' | 'distance' | 'graduation' | 'zhubei' | 'travels' | PlaceId;
 }
 
 export const Storage = {

@@ -58,8 +58,8 @@ export class TitleScene extends Phaser.Scene {
   }
 
   /**
-   * The chapter menu: every chapter, always — any of them can be picked, played or not. Three in a column; 第三章
-   * onwards go into a second column beside the first.
+   * The chapter menu: every chapter, always — any of them can be picked, played or not. Split into two columns
+   * side by side, the first one the longer.
    */
   private chapters(go: (flow: FlowId) => void) {
     const entries: [FlowId, string][] = [
@@ -69,8 +69,10 @@ export class TitleScene extends Phaser.Scene {
       ['chapter3', CONFIG.chapter3.entry],
       ['chapter4', CONFIG.chapter4.entry],
       ['ending', CONFIG.ending.entry],
+      ['travels', CONFIG.travels.entry],
     ];
-    const columns = entries.length > 3 ? [entries.slice(0, 3), entries.slice(3)] : [entries];
+    const half = Math.ceil(entries.length / 2);
+    const columns = entries.length > 3 ? [entries.slice(0, half), entries.slice(half)] : [entries];
     const rows = Math.max(...columns.map((c) => c.length));
     const h = 64 + rows * 34;
     const top = 135 - h / 2;

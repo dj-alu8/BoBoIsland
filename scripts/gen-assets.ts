@@ -1588,6 +1588,279 @@ save('street_strip', sheet(240, 70, [(c) => {
   }
 }]));
 
+// ---------------------------------------------------------------- 後來・一起去過的地方 (original pixel art)
+// Each stop is a 240×135 backdrop (shown twice size, feet on y = 99) plus a `<id>_light` layer: the lit parts only, in
+// white, which the scene tints (晴空塔's 粋/雅, 廣安大橋's rainbow, 南山塔's colours, 101's segments).
+const TRAVEL_W = 240, TRAVEL_H = 135, FEET = 99;
+const hex2 = (n: number) => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, '0');
+function mix(a: string, b: string, t: number) {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return '#' + pa.map((v, i) => hex2(v + (pb[i] - v) * t)).join('');
+}
+/** a vertical gradient through the stops, in bands of 3 px (pixel-art banding) */
+function vgrad(c: Canvas, y0: number, y1: number, stops: string[]) {
+  for (let y = y0; y < y1; y++) {
+    const t = Math.floor((y - y0) / 3) * 3 / Math.max(1, y1 - y0 - 1) * (stops.length - 1);
+    const i = Math.min(stops.length - 2, Math.floor(t));
+    c.rect(0, y, TRAVEL_W, 1, mix(stops[i], stops[i + 1], t - i));
+  }
+}
+function stars(c: Canvas, seed: number, n: number, maxY: number) {
+  const r = rng(seed);
+  for (let i = 0; i < n; i++) c.px(Math.floor(r() * TRAVEL_W), Math.floor(r() * maxY), r() < 0.3 ? '#fff6d0' : '#c9c4ec');
+}
+function windows(c: Canvas, x: number, y: number, w: number, h: number, wall: string, seed: number, lit = 0.4) {
+  const r = rng(seed);
+  c.rect(x, y, w, h, wall);
+  for (let j = y + 3; j < y + h - 2; j += 4) for (let i = x + 2; i < x + w - 2; i += 3) if (r() < lit) c.px(i, j, '#ffe6a8');
+}
+type TravelArt = { paint: (c: Canvas) => void; glow?: (c: Canvas, col: string | null) => void };
+function travel(key: string, art: TravelArt) {
+  save(key, sheet(TRAVEL_W, TRAVEL_H, [(c) => { art.paint(c); art.glow?.(c, null); }]));
+  if (art.glow) save(`${key}_light`, sheet(TRAVEL_W, TRAVEL_H, [(c) => art.glow!(c, '#ffffff')]));
+}
+
+/** 大阪城, a spring night: the stone base, five tiers of white walls under green roofs, golden fish on top; cherry trees */
+const sakura = (c: Canvas, x: number, seed: number, s = 1) => {
+  c.stroke([[x, FEET], [x - 1, FEET - 14 * s], [x - 6 * s, FEET - 22 * s]], 1.4, '#6b4a3f');
+  c.stroke([[x - 1, FEET - 14 * s], [x + 7 * s, FEET - 24 * s]], 1.2, '#6b4a3f');
+  const r = rng(seed);
+  for (let i = 0; i < 14; i++) c.circle(x + (r() - 0.5) * 30 * s, FEET - 26 * s + (r() - 0.5) * 16 * s, (4 + r() * 3) * s, i % 3 ? '#f7bfd0' : '#f3a6bf');
+  for (let i = 0; i < 26; i++) c.px(x + (r() - 0.5) * 32 * s, FEET - 26 * s + (r() - 0.5) * 18 * s, '#fde4ec');
+};
+const lantern = (c: Canvas, x: number) => {
+  c.rect(x - 1, FEET - 4, 3, 4, '#9a948e'); c.rect(x - 3, FEET - 11, 7, 2, '#9a948e'); c.rect(x - 2, FEET - 9, 5, 5, '#b8b1aa');
+  c.rect(x - 1, FEET - 8, 3, 3, '#ffd98a'); c.poly([[x - 4, FEET - 11], [x, FEET - 15], [x + 4, FEET - 11]], '#8a847e');
+};
+travel('trip_osaka', {
+  paint: (c) => {
+    vgrad(c, 0, FEET, ['#1f2350', '#3a3570', '#6a4f8a', '#b77fa6']);
+    stars(c, 11, 40, 50);
+    c.circle(40, 22, 7, '#fff3cf'); c.circle(43, 20, 6, '#2a2a5c');
+    // the stone wall
+    c.poly([[112, FEET - 2], [118, 76], [202, 76], [208, FEET - 2]], '#8c8794');
+    for (let y = 79; y < FEET - 2; y += 4) for (let x = 116 + ((y / 4) % 2) * 4; x < 204; x += 8) c.rect(x, y, 1, 3, '#76717f');
+    for (let y = 80; y < FEET - 2; y += 4) c.rect(114, y, 92, 1, '#9f9aa7');
+    // five tiers, wide to narrow
+    const tiers = [[60, 66], [50, 56], [40, 46], [30, 37], [22, 28]];
+    tiers.forEach(([w, top], i) => {
+      const bottom = i === 0 ? 76 : tiers[i - 1][1] - 1;
+      c.rect(160 - w / 2, top, w, bottom - top, '#f6f1e6');
+      for (let x = 160 - w / 2 + 3; x < 160 + w / 2 - 3; x += 6) c.rect(x, top + 2, 3, 3, '#4a5a68');
+      c.poly([[160 - w / 2 - 6, top + 1], [160 - w / 2 - 2, top - 3], [160 + w / 2 + 2, top - 3], [160 + w / 2 + 6, top + 1]], '#5f9e8a');
+      c.rect(160 - w / 2 - 6, top + 1, w + 12, 1, '#d9b45a');
+      if (i % 2 === 1) c.poly([[154, top - 3], [160, top - 8], [166, top - 3]], '#5f9e8a');
+    });
+    // the top roof and its golden fish
+    c.poly([[146, 25], [160, 15], [174, 25]], '#5f9e8a'); c.rect(146, 25, 28, 1, '#d9b45a');
+    for (const x of [148, 172]) { c.rect(x - 1, 13, 2, 4, '#f2c94c'); c.px(x + (x < 160 ? -1 : 1), 12, '#f2c94c'); }
+    // the path, petals on it
+    c.rect(0, FEET - 2, TRAVEL_W, TRAVEL_H - FEET + 2, '#d8c6b4');
+    c.rect(0, FEET - 2, TRAVEL_W, 2, '#bfa996');
+    const r = rng(12);
+    for (let i = 0; i < 60; i++) c.px(Math.floor(r() * TRAVEL_W), FEET + Math.floor(r() * 36), r() < 0.5 ? '#f7bfd0' : '#fde4ec');
+    sakura(c, 98, 13, 1.1); sakura(c, 222, 14, 1.2); lantern(c, 112); lantern(c, 204);
+  },
+});
+
+/** 東京晴空塔 at night: the lattice tower with two observation decks, low office blocks, a vending machine, a red post box */
+const SKYTREE_X = 168;
+travel('trip_tokyo', {
+  paint: (c) => {
+    vgrad(c, 0, FEET, ['#141838', '#1f2652', '#2f3a72', '#4d5a96']);
+    stars(c, 21, 50, 60);
+    windows(c, 0, 66, 40, 33, '#3a3f62', 1); windows(c, 38, 74, 30, 25, '#454a70', 2);
+    windows(c, 200, 70, 40, 29, '#3a3f62', 3); windows(c, 96, 80, 34, 19, '#454a70', 4, 0.5);
+    // the tower: a broad foot narrowing upwards, in pale steel
+    for (let y = 6; y < FEET; y++) {
+      const w = y > 44 ? 6 + ((y - 44) / (FEET - 44)) * 18 : y > 26 ? 5 : y > 12 ? 3 : 1;
+      c.rect(Math.round(SKYTREE_X - w / 2), y, Math.round(w), 1, '#cfd6e4');
+    }
+    for (let y = 48; y < FEET - 2; y += 6) { c.line(SKYTREE_X - 4 - (y - 44) / 6, y, SKYTREE_X + 4 + (y - 38) / 6, y + 6, '#9aa4bc'); c.line(SKYTREE_X + 4 + (y - 44) / 6, y, SKYTREE_X - 4 - (y - 38) / 6, y + 6, '#9aa4bc'); }
+    c.ellipse(SKYTREE_X, 44, 9, 3, '#e6ecf6'); c.rect(SKYTREE_X - 9, 44, 18, 2, '#9aa4bc');
+    c.ellipse(SKYTREE_X, 26, 6, 2, '#e6ecf6'); c.rect(SKYTREE_X - 6, 26, 12, 1, '#9aa4bc');
+    // the pavement, a vending machine glowing, a red post box
+    c.rect(0, FEET - 2, TRAVEL_W, TRAVEL_H - FEET + 2, '#6b6a80'); c.rect(0, FEET - 2, TRAVEL_W, 2, '#8a89a0');
+    c.rect(206, FEET - 20, 13, 20, '#e8eef6'); c.rect(208, FEET - 18, 9, 9, '#bfe3f2');
+    for (let x = 209; x < 216; x += 2) c.rect(x, FEET - 16, 1, 4, ['#ef6b7b', '#f2c94c', '#6fa8dc'][x % 3]);
+    c.rect(208, FEET - 7, 9, 2, '#5d5566');
+    c.rect(228, FEET - 12, 6, 12, '#d9473f'); c.rect(227, FEET - 13, 8, 2, '#b83a33'); c.rect(229, FEET - 9, 4, 1, '#5a2a2a');
+  },
+  // the lattice lights and the decks' rings
+  glow: (c, col) => {
+    const k = col ?? '#9fdcff';
+    for (let y = 46; y < FEET - 4; y += 2) { const w = 6 + ((y - 44) / (FEET - 44)) * 18; c.px(SKYTREE_X - w / 2 + 1, y, k); c.px(SKYTREE_X + w / 2 - 1, y, k); }
+    for (let y = 28; y < 42; y += 2) { c.px(SKYTREE_X - 2, y, k); c.px(SKYTREE_X + 2, y, k); }
+    c.rect(SKYTREE_X - 8, 45, 16, 1, k); c.rect(SKYTREE_X - 5, 26, 10, 1, k);
+    for (let y = 8; y < 24; y += 3) c.px(SKYTREE_X, y, k);
+  },
+});
+
+/** 廣安里 at night: the two-tower bridge across the bay, the moon on the water, Marine City's towers, a sandcastle */
+const BRIDGE_Y = 56;
+const bridgeCable = (x0: number, x1: number, sag: number) => (x: number) => {
+  const t = (x - x0) / (x1 - x0);
+  return BRIDGE_Y - 28 + 4 * sag * (t - 0.5) * (t - 0.5) * 28 / 1;
+};
+travel('trip_busan', {
+  paint: (c) => {
+    vgrad(c, 0, 62, ['#141a3e', '#232c5c', '#36437a']);
+    stars(c, 31, 40, 40);
+    c.circle(42, 18, 6, '#fff3cf');
+    // Marine City across the bay
+    for (const [x, w, h] of [[2, 10, 34], [14, 8, 42], [24, 12, 30], [210, 10, 26], [222, 9, 38], [232, 8, 30]]) windows(c, x, 62 - h, w, h, '#2b3158', x, 0.35);
+    // the sea and the moon's road
+    vgrad(c, 62, 88, ['#2b3a70', '#3d5590', '#2b3a70']);
+    for (let y = 64; y < 86; y += 3) c.rect(36 + (y % 2) * 2, y, 10 - (y - 64) / 4, 1, '#d8d4b8');
+    // the bridge deck, the two towers, the cables and hangers
+    c.rect(0, BRIDGE_Y, TRAVEL_W, 3, '#c9cde0'); c.rect(0, BRIDGE_Y + 3, TRAVEL_W, 1, '#7d84a8');
+    for (const x of [84, 168]) { c.rect(x - 2, BRIDGE_Y - 30, 2, 30, '#d8dcec'); c.rect(x + 3, BRIDGE_Y - 30, 2, 30, '#d8dcec'); c.rect(x - 2, BRIDGE_Y - 22, 7, 2, '#d8dcec'); c.rect(x - 2, BRIDGE_Y - 30, 7, 2, '#d8dcec'); c.rect(x, BRIDGE_Y + 4, 2, 6, '#7d84a8'); }
+    for (let x = 0; x < TRAVEL_W; x += 6) { const y = travelCable(x); c.line(x, y + 1, x, BRIDGE_Y - 1, '#8f96b8'); }
+    // the beach
+    c.rect(0, 86, TRAVEL_W, TRAVEL_H - 86, '#d9c7a6'); c.rect(0, 86, TRAVEL_W, 2, '#f2ead8');
+    const r = rng(32);
+    for (let i = 0; i < 40; i++) c.px(Math.floor(r() * TRAVEL_W), 90 + Math.floor(r() * 44), '#c7b38f');
+    // a sandcastle
+    c.rect(196, FEET - 8, 18, 8, '#e0c79a'); c.rect(199, FEET - 13, 5, 5, '#e0c79a'); c.rect(207, FEET - 13, 5, 5, '#e0c79a');
+    c.rect(203, FEET - 5, 4, 5, '#b9a07a'); c.line(201, FEET - 13, 201, FEET - 18, '#5a4650'); c.rect(202, FEET - 18, 4, 2, '#ef6b7b');
+  },
+  // the cables and the deck's string of lights
+  glow: (c, col) => {
+    const k = col ?? '#f6a5b8';
+    for (let x = 0; x < TRAVEL_W; x++) c.px(x, travelCable(x), k);
+    for (let x = 1; x < TRAVEL_W; x += 3) c.px(x, BRIDGE_Y + 1, k);
+  },
+});
+/** the main cable of the bridge: hanging between the towers at 84 and 168, and down to either shore */
+function travelCable(x: number) {
+  const top = BRIDGE_Y - 29;
+  if (x < 84) return Math.round(top + ((84 - x) / 84) ** 1.6 * 26);
+  if (x > 168) return Math.round(top + ((x - 168) / 72) ** 1.6 * 26);
+  const t = (x - 126) / 42;
+  return Math.round(top + (1 - t * t) * 20);
+}
+void bridgeCable;
+
+/** 首爾 at dusk: 南山 with the N 首爾塔 on top, 樂天世界塔 far off, 盤浦大橋 over the 漢江, a fence of love locks */
+const NAMSAN_X = 160;
+travel('trip_seoul', {
+  paint: (c) => {
+    vgrad(c, 0, 76, ['#2a2858', '#4f3f7e', '#a86a8e', '#f0a58e']);
+    stars(c, 41, 24, 30);
+    // 樂天世界塔, a tall slim taper on the right
+    c.poly([[220, 74], [224, 16], [226, 16], [230, 74]], '#6d6f96'); c.rect(224, 12, 2, 4, '#8b8db0');
+    windows(c, 0, 56, 26, 20, '#3d3c66', 5); windows(c, 196, 60, 22, 16, '#3d3c66', 6); windows(c, 232, 52, 8, 24, '#3d3c66', 7);
+    // 南山
+    c.ellipse(NAMSAN_X, 78, 70, 26, '#3f5a52'); c.ellipse(NAMSAN_X - 18, 70, 30, 12, '#4a6a5e');
+    // the tower: a pale shaft, the pod, the antenna
+    c.rect(NAMSAN_X - 2, 30, 4, 24, '#e8e4ee'); c.rect(NAMSAN_X - 4, 50, 8, 4, '#d0cbe0');
+    c.roundRect(NAMSAN_X - 6, 22, 12, 8, 2, '#e8e4ee'); c.rect(NAMSAN_X - 6, 26, 12, 1, '#9aa0c0');
+    c.rect(NAMSAN_X - 1, 6, 2, 16, '#d0cbe0'); c.px(NAMSAN_X, 5, '#ef6b7b');
+    // the river and 盤浦大橋
+    vgrad(c, 76, 92, ['#3a4a86', '#56669e', '#3a4a86']);
+    c.rect(0, 76, TRAVEL_W, 3, '#b8b6cc'); c.rect(0, 79, TRAVEL_W, 1, '#7d7a9c');
+    for (let x = 10; x < TRAVEL_W; x += 26) c.rect(x, 80, 3, 12, '#8d8aa8');
+    // the riverside path and the love locks
+    c.rect(0, 92, TRAVEL_W, TRAVEL_H - 92, '#b9b0a4'); c.rect(0, 92, TRAVEL_W, 2, '#d9d0c4');
+    c.rect(176, FEET - 12, 46, 1, '#5d5566'); c.rect(176, FEET - 6, 46, 1, '#5d5566');
+    for (let x = 176; x <= 222; x += 9) c.rect(x, FEET - 14, 1, 14, '#5d5566');
+    const r = rng(42);
+    for (let i = 0; i < 26; i++) c.rect(177 + Math.floor(r() * 44), FEET - 13 + Math.floor(r() * 2) * 6, 2, 2, ['#ef6b7b', '#f2c94c', '#6fa8dc', '#f6a5b8', '#7fbf73'][i % 5]);
+  },
+  // the pod and shaft, lit
+  glow: (c, col) => {
+    const k = col ?? '#ffd98a';
+    c.rect(NAMSAN_X - 5, 23, 10, 2, k); c.rect(NAMSAN_X - 5, 28, 10, 1, k);
+    for (let y = 32; y < 50; y += 3) c.px(NAMSAN_X, y, k);
+  },
+});
+
+/** 浦項・虎尾串 before sunrise: the bronze 相生之手 rising from the sea, the lighthouse, a rocky shore */
+travel('trip_pohang', {
+  paint: (c) => {
+    vgrad(c, 0, 66, ['#3d3768', '#7a5a8e', '#d98a9a', '#f7c39a']);
+    vgrad(c, 66, 92, ['#6b6a9a', '#8f7fa6', '#5d5a88']);
+    for (let y = 70; y < 90; y += 4) c.rect(10 + ((y * 7) % 40), y, 12, 1, '#a89cc0');
+    // the hand: wrist out of the water, the palm, four fingers and the thumb
+    const H = '#6f6a7c', HL = '#8f8aa0';
+    c.poly([[170, 88], [172, 62], [188, 62], [190, 88]], H);
+    c.roundRect(168, 46, 22, 20, 3, H);
+    for (const [x, top] of [[169, 26], [174, 22], [179, 24], [184, 30]]) { c.roundRect(x, top, 5, 50 - top, 2, H); c.rect(x + 1, top + 1, 1, 46 - top, HL); }
+    c.stroke([[189, 58], [196, 48], [199, 40]], 2.2, H);
+    c.rect(170, 88, 22, 2, '#cfc6e0');
+    // gulls on the fingertips
+    for (const [x, y] of [[171, 21], [181, 23]]) { c.px(x, y, '#fffaf2'); c.px(x + 1, y - 1, '#fffaf2'); c.px(x + 2, y, '#fffaf2'); c.px(x + 3, y - 1, '#fffaf2'); }
+    // the lighthouse on its rock
+    c.ellipse(222, 92, 20, 8, '#5d5566');
+    c.poly([[216, 88], [218, 50], [226, 50], [228, 88]], '#fffaf2');
+    for (const y of [60, 72]) c.rect(217, y, 11, 3, '#e06a6a');
+    c.rect(216, 44, 12, 6, '#5d5566'); c.rect(218, 45, 8, 4, '#ffe6a8'); c.poly([[215, 44], [222, 38], [229, 44]], '#e06a6a');
+    // the rocky plaza
+    c.rect(0, 92, TRAVEL_W, TRAVEL_H - 92, '#a89a8c'); c.rect(0, 92, TRAVEL_W, 2, '#c8bcae');
+    const r = rng(52);
+    for (let i = 0; i < 30; i++) c.rect(Math.floor(r() * TRAVEL_W), 95 + Math.floor(r() * 38), 3, 1, '#968a7e');
+    // 九龍浦's camellias, red against the rocks
+    for (const [x, y] of [[100, 100], [112, 104], [124, 99], [140, 103]]) { c.circle(x, y, 2.5, '#3f6a4a'); c.circle(x, y - 1, 1.5, '#d9473f'); c.px(x, y - 1, '#f2c94c'); }
+  },
+});
+
+/** 台北101 on New Year's Eve: the eight stacked segments, the pinnacle, the city lights below, a lookout */
+const T101_X = 164;
+const t101Seg = (i: number) => ({ top: 20 + i * 7, bottom: 27 + i * 7 });
+travel('trip_taipei101', {
+  paint: (c) => {
+    vgrad(c, 0, FEET, ['#0f1230', '#1c2150', '#2d2f66', '#4a3f74']);
+    stars(c, 61, 30, 50);
+    windows(c, 0, 72, 34, 27, '#2a2c52', 8); windows(c, 40, 80, 26, 19, '#33355e', 9); windows(c, 196, 74, 44, 25, '#2a2c52', 10);
+    windows(c, 104, 82, 30, 17, '#33355e', 11);
+    // the podium, the base and eight flaring segments
+    c.rect(T101_X - 20, 86, 40, FEET - 86, '#3f6d74');
+    c.poly([[T101_X - 10, 86], [T101_X - 8, 76], [T101_X + 8, 76], [T101_X + 10, 86]], '#4f8088');
+    for (let i = 0; i < 8; i++) {
+      const { top, bottom } = t101Seg(i);
+      c.poly([[T101_X - 7, bottom], [T101_X - 10, top], [T101_X + 10, top], [T101_X + 7, bottom]], '#4f8088');
+      c.rect(T101_X - 1, top + 1, 2, 5, '#3f6d74');
+    }
+    c.rect(T101_X - 5, 14, 10, 6, '#4f8088'); c.rect(T101_X - 3, 10, 6, 4, '#5a8f96'); c.rect(T101_X - 1, 0, 2, 10, '#9ab8bc');
+    // the lookout railing
+    c.rect(0, FEET - 2, TRAVEL_W, TRAVEL_H - FEET + 2, '#4a4560'); c.rect(0, FEET - 2, TRAVEL_W, 2, '#6b6584');
+    c.rect(0, FEET + 6, TRAVEL_W, 1, '#8a84a2');
+  },
+  // the segments' edges
+  glow: (c, col) => {
+    for (let i = 0; i < 8; i++) {
+      const { top } = t101Seg(i);
+      const k = col ?? '#9fe0d8';
+      c.rect(T101_X - 10, top, 20, 1, k);
+      c.line(T101_X - 10, top, T101_X - 7, top + 6, k); c.line(T101_X + 9, top, T101_X + 6, top + 6, k);
+    }
+  },
+});
+
+/** the map of 一起去過的地方: Taiwan, the Korean peninsula and the Japanese islands, on a sea left clear (the page shows through) */
+save('travel_map', sheet(232, 114, [(c) => {
+  const land = '#d8e6c4', shade = '#c3d6ad';
+  // Taiwan
+  c.poly([[52, 82], [56, 80], [58, 88], [55, 100], [50, 104], [47, 96], [48, 88]], land);
+  // the mainland's edge, top left
+  c.poly([[0, 0], [86, 0], [92, 10], [84, 22], [70, 30], [66, 46], [52, 58], [40, 70], [26, 80], [0, 84]], shade);
+  // the Korean peninsula
+  c.poly([[92, 10], [104, 16], [118, 14], [130, 22], [138, 38], [140, 56], [134, 74], [126, 82], [114, 84], [104, 78], [100, 66], [96, 52], [98, 38], [90, 26]], land);
+  // Kyushu, Shikoku, Honshu, Hokkaido
+  c.poly([[146, 80], [154, 74], [160, 80], [158, 94], [150, 98], [144, 90]], land);
+  c.poly([[164, 82], [176, 78], [180, 84], [168, 88]], land);
+  c.poly([[156, 72], [170, 66], [186, 66], [196, 58], [204, 46], [210, 36], [214, 24], [222, 26], [220, 40], [214, 54], [208, 62], [196, 70], [184, 76], [168, 78], [158, 78]], land);
+  c.poly([[216, 4], [228, 2], [232, 10], [224, 18], [214, 14]], land);
+  // little waves on the sea
+  const r = rng(71);
+  for (let i = 0; i < 18; i++) { const x = 20 + Math.floor(r() * 200), y = 20 + Math.floor(r() * 90); if (c.alphaAt(x, y) || c.alphaAt(x + 3, y)) continue; c.rect(x, y, 3, 1, '#a9d4e6'); }
+}], P.ink));
+
+/** a gull, wings up and down */
+save('gull', sheet(9, 5, [0, 1].map((f) => (c: Canvas) => {
+  if (f) { c.line(0, 1, 4, 3, '#fffaf2'); c.line(4, 3, 8, 1, '#fffaf2'); } else { c.line(0, 3, 4, 2, '#fffaf2'); c.line(4, 2, 8, 3, '#fffaf2'); }
+})), [9, 5]);
+
 // ---------------------------------------------------------------- app icon
 function appIcon() {
   const c = new Canvas(64, 64);
