@@ -119,9 +119,14 @@ export class TravelsScene extends Phaser.Scene {
       dot.fillStyle(0x5a4650, 1).fillCircle(0, 0, 5);
       dot.fillStyle(0xff8fb1, 1).fillCircle(0, 0, 4);
       dot.fillStyle(0xffffff, 1).fillCircle(-1, -1, 1.2);
-      const name = text(this, 0, 13, p.name, 12).setOrigin(0.5).setStroke('#fff6e6', 3);
+      // the map is true to scale, so Busan and Pohang sit close: their names go to the sides instead of below
+      const side = p.label as 'below' | 'left' | 'right';
+      const name = text(this, side === 'below' ? 0 : side === 'left' ? -8 : 8, side === 'below' ? 13 : 0, p.name, 12)
+        .setOrigin(side === 'below' ? 0.5 : side === 'left' ? 1 : 0, 0.5).setStroke('#fff6e6', 3);
       const pin = this.add.container(x, y, [dot, name]).setSize(48, 40);
-      pin.setInteractive({ useHandCursor: true }).on('pointerup', () => { if (this.beat === 'map') this.go(p); });
+      // side-named pins take the dot and the name, split at the dot's height so the two close pins never share a tap
+      const hit = side === 'left' ? new Phaser.Geom.Rectangle(-40, -6, 48, 16) : side === 'right' ? new Phaser.Geom.Rectangle(-8, -10, 48, 16) : undefined;
+      (hit ? pin.setInteractive({ hitArea: hit, hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true }) : pin.setInteractive({ useHandCursor: true })).on('pointerup', () => { if (this.beat === 'map') this.go(p); });
       this.pins.set(p.id, pin);
       parts.push(pin);
     }
@@ -142,9 +147,11 @@ export class TravelsScene extends Phaser.Scene {
     count.setText(n ? `${n} / ${all}` : '');
     for (const [id, pin] of this.pins) {
       if (this.visited.has(id) && pin.length < 3) {
-        const heart = this.add.image(0, -10, 'heart').setScale(1.5);
+        // above the dot, except where the pin next door sits above (Busan, under Pohang): then below it
+        const hy = CONFIG.travels.places.find((p) => p.id === id)?.label === 'left' ? 10 : -10;
+        const heart = this.add.image(0, hy, 'heart').setScale(1.5);
         pin.add(heart);
-        this.tweens.add({ targets: heart, y: -13, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+        this.tweens.add({ targets: heart, y: hy - 3, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
       }
     }
     this.nextRing?.destroy();

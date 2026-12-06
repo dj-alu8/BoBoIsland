@@ -241,6 +241,6 @@ export const ASSETS: readonly AssetEntry[] = [
   { key: 'trip_pohang', file: 'trip_pohang.png', type: 'image', v: 'ac96778f' },
   { key: 'trip_taipei101', file: 'trip_taipei101.png', type: 'image', v: 'ee798408' },
   { key: 'trip_taipei101_light', file: 'trip_taipei101_light.png', type: 'image', v: '831e3ebe' },
-  { key: 'travel_map', file: 'travel_map.png', type: 'image', v: 'a8bf9e94' },
+  { key: 'travel_map', file: 'travel_map.png', type: 'image', v: '30ef9288' },
   { key: 'gull', file: 'gull.png', type: 'sheet', fw: 9, fh: 5, v: '2d8c910c' },
 ];

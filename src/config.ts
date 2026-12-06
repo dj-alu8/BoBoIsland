@@ -326,15 +326,15 @@ export const CONFIG = {
     /**
      * 每一站：id 不要改（對應地標圖）；name 是地圖上的名字、place 是相簿上寫的地點、photoTitle 是那張照片的標題，
      * tapHint 是點地標的提示，line 是那一站的一句話，date 是哪一年去的（空字串 = 不顯示）。
-     * pin 是地圖上的位置（螢幕座標，480×270）。順序就是地圖上鍵盤 Enter 依序去的順序。
+     * pin 是地圖上的位置（螢幕座標，480×270，照真實經緯度換算，見 gen-assets 的 travel_map）；label 是地名寫在圖釘的哪一邊。順序就是地圖上鍵盤 Enter 依序去的順序。
      */
     places: [
-      { id: 'taipei101', name: '台北101', place: '台北・101 跨年', photoTitle: '一起倒數', tapHint: '點 101，開始倒數', line: '十、九、八……新年快樂。', date: '', pin: [104, 196] },
-      { id: 'seoul', name: '首爾', place: '韓國・首爾', photoTitle: '南山塔下', tapHint: '點盤浦大橋', line: '漢江上的彩虹噴泉。', date: '', pin: [202, 84] },
-      { id: 'pohang', name: '浦項', place: '韓國・浦項', photoTitle: '等日出', tapHint: '點海面，等太陽出來', line: '我們一起等到了日出。', date: '', pin: [276, 116] },
-      { id: 'busan', name: '釜山', place: '韓國・釜山', photoTitle: '廣安里的煙火', tapHint: '點廣安大橋', line: '廣安里，煙火落在海上。', date: '', pin: [236, 160] },
-      { id: 'osaka', name: '大阪城', place: '日本・大阪城', photoTitle: '櫻花季', tapHint: '點櫻花樹', line: '櫻花開的時候，我們在大阪城。', date: '', pin: [342, 160] },
-      { id: 'tokyo', name: '晴空塔', place: '日本・東京晴空塔', photoTitle: '晴空塔的夜', tapHint: '點晴空塔', line: '一下子藍，一下子紫。', date: '', pin: [414, 110] },
+      { id: 'taipei101', name: '台北101', place: '台北・101 跨年', photoTitle: '一起倒數', tapHint: '點 101，開始倒數', line: '十、九、八……新年快樂。', date: '', pin: [215, 197], label: 'below' },
+      { id: 'seoul', name: '首爾', place: '韓國・首爾', photoTitle: '南山塔下', tapHint: '點盤浦大橋', line: '漢江上的彩虹噴泉。', date: '', pin: [275, 35], label: 'below' },
+      { id: 'pohang', name: '浦項', place: '韓國・浦項', photoTitle: '等日出', tapHint: '點海面，等太陽出來', line: '我們一起等到了日出。', date: '', pin: [304, 54], label: 'right' },
+      { id: 'busan', name: '釜山', place: '韓國・釜山', photoTitle: '廣安里的煙火', tapHint: '點廣安大橋', line: '廣安里，煙火落在海上。', date: '', pin: [298, 66], label: 'left' },
+      { id: 'osaka', name: '大阪城', place: '日本・大阪城', photoTitle: '櫻花季', tapHint: '點櫻花樹', line: '櫻花開的時候，我們在大阪城。', date: '', pin: [369, 72], label: 'below' },
+      { id: 'tokyo', name: '晴空塔', place: '日本・東京晴空塔', photoTitle: '晴空塔的夜', tapHint: '點晴空塔', line: '一下子藍，一下子紫。', date: '', pin: [416, 58], label: 'below' },
     ],
   },
 
