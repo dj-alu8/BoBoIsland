@@ -1785,33 +1785,40 @@ travel('trip_pohang', {
     // of the water (about as long as the hand). Four fingers nearly straight up, only just apart (index on the left,
     // middle and ring tallest, pinky leaning a little out), their tips worn pale; the thumb on the left, bent in over a
     // big pad at the base of the palm
-    const H = '#4f7a6c', HL = '#77a294', HD = '#3a5c52', TIP = '#c9c49a';
-    c.poly([[171, 90], [174, 58], [188, 58], [190, 90]], H);
-    c.rect(175, 60, 2, 30, HL); c.rect(186, 62, 1, 28, HD);
-    c.roundRect(170, 37, 22, 25, 4, H);
-    /** one finger: a column of rows leaning from its base on the palm to its rounded, pale tip */
-    const finger = (bx: number, tx: number, ty: number) => {
-      const by = 40;
+    const H = '#4f8577', HL = '#7fb3a3', HD = '#365e57', TIP = '#d8d6c8', TIPD = '#b3b8ab';
+    // the forearm: narrowest at the wrist, widening down into the water, lit on the left
+    c.poly([[171, 60], [172, 70], [168, 89], [190, 89], [189, 70], [189, 60]], H);
+    c.poly([[172, 62], [173, 70], [170, 88], [173, 88], [175, 70], [174, 62]], HL);
+    c.poly([[186, 62], [186, 72], [188, 88], [190, 88], [189, 70], [189, 62]], HD);
+    // the wide, cupped palm
+    c.poly([[164, 42], [192, 42], [198, 47], [197, 54], [189, 61], [171, 61], [167, 52]], H);
+    /** one finger: thick rows leaning from its base on the palm up to its rounded, pale-grey tip */
+    const finger = (bx: number, by: number, tx: number, ty: number, w: number) => {
       for (let y = ty; y <= by; y++) {
-        const x = Math.round(bx + ((tx - bx) * (by - y)) / (by - ty));
-        const tip = y < ty + 3;
-        c.rect(x + (y === ty ? 1 : 0), y, y === ty ? 3 : 5, 1, tip ? TIP : H);
-        if (!tip) c.px(x + 1, y, HL);
+        const cx = bx + ((tx - bx) * (by - y)) / (by - ty);
+        const rw = y === ty ? w - 4 : y === ty + 1 ? w - 2 : w;
+        const x = Math.round(cx - rw / 2);
+        const tip = y < ty + 6;
+        c.rect(x, y, rw, 1, tip ? TIP : H);
+        if (tip && y > ty + 1) c.px(x + rw - 1, y, TIPD);
+        if (!tip) { c.px(x, y, HL); c.px(x + rw - 1, y, HD); }
       }
     };
-    finger(170, 169, 24);
-    finger(176, 176, 19);
-    finger(182, 183, 20);
-    finger(188, 190, 26);
-    // the cupped palm, in shadow towards the pinky side
-    c.rect(188, 42, 3, 17, HD); c.rect(185, 46, 3, 10, HD);
-    // the thumb's pad, bulging out on the left, and the thumb bent in over it with its pale tip
-    c.circle(170, 52, 6, H); c.circle(169, 51, 3, HL);
-    c.poly([[164, 54], [165, 44], [170, 41], [173, 44], [170, 50]], H);
-    c.rect(166, 42, 3, 2, TIP);
-    c.rect(171, 89, 20, 2, '#cfc6e0');
-    // gulls on the fingertips
-    for (const [x, y] of [[176, 17], [186, 24]]) { c.px(x, y, '#fffaf2'); c.px(x + 1, y - 1, '#fffaf2'); c.px(x + 2, y, '#fffaf2'); c.px(x + 3, y - 1, '#fffaf2'); }
+    finger(166, 47, 162, 30, 6);
+    finger(171, 44, 171, 25, 6);
+    finger(180, 44, 180, 26, 6);
+    finger(188, 45, 189, 28, 6);
+    // the thumb on the right: out of the full pad at the base of the palm, up to its tip
+    c.circle(194, 51, 5, H);
+    finger(196, 52, 196, 35, 7);
+    // the palm's hollow: a soft shadow running down from its middle towards the wrist, and light on the thumb's pad
+    c.poly([[179, 47], [183, 47], [188, 57], [185, 60], [182, 56]], '#427266');
+    c.rect(192, 49, 3, 4, HL);
+    c.rect(168, 88, 22, 2, '#cfc6e0');
+    // gulls standing on the fingertips, as they always are
+    for (const [x, y] of [[162, 30], [171, 25], [180, 26], [196, 35]]) {
+      c.rect(x - 1, y - 3, 3, 2, '#fffaf2'); c.px(x - 1, y - 2, '#8a8f99'); c.px(x + 2, y - 3, '#3d3a44'); c.px(x, y - 1, '#e0a040');
+    }
     // the lighthouse on its rock
     c.ellipse(222, 92, 20, 8, '#5d5566');
     c.poly([[216, 88], [218, 50], [226, 50], [228, 88]], '#fffaf2');
