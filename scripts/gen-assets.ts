@@ -1781,15 +1781,21 @@ travel('trip_pohang', {
     vgrad(c, 0, 66, ['#3d3768', '#7a5a8e', '#d98a9a', '#f7c39a']);
     vgrad(c, 66, 92, ['#6b6a9a', '#8f7fa6', '#5d5a88']);
     for (let y = 70; y < 90; y += 4) c.rect(10 + ((y * 7) % 40), y, 12, 1, '#a89cc0');
-    // the hand: wrist out of the water, the palm, four fingers and the thumb
-    const H = '#6f6a7c', HL = '#8f8aa0';
-    c.poly([[170, 88], [172, 62], [188, 62], [190, 88]], H);
-    c.roundRect(168, 46, 22, 20, 3, H);
-    for (const [x, top] of [[169, 26], [174, 22], [179, 24], [184, 30]]) { c.roundRect(x, top, 5, 50 - top, 2, H); c.rect(x + 1, top + 1, 1, 46 - top, HL); }
-    c.stroke([[189, 58], [196, 48], [199, 40]], 2.2, H);
-    c.rect(170, 88, 22, 2, '#cfc6e0');
+    // the hand, a right hand seen from the palm side, standing straight up out of the water: the wrist centred under
+    // the palm, four fingers side by side (pinky on the left, the middle one tallest) and the thumb out to the right
+    const H = '#6f6a7c', HL = '#8f8aa0', HD = '#5d586b';
+    c.rect(174, 64, 14, 26, H); c.rect(175, 64, 2, 26, HL);
+    c.roundRect(170, 42, 20, 26, 4, H); c.rect(172, 44, 2, 20, HL);
+    for (const [x, top] of [[170, 30], [175, 24], [180, 21], [185, 24]]) {
+      c.roundRect(x, top, 5, 46 - top, 2, H); c.rect(x + 1, top + 1, 1, 44 - top, HL);
+      if (x > 170) c.rect(x - 1, top + 6, 1, 40 - top, HD);
+    }
+    // the thumb: out of the lower palm, leaning up and to the right, as thick as a finger
+    for (let y = 47; y <= 64; y++) c.rect(188 + Math.max(0, Math.floor((60 - y) / 2)), y, 6, 1, H);
+    c.rect(195, 46, 4, 1, H);
+    c.rect(172, 89, 18, 2, '#cfc6e0');
     // gulls on the fingertips
-    for (const [x, y] of [[171, 21], [181, 23]]) { c.px(x, y, '#fffaf2'); c.px(x + 1, y - 1, '#fffaf2'); c.px(x + 2, y, '#fffaf2'); c.px(x + 3, y - 1, '#fffaf2'); }
+    for (const [x, y] of [[170, 28], [180, 19]]) { c.px(x, y, '#fffaf2'); c.px(x + 1, y - 1, '#fffaf2'); c.px(x + 2, y, '#fffaf2'); c.px(x + 3, y - 1, '#fffaf2'); }
     // the lighthouse on its rock
     c.ellipse(222, 92, 20, 8, '#5d5566');
     c.poly([[216, 88], [218, 50], [226, 50], [228, 88]], '#fffaf2');
