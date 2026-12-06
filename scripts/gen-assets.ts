@@ -1782,20 +1782,27 @@ travel('trip_pohang', {
     vgrad(c, 66, 92, ['#6b6a9a', '#8f7fa6', '#5d5a88']);
     for (let y = 70; y < 90; y += 4) c.rect(10 + ((y * 7) % 40), y, 12, 1, '#a89cc0');
     // the hand, a right hand seen from the palm side, standing straight up out of the water: the wrist centred under
-    // the palm, four fingers side by side (pinky on the left, the middle one tallest) and the thumb out to the right
+    // the palm, the fingers spread wide open like a fan with sky between them (pinky on the left, the middle one
+    // tallest), the thumb out to the right
     const H = '#6f6a7c', HL = '#8f8aa0', HD = '#5d586b';
     c.rect(174, 64, 14, 26, H); c.rect(175, 64, 2, 26, HL);
     c.roundRect(170, 42, 20, 26, 4, H); c.rect(172, 44, 2, 20, HL);
-    for (const [x, top] of [[170, 30], [175, 24], [180, 21], [185, 24]]) {
-      c.roundRect(x, top, 5, 46 - top, 2, H); c.rect(x + 1, top + 1, 1, 44 - top, HL);
-      if (x > 170) c.rect(x - 1, top + 6, 1, 40 - top, HD);
-    }
-    // the thumb: out of the lower palm, leaning up and to the right, as thick as a finger
-    for (let y = 47; y <= 64; y++) c.rect(188 + Math.max(0, Math.floor((60 - y) / 2)), y, 6, 1, H);
-    c.rect(195, 46, 4, 1, H);
+    /** one finger: a column of rows leaning from its base on the palm to its rounded tip */
+    const finger = (bx: number, by: number, tx: number, ty: number, w: number) => {
+      for (let y = ty; y <= by; y++) {
+        const x = Math.round(bx + ((tx - bx) * (by - y)) / (by - ty));
+        c.rect(x + (y === ty ? 1 : 0), y, y === ty ? w - 2 : w, 1, H);
+        if (y > ty + 1 && y < by - 4) c.px(x + 1, y, HL);
+      }
+    };
+    finger(170, 50, 162, 31, 5);
+    finger(175, 46, 170, 23, 5);
+    finger(180, 46, 180, 19, 5);
+    finger(185, 46, 191, 23, 5);
+    finger(186, 64, 199, 44, 6);
     c.rect(172, 89, 18, 2, '#cfc6e0');
     // gulls on the fingertips
-    for (const [x, y] of [[170, 28], [180, 19]]) { c.px(x, y, '#fffaf2'); c.px(x + 1, y - 1, '#fffaf2'); c.px(x + 2, y, '#fffaf2'); c.px(x + 3, y - 1, '#fffaf2'); }
+    for (const [x, y] of [[160, 29], [181, 17]]) { c.px(x, y, '#fffaf2'); c.px(x + 1, y - 1, '#fffaf2'); c.px(x + 2, y, '#fffaf2'); c.px(x + 3, y - 1, '#fffaf2'); }
     // the lighthouse on its rock
     c.ellipse(222, 92, 20, 8, '#5d5566');
     c.poly([[216, 88], [218, 50], [226, 50], [228, 88]], '#fffaf2');
